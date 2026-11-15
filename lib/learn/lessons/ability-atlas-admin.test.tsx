@@ -82,3 +82,15 @@ it('검색 서버 액션도 권한을 검사하고 읽기만 수행한다',async
  mocks.select.mockClear();mocks.guard.mockRejectedValueOnce(new Error('관리자 로그인이 필요합니다.'));
  expect((await findAtlasAbilities('수 있다','all')).error).toContain('관리자 로그인이 필요합니다.');expect(mocks.select).not.toHaveBeenCalled();
 });
+
+it('수식이 든 능력은 원문 수식을 툴팁·읽기용 이름에 그대로 내보내지 않는다',()=>{
+ const math=renderToStaticMarkup(<AbilityTile ability={all.find(a=>a.id==='a.basic.func.comp.01')!}/>);
+ expect(math).not.toContain('title="$');expect(math).not.toMatch(/aria-label="[^"]*$/);
+ const plain=all.find(a=>!a.text.includes('$'))!;
+ expect(renderToStaticMarkup(<AbilityTile ability={plain}/>)).toContain('title="'+plain.text+'"');
+});
+it('주소로 연 능력은 처음부터 상세가 열려 있고, 없는 능력이면 열리지 않는다',()=>{
+ const data=atlasPageData(atlas,'func','a.quad.ineq.04');
+ expect(renderToStaticMarkup(<AbilityAtlas {...data} view="all"/>)).toContain('<dialog');
+ expect(renderToStaticMarkup(<AbilityAtlas {...atlasPageData(atlas,'func')} view="all"/>)).not.toContain('<dialog');
+});

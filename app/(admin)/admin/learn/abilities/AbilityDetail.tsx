@@ -15,11 +15,11 @@ export function AbilityDetail({hit,previous,next,onMove,onClose}:{hit:AtlasHit;p
  useEffect(()=>{
   const element=dialog.current;if(!element)return;
   const media=window.matchMedia('(max-width: 959px)');
-  const sync=()=>{element.close();if(media.matches)element.showModal();else element.show();heading.current?.focus();};
+  const sync=()=>{element.close();if(media.matches)element.showModal();else element.show();heading.current?.focus({preventScroll:true});};
   sync();media.addEventListener('change',sync);return()=>{media.removeEventListener('change',sync);element.close();};
  },[]);
- useEffect(()=>{heading.current?.focus();},[ability.id]);
- useEffect(()=>{const key=(event:KeyboardEvent)=>{const target=event.target as HTMLElement;if(target.closest('input,textarea,select,[contenteditable="true"]'))return;if(event.key==='Escape'){event.preventDefault();onClose();}else if(event.key==='ArrowLeft'&&previous){event.preventDefault();onMove(previous);}else if(event.key==='ArrowRight'&&next){event.preventDefault();onMove(next);}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[previous,next,onMove,onClose]);
+ useEffect(()=>{heading.current?.focus({preventScroll:true});},[ability.id]);
+ useEffect(()=>{const key=(event:KeyboardEvent)=>{const target=event.target;if(target instanceof Element&&target.closest('input,textarea,select,[contenteditable="true"]'))return;if(event.key==='Escape'){event.preventDefault();onClose();}else if(event.key==='ArrowLeft'&&previous){event.preventDefault();onMove(previous);}else if(event.key==='ArrowRight'&&next){event.preventDefault();onMove(next);}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[previous,next,onMove,onClose]);
  return <dialog open ref={dialog} className={styles.detail} style={subjectStyle(hit.subject.id)} aria-labelledby="atlas-detail-title" onCancel={e=>{e.preventDefault();onClose();}} onClick={event=>{if(event.target!==event.currentTarget)return;const box=event.currentTarget.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)onClose();}}>
   <div className={styles.detailTools}><button type="button" aria-label="이전 능력" disabled={!previous} onClick={()=>previous&&onMove(previous)}><FaChevronLeft aria-hidden/>이전</button><button type="button" aria-label="다음 능력" disabled={!next} onClick={()=>next&&onMove(next)}>다음<FaChevronRight aria-hidden/></button><button type="button" className={styles.close} aria-label="상세 닫기" onClick={onClose}><FaTimes aria-hidden/></button></div>
   <div className={styles.detailIcon}><AbilityIcon key={ability.id} ability={ability}/></div>

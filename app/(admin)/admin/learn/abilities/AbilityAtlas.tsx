@@ -12,13 +12,17 @@ export const ATLAS_VIEWS:{id:AtlasView;label:string}[]=[{id:'all',label:'전체'
 export function AbilityAtlas({subject,subjects,index,totals,view,activeId}:AbilityAtlasProps){
  const router=useRouter(),shown=filterAtlasSubject(subject,view);
  const [query,setQuery]=useState(''),[search,setSearch]=useState<AtlasSearch|null>(null),[error,setError]=useState('');
- const originalSubject=useRef(subject.id),returnTile=useRef<string|null>(null),hadDetail=useRef(false),searchInput=useRef<HTMLInputElement>(null);
- const navigate=(s=subject.id,v=view,a:string|null=null)=>{const query=new URLSearchParams({s,v});if(a)query.set('a',a);router.replace('/admin/learn/abilities?'+query.toString(),{scroll:false});};
+ // 고른 능력은 화면 안에서만 바꾼다(주소만 갱신). 과목·보기 전환만 서버에서 새 데이터를 받는다.
+ const [active,setActive]=useState<string|null>(activeId);
+ const originalSubject=useRef(subject.id),lastActive=useRef<string|null>(null),searchInput=useRef<HTMLInputElement>(null);
+ const address=(s:string,v:AtlasView,a:string|null)=>{const query=new URLSearchParams({s,v});if(a)query.set('a',a);return '/admin/learn/abilities?'+query.toString();};
+ const navigate=(s=subject.id,v=view)=>{setActive(null);router.replace(address(s,v,null),{scroll:false});};
+ useEffect(()=>{setActive(activeId);},[activeId,subject.id]);
  useEffect(()=>{
   if(!activeId)return;
   const current=new URLSearchParams(window.location.search);
-  if(current.get('s')!==subject.id){current.set('s',subject.id);router.replace('/admin/learn/abilities?'+current.toString(),{scroll:false});}
- },[activeId,subject.id,router]);
+  if(current.get('s')!==subject.id){current.set('s',subject.id);window.history.replaceState(null,'','/admin/learn/abilities?'+current.toString());}
+ },[activeId,subject.id]);
  useEffect(()=>{
   let canceled=false;setError('');setSearch(null);
   const word=query.trim().toLocaleLowerCase();if(!word)return;
@@ -29,23 +33,25 @@ export function AbilityAtlas({subject,subjects,index,totals,view,activeId}:Abili
   return()=>{canceled=true;clearTimeout(timer);};
  },[query,view,index]);
  useEffect(()=>{
-  if(activeId){hadDetail.current=true;return;}
-  if(!hadDetail.current)return;hadDetail.current=false;
-  const tile=[...document.querySelectorAll<HTMLButtonElement>('[data-ability-id]')].find(el=>el.dataset.abilityId===returnTile.current);
-  (tile??searchInput.current)?.focus();
- },[activeId]);
- const localHits=atlasHits({subjects:[subject],totals}),hit=localHits.find(h=>h.ability.id===activeId)??search?.items.find(h=>h.ability.id===activeId);
+  const tile=(id:string|null)=>id?[...document.querySelectorAll<HTMLButtonElement>('[data-ability-id]')].find(el=>el.dataset.abilityId===id):undefined;
+  // 고른 타일이 화면 밖이면 보이는 곳으로 옮기고, 닫으면 마지막으로 보던 타일에 초점을 돌려준다.
+  if(active){lastActive.current=active;tile(active)?.scrollIntoView({block:'nearest',behavior:'instant'});return;}
+  if(!lastActive.current)return;
+  (tile(lastActive.current)??searchInput.current)?.focus();lastActive.current=null;
+ },[active]);
+ const pool=[...atlasHits({subjects:[subject],totals}),...(search?.items??[])],hit=pool.find(h=>h.ability.id===active);
  const visible=query.trim()?search?.items??[]:atlasHits({subjects:[shown],totals});
- const position=visible.findIndex(h=>h.ability.id===activeId);
- const select=(id:string)=>{if(!activeId)returnTile.current=id;const target=index.find(a=>a.id===id);if(target)navigate(target.subject,view,id);};
- const changeQuery=(value:string)=>{if(!query.trim()&&value.trim())originalSubject.current=subject.id;setQuery(value);if(!value.trim()&&query.trim())navigate(originalSubject.current,view);};
+ const position=visible.findIndex(h=>h.ability.id===active);
+ const select=(id:string)=>{const target=pool.find(h=>h.ability.id===id);if(!target)return;setActive(id);window.history.replaceState(null,'',address(target.subject.id,view,id));};
+ const close=()=>{setActive(null);window.history.replaceState(null,'',address(query.trim()?originalSubject.current:subject.id,view,null));};
+ const changeQuery=(value:string)=>{if(active)close();if(!query.trim()&&value.trim())originalSubject.current=subject.id;setQuery(value);if(!value.trim()&&query.trim())navigate(originalSubject.current,view);};
  return <section className={styles.page}>
   <header className={styles.header}><div><p className={styles.eyebrow}>LEARNING · ABILITY ATLAS</p><h1>성취 능력 도감</h1><p className={styles.summary}>능력 {totals.abilities} · 강의 있음 {totals.taught} · 아이콘 {totals.icons}</p></div><input ref={searchInput} type="search" className={styles.search} aria-label="능력 찾기" placeholder="이름·능력·ID로 전 과목 찾기" value={query} onChange={e=>changeQuery(e.target.value)}/></header>
   {!query.trim()&&<nav className={styles.tabs} aria-label="과목">{subjects.map(s=><button type="button" key={s.id} aria-current={s.id===subject.id?'page':undefined} onClick={()=>navigate(s.id)}>{s.title} <span>{s.totals.abilities}</span>{s.optional&&<small>선택</small>}</button>)}</nav>}
   <div className={styles.filters} role="group" aria-label="보기">{ATLAS_VIEWS.map(v=><button key={v.id} type="button" aria-pressed={v.id===view} onClick={()=>navigate(subject.id,v.id)}>{v.label}</button>)}</div>
   <div className={styles.body} data-detail={!!hit}><div className={styles.results} style={subjectStyle(subject.id)}>
-   {query.trim()?(error?<p role="alert">{error}</p>:search?<AtlasResults result={search} query={query.trim()} selected={activeId} onSelect={select}/>:<p role="status">찾는 중…</p>):<AtlasUnits subject={shown} selected={activeId} onSelect={select}/>}
-  </div>{hit&&<AbilityDetail hit={hit} previous={position>0?visible[position-1].ability.id:null} next={position>=0&&position<visible.length-1?visible[position+1].ability.id:null} onMove={select} onClose={()=>{returnTile.current??=activeId;navigate();}}/>}</div>
+   {query.trim()?(error?<p role="alert">{error}</p>:search?<AtlasResults result={search} query={query.trim()} selected={active} onSelect={select}/>:<p role="status">찾는 중…</p>):<AtlasUnits subject={shown} selected={active} onSelect={select}/>}
+  </div>{hit&&<AbilityDetail hit={hit} previous={position>0?visible[position-1].ability.id:null} next={position>=0&&position<visible.length-1?visible[position+1].ability.id:null} onMove={select} onClose={close}/>}</div>
  </section>;
 }
 export function AtlasResults({result,query,selected,onSelect}:{result:AtlasSearch;query:string;selected:string|null;onSelect:(id:string,button:HTMLButtonElement)=>void}){
