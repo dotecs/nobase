@@ -12,10 +12,10 @@ const other: Curriculum = { id: 'other', title: '다른 팩', chapters: [{ no: 1
 ] }] };
 
 describe('packs', () => {
-  it('the free pack holds lessons 1 to 22 with two worked lessons and opens the first five to guests', () => {
+  it('the free pack holds lessons 1 to 22 with their worked lessons and opens the first five to guests', () => {
     expect(free.access).toEqual({ kind: 'free', guest_count: 5 });
-    expect(packLessonIds(free)).toHaveLength(24);
-    expect(packLessonIds(free).slice(-4)).toEqual(['rm-21', 'rm-21-w1', 'rm-22-1', 'rm-22-w1']);
+    expect(packLessonIds(free)).toHaveLength(30);
+    expect(packLessonIds(free).slice(-10, -6)).toEqual(['rm-21', 'rm-21-w1', 'rm-22-1', 'rm-22-w2']);
     expect(guestLessonIds(free)).toEqual(['rm-01', 'rm-02', 'rm-03', 'rm-04', 'rm-05']);
   });
   it('pack ids are unique and every registered pack file is listed', () => {
@@ -31,7 +31,7 @@ describe('packs', () => {
     expect(lessonEntry(free, 'rm-15')).toEqual({ no: 15, title: '함수의 관계식과 그래프' });
     expect(lessonEntry(other, 'rm-15')?.no).toBe(42);
     expect(lessonEntry(other, 'rm-15-w1')).toEqual({ no: 42, title: '문제풀이' });
-    expect(lessonEntry(free, 'rm-22-1')).toEqual({ no: 22, title: '이차함수의 그래프' });
+    expect(lessonEntry(free, 'rm-22-1')).toEqual({ no: 22, title: '이차함수' });
     expect(lessonEntry(free, 'rm-22-w1')?.no).toBe(22);
     expect(lessonEntry(free, 'rm-11-w1')).toBeUndefined();
   });
@@ -118,7 +118,7 @@ describe('관리자용 목차', () => {
   });
   it('미리보기 목차의 다음 강의 링크는 미리보기로 이어진다', () => {
     const list = adminList(states);
-    expect(nextAction({ curriculum: list, available: ['rm-22-w1'], query: 'draft=1' }, 'rm-22-1').href).toBe('/learn/lesson/rm-22-w1?autoplay=1&draft=1');
+    expect(nextAction({ curriculum: list, available: ['rm-22-w1'], query: 'draft=1' }, 'rm-22-w2').href).toBe('/learn/lesson/rm-22-w1?autoplay=1&draft=1');
     expect(nextAction({ curriculum: list, available: ['rm-21'], query: 'draft=1' }, 'rm-20').label).toBe('다음 강의');
   });
 });

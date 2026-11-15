@@ -7,7 +7,7 @@ import { StudioComplete } from '@/components/studio/StudioComplete';
 
 describe('free lesson access', () => {
   it('opens all root-math lessons, first five without login', () => {
-    expect(FREE_LESSON_IDS).toHaveLength(24);
+    expect(FREE_LESSON_IDS).toHaveLength(30);
     expect(FREE_GUEST_LESSON_ID).toBe('rm-01');
     expect(isGuestLesson('rm-01')).toBe(true);
     expect(isGuestLesson('rm-05')).toBe(true);
@@ -15,8 +15,8 @@ describe('free lesson access', () => {
     expect(nextNeedsLogin('rm-04')).toBe(false);
     expect(nextNeedsLogin('rm-05')).toBe(true);
     expect(nextNeedsLogin('rm-20')).toBe(true);
-    expect(nextNeedsLogin('rm-22-w1')).toBe(false);
-    expect(isFreeLesson('rm-22-w1')).toBe(true);
+    expect(nextNeedsLogin('rm-22-w7')).toBe(false);
+    expect(isFreeLesson('rm-22-w7')).toBe(true);
     expect(isFreeLesson('rm-20')).toBe(true);
     expect(isFreeLesson('other-01')).toBe(false);
     expect(lessonLoginHref('rm-06')).toBe('/login?returnTo=%2Flearn%2Flesson%2Frm-06');

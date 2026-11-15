@@ -1,0 +1,415 @@
+{
+  "id": "rm-22-w2",
+  "kind": "worked",
+  "title": "문제풀이: 포물선의 평행이동",
+  "pack_id": "root-math",
+  "ability_ids": [],
+  "intro": "오른쪽, 아래쪽을 x축, y축 방향의 부호로 바꾸고, 관계식의 x와 y 자리에 넣어 정리하는 문제.",
+  "goal": "평행이동한 방향과 크기를 부호로 바꿔 관계식에 대입하고, 전개해서 일반형으로 정리한다.",
+  "scenes": [
+    {
+      "id": "p1",
+      "title": "풀이",
+      "tag": "derive",
+      "headline": {
+        "eyebrow": "문제풀이",
+        "title": "포물선의\n평행이동",
+        "accent": "평행이동",
+        "subtitle": "방향을 부호로 바꾸고, x와 y 자리에 넣습니다.",
+        "accent_bar": true
+      },
+      "stage": {
+        "type": "steps",
+        "problem": "이차함수 $y=-2x^2+13x+2$ 의 그래프를 [[mx|오른쪽으로 $4$]], [[my|아래로 $2$만큼]] 평행이동한 그래프의 [[ask|관계식]]을 구하시오.",
+        "steps": [
+          {
+            "tex": "y\\p{yy}{+2}=-2(\\p{xa}{x-4})^2+13(\\p{xb}{x-4})+2",
+            "concept_id": "c.translation",
+            "why": "$x$축 방향으로 $p$, $y$축 방향으로 $q$만큼 평행이동하면 $x$에 $x-p$, $y$에 $y-q$를 대입한다. $p=4$, $q=-2$이므로 $x-4$, $y+2$."
+          },
+          {
+            "tex": "y=-2(\\p{sq}{x^2-8x+16})+\\p{ln}{13x-52}",
+            "concept_id": "c.perfect-square",
+            "why": "$(x-4)^2=x^2-8x+16$, $13(x-4)=13x-52$. 좌변의 $+2$를 넘기면 우변 끝의 $+2$와 지워진다."
+          },
+          {
+            "tex": "y=-2x^2\\p{d}{+16x-32}+13x-52",
+            "concept_id": "c.distributive",
+            "why": "$-2$를 괄호 안의 세 항에 모두 곱한다. $-2\\times(-8x)=+16x$, $-2\\times16=-32$."
+          },
+          {
+            "tex": "\\therefore\\ \\p{ans}{y=-2x^2+29x-84}",
+            "concept_id": "c.like-terms",
+            "why": "$16x+13x=29x$, $-32-52=-84$."
+          }
+        ]
+      },
+      "narration": [
+        {
+          "id": "p1-1",
+          "role": "say",
+          "text": "문제를 읽겠습니다. 이차함수 $y=-2x^2+13x+2$의 그래프를 오른쪽으로 4, 아래로 2만큼 평행이동한 그래프의 관계식을 구하라는 문제입니다.",
+          "tts": "[warm, steady lecture tone] 문제를 읽겠습니다. 이차함수, 와이는 마이너스 이 엑스 제곱, 플러스 십삼 엑스, 플러스 이의 그래프를, 오른쪽으로 사, 아래로 이만큼 평행이동한, 그래프의 관계식을 구하라는 문제입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "underline",
+                "target": "problem/mx",
+                "at": "@오른쪽으로 사",
+                "until": "scene"
+              },
+              {
+                "type": "underline",
+                "target": "problem/my",
+                "at": "@아래로 이만큼",
+                "until": "scene"
+              },
+              {
+                "type": "circle",
+                "target": "problem/ask",
+                "at": "@그래프의 관계식을"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-2",
+          "role": "think",
+          "text": "오른쪽은 $x$축의 양의 방향이고, 아래는 $y$축의 음의 방향입니다. 그러므로 $x$축 방향으로 4만큼, $y$축 방향으로 $-2$만큼 평행이동한 것입니다.",
+          "tts": "오른쪽은 엑스축의 양의 방향이고, 아래는 와이축의 음의 방향입니다. 그러므로, 엑스축 방향으로 사만큼, 와이축 방향으로 마이너스 이만큼 평행이동한 것입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "x\\text{축 }+4",
+                "position": {
+                  "near": "problem/mx",
+                  "side": "below",
+                  "gap": 4
+                },
+                "at": "@엑스축 방향으로 사만큼",
+                "until": "scene"
+              },
+              {
+                "type": "handwrite",
+                "tex": "y\\text{축 }-2",
+                "position": {
+                  "near": "problem/my",
+                  "side": "below",
+                  "gap": 4
+                },
+                "at": "@와이축 방향으로 마이너스 이만큼",
+                "until": "scene"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-3",
+          "role": "think",
+          "text": "그래프를 $x$축 방향으로 $p$만큼, $y$축 방향으로 $q$만큼 평행이동하면, 관계식의 $x$ 자리에 $x-p$를, $y$ 자리에 $y-q$를 넣습니다.",
+          "tts": "그래프를 엑스축 방향으로 피만큼, 와이축 방향으로 큐만큼 평행이동하면, 관계식의 엑스 자리에 엑스 빼기 피를, 와이 자리에 와이 빼기 큐를 넣습니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "x\\to x-p,\\ \\ y\\to y-q",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@관계식의 엑스 자리에",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-4",
+          "role": "think",
+          "text": "$p$가 4이므로 $x$ 자리에 $x-4$를 넣습니다. $q$가 $-2$이므로 $y$ 자리에는 $y-(-2)$, 곧 $y+2$를 넣습니다. $x$는 두 군데에 있으므로 두 군데 모두 바꿉니다.",
+          "tts": "피가 사이므로, 엑스 자리에 엑스 빼기 사를 넣습니다. 큐가 마이너스 이이므로, 와이 자리에는 와이 빼기 마이너스 이, 곧 와이 플러스 이를 넣습니다. 엑스는 두 군데에 있으므로, 두 군데 모두 바꿉니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "y-(-2)=y+2",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@와이 빼기 마이너스 이",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-5",
+          "role": "write",
+          "text": "$y+2=-2(x-4)^2+13(x-4)+2$.",
+          "tts": "와이 플러스 이는, 마이너스 이 곱하기, 엑스 빼기 사의 제곱, 플러스 십삼 곱하기, 엑스 빼기 사, 플러스 이.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 0,
+                "at": "@start"
+              },
+              {
+                "type": "underline",
+                "target": "step:0/yy",
+                "at": "@와이 플러스 이는"
+              },
+              {
+                "type": "underline",
+                "target": "step:0/xa",
+                "at": "@엑스 빼기 사의 제곱"
+              },
+              {
+                "type": "underline",
+                "target": "step:0/xb",
+                "at": "@플러스 십삼 곱하기"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-6",
+          "role": "think",
+          "text": "$y$만 남도록 정리합니다. 좌변의 2를 우변으로 넘기면 $-2$가 되어, 우변 끝의 $+2$와 지워집니다. $(x-4)^2$은 $x^2-8x+16$으로 전개하고, $13(x-4)$는 $13x-52$로 풉니다.",
+          "tts": "와이만 남도록 정리합니다. 좌변의 이를 우변으로 넘기면 마이너스 이가 되어, 우변 끝의 플러스 이와 지워집니다. 엑스 빼기 사의 제곱은, 엑스 제곱 마이너스 팔 엑스 플러스 십육으로 전개하고, 십삼 곱하기 엑스 빼기 사는, 십삼 엑스 마이너스 오십이로 풉니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "circle",
+                "target": "step:0/yy",
+                "at": "@좌변의 이를"
+              },
+              {
+                "type": "handwrite",
+                "tex": "(x-4)^2=x^2-8x+16",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@엑스 빼기 사의 제곱은",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-7",
+          "role": "write",
+          "text": "$y=-2(x^2-8x+16)+13x-52$.",
+          "tts": "와이는, 마이너스 이 곱하기, 엑스 제곱 마이너스 팔 엑스 플러스 십육, 플러스 십삼 엑스 마이너스 오십이.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 1,
+                "at": "@start"
+              },
+              {
+                "type": "underline",
+                "target": "step:1/sq",
+                "at": "@엑스 제곱 마이너스 팔 엑스"
+              },
+              {
+                "type": "underline",
+                "target": "step:1/ln",
+                "at": "@플러스 십삼 엑스"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-8",
+          "role": "think",
+          "text": "괄호 밖의 $-2$를 괄호 안의 세 항에 모두 곱합니다. $-2$에 $-8x$를 곱하면 $+16x$이고, $-2$에 16을 곱하면 $-32$입니다. 부호를 틀리기 쉬운 곳입니다.",
+          "tts": "괄호 밖의 마이너스 이를, 괄호 안의 세 항에 모두 곱합니다. 마이너스 이에 마이너스 팔 엑스를 곱하면 플러스 십육 엑스이고, 마이너스 이에 십육을 곱하면 마이너스 삼십이입니다. 부호를 틀리기 쉬운 곳입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "circle",
+                "target": "step:1/sq",
+                "at": "@괄호 안의 세 항에"
+              },
+              {
+                "type": "handwrite",
+                "tex": "-2\\times(-8x)=+16x",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@마이너스 이에 마이너스 팔 엑스를",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-9",
+          "role": "write",
+          "text": "$y=-2x^2+16x-32+13x-52$.",
+          "tts": "와이는, 마이너스 이 엑스 제곱, 플러스 십육 엑스 마이너스 삼십이, 플러스 십삼 엑스 마이너스 오십이.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 2,
+                "at": "@start"
+              },
+              {
+                "type": "underline",
+                "target": "step:2/d",
+                "at": "@플러스 십육 엑스 마이너스 삼십이"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-10",
+          "role": "think",
+          "text": "같은 종류의 항끼리 모읍니다. $16x$와 $13x$를 더하면 $29x$이고, $-32$와 $-52$를 더하면 $-84$입니다.",
+          "tts": "같은 종류의 항끼리 모읍니다. 십육 엑스와 십삼 엑스를 더하면 이십구 엑스이고, 마이너스 삼십이와 마이너스 오십이를 더하면 마이너스 팔십사입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "-32-52=-84",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@마이너스 삼십이와",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-11",
+          "role": "write",
+          "text": "따라서 $y=-2x^2+29x-84$.",
+          "tts": "따라서, 와이는 마이너스 이 엑스 제곱, 플러스 이십구 엑스, 마이너스 팔십사.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 3,
+                "at": "@start"
+              },
+              {
+                "type": "underline",
+                "target": "step:3/ans",
+                "at": "@와이는 마이너스 이 엑스 제곱",
+                "until": "scene"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-12",
+          "role": "think",
+          "text": "구하라는 것은 평행이동한 그래프의 관계식이었습니다. 평행이동해도 포물선의 모양은 그대로이므로, 이차항의 계수는 처음과 같은 $-2$입니다.",
+          "tts": "구하라는 것은, 평행이동한 그래프의 관계식이었습니다. 평행이동해도 포물선의 모양은 그대로이므로, 이차항의 계수는 처음과 같은 마이너스 이입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "circle",
+                "target": "problem/ask",
+                "at": "@평행이동한 그래프의 관계식이었습니다"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-13",
+          "role": "say",
+          "text": "평행이동이 나오면 방향부터 $x$축, $y$축의 부호로 바꿉니다. 그다음 $x$ 자리에 $x-p$, $y$ 자리에 $y-q$를 넣고 정리합니다.",
+          "tts": "[concluding, relaxed] 평행이동이 나오면, 방향부터 엑스축, 와이축의 부호로 바꿉니다. 그다음, 엑스 자리에 엑스 빼기 피, 와이 자리에 와이 빼기 큐를 넣고 정리합니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "flash",
+                "target": "problem/mx",
+                "at": "@방향부터"
+              },
+              {
+                "type": "flash",
+                "target": "problem/my",
+                "at": "@방향부터+300"
+              },
+              {
+                "type": "flash",
+                "target": "step:0/yy",
+                "at": "@와이 자리에"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "확인 문제",
+      "tag": "check",
+      "headline": {
+        "eyebrow": "변형",
+        "title": "같은 모양,\n다른 숫자",
+        "accent": "다른 숫자",
+        "subtitle": "방향을 부호로 바꾸고, x와 y 자리에 넣습니다.",
+        "accent_bar": true
+      },
+      "stage": {
+        "type": "quiz",
+        "stem_md": "이차함수 $y=x^2-4x+1$ 의 그래프를 왼쪽으로 $1$, 위로 $3$만큼 평행이동한 그래프의 관계식은?",
+        "options": [
+          {
+            "id": "a",
+            "text_md": "$y=x^2-6x+9$"
+          },
+          {
+            "id": "b",
+            "text_md": "$y=x^2-2x+1$"
+          },
+          {
+            "id": "c",
+            "text_md": "$y=x^2-2x-5$"
+          },
+          {
+            "id": "d",
+            "text_md": "$y=x^2-4x+4$"
+          }
+        ],
+        "correct": "b",
+        "explain": "왼쪽으로 1은 $x$축 방향으로 $-1$, 위로 3은 $y$축 방향으로 $3$. $x$ 자리에 $x+1$, $y$ 자리에 $y-3$을 넣으면 $y-3=(x+1)^2-4(x+1)+1$, 정리하면 $y=x^2-2x+1$. ($x-1$을 넣으면 $x^2-6x+9$, $y+3$을 넣으면 $x^2-2x-5$, $x$ 쪽을 빠뜨리면 $x^2-4x+4$가 나온다.)",
+        "trace_concept_id": "c.translation"
+      },
+      "narration": [
+        {
+          "id": "p2-1",
+          "role": "say",
+          "text": "같은 모양의 문제입니다. 왼쪽과 위쪽을 부호로 바꾼 다음, $x$ 자리와 $y$ 자리에 넣으세요. 이번에는 방향이 둘 다 반대입니다.",
+          "tts": "같은 모양의 문제입니다. 왼쪽과 위쪽을 부호로 바꾼 다음, 엑스 자리와 와이 자리에 넣으세요. [concluding, relaxed] 이번에는, 방향이 둘 다 반대입니다."
+        }
+      ]
+    }
+  ]
+}

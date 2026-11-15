@@ -25,6 +25,12 @@
   "rm-21": ["linear"],
   "rm-21-w1": ["linear"],
   "rm-22-1": ["quad.graph"],
-  "rm-22-w1": ["quad.disc"]
+  "rm-22-w1": ["quad.disc"],
+  "rm-22-w2": ["quad.graph"],
+  "rm-22-w3": ["quad.app"],
+  "rm-22-w4": ["quad.app"],
+  "rm-22-w5": ["quad.app"],
+  "rm-22-w6": ["quad.ineq"],
+  "rm-22-w7": ["quad.ineq"]
  }
 }

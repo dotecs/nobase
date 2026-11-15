@@ -1,0 +1,475 @@
+{
+  "id": "rm-22-w4",
+  "kind": "worked",
+  "title": "문제풀이: 제한된 범위에서 최댓값과 최솟값",
+  "pack_id": "root-math",
+  "ability_ids": [],
+  "intro": "표준형으로 고쳐 꼭짓점을 찾고, 축이 범위 안에 있는지 본 다음 꼭짓점과 범위의 끝을 비교하는 문제.",
+  "goal": "이차함수를 표준형으로 고치고, 축과 범위의 위치로 최댓값과 최솟값이 나오는 곳을 정한다.",
+  "scenes": [
+    {
+      "id": "p1",
+      "title": "풀이",
+      "tag": "derive",
+      "headline": {
+        "eyebrow": "문제풀이",
+        "title": "꼭짓점과\n범위의 끝",
+        "accent": "범위의 끝",
+        "subtitle": "표준형으로 고치고, 축이 범위 안에 있는지 봅니다.",
+        "accent_bar": true
+      },
+      "stage": {
+        "type": "steps",
+        "problem": "[[rng|$-1\\le x\\le 3$]]일 때, 이차함수 $y=-2x^2+6x-4$ 의 [[ask|최댓값과 최솟값]]을 구하시오.",
+        "steps": [
+          {
+            "tex": "y=-2(\\p{in}{x^2-3x})-4",
+            "concept_id": "c.common-factor",
+            "why": "이차항의 계수 $-2$로 이차항과 일차항을 묶는다. $6x\\div(-2)=-3x$."
+          },
+          {
+            "tex": "y=-2\\left(x^2-3x\\p{add}{+\\dfrac94}\\right)-4\\p{fix}{+\\dfrac92}",
+            "concept_id": "c.perfect-square",
+            "why": "$-3$의 절반 $-\\frac32$의 제곱 $\\frac94$를 괄호 안에 더한다. 실제로는 $-2\\times\\frac94=-\\frac92$를 더한 것이므로 밖에 $+\\frac92$."
+          },
+          {
+            "tex": "y=-2\\left(x-\\p{p}{\\dfrac32}\\right)^2+\\p{q}{\\dfrac12}",
+            "concept_id": "c.quad-standardize",
+            "why": "$x^2-3x+\\frac94=\\left(x-\\frac32\\right)^2$, $-4+\\frac92=\\frac12$. 꼭짓점 $\\left(\\frac32,\\ \\frac12\\right)$, 축 $x=\\frac32$."
+          },
+          {
+            "tex": "x=\\dfrac32\\text{일 때 최댓값 }\\p{mx}{\\dfrac12}",
+            "concept_id": "c.quad-maxmin",
+            "why": "위로 볼록하고 축 $x=\\frac32$이 범위 안에 있으므로 꼭짓점이 가장 높다."
+          },
+          {
+            "tex": "x=-1\\text{일 때 최솟값 }\\p{mn}{-2-6-4=-12}",
+            "concept_id": "c.quad-maxmin",
+            "why": "위로 볼록하면 축에서 멀수록 낮다. $-1$은 축에서 $\\frac52$, $3$은 $\\frac32$ 떨어져 있으므로 $x=-1$에서 가장 낮다."
+          }
+        ]
+      },
+      "narration": [
+        {
+          "id": "p1-1",
+          "role": "say",
+          "text": "문제를 읽겠습니다. $x$가 $-1$ 이상 3 이하일 때, 이차함수 $y=-2x^2+6x-4$의 최댓값과 최솟값을 구하라는 문제입니다.",
+          "tts": "[warm, steady lecture tone] 문제를 읽겠습니다. 엑스가 마이너스 일 이상 삼 이하일 때, 이차함수, 와이는 마이너스 이 엑스 제곱, 플러스 육 엑스, 마이너스 사의, 최댓값과 최솟값을 구하라는 문제입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "underline",
+                "target": "problem/rng",
+                "at": "@엑스가 마이너스 일 이상",
+                "until": "scene"
+              },
+              {
+                "type": "circle",
+                "target": "problem/ask",
+                "at": "@최댓값과 최솟값을"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-2",
+          "role": "think",
+          "text": "최댓값과 최솟값은 그래프에서 가장 높은 점과 가장 낮은 점의 $y$좌표입니다. 포물선에서 높이의 기준은 꼭짓점이므로, 꼭짓점이 보이는 표준형으로 먼저 고칩니다.",
+          "tts": "최댓값과 최솟값은, 그래프에서 가장 높은 점과 가장 낮은 점의 와이좌표입니다. 포물선에서 높이의 기준은 꼭짓점이므로, 꼭짓점이 보이는 표준형으로 먼저 고칩니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "y=a(x-p)^2+q",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@꼭짓점이 보이는 표준형으로",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-3",
+          "role": "think",
+          "text": "이차항의 계수 $-2$로 이차항과 일차항을 묶습니다. $6x$를 $-2$로 나누면 $-3x$입니다.",
+          "tts": "이차항의 계수 마이너스 이로, 이차항과 일차항을 묶습니다. 육 엑스를 마이너스 이로 나누면, 마이너스 삼 엑스입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "6x\\div(-2)=-3x",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@육 엑스를 마이너스 이로",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-4",
+          "role": "write",
+          "text": "$y=-2(x^2-3x)-4$.",
+          "tts": "와이는, 마이너스 이 곱하기, 엑스 제곱 마이너스 삼 엑스, 마이너스 사.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 0,
+                "at": "@start"
+              },
+              {
+                "type": "underline",
+                "target": "step:0/in",
+                "at": "@엑스 제곱 마이너스 삼 엑스"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-5",
+          "role": "think",
+          "text": "괄호 안을 완전제곱식으로 만듭니다. 일차항의 계수 $-3$의 절반은 $-\\frac{3}{2}$이고, 그 제곱은 $\\frac{9}{4}$입니다. 괄호 안에 $\\frac{9}{4}$를 더합니다.",
+          "tts": "괄호 안을 완전제곱식으로 만듭니다. 일차항의 계수 마이너스 삼의 절반은 마이너스 이분의 삼이고, 그 제곱은 사분의 구입니다. 괄호 안에 사분의 구를 더합니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "circle",
+                "target": "step:0/in",
+                "at": "@start"
+              },
+              {
+                "type": "handwrite",
+                "tex": "\\left(-\\dfrac32\\right)^2=\\dfrac94",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@그 제곱은 사분의 구",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-6",
+          "role": "think",
+          "text": "괄호 밖에 $-2$가 곱해져 있으므로, 실제로는 $-2$에 $\\frac{9}{4}$를 곱한 $-\\frac{9}{2}$를 더한 것입니다. 식이 달라지지 않도록 괄호 밖에 $\\frac{9}{2}$를 더합니다.",
+          "tts": "괄호 밖에 마이너스 이가 곱해져 있으므로, 실제로는 마이너스 이에 사분의 구를 곱한, 마이너스 이분의 구를 더한 것입니다. 식이 달라지지 않도록, 괄호 밖에 이분의 구를 더합니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "-2\\times\\dfrac94=-\\dfrac92",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@마이너스 이에 사분의 구를",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-7",
+          "role": "write",
+          "text": "$y=-2(x^2-3x+\\frac{9}{4})-4+\\frac{9}{2}$.",
+          "tts": "와이는, 마이너스 이 곱하기, 엑스 제곱 마이너스 삼 엑스 플러스 사분의 구, 마이너스 사, 플러스 이분의 구.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 1,
+                "at": "@start"
+              },
+              {
+                "type": "underline",
+                "target": "step:1/add",
+                "at": "@플러스 사분의 구"
+              },
+              {
+                "type": "underline",
+                "target": "step:1/fix",
+                "at": "@플러스 이분의 구"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-8",
+          "role": "think",
+          "text": "괄호 안은 $x-\\frac{3}{2}$의 제곱이고, $-4+\\frac{9}{2}$는 $\\frac{1}{2}$입니다.",
+          "tts": "괄호 안은, 엑스 빼기 이분의 삼의 제곱이고, 마이너스 사 플러스 이분의 구는, 이분의 일입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "-4+\\dfrac92=\\dfrac12",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@마이너스 사 플러스 이분의 구는",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-9",
+          "role": "write",
+          "text": "$y=-2(x-\\frac{3}{2})^2+\\frac{1}{2}$.",
+          "tts": "와이는, 마이너스 이 곱하기, 엑스 빼기 이분의 삼의 제곱, 플러스 이분의 일.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 2,
+                "at": "@start"
+              },
+              {
+                "type": "circle",
+                "target": "step:2/p",
+                "at": "@엑스 빼기 이분의 삼"
+              },
+              {
+                "type": "circle",
+                "target": "step:2/q",
+                "at": "@플러스 이분의 일"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-10",
+          "role": "think",
+          "text": "이차항의 계수가 음수이므로 위로 볼록한 포물선이고, 꼭짓점은 $(\\frac{3}{2}, \\frac{1}{2})$입니다. 축 $x=\\frac{3}{2}$은 $-1$과 3 사이에 있으므로, 꼭짓점이 범위 안에 있습니다. 위로 볼록한 포물선에서는 꼭짓점이 가장 높은 점입니다.",
+          "tts": "이차항의 계수가 음수이므로 위로 볼록한 포물선이고, 꼭짓점은, 이분의 삼 콤마 이분의 일입니다. 축, 엑스는 이분의 삼은, 마이너스 일과 삼 사이에 있으므로, 꼭짓점이 범위 안에 있습니다. 위로 볼록한 포물선에서는, 꼭짓점이 가장 높은 점입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "flash",
+                "target": "problem/rng",
+                "at": "@마이너스 일과 삼 사이에"
+              },
+              {
+                "type": "handwrite",
+                "tex": "-1<\\dfrac32<3",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@마이너스 일과 삼 사이에",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-11",
+          "role": "write",
+          "text": "$x=\\frac{3}{2}$일 때 최댓값 $\\frac{1}{2}$.",
+          "tts": "엑스가 이분의 삼일 때, 최댓값 이분의 일.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 3,
+                "at": "@start"
+              },
+              {
+                "type": "underline",
+                "target": "step:3/mx",
+                "at": "@최댓값 이분의 일",
+                "until": "scene"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-12",
+          "role": "think",
+          "text": "위로 볼록한 포물선은 축에서 멀어질수록 낮아집니다. 그러므로 최솟값은 범위의 두 끝 가운데 축에서 더 먼 쪽에서 나옵니다. $-1$은 축에서 $\\frac{5}{2}$만큼, 3은 $\\frac{3}{2}$만큼 떨어져 있으므로, $x$가 $-1$일 때 가장 낮습니다.",
+          "tts": "위로 볼록한 포물선은, 축에서 멀어질수록 낮아집니다. 그러므로 최솟값은, 범위의 두 끝 가운데, 축에서 더 먼 쪽에서 나옵니다. 마이너스 일은 축에서 이분의 오만큼, 삼은 이분의 삼만큼 떨어져 있으므로, 엑스가 마이너스 일일 때 가장 낮습니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "flash",
+                "target": "problem/rng",
+                "at": "@범위의 두 끝 가운데"
+              },
+              {
+                "type": "handwrite",
+                "tex": "\\dfrac52>\\dfrac32",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@마이너스 일은 축에서",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-13",
+          "role": "think",
+          "text": "$x$ 자리에 $-1$을 넣습니다. 처음 식에 넣으면 $-2-6-4$입니다.",
+          "tts": "엑스 자리에 마이너스 일을 넣습니다. 처음 식에 넣으면, 마이너스 이, 마이너스 육, 마이너스 사입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "-2(-1)^2+6(-1)-4",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@처음 식에 넣으면",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-14",
+          "role": "write",
+          "text": "$x=-1$일 때 최솟값 $-2-6-4=-12$.",
+          "tts": "엑스가 마이너스 일일 때, 최솟값 마이너스 십이.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 4,
+                "at": "@start"
+              },
+              {
+                "type": "underline",
+                "target": "step:4/mn",
+                "at": "@최솟값 마이너스 십이",
+                "until": "scene"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-15",
+          "role": "think",
+          "text": "구하라는 것은 최댓값과 최솟값이었습니다. 최댓값은 $\\frac{1}{2}$, 최솟값은 $-12$입니다.",
+          "tts": "구하라는 것은, 최댓값과 최솟값이었습니다. 최댓값은 이분의 일, 최솟값은 마이너스 십이입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "circle",
+                "target": "problem/ask",
+                "at": "@최댓값과 최솟값이었습니다"
+              },
+              {
+                "type": "flash",
+                "target": "step:3/mx",
+                "at": "@최댓값은 이분의 일"
+              },
+              {
+                "type": "flash",
+                "target": "step:4/mn",
+                "at": "@최솟값은 마이너스 십이"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-16",
+          "role": "say",
+          "text": "범위가 주어진 이차함수의 최대와 최소는, 표준형으로 고쳐서 축이 범위 안에 있는지부터 봅니다. 축이 범위 안에 있으면 꼭짓점과 범위의 두 끝을 비교합니다.",
+          "tts": "[concluding, relaxed] 범위가 주어진 이차함수의 최대와 최소는, 표준형으로 고쳐서, 축이 범위 안에 있는지부터 봅니다. 축이 범위 안에 있으면, 꼭짓점과 범위의 두 끝을 비교합니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "flash",
+                "target": "step:2/p",
+                "at": "@축이 범위 안에 있는지부터"
+              },
+              {
+                "type": "flash",
+                "target": "problem/rng",
+                "at": "@범위의 두 끝을"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "확인 문제",
+      "tag": "check",
+      "headline": {
+        "eyebrow": "변형",
+        "title": "같은 모양,\n다른 숫자",
+        "accent": "다른 숫자",
+        "subtitle": "표준형으로 고치고, 축이 범위 안에 있는지 봅니다.",
+        "accent_bar": true
+      },
+      "stage": {
+        "type": "quiz",
+        "stem_md": "$0\\le x\\le 3$일 때, 이차함수 $y=x^2-2x+3$ 의 최댓값과 최솟값은?",
+        "options": [
+          {
+            "id": "a",
+            "text_md": "최댓값 $6$, 최솟값 $3$"
+          },
+          {
+            "id": "b",
+            "text_md": "최댓값 $6$, 최솟값 $2$"
+          },
+          {
+            "id": "c",
+            "text_md": "최댓값 $3$, 최솟값 $2$"
+          },
+          {
+            "id": "d",
+            "text_md": "최댓값 $11$, 최솟값 $2$"
+          }
+        ],
+        "correct": "b",
+        "explain": "$y=(x-1)^2+2$. 아래로 볼록하고 축 $x=1$이 범위 안에 있으므로 꼭짓점에서 최솟값 $2$. 최댓값은 축에서 더 먼 끝 $x=3$에서 $9-6+3=6$. (범위의 두 끝만 넣으면 최솟값을 $3$으로, 가까운 끝 $x=0$을 고르면 최댓값을 $3$으로 잘못 구한다.)",
+        "trace_concept_id": "c.quad-maxmin"
+      },
+      "narration": [
+        {
+          "id": "p2-1",
+          "role": "say",
+          "text": "같은 모양의 문제입니다. 표준형으로 고친 다음, 축이 범위 안에 있는지 보세요. 이번에는 아래로 볼록한 포물선입니다.",
+          "tts": "같은 모양의 문제입니다. 표준형으로 고친 다음, 축이 범위 안에 있는지 보세요. [concluding, relaxed] 이번에는, 아래로 볼록한 포물선입니다."
+        }
+      ]
+    }
+  ]
+}

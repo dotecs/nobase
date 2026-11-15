@@ -1,0 +1,471 @@
+{
+  "id": "rm-22-w5",
+  "kind": "worked",
+  "title": "문제풀이: 포물선과 직선이 만나지 않을 조건",
+  "pack_id": "root-math",
+  "ability_ids": [],
+  "intro": "두 식을 같다고 놓은 이차방정식을 세우고, 실근이 없을 조건을 판별식으로 푸는 문제.",
+  "goal": "두 그래프의 교점을 방정식의 해로 바꾸고, 만나지 않는다는 조건을 판별식의 부호로 적는다.",
+  "scenes": [
+    {
+      "id": "p1",
+      "title": "풀이",
+      "tag": "derive",
+      "headline": {
+        "eyebrow": "문제풀이",
+        "title": "만나지 않으면\n실근이 없다",
+        "accent": "실근이 없다",
+        "subtitle": "두 식을 같다고 놓고, 판별식의 부호를 봅니다.",
+        "accent_bar": true
+      },
+      "stage": {
+        "type": "steps",
+        "problem": "이차함수 [[f|$y=-\\dfrac14x^2+k^2$]] 의 그래프와 직선 [[g|$y=kx+1$]] 이 [[no|만나지 않도록]] 하는 [[ask|상수 $k$의 값의 범위]]를 구하시오.",
+        "steps": [
+          {
+            "tex": "\\p{l}{-\\dfrac14x^2+k^2}=\\p{r}{kx+1}",
+            "concept_id": "c.eq-graph",
+            "why": "두 그래프의 교점의 $x$좌표는 두 식을 같다고 놓은 방정식의 해."
+          },
+          {
+            "tex": "x^2+\\p{b}{4k}x\\p{c}{-4k^2+4}=0",
+            "concept_id": "c.equality-props",
+            "why": "양변에 $-4$를 곱하면 $x^2-4k^2=-4kx-4$. 모든 항을 좌변으로 모은다."
+          },
+          {
+            "tex": "D=(4k)^2-4(-4k^2+4)\\p{lt}{<0}",
+            "concept_id": "c.discriminant-meaning",
+            "why": "만나지 않는다 = 실근이 없다 = 판별식 $D=b^2-4ac<0$. $a=1$, $b=4k$, $c=-4k^2+4$."
+          },
+          {
+            "tex": "32k^2-16<0",
+            "concept_id": "c.distributive",
+            "why": "$16k^2+16k^2-16$."
+          },
+          {
+            "tex": "k^2<\\dfrac12",
+            "concept_id": "c.ineq-props",
+            "why": "$16$을 넘기고 양변을 양수 $32$로 나눈다. 부등호의 방향은 그대로."
+          },
+          {
+            "tex": "\\therefore\\ \\p{ans}{-\\dfrac{\\sqrt2}{2}<k<\\dfrac{\\sqrt2}{2}}",
+            "concept_id": "c.sqrt",
+            "why": "제곱해서 $\\frac12$보다 작은 수는 $-\\sqrt{\\frac12}$와 $\\sqrt{\\frac12}$ 사이. $\\sqrt{\\frac12}=\\frac{\\sqrt2}{2}$."
+          }
+        ]
+      },
+      "narration": [
+        {
+          "id": "p1-1",
+          "role": "say",
+          "text": "문제를 읽겠습니다. 이차함수 $y=-\\frac{1}{4}x^2+k^2$의 그래프와 직선 $y=kx+1$이 만나지 않도록 하는 상수 $k$의 값의 범위를 구하라는 문제입니다.",
+          "tts": "[warm, steady lecture tone] 문제를 읽겠습니다. 이차함수, 와이는 마이너스 사분의 일 엑스 제곱, 플러스 케이 제곱의 그래프와, 직선, 와이는 케이 엑스 플러스 일이, 만나지 않도록 하는, 상수 케이의 값의 범위를 구하라는 문제입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "underline",
+                "target": "problem/f",
+                "at": "@와이는 마이너스 사분의 일 엑스 제곱",
+                "until": "scene"
+              },
+              {
+                "type": "underline",
+                "target": "problem/g",
+                "at": "@와이는 케이 엑스 플러스 일이",
+                "until": "scene"
+              },
+              {
+                "type": "underline",
+                "target": "problem/no",
+                "at": "@만나지 않도록",
+                "until": "scene"
+              },
+              {
+                "type": "circle",
+                "target": "problem/ask",
+                "at": "@상수 케이의 값의 범위를"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-2",
+          "role": "think",
+          "text": "두 그래프가 만나는 점은 두 식을 모두 만족합니다. 그래서 두 식을 같다고 놓은 방정식의 해가 교점의 $x$좌표입니다.",
+          "tts": "두 그래프가 만나는 점은, 두 식을 모두 만족합니다. 그래서, 두 식을 같다고 놓은 방정식의 해가, 교쩜의 엑스좌표입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "f(x)=g(x)",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@두 식을 같다고 놓은",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-3",
+          "role": "think",
+          "text": "만나지 않는다는 것은 교점이 없다는 것이고, 이 방정식에 실근이 없다는 뜻입니다. 그러므로 두 식을 같다고 놓은 방정식부터 적습니다.",
+          "tts": "만나지 않는다는 것은 교쩜이 없다는 것이고, 이 방정식에 실근이 없다는 뜻입니다. 그러므로, 두 식을 같다고 놓은 방정식부터 적습니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "flash",
+                "target": "problem/no",
+                "at": "@start"
+              },
+              {
+                "type": "handwrite",
+                "tex": "\\text{실근이 없다}",
+                "position": {
+                  "near": "problem/no",
+                  "side": "below",
+                  "gap": 4
+                },
+                "at": "@실근이 없다는 뜻입니다",
+                "until": "scene"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-4",
+          "role": "write",
+          "text": "$-\\frac{1}{4}x^2+k^2=kx+1$.",
+          "tts": "마이너스 사분의 일 엑스 제곱, 플러스 케이 제곱은, 케이 엑스 플러스 일.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 0,
+                "at": "@start"
+              },
+              {
+                "type": "underline",
+                "target": "step:0/l",
+                "at": "@마이너스 사분의 일 엑스 제곱"
+              },
+              {
+                "type": "underline",
+                "target": "step:0/r",
+                "at": "@케이 엑스 플러스 일"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-5",
+          "role": "think",
+          "text": "분수를 없애고 이차항의 계수를 양수로 만들기 위해 양변에 $-4$를 곱합니다. 그다음 모든 항을 좌변으로 모아 차수가 높은 항부터 적습니다.",
+          "tts": "분수를 없애고, 이차항의 계수를 양수로 만들기 위해, 양변에 마이너스 사를 곱합니다. 그다음, 모든 항을 좌변으로 모아, 차수가 높은 항부터 적습니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "x^2-4k^2=-4kx-4",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@양변에 마이너스 사를",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-6",
+          "role": "write",
+          "text": "$x^2+4kx-4k^2+4=0$.",
+          "tts": "엑스 제곱, 플러스 사 케이 엑스, 마이너스 사 케이 제곱 플러스 사는, 영.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 1,
+                "at": "@start"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-7",
+          "role": "think",
+          "text": "$x$에 대한 이차방정식입니다. 실근이 없으려면 판별식이 0보다 작아야 합니다. $a$는 1, $b$는 $4k$, $c$는 $-4k^2+4$입니다.",
+          "tts": "엑스에 대한 이차방정식입니다. 실근이 없으려면, 판별식이 영보다 작아야 합니다. 에이는 일, 비는 사 케이, 씨는 마이너스 사 케이 제곱 플러스 사입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "D=b^2-4ac<0",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@판별식이 영보다",
+                "until": "sentence"
+              },
+              {
+                "type": "circle",
+                "target": "step:1/b",
+                "at": "@비는 사 케이"
+              },
+              {
+                "type": "circle",
+                "target": "step:1/c",
+                "at": "@씨는 마이너스 사 케이 제곱"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-8",
+          "role": "write",
+          "text": "$D=(4k)^2-4(-4k^2+4)<0$.",
+          "tts": "디는, 사 케이의 제곱, 마이너스 사 곱하기, 마이너스 사 케이 제곱 플러스 사. 이것이 영보다 작다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 2,
+                "at": "@start"
+              },
+              {
+                "type": "underline",
+                "target": "step:2/lt",
+                "at": "@이것이 영보다 작다"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-9",
+          "role": "think",
+          "text": "전개합니다. $4k$의 제곱은 $16k^2$이고, $-4$에 $-4k^2$을 곱하면 $+16k^2$, $-4$에 4를 곱하면 $-16$입니다.",
+          "tts": "전개합니다. 사 케이의 제곱은 십육 케이 제곱이고, 마이너스 사에 마이너스 사 케이 제곱을 곱하면 플러스 십육 케이 제곱, 마이너스 사에 사를 곱하면 마이너스 십육입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "16k^2+16k^2-16",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@마이너스 사에 마이너스 사 케이 제곱을",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-10",
+          "role": "write",
+          "text": "$32k^2-16<0$.",
+          "tts": "삼십이 케이 제곱 마이너스 십육은, 영보다 작다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 3,
+                "at": "@start"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-11",
+          "role": "think",
+          "text": "16을 우변으로 넘기고 양변을 32로 나눕니다. 32는 양수이므로 부등호의 방향은 그대로입니다.",
+          "tts": "십육을 우변으로 넘기고, 양변을 삼십이로 나눕니다. 삼십이는 양수이므로, 부등호의 방향은 그대로입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "32k^2<16",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@십육을 우변으로",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-12",
+          "role": "write",
+          "text": "$k^2<\\frac{1}{2}$.",
+          "tts": "케이 제곱은, 이분의 일보다 작다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 4,
+                "at": "@start"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-13",
+          "role": "think",
+          "text": "제곱해서 $\\frac{1}{2}$보다 작은 수는 $-\\sqrt{\\frac{1}{2}}$과 $\\sqrt{\\frac{1}{2}}$ 사이에 있습니다. $\\sqrt{\\frac{1}{2}}$은 $\\frac{\\sqrt{2}}{2}$와 같습니다.",
+          "tts": "제곱해서 이분의 일보다 작은 수는, 마이너스 루트 이분의 일과, 루트 이분의 일 사이에 있습니다. 루트 이분의 일은, 이분의 루트 이와 같습니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "\\sqrt{\\dfrac12}=\\dfrac{1}{\\sqrt2}=\\dfrac{\\sqrt2}{2}",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@루트 이분의 일은",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-14",
+          "role": "write",
+          "text": "따라서 $-\\frac{\\sqrt{2}}{2}<k<\\frac{\\sqrt{2}}{2}$.",
+          "tts": "따라서, 케이는 마이너스 이분의 루트 이보다 크고, 이분의 루트 이보다 작다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 5,
+                "at": "@start"
+              },
+              {
+                "type": "underline",
+                "target": "step:5/ans",
+                "at": "@케이는 마이너스 이분의 루트 이보다",
+                "until": "scene"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-15",
+          "role": "think",
+          "text": "구하라는 것은 $k$의 값의 범위였습니다. $k$가 0이면 포물선 $y=-\\frac{1}{4}x^2$과 직선 $y=1$이 되어 만나지 않습니다. 0이 범위에 들어 있는 것과 맞습니다.",
+          "tts": "구하라는 것은, 케이의 값의 범위였습니다. 케이가 영이면, 포물선, 와이는 마이너스 사분의 일 엑스 제곱과, 직선, 와이는 일이 되어 만나지 않습니다. 영이 범위에 들어 있는 것과 맞습니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "circle",
+                "target": "problem/ask",
+                "at": "@케이의 값의 범위였습니다"
+              },
+              {
+                "type": "handwrite",
+                "tex": "k=0:\\ y=-\\dfrac14x^2,\\ y=1",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@케이가 영이면",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-16",
+          "role": "say",
+          "text": "두 그래프가 만나는지를 물으면, 두 식을 같다고 놓은 방정식을 세웁니다. 이차방정식이 되면 판별식의 부호로 판단합니다.",
+          "tts": "[concluding, relaxed] 두 그래프가 만나는지를 물으면, 두 식을 같다고 놓은 방정식을 세웁니다. 이차방정식이 되면, 판별식의 부호로 판단합니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "flash",
+                "target": "step:0/l",
+                "at": "@두 식을 같다고 놓은"
+              },
+              {
+                "type": "flash",
+                "target": "step:2/lt",
+                "at": "@판별식의 부호로"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "확인 문제",
+      "tag": "check",
+      "headline": {
+        "eyebrow": "변형",
+        "title": "같은 모양,\n다른 숫자",
+        "accent": "다른 숫자",
+        "subtitle": "두 식을 같다고 놓고, 판별식의 부호를 봅니다.",
+        "accent_bar": true
+      },
+      "stage": {
+        "type": "quiz",
+        "stem_md": "이차함수 $y=x^2+k$ 의 그래프와 직선 $y=2x$ 가 만나지 않도록 하는 상수 $k$의 값의 범위는?",
+        "options": [
+          {
+            "id": "a",
+            "text_md": "$k<1$"
+          },
+          {
+            "id": "b",
+            "text_md": "$k>-1$"
+          },
+          {
+            "id": "c",
+            "text_md": "$k>1$"
+          },
+          {
+            "id": "d",
+            "text_md": "$k\\ge1$"
+          }
+        ],
+        "correct": "c",
+        "explain": "$x^2+k=2x$ 에서 $x^2-2x+k=0$. 실근이 없어야 하므로 $\\frac D4=(-1)^2-k<0$, $k>1$. (부등호를 반대로 두면 $k<1$, $k=1$이면 접해서 한 점에서 만나므로 등호는 들어가지 않는다.)",
+        "trace_concept_id": "c.discriminant-meaning"
+      },
+      "narration": [
+        {
+          "id": "p2-1",
+          "role": "say",
+          "text": "같은 모양의 문제입니다. 두 식을 같다고 놓고, 실근이 없을 조건을 판별식으로 적으세요. 접하는 경우가 들어가는지도 확인하세요.",
+          "tts": "같은 모양의 문제입니다. 두 식을 같다고 놓고, 실근이 없을 조건을 판별식으로 적으세요. [concluding, relaxed] 접하는 경우가 들어가는지도 확인하세요."
+        }
+      ]
+    }
+  ]
+}

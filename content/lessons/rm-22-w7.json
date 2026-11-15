@@ -1,0 +1,438 @@
+{
+  "id": "rm-22-w7",
+  "kind": "worked",
+  "title": "문제풀이: 모든 실수에서 성립하는 이차부등식",
+  "pack_id": "root-math",
+  "ability_ids": [],
+  "intro": "그래프 전체가 x축 위에 있을 조건을 볼록한 방향과 판별식 두 가지로 적는 문제.",
+  "goal": "모든 실수에서 성립한다는 조건을 그래프로 읽어, 이차항의 계수의 부호와 판별식의 부호로 나누어 푼다.",
+  "scenes": [
+    {
+      "id": "p1",
+      "title": "풀이",
+      "tag": "derive",
+      "headline": {
+        "eyebrow": "문제풀이",
+        "title": "그래프 전체가\nx축 위에",
+        "accent": "x축 위에",
+        "subtitle": "볼록한 방향과 판별식, 두 가지를 봅니다.",
+        "accent_bar": true
+      },
+      "stage": {
+        "type": "steps",
+        "problem": "[[all|모든 실수 $x$에 대하여]] 부등식 $(\\p{co}{m-1})x^2+3x+m-1>0$ 이 성립하도록 하는 [[ask|$m$의 값의 범위]]를 구하시오.",
+        "steps": [
+          {
+            "tex": "m=1\\text{이면 }3x>0\\ \\ (\\p{no}{\\text{성립하지 않음}})",
+            "concept_id": "c.linear-ineq-solve",
+            "why": "$m=1$이면 이차항이 사라져 $3x>0$. $x$가 음수이면 성립하지 않는다."
+          },
+          {
+            "tex": "\\p{c1}{m-1>0}",
+            "concept_id": "c.parabola-a",
+            "why": "그래프 전체가 $x$축 위에 있으려면 아래로 볼록해야 한다. 이차항의 계수가 양수."
+          },
+          {
+            "tex": "D=9-4(m-1)^2\\p{lt}{<0}",
+            "concept_id": "c.discriminant-meaning",
+            "why": "$x$축과 만나지 않아야 한다. $D=b^2-4ac$에서 $a=c=m-1$, $b=3$."
+          },
+          {
+            "tex": "4m^2-8m-5>0",
+            "concept_id": "c.ineq-props",
+            "why": "$9-4m^2+8m-4<0$, 곧 $-4m^2+8m+5<0$. 양변에 $-1$을 곱하면 부등호의 방향이 바뀐다."
+          },
+          {
+            "tex": "\\p{c2}{m<-\\dfrac12\\ \\text{또는}\\ m>\\dfrac52}",
+            "concept_id": "c.quad-inequality",
+            "why": "$(2m-5)(2m+1)>0$. 0이 되는 값 $\\frac52$, $-\\frac12$의 바깥쪽."
+          },
+          {
+            "tex": "\\therefore\\ \\p{ans}{m>\\dfrac52}",
+            "concept_id": "c.inequality",
+            "why": "$m>1$과 겹치는 부분."
+          }
+        ]
+      },
+      "narration": [
+        {
+          "id": "p1-1",
+          "role": "say",
+          "text": "문제를 읽겠습니다. 모든 실수 $x$에 대하여 부등식 $(m-1)x^2+3x+m-1>0$이 성립하도록 하는 $m$의 값의 범위를 구하라는 문제입니다.",
+          "tts": "[warm, steady lecture tone] 문제를 읽겠습니다. 모든 실수 엑스에 대하여, 부등식, 엠 빼기 일 곱하기 엑스 제곱, 플러스 삼 엑스, 플러스 엠 빼기 일이 영보다 크다가 성립하도록 하는, 엠의 값의 범위를 구하라는 문제입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "underline",
+                "target": "problem/all",
+                "at": "@모든 실수 엑스에 대하여",
+                "until": "scene"
+              },
+              {
+                "type": "circle",
+                "target": "problem/ask",
+                "at": "@엠의 값의 범위를"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-2",
+          "role": "think",
+          "text": "좌변을 $y$로 놓습니다. 모든 $x$에서 $y$가 0보다 크다는 것은, 그래프 전체가 $x$축보다 위에 있다는 뜻입니다.",
+          "tts": "좌변을 와이로 놓습니다. 모든 엑스에서 와이가 영보다 크다는 것은, 그래프 전체가 엑스축보다 위에 있다는 뜻입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "flash",
+                "target": "problem/all",
+                "at": "@모든 엑스에서"
+              },
+              {
+                "type": "handwrite",
+                "tex": "\\text{그래프 전체가 }x\\text{축 위}",
+                "position": {
+                  "near": "problem/all",
+                  "side": "below",
+                  "gap": 4
+                },
+                "at": "@그래프 전체가",
+                "until": "scene"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-3",
+          "role": "think",
+          "text": "이차항의 계수 $m-1$에 문자가 들어 있습니다. $m$이 1이면 이차항이 사라지므로, 이 경우부터 따로 확인합니다. $m$이 1이면 부등식은 $3x>0$인데, $x$가 음수일 때는 성립하지 않습니다.",
+          "tts": "이차항의 계수, 엠 빼기 일에 문자가 들어 있습니다. 엠이 일이면 이차항이 사라지므로, 이 경우부터 따로 확인합니다. 엠이 일이면, 부등식은 삼 엑스가 영보다 크다인데, 엑스가 음수일 때는 성립하지 않습니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "circle",
+                "target": "problem/co",
+                "at": "@엠 빼기 일에 문자가"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-4",
+          "role": "write",
+          "text": "$m=1$이면 $3x>0$, 성립하지 않음.",
+          "tts": "엠이 일이면, 삼 엑스는 영보다 크다. 성립하지 않음.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 0,
+                "at": "@start"
+              },
+              {
+                "type": "underline",
+                "target": "step:0/no",
+                "at": "@성립하지 않음"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-5",
+          "role": "think",
+          "text": "$m$이 1이 아니면 이차함수입니다. 포물선 전체가 $x$축보다 위에 있으려면 두 가지가 필요합니다. 첫째, 아래로 볼록해야 합니다. 위로 볼록하면 양쪽 끝이 끝없이 내려가기 때문입니다.",
+          "tts": "엠이 일이 아니면 이차함수입니다. 포물선 전체가 엑스축보다 위에 있으려면, 두 가지가 필요합니다. 첫째, 아래로 볼록해야 합니다. 위로 볼록하면, 양쪽 끝이 끝없이 내려가기 때문입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "circle",
+                "target": "problem/co",
+                "at": "@아래로 볼록해야"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-6",
+          "role": "write",
+          "text": "$m-1>0$.",
+          "tts": "엠 빼기 일은, 영보다 크다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 1,
+                "at": "@start"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-7",
+          "role": "think",
+          "text": "둘째, $x$축과 만나지 않아야 합니다. $y$ 자리에 0을 넣은 이차방정식에 실근이 없어야 하므로, 판별식이 0보다 작습니다. $a$와 $c$가 모두 $m-1$이고, $b$는 3입니다.",
+          "tts": "둘째, 엑스축과 만나지 않아야 합니다. 와이 자리에 영을 넣은 이차방정식에 실근이 없어야 하므로, 판별식이 영보다 작습니다. 에이와 씨가 모두 엠 빼기 일이고, 비는 삼입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "D=b^2-4ac<0",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@판별식이 영보다",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-8",
+          "role": "write",
+          "text": "$D=9-4(m-1)^2<0$.",
+          "tts": "디는, 구 마이너스 사 곱하기, 엠 빼기 일의 제곱. 이것이 영보다 작다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 2,
+                "at": "@start"
+              },
+              {
+                "type": "underline",
+                "target": "step:2/lt",
+                "at": "@이것이 영보다 작다"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-9",
+          "role": "think",
+          "text": "전개하면 $9-4m^2+8m-4$이고, 정리하면 $-4m^2+8m+5$가 0보다 작습니다. 양변에 $-1$을 곱해 이차항의 계수를 양수로 만듭니다. 부등호의 방향이 바뀝니다.",
+          "tts": "전개하면, 구 마이너스 사 엠 제곱, 플러스 팔 엠, 마이너스 사이고, 정리하면, 마이너스 사 엠 제곱, 플러스 팔 엠, 플러스 오가 영보다 작습니다. 양변에 마이너스 일을 곱해, 이차항의 계수를 양수로 만듭니다. 부등호의 방향이 바뀝니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "-4m^2+8m+5<0",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@정리하면",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-10",
+          "role": "write",
+          "text": "$4m^2-8m-5>0$.",
+          "tts": "사 엠 제곱, 마이너스 팔 엠, 마이너스 오는, 영보다 크다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 3,
+                "at": "@start"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-11",
+          "role": "think",
+          "text": "$m$에 대한 이차부등식입니다. 좌변을 인수분해하면 $(2m-5)(2m+1)$이므로, 좌변이 0이 되는 값은 $\\frac{5}{2}$와 $-\\frac{1}{2}$입니다. 0보다 커야 하므로 두 값의 바깥쪽입니다.",
+          "tts": "엠에 대한 이차부등식입니다. 좌변을 인수분해하면, 이 엠 빼기 오, 곱하기, 이 엠 플러스 일이므로, 좌변이 영이 되는 값은, 이분의 오와 마이너스 이분의 일입니다. 영보다 커야 하므로, 두 값의 바깥쪽입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "(2m-5)(2m+1)>0",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@이 엠 빼기 오",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-12",
+          "role": "write",
+          "text": "$m<-\\frac{1}{2}$ 또는 $m>\\frac{5}{2}$.",
+          "tts": "엠은 마이너스 이분의 일보다 작다, 또는 엠은 이분의 오보다 크다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 4,
+                "at": "@start"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-13",
+          "role": "think",
+          "text": "두 조건을 모두 만족해야 합니다. 첫째 조건에서 $m$은 1보다 큽니다. $m<-\\frac{1}{2}$은 이것과 겹치지 않고, $m>\\frac{5}{2}$만 겹칩니다.",
+          "tts": "두 조건을 모두 만족해야 합니다. 첫째 조건에서, 엠은 일보다 큽니다. 엠이 마이너스 이분의 일보다 작은 쪽은 이것과 겹치지 않고, 엠이 이분의 오보다 큰 쪽만 겹칩니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "circle",
+                "target": "step:1/c1",
+                "at": "@첫째 조건에서"
+              },
+              {
+                "type": "circle",
+                "target": "step:4/c2",
+                "at": "@엠이 마이너스 이분의 일보다"
+              },
+              {
+                "type": "handwrite",
+                "tex": "m>1\\ \\text{이고}\\ m>\\dfrac52",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@엠이 이분의 오보다 큰 쪽만",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-14",
+          "role": "write",
+          "text": "따라서 $m>\\frac{5}{2}$.",
+          "tts": "따라서, 엠은 이분의 오보다 크다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 5,
+                "at": "@start"
+              },
+              {
+                "type": "underline",
+                "target": "step:5/ans",
+                "at": "@엠은 이분의 오보다 크다",
+                "until": "scene"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-15",
+          "role": "think",
+          "text": "구하라는 것은 $m$의 값의 범위였습니다. $m$이 1인 경우는 성립하지 않았으므로, 답은 $m>\\frac{5}{2}$ 하나입니다.",
+          "tts": "구하라는 것은, 엠의 값의 범위였습니다. 엠이 일인 경우는 성립하지 않았으므로, 답은, 엠이 이분의 오보다 크다, 하나입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "circle",
+                "target": "problem/ask",
+                "at": "@엠의 값의 범위였습니다"
+              },
+              {
+                "type": "flash",
+                "target": "step:0/no",
+                "at": "@엠이 일인 경우는"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-16",
+          "role": "say",
+          "text": "모든 실수에서 성립하는 이차부등식은, 볼록한 방향과 판별식 두 가지를 봅니다. 이차항의 계수에 문자가 있으면, 그 계수가 0인 경우부터 따로 확인합니다.",
+          "tts": "[concluding, relaxed] 모든 실수에서 성립하는 이차부등식은, 볼록한 방향과 판별식, 두 가지를 봅니다. 이차항의 계수에 문자가 있으면, 그 계수가 영인 경우부터 따로 확인합니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "flash",
+                "target": "step:1/c1",
+                "at": "@볼록한 방향과"
+              },
+              {
+                "type": "flash",
+                "target": "step:2/lt",
+                "at": "@볼록한 방향과+400"
+              },
+              {
+                "type": "flash",
+                "target": "problem/co",
+                "at": "@이차항의 계수에 문자가"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "확인 문제",
+      "tag": "check",
+      "headline": {
+        "eyebrow": "변형",
+        "title": "같은 모양,\n다른 숫자",
+        "accent": "다른 숫자",
+        "subtitle": "볼록한 방향과 판별식, 두 가지를 봅니다.",
+        "accent_bar": true
+      },
+      "stage": {
+        "type": "quiz",
+        "stem_md": "모든 실수 $x$에 대하여 부등식 $x^2-4x+k>0$ 이 성립하도록 하는 상수 $k$의 값의 범위는?",
+        "options": [
+          {
+            "id": "a",
+            "text_md": "$k>4$"
+          },
+          {
+            "id": "b",
+            "text_md": "$k<4$"
+          },
+          {
+            "id": "c",
+            "text_md": "$k\\ge4$"
+          },
+          {
+            "id": "d",
+            "text_md": "$k>-4$"
+          }
+        ],
+        "correct": "a",
+        "explain": "이차항의 계수가 $1$로 양수이므로 아래로 볼록하다. $x$축과 만나지 않으려면 $\\frac D4=(-2)^2-k<0$, $k>4$. (부등호를 반대로 두면 $k<4$, $k=4$이면 $x=2$에서 $0$이 되어 성립하지 않으므로 등호는 들어가지 않는다.)",
+        "trace_concept_id": "c.discriminant-meaning"
+      },
+      "narration": [
+        {
+          "id": "p2-1",
+          "role": "say",
+          "text": "같은 모양의 문제입니다. 볼록한 방향을 먼저 확인하고, $x$축과 만나지 않을 조건을 판별식으로 적으세요. 등호가 들어가는지도 확인하세요.",
+          "tts": "같은 모양의 문제입니다. 볼록한 방향을 먼저 확인하고, 엑스축과 만나지 않을 조건을 판별식으로 적으세요. [concluding, relaxed] 등호가 들어가는지도 확인하세요."
+        }
+      ]
+    }
+  ]
+}

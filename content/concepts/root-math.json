@@ -1899,6 +1899,78 @@
         ],
         "correct": "a"
       }
+    },
+    {
+      "id": "c.quad-standardize",
+      "name": "일반형을 표준형으로 고치기",
+      "one_line": "이차항의 계수로 묶고 괄호 안을 완전제곱식으로 만들어 $y=a(x-p)^2+q$ 꼴로 고친다. 괄호 안에 더한 수는 괄호 밖에서 맞춰 준다.",
+      "lesson_id": "rm-22-1",
+      "check_question": {
+        "stem_md": "$y=x^2-4x+1$을 표준형으로 고치면?",
+        "options": [
+          {
+            "id": "a",
+            "text_md": "$y=(x-2)^2-3$"
+          },
+          {
+            "id": "b",
+            "text_md": "$y=(x-2)^2+1$"
+          },
+          {
+            "id": "c",
+            "text_md": "$y=(x-4)^2+1$"
+          }
+        ],
+        "correct": "a"
+      }
+    },
+    {
+      "id": "c.quad-maxmin",
+      "name": "이차함수의 최댓값과 최솟값",
+      "one_line": "아래로 볼록하면 꼭짓점이 가장 낮고, 위로 볼록하면 꼭짓점이 가장 높다. 범위가 주어지면 축이 범위 안에 있는지 보고 꼭짓점과 범위의 끝을 비교한다.",
+      "lesson_id": "rm-22-w4",
+      "check_question": {
+        "stem_md": "$y=-(x-1)^2+5$의 최댓값은?",
+        "options": [
+          {
+            "id": "a",
+            "text_md": "$1$"
+          },
+          {
+            "id": "b",
+            "text_md": "$5$"
+          },
+          {
+            "id": "c",
+            "text_md": "$-1$"
+          }
+        ],
+        "correct": "b"
+      }
+    },
+    {
+      "id": "c.quad-inequality",
+      "name": "이차부등식",
+      "one_line": "이차항의 계수가 양수일 때, 0이 되는 두 값의 바깥쪽에서 식의 값이 양수이고 두 값의 사이에서 음수이다.",
+      "lesson_id": "rm-22-w6",
+      "check_question": {
+        "stem_md": "$(x-1)(x-4)<0$의 해는?",
+        "options": [
+          {
+            "id": "a",
+            "text_md": "$x<1$ 또는 $x>4$"
+          },
+          {
+            "id": "b",
+            "text_md": "$1<x<4$"
+          },
+          {
+            "id": "c",
+            "text_md": "$x<4$"
+          }
+        ],
+        "correct": "b"
+      }
     }
   ],
   "edges": [
@@ -2460,6 +2532,41 @@
     {
       "source_id": "c.translation",
       "target_id": "c.point-slope",
+      "type": "prerequisite"
+    },
+    {
+      "source_id": "c.perfect-square",
+      "target_id": "c.quad-standardize",
+      "type": "prerequisite"
+    },
+    {
+      "source_id": "c.vertex-form",
+      "target_id": "c.quad-standardize",
+      "type": "prerequisite"
+    },
+    {
+      "source_id": "c.quad-standardize",
+      "target_id": "c.quad-maxmin",
+      "type": "prerequisite"
+    },
+    {
+      "source_id": "c.parabola-a",
+      "target_id": "c.quad-maxmin",
+      "type": "prerequisite"
+    },
+    {
+      "source_id": "c.graph-xaxis",
+      "target_id": "c.quad-inequality",
+      "type": "prerequisite"
+    },
+    {
+      "source_id": "c.ineq-graph",
+      "target_id": "c.quad-inequality",
+      "type": "prerequisite"
+    },
+    {
+      "source_id": "c.parabola-a",
+      "target_id": "c.quad-inequality",
       "type": "prerequisite"
     }
   ]

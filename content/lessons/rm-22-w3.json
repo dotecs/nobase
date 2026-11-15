@@ -1,0 +1,428 @@
+{
+  "id": "rm-22-w3",
+  "kind": "worked",
+  "title": "문제풀이: x축에 접하는 이차함수 구하기",
+  "pack_id": "root-math",
+  "ability_ids": [],
+  "intro": "접하는 점이 꼭짓점이라는 것을 읽어 표준형을 세우고, 지나는 점으로 a를 구하는 문제.",
+  "goal": "x축에 접한다는 조건에서 꼭짓점을 읽어 표준형을 세우고, 지나는 점을 대입해 a를 구한다.",
+  "scenes": [
+    {
+      "id": "p1",
+      "title": "풀이",
+      "tag": "derive",
+      "headline": {
+        "eyebrow": "문제풀이",
+        "title": "접하는 점이\n꼭짓점",
+        "accent": "꼭짓점",
+        "subtitle": "표준형을 세우고, 지나는 점으로 a를 구합니다.",
+        "accent_bar": true
+      },
+      "stage": {
+        "type": "steps",
+        "problem": "[[t|$x=-2$에서 $x$축에 접하고]], 점 [[pt|$\\left(-\\dfrac12,\\ 3\\right)$]]을 지나는 [[ask|이차함수]]를 구하시오.",
+        "steps": [
+          {
+            "tex": "y=a(x\\p{p}{+2})^2",
+            "concept_id": "c.vertex-form",
+            "why": "$x$축에 접하는 점 $(-2,\\ 0)$이 꼭짓점. 표준형 $y=a(x-p)^2+q$에 $p=-2$, $q=0$."
+          },
+          {
+            "tex": "\\p{y}{3}=a\\left(\\p{x}{-\\dfrac12}+2\\right)^2",
+            "concept_id": "c.point-on-graph",
+            "why": "그래프가 점 $\\left(-\\frac12,\\ 3\\right)$을 지나므로 $x=-\\frac12$, $y=3$을 넣으면 성립한다."
+          },
+          {
+            "tex": "3=\\p{c}{\\dfrac94}a",
+            "concept_id": "c.fraction-add",
+            "why": "$-\\frac12+2=\\frac32$, $\\left(\\frac32\\right)^2=\\frac94$."
+          },
+          {
+            "tex": "\\p{a}{a=\\dfrac43}",
+            "concept_id": "c.equality-props",
+            "why": "양변에 $\\frac49$를 곱한다. $3\\times\\frac49=\\frac{12}{9}=\\frac43$."
+          },
+          {
+            "tex": "\\therefore\\ \\p{ans}{y=\\dfrac43(x+2)^2}",
+            "concept_id": "c.vertex-form",
+            "why": "첫 줄의 식에 $a=\\frac43$을 넣는다."
+          }
+        ]
+      },
+      "narration": [
+        {
+          "id": "p1-1",
+          "role": "say",
+          "text": "문제를 읽겠습니다. $x=-2$에서 $x$축에 접하고, 점 $(-\\frac{1}{2}, 3)$을 지나는 이차함수를 구하라는 문제입니다.",
+          "tts": "[warm, steady lecture tone] 문제를 읽겠습니다. 엑스가 마이너스 이인 곳에서 엑스축에 접하고, 점, 마이너스 이분의 일 콤마 삼을 지나는, 이차함수를 구하라는 문제입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "underline",
+                "target": "problem/t",
+                "at": "@엑스가 마이너스 이인 곳에서",
+                "until": "scene"
+              },
+              {
+                "type": "underline",
+                "target": "problem/pt",
+                "at": "@마이너스 이분의 일 콤마 삼을",
+                "until": "scene"
+              },
+              {
+                "type": "circle",
+                "target": "problem/ask",
+                "at": "@이차함수를 구하라는"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-2",
+          "role": "think",
+          "text": "$x$축에 접한다는 것은, 그래프가 $x$축과 한 점에서만 만난다는 뜻입니다. $x$가 $-2$인 곳에서 접하므로, 그 점은 $(-2, 0)$입니다.",
+          "tts": "엑스축에 접한다는 것은, 그래프가 엑스축과 한 점에서만 만난다는 뜻입니다. 엑스가 마이너스 이인 곳에서 접하므로, 그 점은, 마이너스 이 콤마 영입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "flash",
+                "target": "problem/t",
+                "at": "@start"
+              },
+              {
+                "type": "handwrite",
+                "tex": "(-2,\\ 0)",
+                "position": {
+                  "near": "problem/t",
+                  "side": "below",
+                  "gap": 4
+                },
+                "at": "@마이너스 이 콤마 영",
+                "until": "scene"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-3",
+          "role": "think",
+          "text": "포물선이 $x$축과 한 점에서만 만나려면, 방향을 바꾸는 꼭짓점이 $x$축 위에 있어야 합니다. 그러므로 꼭짓점이 $(-2, 0)$입니다.",
+          "tts": "포물선이 엑스축과 한 점에서만 만나려면, 방향을 바꾸는 꼭짓점이 엑스축 위에 있어야 합니다. 그러므로, 꼭짓점이 마이너스 이 콤마 영입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "\\text{꼭짓점 }(-2,\\ 0)",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@꼭짓점이 마이너스 이 콤마 영",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-4",
+          "role": "think",
+          "text": "꼭짓점을 알면 표준형을 씁니다. $y=a(x-p)^2+q$에서 $p$ 자리에 $-2$, $q$ 자리에 0을 넣습니다. $x-(-2)$는 $x+2$입니다.",
+          "tts": "꼭짓점을 알면 표준형을 씁니다. 와이는 에이 곱하기, 엑스 빼기 피의 제곱, 더하기 큐에서, 피 자리에 마이너스 이, 큐 자리에 영을 넣습니다. 엑스 빼기 마이너스 이는, 엑스 플러스 이입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "y=a(x-p)^2+q",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@와이는 에이 곱하기",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-5",
+          "role": "write",
+          "text": "$y=a(x+2)^2$.",
+          "tts": "와이는, 에이 곱하기, 엑스 플러스 이의 제곱.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 0,
+                "at": "@start"
+              },
+              {
+                "type": "underline",
+                "target": "step:0/p",
+                "at": "@엑스 플러스 이의 제곱"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-6",
+          "role": "think",
+          "text": "모르는 것은 $a$ 하나입니다. 그래프가 점 $(-\\frac{1}{2}, 3)$을 지나므로, $x$ 자리에 $-\\frac{1}{2}$, $y$ 자리에 3을 넣으면 식이 성립합니다.",
+          "tts": "모르는 것은 에이 하나입니다. 그래프가 점, 마이너스 이분의 일 콤마 삼을 지나므로, 엑스 자리에 마이너스 이분의 일, 와이 자리에 삼을 넣으면, 식이 성립합니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "circle",
+                "target": "problem/pt",
+                "at": "@마이너스 이분의 일 콤마 삼을"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-7",
+          "role": "write",
+          "text": "$3=a(-\\frac{1}{2}+2)^2$.",
+          "tts": "삼은, 에이 곱하기, 마이너스 이분의 일 플러스 이의 제곱.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 1,
+                "at": "@start"
+              },
+              {
+                "type": "underline",
+                "target": "step:1/y",
+                "at": "@삼은"
+              },
+              {
+                "type": "underline",
+                "target": "step:1/x",
+                "at": "@마이너스 이분의 일 플러스 이"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-8",
+          "role": "think",
+          "text": "괄호 안을 먼저 계산합니다. $-\\frac{1}{2}+2$는 $\\frac{3}{2}$이고, 제곱하면 $\\frac{9}{4}$입니다.",
+          "tts": "괄호 안을 먼저 계산합니다. 마이너스 이분의 일 플러스 이는 이분의 삼이고, 제곱하면 사분의 구입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "\\left(\\dfrac32\\right)^2=\\dfrac94",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@제곱하면 사분의 구",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-9",
+          "role": "write",
+          "text": "$3=\\frac{9}{4}a$.",
+          "tts": "삼은, 사분의 구 에이.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 2,
+                "at": "@start"
+              },
+              {
+                "type": "underline",
+                "target": "step:2/c",
+                "at": "@사분의 구"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-10",
+          "role": "think",
+          "text": "$a$만 남도록 양변에 $\\frac{4}{9}$를 곱합니다. 3에 $\\frac{4}{9}$를 곱하면 $\\frac{12}{9}$, 약분하면 $\\frac{4}{3}$입니다.",
+          "tts": "에이만 남도록, 양변에 구분의 사를 곱합니다. 삼에 구분의 사를 곱하면 구분의 십이, 약분하면 삼분의 사입니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "handwrite",
+                "tex": "3\\times\\dfrac49=\\dfrac{12}{9}=\\dfrac43",
+                "position": {
+                  "near": "problem",
+                  "side": "right",
+                  "gap": 28
+                },
+                "align": "start",
+                "at": "@삼에 구분의 사를",
+                "until": "sentence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-11",
+          "role": "write",
+          "text": "$a=\\frac{4}{3}$.",
+          "tts": "에이는, 삼분의 사.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 3,
+                "at": "@start"
+              },
+              {
+                "type": "circle",
+                "target": "step:3/a",
+                "at": "@삼분의 사"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-12",
+          "role": "think",
+          "text": "구한 $a$를 첫 줄의 식에 넣습니다.",
+          "tts": "구한 에이를, 첫 줄의 식에 넣습니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "circle",
+                "target": "step:0/p",
+                "at": "@첫 줄의 식에"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-13",
+          "role": "write",
+          "text": "따라서 $y=\\frac{4}{3}(x+2)^2$.",
+          "tts": "따라서, 와이는 삼분의 사 곱하기, 엑스 플러스 이의 제곱.",
+          "cue": {
+            "actions": [
+              {
+                "type": "reveal",
+                "target": "step",
+                "index": 4,
+                "at": "@start"
+              },
+              {
+                "type": "underline",
+                "target": "step:4/ans",
+                "at": "@와이는 삼분의 사 곱하기",
+                "until": "scene"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-14",
+          "role": "think",
+          "text": "구하라는 것은 이차함수였습니다. $a$가 양수이므로 아래로 볼록한 포물선이고, $x$축보다 위에 있는 점 $(-\\frac{1}{2}, 3)$을 지나는 것과 맞습니다.",
+          "tts": "구하라는 것은 이차함수였습니다. 에이가 양수이므로 아래로 볼록한 포물선이고, 엑스축보다 위에 있는 점, 마이너스 이분의 일 콤마 삼을 지나는 것과 맞습니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "circle",
+                "target": "problem/ask",
+                "at": "@이차함수였습니다"
+              },
+              {
+                "type": "flash",
+                "target": "problem/pt",
+                "at": "@엑스축보다 위에 있는 점"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p1-15",
+          "role": "say",
+          "text": "$x$축에 접한다는 조건이 나오면, 접하는 점이 꼭짓점입니다. 표준형에 꼭짓점을 넣고, 지나는 점으로 $a$를 구합니다.",
+          "tts": "[concluding, relaxed] 엑스축에 접한다는 조건이 나오면, 접하는 점이 꼭짓점입니다. 표준형에 꼭짓점을 넣고, 지나는 점으로 에이를 구합니다.",
+          "cue": {
+            "actions": [
+              {
+                "type": "flash",
+                "target": "problem/t",
+                "at": "@접하는 점이 꼭짓점"
+              },
+              {
+                "type": "flash",
+                "target": "step:0/p",
+                "at": "@표준형에 꼭짓점을"
+              },
+              {
+                "type": "flash",
+                "target": "problem/pt",
+                "at": "@지나는 점으로"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "확인 문제",
+      "tag": "check",
+      "headline": {
+        "eyebrow": "변형",
+        "title": "같은 모양,\n다른 숫자",
+        "accent": "다른 숫자",
+        "subtitle": "접하는 점을 꼭짓점으로 놓고 표준형을 세웁니다.",
+        "accent_bar": true
+      },
+      "stage": {
+        "type": "quiz",
+        "stem_md": "$x=1$에서 $x$축에 접하고, 점 $(3,\\ 8)$을 지나는 이차함수는?",
+        "options": [
+          {
+            "id": "a",
+            "text_md": "$y=2(x-1)^2$"
+          },
+          {
+            "id": "b",
+            "text_md": "$y=2(x+1)^2$"
+          },
+          {
+            "id": "c",
+            "text_md": "$y=8(x-1)^2$"
+          },
+          {
+            "id": "d",
+            "text_md": "$y=\\dfrac12(x-1)^2$"
+          }
+        ],
+        "correct": "a",
+        "explain": "접하는 점 $(1,\\ 0)$이 꼭짓점이므로 $y=a(x-1)^2$. 점 $(3,\\ 8)$을 넣으면 $8=a\\times2^2=4a$, $a=2$. ($p$의 부호를 틀리면 $(x+1)^2$, 제곱을 빠뜨리면 $a=8$쪽으로, 나눗셈을 거꾸로 하면 $\\frac12$이 나온다.)",
+        "trace_concept_id": "c.vertex-form"
+      },
+      "narration": [
+        {
+          "id": "p2-1",
+          "role": "say",
+          "text": "같은 모양의 문제입니다. 접하는 점을 꼭짓점으로 놓고 표준형을 세운 다음, 지나는 점을 넣으세요. 괄호 안의 부호를 확인하세요.",
+          "tts": "같은 모양의 문제입니다. 접하는 점을 꼭짓점으로 놓고 표준형을 세운 다음, 지나는 점을 넣으세요. [concluding, relaxed] 괄호 안의 부호를 확인하세요."
+        }
+      ]
+    }
+  ]
+}
