@@ -11,6 +11,7 @@
     "test:watch": "vitest",
     "lesson:check": "node scripts/lesson-check.mjs",
     "lesson:seed": "node scripts/lesson-seed.mjs",
+    "abilities:icons": "node scripts/ability-icons.mjs",
     "abilities:doc": "node scripts/abilities-doc.mjs",
     "abilities:seed": "node scripts/abilities-seed.mjs"
   },
