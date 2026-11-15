@@ -20,7 +20,7 @@ it('기본 과목만 렌더하며 합계·과목 탭·권한 검사·읽기 조�
  const html=renderToStaticMarkup(await Page({searchParams:Promise.resolve({})}));
  expect(mocks.guard).toHaveBeenCalledOnce();expect(mocks.select).toHaveBeenCalledWith('id,version,title,kind,status');
  expect(html.match(/data-ability-id=/g)).toHaveLength(atlas.subjects[0].totals.abilities);
- expect(html).toContain('능력 933');expect(html).toContain('강의 있음 78');expect(html).toContain('아이콘 0');
+ expect(html).toContain('능력 980');expect(html).toContain('강의 있음 95');expect(html).toContain('아이콘 0');
  expect(html).not.toContain('<img');expect(html).not.toContain('단원 종합');expect(html).toContain('aria-current="page"');
  const data=atlasPageData(atlas,'unknown');expect(data.subject.id).toBe('basic');expect(data.subjects).toHaveLength(9);
  expect(Object.keys(data.index[0]).sort()).toEqual(['id','label','subject','text']);
@@ -44,7 +44,7 @@ it.each(['all','taught','untaught','noicon'] as AtlasView[])('%s 보기에서 �
  const html=renderToStaticMarkup(<AbilityAtlas {...data} view={view} activeId={null}/>);
  expect(html.match(/data-ability-id=/g)?.length??0).toBe(filtered.units.flatMap(u=>u.topics.flatMap(t=>t.abilities)).length);
  expect(filtered.units.every(u=>u.topics.length&&u.topics.every(t=>t.abilities.length))).toBe(true);
- expect(atlas.subjects.reduce((sum,s)=>sum+filterAtlasSubject(s,'taught').units.flatMap(u=>u.topics.flatMap(t=>t.abilities)).length,0)).toBe(78);
+ expect(atlas.subjects.reduce((sum,s)=>sum+filterAtlasSubject(s,'taught').units.flatMap(u=>u.topics.flatMap(t=>t.abilities)).length,0)).toBe(95);
 });
 it('권한 실패 때 DB 조회를 하지 않고 조회 오류를 안내한다',async()=>{
  mocks.guard.mockRejectedValueOnce(new Error('관리자만 이용할 수 있습니다.'));
@@ -72,10 +72,10 @@ it('전 과목 검색은 공백·대소문자를 정규화하고 과목별 경�
  const html=renderToStaticMarkup(<AtlasResults result={result} query="덧셈정리" selected={null} onSelect={()=>{}}/>);
  expect(html).toContain('덧셈정리');expect(html).toContain('기본 함수');expect(html).toContain('확률과 통계');
  expect(searchAtlas(atlas,'A.BASIC.FUNC.COMP.01','all').items[0].ability.id).toBe('a.basic.func.comp.01');
- const large=searchAtlas(atlas,'수 있다','all');expect(large.total).toBe(933);expect(large.items).toHaveLength(200);
+ const large=searchAtlas(atlas,'수 있다','all');expect(large.total).toBe(980);expect(large.items).toHaveLength(200);
  expect(renderToStaticMarkup(<AtlasResults result={large} query="수 있다" selected={null} onSelect={()=>{}}/>)).toContain('더 좁혀서 찾아 주세요.');
  const none=searchAtlas(atlas,'존재하지않는검색','all');expect(renderToStaticMarkup(<AtlasResults result={none} query="없음" selected={null} onSelect={()=>{}}/>)).toContain('찾는 능력이 없습니다.');
- expect(searchAtlas(atlas,'수 있다','taught').total).toBe(78);
+ expect(searchAtlas(atlas,'수 있다','taught').total).toBe(95);
 });
 it('검색 서버 액션도 권한을 검사하고 읽기만 수행한다',async()=>{
  const result=await findAtlasAbilities('덧셈정리','all');expect(result.result?.total).toBeGreaterThan(1);expect(mocks.guard).toHaveBeenCalledOnce();

@@ -84,8 +84,7 @@
     "a.basic.exp.03"
    ],
    "07-2": [
-    "a.basic.exp.02",
-    "a.basic.exp.06"
+    "a.basic.exp.02"
    ],
    "07-3": [
     "a.basic.exp.04",
@@ -157,7 +156,7 @@
    "a.basic.expr.04"
   ],
   "c.quadratic-eq": [
-   "a.basic.eq.solve.01"
+   "a.basic.eq.solve.07"
   ],
   "c.equality-props": [
    "a.basic.equality.02"
@@ -169,6 +168,7 @@
    "a.basic.fraction.03"
   ],
   "c.sqrt-props": [
+   "a.basic.eq.solve.02",
    "a.basic.root.02"
   ],
   "c.quadratic-formula": [
@@ -199,7 +199,7 @@
    "a.basic.number.01"
   ],
   "c.real-square": [
-   "a.basic.number.06"
+   "a.basic.number.07"
   ],
   "c.term": [
    "a.basic.expr.03"
@@ -257,11 +257,11 @@
    "a.basic.exp.03"
   ],
   "c.exp-sub": [
-   "a.basic.exp.02",
-   "a.basic.exp.06"
+   "a.basic.exp.02"
   ],
   "c.exp-dist": [
-   "a.basic.exp.04"
+   "a.basic.exp.04",
+   "a.basic.exp.05"
   ],
   "c.sqrt": [
    "a.basic.root.01"
@@ -270,9 +270,10 @@
    "a.basic.root.04"
   ],
   "c.factoring": [
-   "a.basic.poly.factor.01"
+   "a.basic.poly.factor.10"
   ],
   "c.cross-mult": [
+   "a.basic.poly.factor.05",
    "a.basic.poly.factor.06"
   ],
   "c.diff-squares": [
@@ -316,7 +317,7 @@
    "a.basic.func.graph.01"
   ],
   "c.function-graph": [
-   "a.basic.func.graph.02"
+   "a.basic.func.graph.07"
   ],
   "c.point-on-graph": [
    "a.basic.func.graph.03",
@@ -347,16 +348,17 @@
    "a.quad.graph.01"
   ],
   "c.parabola-basic": [
-   "a.quad.graph.02"
+   "a.quad.graph.07"
   ],
   "c.parabola-a": [
    "a.quad.graph.02"
   ],
   "c.vertex-form": [
-   "a.quad.graph.03"
+   "a.quad.graph.03",
+   "a.quad.graph.06"
   ],
   "c.linear-function": [
-   "a.linear.04"
+   "a.linear.09"
   ],
   "c.slope": [
    "a.linear.02"
@@ -387,15 +389,18 @@
    "a.basic.number.01",
    "a.basic.number.02",
    "a.basic.number.03",
-   "a.basic.number.06"
+   "a.basic.number.06",
+   "a.basic.number.07"
   ],
   "rm-02": [
+   "a.basic.expr.02",
    "a.basic.expr.03",
    "a.basic.expr.04",
    "a.basic.expr.06"
   ],
   "rm-03": [
    "a.basic.expr.07",
+   "a.basic.expr.08",
    "a.basic.expr.09",
    "a.basic.fraction.04"
   ],
@@ -409,19 +414,21 @@
   "rm-05": [
    "a.basic.equality.01",
    "a.basic.equality.02",
-   "a.basic.equality.03"
+   "a.basic.equality.03",
+   "a.basic.equality.05"
   ],
   "rm-06": [
    "a.basic.ineq.01",
    "a.basic.ineq.02",
-   "a.basic.ineq.03"
+   "a.basic.ineq.03",
+   "a.basic.ineq.04"
   ],
   "rm-07": [
    "a.basic.exp.01",
    "a.basic.exp.02",
    "a.basic.exp.03",
    "a.basic.exp.04",
-   "a.basic.exp.06"
+   "a.basic.exp.05"
   ],
   "rm-08": [
    "a.basic.root.01",
@@ -430,22 +437,31 @@
   ],
   "rm-09": [
    "a.basic.poly.factor.01",
+   "a.basic.poly.factor.03",
    "a.basic.poly.factor.04",
    "a.basic.poly.factor.05",
-   "a.basic.poly.factor.06"
+   "a.basic.poly.factor.06",
+   "a.basic.poly.factor.10"
   ],
   "rm-10": [
    "a.basic.eq.solve.01",
    "a.basic.eq.solve.02",
-   "a.basic.eq.solve.04"
+   "a.basic.eq.solve.03",
+   "a.basic.eq.solve.04",
+   "a.basic.eq.solve.07"
   ],
   "rm-11-w1": [
    "a.basic.eq.disc.03",
-   "a.basic.eq.disc.04"
+   "a.basic.eq.disc.04",
+   "a.quad.disc.03"
   ],
   "rm-11": [
    "a.basic.eq.disc.01",
-   "a.basic.eq.disc.03"
+   "a.basic.eq.disc.02",
+   "a.basic.eq.disc.03",
+   "a.basic.eq.disc.04",
+   "a.basic.func.eq.01",
+   "a.quad.disc.01"
   ],
   "rm-12": [
    "a.basic.func.def.01",
@@ -457,15 +473,16 @@
    "a.basic.func.comp.02"
   ],
   "rm-14": [
-   "a.basic.func.def.05",
    "a.basic.func.comp.04",
-   "a.basic.func.comp.05"
+   "a.basic.func.comp.05",
+   "a.basic.func.comp.08",
+   "a.basic.func.def.05"
   ],
   "rm-15": [
    "a.basic.func.graph.01",
-   "a.basic.func.graph.02",
    "a.basic.func.graph.03",
-   "a.basic.func.graph.04"
+   "a.basic.func.graph.04",
+   "a.basic.func.graph.07"
   ],
   "rm-16": [
    "a.basic.func.eq.01",
@@ -473,6 +490,7 @@
    "a.basic.func.eq.03"
   ],
   "rm-17": [
+   "a.basic.func.move.01",
    "a.basic.func.move.02"
   ],
   "rm-18": [
@@ -494,14 +512,18 @@
    "a.linear.01",
    "a.linear.02",
    "a.linear.03",
-   "a.linear.04"
+   "a.linear.04",
+   "a.linear.09"
   ],
   "rm-22-1": [
+   "a.basic.func.graph.02",
    "a.quad.graph.01",
    "a.quad.graph.02",
    "a.quad.graph.03",
    "a.quad.graph.04",
-   "a.quad.graph.05"
+   "a.quad.graph.05",
+   "a.quad.graph.06",
+   "a.quad.graph.07"
   ],
   "rm-22-w1": [
    "a.quad.graph.06",
@@ -515,7 +537,8 @@
   ],
   "rm-22-w4": [
    "a.quad.app.04",
-   "a.quad.app.05"
+   "a.quad.app.05",
+   "a.quad.graph.04"
   ],
   "rm-22-w5": [
    "a.quad.app.07"

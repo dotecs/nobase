@@ -21,11 +21,11 @@ it('아이콘은 알려진 능력과 manifest에 모두 있을 때만 경로를 
  expect(abilityIconSrc('bad',new Set(['bad']))).toBeNull();
  expect(JSON.parse(readFileSync('content/curricula/ability-icons.json','utf8')).icons).toEqual([]);
 });
-it('도감은 9과목·933능력·연결된 78능력이며 단원 종합을 제외한다',()=>{
+it('도감은 9과목·980능력·연결된 95능력이며 단원 종합을 제외한다',()=>{
  const atlas=buildAtlas([]);
  expect(atlas.subjects.map(s=>s.id)).toEqual(MASTER.map(s=>s.id));expect(atlas.subjects).toHaveLength(9);
  expect(atlas.totals).toEqual({abilities:ABILITIES.length,taught:new Set(Object.values(links.lessons).flat()).size,icons:0});
- expect(atlas.totals.abilities).toBe(933);expect(atlas.totals.taught).toBe(78);
+ expect(atlas.totals.abilities).toBe(980);expect(atlas.totals.taught).toBe(95);
  expect(atlas.subjects.flatMap(s=>s.units.flatMap(u=>u.topics)).some(t=>t.title==='단원 종합')).toBe(false);
 });
 it('최신 초안과 기존 공개 판을 구분하고 DB에 없는 강의도 보존한다',()=>{

@@ -1,0 +1,4480 @@
+{
+  "abilities": [
+    {
+      "id": "a.basic.number.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.number.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.number.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.number.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.number.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.number.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.expr.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.expr.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.expr.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.expr.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.expr.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.expr.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.expr.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.expr.08",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.expr.09",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.fraction.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.fraction.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.fraction.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.fraction.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.fraction.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.fraction.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.fraction.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.fraction.08",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.abs.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.abs.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.abs.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.abs.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.abs.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.abs.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.ratio.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.ratio.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.ratio.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.ratio.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.ratio.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.ratio.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.equality.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.equality.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.equality.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.equality.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.equality.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.equality.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.equality.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.ineq.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.ineq.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.ineq.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.ineq.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.ineq.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.ineq.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.amgm.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.amgm.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.amgm.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.amgm.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.exp.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.exp.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.exp.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.exp.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.exp.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.exp.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.root.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.root.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.root.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.root.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.root.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.root.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.root.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.root.08",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.root.09",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.poly.factor.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.poly.factor.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.poly.factor.03",
+      "verdict": "merge",
+      "severity": "medium",
+      "criteria": [
+        6
+      ],
+      "reason": "a.basic.expr.09의 공통인 수·문자 묶기와 같은 공통인수 추출이며 같은 과목 안에서 대상이나 평가 난도를 구분하지 않았다.",
+      "suggestion": "a.basic.expr.09와 성취 판정을 통합한다. 기존 id는 삭제·재번호 없이 호환 별칭으로 유지하고 두 학습 주제에서 재사용한다.",
+      "confidence": "high",
+      "source": "root-03-c2; root-09-c2; content/lessons/rm-03.json; content/lessons/rm-09.json"
+    },
+    {
+      "id": "a.basic.poly.factor.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.poly.factor.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.poly.factor.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.poly.factor.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.poly.factor.08",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.poly.factor.09",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.poly.div.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.poly.div.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.poly.div.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.poly.div.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.poly.div.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.frac.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.frac.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.frac.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.frac.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.frac.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.frac.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.eq.imag.01",
+      "verdict": "ok",
+      "source": "이 주제는 curriculum.json의 concepts/problems가 모두 비어 있어 일반 수학 지식으로 판정. 관련 복소수 계산은 다른 주제의 camp-18, camp-20에도 존재한다."
+    },
+    {
+      "id": "a.basic.eq.imag.02",
+      "verdict": "ok",
+      "source": "이 주제는 curriculum.json의 concepts/problems가 모두 비어 있어 일반 수학 지식으로 판정. 관련 복소수 계산은 다른 주제의 camp-18, camp-20에도 존재한다."
+    },
+    {
+      "id": "a.basic.eq.imag.03",
+      "verdict": "ok",
+      "source": "이 주제는 curriculum.json의 concepts/problems가 모두 비어 있어 일반 수학 지식으로 판정. 관련 복소수 계산은 다른 주제의 camp-18, camp-20에도 존재한다."
+    },
+    {
+      "id": "a.basic.eq.imag.04",
+      "verdict": "ok",
+      "source": "이 주제는 curriculum.json의 concepts/problems가 모두 비어 있어 일반 수학 지식으로 판정. 관련 복소수 계산은 다른 주제의 camp-18, camp-20에도 존재한다."
+    },
+    {
+      "id": "a.basic.eq.imag.05",
+      "verdict": "ok",
+      "source": "이 주제는 curriculum.json의 concepts/problems가 모두 비어 있어 일반 수학 지식으로 판정. 관련 복소수 계산은 다른 주제의 camp-18, camp-20에도 존재한다."
+    },
+    {
+      "id": "a.basic.eq.solve.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.eq.solve.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.eq.solve.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.eq.solve.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.eq.solve.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.eq.solve.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.eq.disc.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.eq.disc.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.eq.disc.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.eq.disc.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.def.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.def.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.def.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.def.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.def.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.comp.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.comp.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.comp.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.comp.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.comp.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.comp.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.comp.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.comp.08",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.graph.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.graph.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.graph.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.graph.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.graph.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.graph.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.eq.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.eq.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.eq.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.eq.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.move.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.move.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.move.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.move.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.move.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.move.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.basic.func.frame.01",
+      "verdict": "split",
+      "severity": "medium",
+      "criteria": [
+        3,
+        4
+      ],
+      "reason": "함수의 정의·관계식·그래프·이동·방정식·부등식이라는 서로 다른 수행을 한 성취로 묶었다. 교재에서도 학습 순서를 안내하는 틀이며, 한두 문항의 성공으로 전체 능력을 판정할 수 없다.",
+      "suggestion": "이 문장은 학습 안내로 두고, 성취 판정은 각 함수 주제의 정의·그래프·이동·방정식·부등식 능력으로 분리한다. 기존 능력과 중복되는 새 id는 만들지 않는다.",
+      "confidence": "high",
+      "source": "root-19-c2"
+    },
+    {
+      "id": "a.basic.func.frame.02",
+      "verdict": "merge",
+      "severity": "medium",
+      "criteria": [
+        6
+      ],
+      "reason": "기본형 그래프의 평행이동은 a.basic.func.move.02와 같은 조작이며 별도 난도나 성취 조건이 제시되어 있지 않다.",
+      "suggestion": "a.basic.func.move.02",
+      "confidence": "high",
+      "source": "root-17-c1; root-19-c2"
+    },
+    {
+      "id": "a.const.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.const.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linear.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linear.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linear.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linear.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linear.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linear.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linear.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linear.08",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.graph.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.graph.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.graph.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.graph.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.graph.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.graph.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.app.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.app.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.app.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.app.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.app.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.app.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.app.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.disc.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.disc.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.disc.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.ineq.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.ineq.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.ineq.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.ineq.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.ineq.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.quad.ineq.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.rational.graph.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.rational.graph.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.rational.graph.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.rational.graph.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.rational.graph.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.rational.graph.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.rational.ineq.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.rational.ineq.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.rational.ineq.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.rational.ineq.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.irrational.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.irrational.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.irrational.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.irrational.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.irrational.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.irrational.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.irrational.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.irrational.08",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.exp.law.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.exp.law.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.exp.law.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.exp.law.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.exp.func.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.exp.func.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.exp.func.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.exp.func.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.exp.func.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.exp.eq.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.exp.eq.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.exp.eq.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.exp.ineq.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.exp.ineq.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.exp.ineq.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.exp.app.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.exp.app.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.exp.app.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.def.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.def.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.def.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.prop.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.prop.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.prop.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.prop.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.prop.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.func.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.func.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.func.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.func.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.func.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.func.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.eq.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.eq.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.eq.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.eq.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.eq.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.common.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.common.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.common.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.common.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.common.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.app.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.log.app.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.radian.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.radian.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.radian.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.radian.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.def.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.def.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.def.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.def.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.def.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.def.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.def.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.graph.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.graph.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.graph.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.graph.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.graph.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.graph.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.prop.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.prop.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.prop.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.prop.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.table.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.table.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.add.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.add.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.add.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.add.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.add.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.add.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.comp.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.comp.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.eq.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.eq.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.eq.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.eq.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.app.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.app.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.app.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.app.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.app.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.trig.app.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.inv.trig.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.inv.trig.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.inv.trig.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.inv.trig.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.inv.trig.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.inv.trig.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-01.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-01.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-01.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-01.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-01.s2.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-01.s2.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.seq.basic.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.seq.basic.02",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 등차수열 합. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.seq.basic.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.seq.basic.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.seq.basic.05",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 등차중항·등비중항. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.seq.basic.06",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 부분합에서 일반항. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.seq.sigma.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.seq.sigma.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.seq.sigma.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.seq.sigma.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.seq.sigma.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.seq.induction.01",
+      "verdict": "ok",
+      "source": "기초 주제에는 직접 설명이 없으나 engmath-06-test-10의 점화식 계수 계산이 적용 근거다."
+    },
+    {
+      "id": "a.seq.induction.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.seq.induction.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.seq.induction.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.circle.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.circle.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.circle.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.circle.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.circle.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.circle.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.circle.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.circle.08",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.complex.basic.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.complex.basic.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.complex.basic.03",
+      "verdict": "merge",
+      "severity": "medium",
+      "criteria": [
+        6
+      ],
+      "reason": "복소수 편각 구하기와 사분면을 판단해 편각을 정하기는 같은 평가 수행이며 범위 차이가 명시되지 않았다.",
+      "suggestion": "a.complex.to_polar.01",
+      "confidence": "high",
+      "source": "camp-20-n2; camp-20-drill-01~13"
+    },
+    {
+      "id": "a.complex.basic.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.complex.basic.05",
+      "verdict": "merge",
+      "severity": "medium",
+      "criteria": [
+        6
+      ],
+      "reason": "오일러 공식으로 지수형으로 나타내기는 이 교재가 극형식으로 정의한 re^(iθ)로 변환하는 수행과 같다.",
+      "suggestion": "a.complex.to_polar.02",
+      "confidence": "high",
+      "source": "camp-20-n2; camp-20-drill-10~13"
+    },
+    {
+      "id": "a.complex.to_polar.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.complex.to_polar.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.complex.to_rect.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.complex.to_rect.02",
+      "verdict": "move",
+      "severity": "medium",
+      "criteria": [
+        5
+      ],
+      "reason": "극형식에서의 곱셈·나눗셈은 직교형식으로 바꾸는 변환과 다른 수행이다. 현재 주제명으로 찾으면 이 연산을 놓치기 쉽다.",
+      "suggestion": "complex.basic",
+      "confidence": "high",
+      "source": "camp-18-drill-02,03; camp-20-drill-13"
+    },
+    {
+      "id": "a.complex.to_rect.03",
+      "verdict": "move",
+      "severity": "medium",
+      "criteria": [
+        5
+      ],
+      "reason": "드무아브르를 이용한 거듭제곱은 좌표형식 변환 자체와 별개의 연산이다.",
+      "suggestion": "complex.basic",
+      "confidence": "high",
+      "source": "camp-18-drill-17; camp-20-drill-13"
+    },
+    {
+      "id": "a.complex.to_rect.04",
+      "verdict": "move",
+      "severity": "medium",
+      "criteria": [
+        5
+      ],
+      "reason": "n제곱근은 여러 해를 구하는 복소수 연산이며 극형식을 직교형식으로 바꾸기라는 주제 범위에 들어맞지 않는다.",
+      "suggestion": "complex.basic",
+      "confidence": "high",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 복소수의 n제곱근 일반해. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다."
+    },
+    {
+      "id": "a.complex.table.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.complex.table.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-04.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-04.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-04.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-04.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-04.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-04.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-04.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-04.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-04.s2.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-04.s2.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.def.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.def.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.def.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.def.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.def.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.def.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.calc.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.calc.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.calc.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.calc.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.calc.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.calc.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.trig.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.trig.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.trig.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.trig.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.trig.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.e.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.e.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.e.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.e.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.e.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.cont.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.cont.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.cont.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.cont.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.lim.cont.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.def.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.def.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.def.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.def.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.def.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.def.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.def.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.rules.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.rules.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.rules.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.rules.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.rules.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.rules.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-03.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-03.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-03.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-03.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-03.s2.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-03.s2.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-03.s2.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-03.s2.08",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-03.s2.09",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-03.s2.10",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-03.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-03.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-03.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-03.s3.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-03.s4.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-03.s4.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-03.s4.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.tangent.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.tangent.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.tangent.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.tangent.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.tangent.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.tangent.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.lhopital.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.lhopital.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.lhopital.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.lhopital.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.lhopital.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.taylor.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.taylor.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.taylor.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.taylor.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.taylor.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.taylor.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-04.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-04.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-04.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-04.s2.04",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 코시 평균값정리. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.diff-04.s5.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-04.s5.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-04.s5.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.diff-04.s5.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.graph.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.graph.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.graph.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.graph.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.graph.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.graph.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.graph.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.graph.08",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.extrema.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.extrema.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.extrema.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.extrema.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.rate.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.rate.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.rate.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.rate.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.der.rate.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.indef.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.indef.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.indef.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.indef.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.indef.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.indef.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s2.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s3.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s3.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s3.06",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 표를 이용한 반복 부분적분(반복 부분적분 자체는 근거 있음). 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.integ-01.s4.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s4.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s4.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s4.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s5.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s5.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s5.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s5.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s5.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s5.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-01.s5.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.def.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.def.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.def.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.def.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.def.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.calc.basic.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.calc.basic.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.calc.basic.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.calc.basic.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.calc.sub.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.calc.sub.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.calc.sub.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.calc.sub.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.calc.parts.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.calc.parts.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.calc.frac.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.calc.frac.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.calc.trig.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.calc.trig.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.calc.trig.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.func.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.func.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.func.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.func.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.func.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-02.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-02.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-02.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-02.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-02.s4.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-02.s4.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-02.s4.03",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 수치적분 근삿값 오차한계. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.integ-03.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-03.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-03.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-03.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-03.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-03.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-03.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-03.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-03.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-03.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-03.s3.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-03.s3.05",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 베타함수와 감마함수의 관계. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.int.area.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.area.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.area.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.area.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.area.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.area.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.volume.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.volume.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.volume.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.volume.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.volume.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.volume.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.length.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.length.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.int.length.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-06.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-06.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-06.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-06.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-06.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-06.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-06.s4.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.integ-06.s4.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-07.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-07.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-07.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-07.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-07.s1.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-07.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-07.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-07.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-07.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-07.s2.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-07.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-07.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-07.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-07.s4.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-07.s4.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-07.s4.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-08.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-08.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-08.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-08.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-08.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-08.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-08.s2.03",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 급수전개를 이용한 정적분 근삿값. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.la.matrix.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.la.matrix.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.la.matrix.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.la.matrix.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.la.matrix.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.la.matrix.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.la.matrix.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-01.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-01.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-01.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-01.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-01.s2.05",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 에르미트·유니터리. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.linalg-01.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-01.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-01.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-01.s3.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-01.s3.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-01.s3.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-01.s3.07",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 블록 삼각행렬 행렬식. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.linalg-02.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-02.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-02.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-02.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-02.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-02.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-02.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-02.s2.04",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 가우스-조던 [A|I] 역행렬 절차(연립방정식 소거법은 근거 있음). 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.linalg-02.s2.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-02.s2.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-03.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-03.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-03.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-03.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-03.s1.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-03.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-03.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-03.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-03.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-03.s2.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-03.s2.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-03.s2.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.la.vector.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.la.vector.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.la.vector.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.la.vector.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.la.vector.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.la.vector.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-04.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-04.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-04.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-04.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-04.s2.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-04.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-04.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-04.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-04.s3.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-04.s3.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-05.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-05.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-05.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-05.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-05.s1.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-05.s1.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-05.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-05.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-05.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-05.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-05.s2.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-05.s2.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-05.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-05.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-05.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-06.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-06.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-06.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-06.s1.04",
+      "verdict": "fix",
+      "severity": "high",
+      "criteria": [
+        1
+      ],
+      "reason": "일반 미분 가능한 함수에서는 론스키안이 항등적으로 0이어도 일차종속이 아닐 수 있다. 근거 교재에도 양방향으로 오해하게 하는 서술이 있어, 판정 불가능한 경우를 명시해야 한다.",
+      "suggestion": "론스키안이 한 점에서 0이 아님을 이용해 함수들의 일차독립을 확인하고, 항등적으로 0인 경우에는 추가 조건을 확인할 수 있다.",
+      "confidence": "high",
+      "source": "linalg-06-s1-c4; linalg-06-app-s1-03; linalg-06-app-s1-04; 반례: 실수 전체의 x², x|x|는 W≡0이나 일차독립"
+    },
+    {
+      "id": "a.linalg-06.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-06.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-06.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-06.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-06.s2.05",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 합공간·교집합 차원 공식. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.linalg-06.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-06.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-06.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-06.s3.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-06.s3.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-07.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-07.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-07.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-07.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-07.s1.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-07.s1.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-07.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-07.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-07.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-07.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-07.s2.05",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 대각화 행렬지수. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.linalg-07.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-07.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-07.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-07.s3.04",
+      "verdict": "fix",
+      "severity": "high",
+      "criteria": [
+        1
+      ],
+      "reason": "실수 대칭행렬에서도 같은 고윳값에 대응하는 임의의 고유벡터는 직교하지 않는다. 단위행렬의 (1,0), (1,1)이 반례다.",
+      "suggestion": "실수 대칭행렬의 고윳값이 실수이고 서로 다른 고윳값에 대응하는 고유벡터가 직교함을 이용할 수 있다.",
+      "confidence": "high",
+      "source": "linalg-07-s4-c1; linalg-07-app-s4-01; linalg-07-app-s4-02"
+    },
+    {
+      "id": "a.linalg-07.s4.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-07.s4.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-07.s4.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-08.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-08.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-08.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-08.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-08.s1.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-08.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-08.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-08.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-08.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-08.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-08.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-08.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-08.s3.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-08.s3.05",
+      "verdict": "fix",
+      "severity": "high",
+      "criteria": [
+        1
+      ],
+      "reason": "임의의 행렬은 행렬식만으로 회전·반사 여부를 판정할 수 없다. diag(2,1/2)는 행렬식이 1이지만 회전이 아니며, 3차원에서는 행렬식 -1인 회전반사도 있다.",
+      "suggestion": "평면의 직교변환을 나타내는 2×2 실수 행렬이 회전인지 반사인지 행렬식으로 구별할 수 있다.",
+      "confidence": "high",
+      "source": "linalg-08-s3-c1; linalg-08-s3-c2; linalg-08-s3-c3"
+    },
+    {
+      "id": "a.linalg-08.s4.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-08.s4.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-08.s4.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-08.s5.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-08.s5.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-08.s5.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-09.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-09.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-09.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-09.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-09.s1.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-09.s1.06",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): QR 분해. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.linalg-09.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-09.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-09.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-09.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-09.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-09.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-09.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-09.s3.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.linalg-09.s3.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-01.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-01.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-01.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-01.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-01.s1.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-01.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-01.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-01.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-01.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-01.s2.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-01.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-01.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-01.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-01.s3.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-01.s3.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-01.s3.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-02.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-02.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-02.s1.03",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 연립 음함수 미분. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.multi-02.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-02.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-02.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-02.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-02.s2.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-03.s1.01",
+      "verdict": "split",
+      "severity": "medium",
+      "criteria": [
+        3
+      ],
+      "reason": "극한·미분·적분은 서로 다른 성취여서 한 종류 계산의 성공만으로 전체 숙달을 판정하기 어렵다.",
+      "suggestion": "벡터함수의 극한을 구할 수 있다. / 벡터함수의 도함수를 구할 수 있다. / 벡터함수의 적분을 구할 수 있다.",
+      "confidence": "high",
+      "source": "multi-03-s1-c2; multi-03-s1-c3; multi-03-app-s1-01; multi-03-app-s1-04; multi-03-app-s1-06"
+    },
+    {
+      "id": "a.multi-03.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-03.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-03.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-03.s1.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-03.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-03.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-03.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-03.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-03.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-03.s3.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-03.s3.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-03.s3.06",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 가속도 접선·법선 분해. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.multi-04.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-04.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-04.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-04.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-04.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-04.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-04.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-04.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-04.s3.02",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 알려진 급수의 대입·곱으로 이변수 Taylor 전개. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.multi-05.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-05.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-05.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-05.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-05.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-05.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-05.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-05.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-05.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-05.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-05.s4.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-05.s4.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-05.s4.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-05.s5.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-05.s5.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-05.s5.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-05.s6.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-05.s6.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-05.s6.03",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 주변밀도 부분만 직접 근거 없음(기댓값은 multi-05-s6-c1, multi-05-app-s6-01). 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.multi-06.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-06.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-06.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-06.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-06.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-06.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-06.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-06.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-06.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-06.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-06.s3.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-06.s4.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-06.s4.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-06.s4.03",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 관성모멘트. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.multi-09.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-09.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-09.s1.03",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 벡터장 화살표 그림. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.multi-09.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-09.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-09.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-09.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.multi-09.s2.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-01.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-01.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-01.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-01.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-01.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-01.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-01.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-01.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-01.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-01.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-01.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-02.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-02.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-02.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-02.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-02.s2.02",
+      "verdict": "fix",
+      "severity": "high",
+      "criteria": [
+        1
+      ],
+      "reason": "면적분으로 구하는 flux는 유량이며 유속(속도)과 다른 양이다. 유체 속도장을 적분하면 부피/시간 단위의 유량이 된다.",
+      "suggestion": "벡터장의 유량(플럭스)을 면적분으로 구할 수 있다.",
+      "confidence": "high",
+      "source": "engmath-02-s2-c1; engmath-02-app-s2-01"
+    },
+    {
+      "id": "a.engmath-02.s3.01",
+      "verdict": "fix",
+      "severity": "high",
+      "criteria": [
+        1
+      ],
+      "reason": "발산정리가 연결하는 양은 닫힌 곡면을 통과하는 총유량이며 유속 자체가 아니다.",
+      "suggestion": "발산정리로 닫힌 곡면을 통과하는 유량을 삼중적분으로 바꾸어 계산할 수 있다.",
+      "confidence": "high",
+      "source": "engmath-02-s3-c1; engmath-02-app-s3-03"
+    },
+    {
+      "id": "a.engmath-02.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-02.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-02.s3.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-02.s3.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s1.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s1.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s4.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s4.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s5.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s5.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s5.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s5.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s6.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s6.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s6.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-03.s6.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-04.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-04.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-04.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-04.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-04.s1.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-04.s1.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-04.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-04.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-04.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-04.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-04.s2.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-04.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-04.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-04.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-04.s3.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-04.s3.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-04.s4.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-04.s4.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-05.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-05.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-05.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-05.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-06.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-06.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-06.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-06.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-06.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-06.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-06.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-06.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-06.s2.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-07.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-07.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-07.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-07.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-07.s1.05",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 고계 미분방정식을 1계 연립으로 바꾸기(반대 방향 소거법은 근거 있음). 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.engmath-07.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-07.s2.02",
+      "verdict": "fix",
+      "severity": "high",
+      "criteria": [
+        1
+      ],
+      "reason": "같은 주제에 비선형계 선형화가 포함되어 있어 고윳값만으로 중심까지 판정한다는 문장의 적용 범위가 불분명하다. 야코비안 고윳값이 순허수인 비선형계는 중심 대신 나선점일 수 있다.",
+      "suggestion": "2차원 상수계수 선형계의 고윳값으로 평형점의 종류(마디점, 안장점, 나선점, 중심)를 판별할 수 있다.",
+      "confidence": "high",
+      "source": "engmath-07-s2-c1; engmath-07-s2-c2; engmath-07-test-09; 반례 x'=-y+x(x²+y²), y'=x+y(x²+y²)"
+    },
+    {
+      "id": "a.engmath-07.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-07.s2.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-08.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-08.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-08.s1.03",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 로지스틱 모델. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.engmath-08.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-08.s1.05",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 저항 낙하. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.engmath-08.s1.06",
+      "verdict": "move",
+      "severity": "medium",
+      "criteria": [
+        5
+      ],
+      "reason": "교재의 전기회로 내용은 연립미분방정식 모델링 주제에 대응하며 RLC의 2계 진동 모델까지 포함한다. 지수적 증가·감소 주제에서는 해당 개념·문제와 분리된다.",
+      "suggestion": "engmath-08.s2",
+      "confidence": "high",
+      "source": "engmath-08-s2-c1; engmath-08-app-s2-01; engmath-08-app-s2-02; engmath-08-app-s2-03"
+    },
+    {
+      "id": "a.engmath-08.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-08.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-08.s2.03",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 과감쇠·임계·부족감쇠 분류. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.engmath-08.s2.04",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 공명 조건. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.engmath-09.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s1.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s3.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s3.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s3.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s3.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s4.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s4.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s4.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s5.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s5.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s5.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s6.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s6.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s6.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s7.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s7.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s7.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s8.01",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 라플라스 변환으로 연립미분방정식 풀기. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.engmath-09.s8.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-09.s8.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-10.s1.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-10.s1.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-10.s1.03",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 반구간 푸리에 전개. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.engmath-10.s1.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-10.s1.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-10.s1.06",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 파르스발 등식. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.engmath-10.s1.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-10.s2.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-10.s2.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-10.s2.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.engmath-10.s2.04",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 이동 성질 부분 직접 근거 없음; 미분 성질은 engmath-10-s2-c3. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.engmath-10.s2.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.count.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.count.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.count.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.count.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.count.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.perm.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.perm.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.perm.03",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 이웃/비이웃 조건 배열. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.prob.perm.04",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 원순열. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.prob.perm.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.perm.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.perm.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.perm.08",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.binom.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.binom.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.binom.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.binom.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.binom.05",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 다항정리. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.prob.prob.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.prob.02",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.prob.03",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.prob.04",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.prob.05",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.prob.06",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.prob.07",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.prob.08",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.prob.09",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 베이즈 정리. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.prob.stat.01",
+      "verdict": "ok"
+    },
+    {
+      "id": "a.prob.stat.02",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 이산확률변수 기댓값·분산 직접 개념·문제. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.prob.stat.03",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 분산 변환 직접 근거 없음; 평균 변환은 t100-12-bank-044. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.prob.stat.04",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 이항분포 평균·분산. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.prob.stat.05",
+      "verdict": "ok",
+      "source": "일변수 직접 예제는 미확인. 연속밀도 적분확률 원리는 multi-05-s6-c1; multi-05-app-s6-01의 결합밀도 계산에서 확인."
+    },
+    {
+      "id": "a.prob.stat.06",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 정규분포 표준화. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    },
+    {
+      "id": "a.prob.stat.07",
+      "verdict": "ok",
+      "source": "교재 직접 근거 없음(제공된 9권의 매핑 본문·문제 대조 및 전권 관련 용어 검색에서 미확인): 표본평균 분포·모평균 추정. 수학적 타당성은 일반 수학 지식으로 판정했으며 범위 밖이라는 뜻은 아니다.",
+      "confidence": "medium",
+      "reason": "수학적으로 타당하지만 제공 교재로 이 능력 자체의 시험 대비 필요성·빈도를 확정하지 못했다."
+    }
+  ],
+  "missing": [
+    {
+      "topic": "basic.ratio",
+      "text": "비가 같은 수량을 하나의 공통 비례상수로 나타내어 식의 값을 구할 수 있다.",
+      "reason": "내항·외항으로 미지수 하나를 푸는 기존 .01과 달리 여러 수량을 k로 매개화한다. t100-01-bank-014, 015, 016에서 직접 사용하며, 특히 가비의 리 증명이 누락되어 있다.",
+      "confidence": "high",
+      "source": "t100-01-bank-014; t100-01-bank-015; t100-01-bank-016"
+    },
+    {
+      "topic": "basic.amgm",
+      "text": "두 양수의 산술평균·기하평균·조화평균 사이의 부등식을 증명할 수 있다.",
+      "reason": "유일하게 연결된 t100-02-bank-020의 핵심은 최댓값·최솟값 계산이 아니라 평균 부등식의 증명이며 조화평균도 포함한다. 현재 네 능력은 이 수행을 포함하지 않는다.",
+      "confidence": "high",
+      "source": "t100-02-bank-020"
+    },
+    {
+      "topic": "basic.func.comp",
+      "text": "합성함수와 한 함수가 주어졌을 때 나머지 함수를 구할 수 있다.",
+      "reason": "root-13-ex-01은 f와 f∘h로부터 미지함수 h를 역으로 구한다. 두 함수를 합성하거나 특정 함숫값을 구하는 기존 .02·.08과 수행 방향이 다르다.",
+      "confidence": "high",
+      "source": "root-13-ex-01; content/lessons/rm-13.json#s4"
+    },
+    {
+      "topic": "rational.graph",
+      "text": "분수함수의 그래프에서 대칭의 중심과 대칭축을 구할 수 있다.",
+      "reason": "점근선 판정만으로 대칭축 두 개까지 평가되지는 않는다. t100-03-bank-004.",
+      "confidence": "high",
+      "source": "t100-03-bank-004"
+    },
+    {
+      "topic": "rational.graph",
+      "text": "제한된 구간에서 분수함수의 최댓값과 최솟값을 구할 수 있다.",
+      "reason": "목록에는 그래프·정의역·역함수만 있고 제한 구간의 극값 수행이 없다. t100-03-bank-021.",
+      "confidence": "high",
+      "source": "t100-03-bank-021"
+    },
+    {
+      "topic": "irrational",
+      "text": "정의 조건과 제곱 전후의 부호 조건을 확인하여 무리부등식을 풀 수 있다.",
+      "reason": "무리방정식과 직선 위치 관계는 있지만 부등식 해집합 수행은 빠져 있다. t100-03-bank-022(2)(3); camp-16-drill-07,08.",
+      "confidence": "high",
+      "source": "t100-03-bank-022(2)(3); camp-16-drill-07; camp-16-drill-08"
+    },
+    {
+      "topic": "quad.app",
+      "text": "수량 사이의 조건을 이차함수로 모델링하여 최댓값·최솟값 문제를 풀 수 있다.",
+      "reason": "주어진 함수의 극값과 실제 상황에서 함수식을 세우는 수행은 다르다. camp-34-drill-01~07.",
+      "confidence": "high",
+      "source": "camp-34-drill-01~07"
+    },
+    {
+      "topic": "log.common",
+      "text": "상용로그의 정수 부분과 소수 부분을 이용해 원래 수의 근삿값을 구할 수 있다.",
+      "reason": "목록은 로그값·자릿수 판정에 치우쳐 있고 역으로 수를 복원하는 수행이 없다. camp-30-drill-01~12; t100c-21-c2.",
+      "confidence": "high",
+      "source": "camp-30-drill-01~12; t100c-21-c2"
+    },
+    {
+      "topic": "inv.trig",
+      "text": "역시컨트·역코시컨트·역코탄젠트의 주값 범위와 정의역을 구분할 수 있다.",
+      "reason": "현재 정의역·치역 능력은 asin/acos/atan만 명시한다. 나머지 함수의 계산·그래프에 앞서 분기 관례를 정해야 한다. diff-01-s1-c2,c3; camp-31-drill-03,04.",
+      "confidence": "high",
+      "source": "diff-01-s1-c2; diff-01-s1-c3; camp-31-drill-03; camp-31-drill-04"
+    },
+    {
+      "topic": "diff-01.s2",
+      "text": "역쌍곡선함수의 정의역과 치역을 구하고 역함수 정의에 필요한 구간 제한을 설명할 수 있다.",
+      "reason": "현재 역쌍곡선 능력은 로그 표현 하나뿐이며 cosh의 일대일 구간 제한과 정의역 확인이 빠져 있다. diff-01-s2-c4,c5.",
+      "confidence": "high",
+      "source": "diff-01-s2-c4; diff-01-s2-c5"
+    },
+    {
+      "topic": "circle",
+      "text": "근호의 부호 조건을 이용해 원의 일부를 나타내는 그래프를 그릴 수 있다.",
+      "reason": "중심·반지름을 찾는 수행만으로는 위쪽·아래쪽·왼쪽 반원을 구별하는 수행을 평가하지 못한다. camp-32-drill-03~06,12.",
+      "confidence": "high",
+      "source": "camp-32-drill-03~06; camp-32-drill-12"
+    },
+    {
+      "topic": "integ-04.s1",
+      "text": "음의 반지름과 각의 주기성을 이용해 같은 점 또는 같은 극곡선을 나타내는 표현을 판별할 수 있다.",
+      "reason": "좌표·방정식 변환과는 다른 극좌표의 비유일성 판정이다. integ-04-s1-c2; integ-04-app-s1-05.",
+      "confidence": "high",
+      "source": "integ-04-s1-c2; integ-04-app-s1-05"
+    },
+    {
+      "topic": "lim.def",
+      "text": "가우스 함수가 포함된 식을 구간별로 나누어 좌극한과 우극한을 구할 수 있다.",
+      "reason": "정수 경계의 점프와 구간별 값 처리 기술이 기존 능력에 드러나지 않는다.",
+      "confidence": "high",
+      "source": "diff-02-s1-c4; diff-02-app-s1-05; diff-02-test-04; diff-02-test-07; t100-07-bank-017; t100-07-bank-019"
+    },
+    {
+      "topic": "lim.def",
+      "text": "안쪽 함수가 접근하는 방향을 추적하여 합성함수의 극한을 구할 수 있다.",
+      "reason": "불연속인 바깥 함수에 접근하는 방향 판단은 사칙연산이나 단일 함수 좌우극한과 다르다.",
+      "confidence": "high",
+      "source": "diff-02-s1-c4; diff-02-app-s1-01; diff-02-test-19"
+    },
+    {
+      "topic": "diff-03.s3",
+      "text": "원함수의 도함수와 2계 도함수 값으로 역함수의 2계 미분계수를 구할 수 있다.",
+      "reason": "독립 개념과 반복 문제 유형이나 현재 고계도함수 능력에 명시되지 않았다.",
+      "confidence": "high",
+      "source": "diff-03-s3-c1; diff-03-app-s3-03; diff-03-type-03; diff-03-test-25"
+    },
+    {
+      "topic": "der.tangent",
+      "text": "교점에서 두 곡선의 접선 기울기를 이용하여 교각을 구하고 직교 여부를 판정할 수 있다.",
+      "reason": "접선·법선·접하는 조건과 달리 두 곡선 사이 각과 직교 조건 능력이 없다.",
+      "confidence": "high",
+      "source": "diff-04-s1-c3; diff-04-s1-c4; diff-04-app-s1-03"
+    },
+    {
+      "topic": "int.indef",
+      "text": "도함수와 초기조건으로 적분상수를 정하여 원함수를 구할 수 있다.",
+      "reason": "적분상수의 뜻과 기본 적분 계산 외에 주어진 함숫값으로 상수를 정하는 문제 유형이 없다. 운동·공학수학 초기값 문제와 단계가 다르다.",
+      "confidence": "high",
+      "source": "integ-01-app-s1-03; integ-01-test-02; t100-09-bank-004; t100-09-bank-005; t100-09-bank-020"
+    },
+    {
+      "topic": "integ-02.s4",
+      "text": "중점법칙으로 정적분의 근삿값을 구할 수 있다.",
+      "reason": "교재의 중점법칙이 능력 목록의 사다리꼴·심프슨·오차한계와 별개로 빠졌다.",
+      "confidence": "high",
+      "source": "integ-02-s4-c1; integ-02-app-s4-01; integ-02-test-21"
+    },
+    {
+      "topic": "integ-06.s2",
+      "text": "회전축과 만나지 않는 평면곡선의 길이와 곡선의 무게중심을 이용하여 파푸스 정리로 회전면의 넓이를 구할 수 있다.",
+      "reason": "부피 파푸스 능력만 있고 표면적 파푸스 능력은 없다. 면적 무게중심과 곡선 무게중심의 구별이 필요하다.",
+      "confidence": "high",
+      "source": "integ-06-s2-c2; integ-06-app-s2-07; integ-06-type-04; integ-06-test-21"
+    },
+    {
+      "topic": "multi-07.s2",
+      "text": "적분판정법의 나머지항 상계로 급수 근사의 오차와 필요한 항 수를 구할 수 있다.",
+      "reason": "수렴 판정이나 정적분·급수의 부등식 비교와 별도로 부분합 오차의 적분 상하계·필요 항 수를 교재에서 평가한다.",
+      "confidence": "high",
+      "source": "multi-07-s2-c2; multi-07-app-s2-04"
+    },
+    {
+      "topic": "la.matrix",
+      "text": "행렬의 영인수와 소거법칙에 관한 명제의 참·거짓을 반례로 판별할 수 있다.",
+      "reason": "비가환성 능력만으로 영인수와 소거 불가 판단을 평가할 수 없다.",
+      "confidence": "high",
+      "source": "linalg-01-s1-c3; linalg-01-app-s1-04; linalg-01-type-01; linalg-01-test-15"
+    },
+    {
+      "topic": "linalg-06.s3",
+      "text": "행렬의 곱과 합에 관한 계수 부등식을 이용해 계수의 범위를 구할 수 있다.",
+      "reason": "행 축소로 수치 행렬의 계수를 계산하는 능력과 미지 행렬의 계수 부등식 적용은 다르다.",
+      "confidence": "high",
+      "source": "linalg-03-s1-c4; linalg-03-app-s1-04; linalg-03-test-04; linalg-06-s3-c3"
+    },
+    {
+      "topic": "linalg-04.s3",
+      "text": "벡터 삼중곱 항등식을 이용해 중첩된 외적을 내적과 벡터의 일차결합으로 바꿀 수 있다.",
+      "reason": "외적 성분 계산·스칼라 삼중곱의 부피 능력에는 벡터 삼중곱 변형이 드러나지 않는다.",
+      "confidence": "high",
+      "source": "linalg-04-s3-c4; linalg-04-app-s3-05; linalg-04-test-17; linalg-04-test-18"
+    },
+    {
+      "topic": "linalg-05.s2",
+      "text": "평면에 내린 수선의 발을 이용해 주어진 점과 그 평면에 대칭인 점의 좌표를 구할 수 있다.",
+      "reason": "거리 계산만으로 수선의 발과 평면 대칭점 산출을 확인할 수 없다.",
+      "confidence": "high",
+      "source": "linalg-05-type-03; linalg-05-test-07; linalg-05-test-19"
+    },
+    {
+      "topic": "linalg-08.s3",
+      "text": "공간의 회전행렬에서 회전축과 회전각을 구할 수 있다.",
+      "reason": "주어진 축·각에서 행렬을 만드는 능력과 달리 역으로 복원하는 유형이 빠졌다.",
+      "confidence": "high",
+      "source": "linalg-08-s3-c2; linalg-08-app-s3-06; linalg-08-test-26"
+    },
+    {
+      "topic": "linalg-08.s3",
+      "text": "원점을 지나는 평면에 대한 반사변환의 행렬을 구할 수 있다.",
+      "reason": "현재 반사 능력은 직선에 한정되나 교재는 공간의 평면 반사도 다룬다.",
+      "confidence": "high",
+      "source": "linalg-08-s3-c3; linalg-08-app-s3-07; linalg-08-test-09"
+    },
+    {
+      "topic": "linalg-08.s4",
+      "text": "열들이 일차독립인 직사각행렬에 대해 그람 행렬식으로 상의 넓이·부피 변화 비율을 구할 수 있다.",
+      "reason": "det(A)를 이용하는 능력은 정사각행렬에만 적용되며 차원 간 사상 유형이 명시되지 않았다.",
+      "confidence": "medium",
+      "source": "linalg-08-s4-c1; linalg-08-s4-c2; linalg-08-app-s4-06"
+    },
+    {
+      "topic": "linalg-09.s1",
+      "text": "평면에 직교사영된 평행사변형의 넓이를 구할 수 있다.",
+      "reason": "사영벡터 산출과 사영으로 감소한 면적의 계산은 다르다.",
+      "confidence": "medium",
+      "source": "linalg-09-s1-c8; linalg-09-app-s1-08"
+    },
+    {
+      "topic": "multi-01.s2",
+      "text": "편도함수의 존재·연속성과 전미분가능성을 구별하고 정의로 한 점에서의 미분가능성을 판정할 수 있다.",
+      "reason": "편도함수 계산만으로는 전미분가능성 판정·반례 구별을 평가할 수 없다.",
+      "confidence": "high",
+      "source": "multi-01-s2-c3; multi-01-app-s2-03; multi-01-type-02; multi-01-test-13"
+    },
+    {
+      "topic": "multi-01.s3",
+      "text": "동차함수의 차수를 판별하고 오일러의 동차함수 정리로 편도함수 관계식을 구할 수 있다.",
+      "reason": "전미분·연쇄법칙과 별도로 제시된 동차성 미분 항등식이 목록에 없다.",
+      "confidence": "high",
+      "source": "multi-01-s3-c2"
+    },
+    {
+      "topic": "multi-03.s3",
+      "text": "평면곡선의 한 점에서 곡률원의 중심과 방정식을 구할 수 있다.",
+      "reason": "곡률 계산과 접촉평면은 있으나 접촉원의 중심·방정식 계산은 없다.",
+      "confidence": "high",
+      "source": "multi-03-s3-c2; multi-03-app-s3-06; multi-03-test-15; multi-03-test-17; multi-03-test-18"
+    },
+    {
+      "topic": "multi-05.s2",
+      "text": "이중적분으로 평면 영역 위 함수의 평균값을 구할 수 있다.",
+      "reason": "적분값을 영역의 면적으로 나누는 평균값 해석이 별도 능력으로 없다.",
+      "confidence": "high",
+      "source": "multi-05-s2-c3; multi-05-app-s2-08"
+    },
+    {
+      "topic": "multi-09.s2",
+      "text": "스칼라장과 벡터장의 곱에 발산·회전의 곱 미분법을 적용할 수 있다.",
+      "reason": "직접 계산과 영 항등식 외의 추상적 곱 미분 항등식을 교재에서 평가한다.",
+      "confidence": "medium",
+      "source": "multi-09-s2-c4; multi-09-app-s2-02"
+    },
+    {
+      "topic": "engmath-01.s1",
+      "text": "선적분으로 밀도가 주어진 곡선의 질량중심을 구할 수 있다.",
+      "reason": "평면영역·입체와 달리 곡선 위 질량중심은 명시되지 않았다.",
+      "confidence": "high",
+      "source": "engmath-01-s1-c5; engmath-01-app-s1-08"
+    },
+    {
+      "topic": "engmath-02.s1",
+      "text": "면적분으로 밀도가 주어진 곡면의 질량중심을 구할 수 있다.",
+      "reason": "평면영역·입체와 달리 표면 밀도를 적분하는 질량중심 성취가 없다.",
+      "confidence": "high",
+      "source": "engmath-02-s1-c3; engmath-02-app-s1-05"
+    },
+    {
+      "topic": "engmath-02.s3",
+      "text": "내부의 특이점을 제외한 영역에 발산정리를 적용하여 닫힌 곡면의 유량을 구할 수 있다.",
+      "reason": "열린 면을 닫는 능력과 다른 특이점 회피·안쪽 경계 방향 처리가 목록에 없다.",
+      "confidence": "high",
+      "source": "engmath-02-s3-c2; engmath-02-app-s3-05; engmath-02-test-12"
+    },
+    {
+      "topic": "engmath-03.s2",
+      "text": "종속변수 자체가 나타나지 않는 2계 미분방정식에서 $u=y'$로 치환하여 1계 방정식으로 낮춰 풀 수 있다.",
+      "reason": "기존 변수분리·ax+by+c 치환 및 알려진 한 해로 다른 해를 구하는 차수축소와 다른 유형이다.",
+      "confidence": "high",
+      "source": "engmath-03-app-s2-04(3); engmath-03-test-05"
+    },
+    {
+      "topic": "engmath-03.s2",
+      "text": "독립변수가 직접 나타나지 않는 2계 미분방정식에서 $y'=u(y)$, $y''=u\\,du/dy$로 치환하여 풀 수 있다.",
+      "reason": "비선형 2계식을 종속변수에 관한 1계식으로 낮추는 독립적인 풀이 유형이 목록에 없다.",
+      "confidence": "high",
+      "source": "engmath-03-app-s2-06; engmath-03-type-02"
+    },
+    {
+      "topic": "engmath-03.s6",
+      "text": "자율형 미분방정식의 위상선과 초기값을 이용해 해의 증가·감소 및 장기 거동을 판별할 수 있다.",
+      "reason": "평형해의 존재·안정성만으로 비평형 초기값의 해곡선과 극한 판단을 따로 확인할 수 없다.",
+      "confidence": "high",
+      "source": "engmath-03-s6-c2; engmath-03-type-06; engmath-03-test-16"
+    }
+  ],
+  "links": [
+    {
+      "kind": "lesson",
+      "ref": "rm-02",
+      "ability": "a.basic.expr.02",
+      "problem": "missing",
+      "reason": "s1에서 곱셈 기호를 생략한 문자식을 읽는 규칙을 직접 설명한다. 근거: content/lessons/rm-02.json."
+    },
+    {
+      "kind": "lesson",
+      "ref": "rm-03",
+      "ability": "a.basic.expr.08",
+      "problem": "missing",
+      "reason": "s2 및 확인 문제에서 괄호 앞 음수의 분배와 부호 변경을 직접 가르친다. 근거: content/lessons/rm-03.json."
+    },
+    {
+      "kind": "lesson",
+      "ref": "rm-05",
+      "ability": "a.basic.equality.05",
+      "problem": "missing",
+      "reason": "s5에서 구한 해를 원래 방정식에 대입하여 검산하는 절차를 설명한다. 근거: content/lessons/rm-05.json."
+    },
+    {
+      "kind": "lesson",
+      "ref": "rm-06",
+      "ability": "a.basic.ineq.04",
+      "problem": "missing",
+      "reason": "s5에서 부등식의 해 x≤−7을 수직선의 끝점·영역으로 표현한다. 근거: content/lessons/rm-06.json."
+    },
+    {
+      "kind": "lesson",
+      "ref": "rm-07",
+      "ability": "a.basic.exp.06",
+      "problem": "wrong",
+      "reason": "s1-4는 지수를 자연수로 제한하고 s3-5는 0·음수 지수를 뒤에 배운다고 명시한다. 0·음수 지수의 값 계산은 이 강의에서 가르치지 않는다. 근거: content/lessons/rm-07.json."
+    },
+    {
+      "kind": "lesson",
+      "ref": "rm-07",
+      "ability": "a.basic.exp.05",
+      "problem": "missing",
+      "reason": "s5에서 2³×7³=14³처럼 같은 지수의 곱을 거꾸로 묶는 법칙을 독립적으로 설명한다. 근거: content/lessons/rm-07.json."
+    },
+    {
+      "kind": "lesson",
+      "ref": "rm-09",
+      "ability": "a.basic.poly.factor.03",
+      "problem": "missing",
+      "reason": "s2에서 2x²−6x=2x(x−3)처럼 공통인수로 묶는 인수분해를 직접 가르친다. 근거: content/lessons/rm-09.json."
+    },
+    {
+      "kind": "lesson",
+      "ref": "rm-10",
+      "ability": "a.basic.eq.solve.03",
+      "problem": "missing",
+      "reason": "s3 전체가 3x²+4x−1=0을 완전제곱식으로 고쳐 푸는 5단계 설명이다. 근거: content/lessons/rm-10.json."
+    },
+    {
+      "kind": "lesson",
+      "ref": "rm-11",
+      "ability": "a.basic.eq.disc.02",
+      "problem": "missing",
+      "reason": "s6에서 일차항 계수가 짝수일 때의 근의 공식을 유도한다. 근거: content/lessons/rm-11.json."
+    },
+    {
+      "kind": "lesson",
+      "ref": "rm-11",
+      "ability": "a.basic.eq.disc.04",
+      "problem": "missing",
+      "reason": "s7 확인 문제에서 매개변수에 따라 실근이 없을 조건을 구한다. 근거: content/lessons/rm-11.json."
+    },
+    {
+      "kind": "lesson",
+      "ref": "rm-11",
+      "ability": "a.quad.disc.01",
+      "problem": "missing",
+      "reason": "s1·s4에서 판별식의 부호와 포물선의 x축 교점 수를 직접 연결한다. 근거: content/lessons/rm-11.json."
+    },
+    {
+      "kind": "lesson",
+      "ref": "rm-11",
+      "ability": "a.basic.func.eq.01",
+      "problem": "missing",
+      "reason": "s1에서 이차방정식의 실근을 그래프와 x축의 교점의 x좌표로 해석한다. 근거: content/lessons/rm-11.json."
+    },
+    {
+      "kind": "lesson",
+      "ref": "rm-11-w1",
+      "ability": "a.quad.disc.03",
+      "problem": "missing",
+      "reason": "p3에서 포물선이 x축과 만나지 않도록 하는 매개변수 범위를 구한다. 근거: content/lessons/rm-11-w1.json."
+    },
+    {
+      "kind": "lesson",
+      "ref": "rm-14",
+      "ability": "a.basic.func.comp.08",
+      "problem": "missing",
+      "reason": "s4에서 (f⁻¹∘g)(k)=k를 변형해 푸는 역함수·합성함수 혼합 문제를 다룬다. 근거: content/lessons/rm-14.json."
+    },
+    {
+      "kind": "lesson",
+      "ref": "rm-15",
+      "ability": "a.basic.func.graph.02",
+      "problem": "wrong",
+      "reason": "s1~s7은 좌표평면·점·그래프의 관계 및 대입이며 함숫값 표를 만들고 그래프를 그리는 절차는 없다. 이 수행은 rm-22-1 s2~s3에서 실제로 가르친다. 근거: content/lessons/rm-15.json."
+    },
+    {
+      "kind": "lesson",
+      "ref": "rm-17",
+      "ability": "a.basic.func.move.01",
+      "problem": "missing",
+      "reason": "s3에서 (1,1)→(3,2)를 비롯하여 평행이동 시 점의 좌표가 (x+p,y+q)로 바뀌는 계산을 직접 설명한다. 근거: content/lessons/rm-17.json."
+    },
+    {
+      "kind": "lesson",
+      "ref": "rm-22-1",
+      "ability": "a.basic.func.graph.02",
+      "problem": "missing",
+      "reason": "s2에서 함숫값 표를 직접 채우고 s3에서 각 값을 점으로 옮겨 포물선을 그린다. 근거: content/lessons/rm-22-1.json."
+    },
+    {
+      "kind": "lesson",
+      "ref": "rm-22-1",
+      "ability": "a.quad.graph.06",
+      "problem": "missing",
+      "reason": "s5~s6에서 기본형 포물선의 평행이동 식 y=a(x−p)²+q를 유도한다. 근거: content/lessons/rm-22-1.json."
+    },
+    {
+      "kind": "lesson",
+      "ref": "rm-22-w4",
+      "ability": "a.quad.graph.04",
+      "problem": "missing",
+      "reason": "p1-2~p1-9에서 일반형을 완전제곱식으로 고치는 과정이 독립된 풀이 단계로 상세히 설명된다. 근거: content/lessons/rm-22-w4.json."
+    },
+    {
+      "kind": "concept",
+      "ref": "c.quadratic-eq",
+      "ability": "a.basic.eq.solve.01",
+      "problem": "wrong",
+      "reason": "정의와 계수 식별만 있으며 인수분해하거나 방정식을 푸는 내용은 없다. content/concepts/root-math.json#c.quadratic-eq."
+    },
+    {
+      "kind": "concept",
+      "ref": "c.real-square",
+      "ability": "a.basic.number.06",
+      "problem": "wrong",
+      "reason": "모든 실수의 제곱의 비음수성을 설명한다. 음수의 임의의 거듭제곱에서 홀짝에 따라 부호를 판정하는 수행은 다루지 않는다. content/concepts/root-math.json#c.real-square."
+    },
+    {
+      "kind": "concept",
+      "ref": "c.factoring",
+      "ability": "a.basic.poly.factor.01",
+      "problem": "wrong",
+      "reason": "전개·인수분해의 의미와 인수 명칭을 설명하며 예시는 x²+5x+6=(x+2)(x+3)이다. 연결된 완전제곱식·합차의 곱 전개 공식을 가르치지 않는다. content/concepts/root-math.json#c.factoring."
+    },
+    {
+      "kind": "concept",
+      "ref": "c.function-graph",
+      "ability": "a.basic.func.graph.02",
+      "problem": "wrong",
+      "reason": "함수 그래프의 정의만 있고 함숫값 표를 만들거나 이를 이용해 그래프를 그리는 내용은 없다. content/concepts/root-math.json#c.function-graph."
+    },
+    {
+      "kind": "concept",
+      "ref": "c.parabola-basic",
+      "ability": "a.quad.graph.02",
+      "problem": "wrong",
+      "reason": "원점 통과·y축 대칭만 설명하고 a의 부호·크기에 따른 방향·폭은 다루지 않는다. 그 내용은 별도 c.parabola-a에 있다."
+    },
+    {
+      "kind": "concept",
+      "ref": "c.linear-function",
+      "ability": "a.linear.04",
+      "problem": "wrong",
+      "reason": "일차함수의 식을 구별하는 정의·확인 문제뿐이며 기울기·절편으로 그래프를 그리는 수행은 없다. content/concepts/root-math.json#c.linear-function."
+    },
+    {
+      "kind": "concept",
+      "ref": "c.cross-mult",
+      "ability": "a.basic.poly.factor.05",
+      "problem": "missing",
+      "reason": "확인 문제 x²−5x+6의 인수분해는 이차항 계수 1인 이차식 능력에 직접 해당하지만 비단위 계수 능력만 연결되어 있다."
+    },
+    {
+      "kind": "concept",
+      "ref": "c.sqrt-props",
+      "ability": "a.basic.eq.solve.02",
+      "problem": "missing",
+      "reason": "본문 X²=k와 확인 문제 (x+1)²=5의 해 구하기를 직접 다루지만 근 개수 판정만 연결되어 있다."
+    },
+    {
+      "kind": "concept",
+      "ref": "c.vertex-form",
+      "ability": "a.quad.graph.06",
+      "problem": "missing",
+      "reason": "y=ax²를 (p,q)만큼 평행이동하면 y=a(x−p)²+q임을 직접 설명한다. 꼭짓점 읽기 외에 평행이동 식 능력 연결이 빠져 있다."
+    },
+    {
+      "kind": "concept",
+      "ref": "c.exp-sub",
+      "ability": "a.basic.exp.06",
+      "problem": "wrong",
+      "reason": "본문은 자연수 지수의 나눗셈을 m>n, m=n, m<n으로 나눠 약분하며 0·음수 지수의 정의나 그 값 계산을 가르치지 않는다. 확인 문제의 a^(-3)는 정답으로 지정되지도 않았다. content/concepts/root-math.json#c.exp-sub."
+    },
+    {
+      "kind": "concept",
+      "ref": "c.exp-dist",
+      "ability": "a.basic.exp.05",
+      "problem": "missing",
+      "reason": "본문이 지수가 같은 거듭제곱을 거꾸로 묶는 규칙을 명시하고 확인 문제도 14³=2³×7³이다. 분배 능력 외에 역방향 묶기 능력 연결이 빠졌다. content/concepts/root-math.json#c.exp-dist."
+    },
+    {
+      "kind": "legacy",
+      "ref": "root-math/07-2",
+      "ability": "a.basic.exp.06",
+      "problem": "wrong",
+      "reason": "옛 action은 a^m÷a^n을 m,n의 크기에 따라 계산하는 수행이다. 이는 basic.exp.02와 직접 대응하지만 0·음수 지수 자체의 값 계산까지 확장하는 의미는 명시되어 있지 않다(대응 확신 medium). 근거: content/learn/packs/root-math/abilities.yaml#07-2."
+    }
+  ]
+}
