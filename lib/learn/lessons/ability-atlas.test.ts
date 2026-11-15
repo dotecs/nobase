@@ -16,15 +16,16 @@ it('능력의 강의·개념·옛 번호를 역방향 조회한다',()=>{
  expect(abilityRefs('missing')).toEqual({lessons:[],concepts:[],legacy:[]});
 });
 it('아이콘은 알려진 능력과 manifest에 모두 있을 때만 경로를 반환한다',()=>{
- expect(abilityIconSrc(ABILITIES[0].id)).toBeNull();
+ expect(abilityIconSrc(ABILITIES[0].id,new Set())).toBeNull();
+ expect(abilityIconSrc(ABILITIES[0].id)).toBe('/learn/abilities/'+ABILITIES[0].id+'.webp');
  expect(abilityIconSrc(ABILITIES[0].id,new Set([ABILITIES[0].id]))).toBe('/learn/abilities/'+ABILITIES[0].id+'.webp');
  expect(abilityIconSrc('bad',new Set(['bad']))).toBeNull();
- expect(JSON.parse(readFileSync('content/curricula/ability-icons.json','utf8')).icons).toEqual([]);
+ expect(JSON.parse(readFileSync('content/curricula/ability-icons.json','utf8')).icons).toHaveLength(30);
 });
 it('도감은 9과목·980능력·연결된 95능력이며 단원 종합을 제외한다',()=>{
  const atlas=buildAtlas([]);
  expect(atlas.subjects.map(s=>s.id)).toEqual(MASTER.map(s=>s.id));expect(atlas.subjects).toHaveLength(9);
- expect(atlas.totals).toEqual({abilities:ABILITIES.length,taught:new Set(Object.values(links.lessons).flat()).size,icons:0});
+ expect(atlas.totals).toEqual({abilities:ABILITIES.length,taught:new Set(Object.values(links.lessons).flat()).size,icons:30});
  expect(atlas.totals.abilities).toBe(980);expect(atlas.totals.taught).toBe(95);
  expect(atlas.subjects.flatMap(s=>s.units.flatMap(u=>u.topics)).some(t=>t.title==='단원 종합')).toBe(false);
 });

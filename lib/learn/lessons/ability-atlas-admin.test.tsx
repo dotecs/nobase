@@ -20,15 +20,15 @@ it('기본 과목만 렌더하며 합계·과목 탭·권한 검사·읽기 조�
  const html=renderToStaticMarkup(await Page({searchParams:Promise.resolve({})}));
  expect(mocks.guard).toHaveBeenCalledOnce();expect(mocks.select).toHaveBeenCalledWith('id,version,title,kind,status');
  expect(html.match(/data-ability-id=/g)).toHaveLength(atlas.subjects[0].totals.abilities);
- expect(html).toContain('능력 980');expect(html).toContain('강의 있음 95');expect(html).toContain('아이콘 0');
- expect(html).not.toContain('<img');expect(html).not.toContain('단원 종합');expect(html).toContain('aria-current="page"');
+ expect(html).toContain('능력 980');expect(html).toContain('강의 있음 95');expect(html).toContain('아이콘 30');
+ expect(html.match(/<img /g)).toHaveLength(30);expect(html).not.toContain('단원 종합');expect(html).toContain('aria-current="page"');
  const data=atlasPageData(atlas,'unknown');expect(data.subject.id).toBe('basic');expect(data.subjects).toHaveLength(9);
  expect(Object.keys(data.index[0]).sort()).toEqual(['id','label','subject','text']);
 });
 it('이미지 타일은 프레임 없는 lazy img이며 나머지는 순번 자리 표시다',()=>{
  const ability=all[0];const image=renderToStaticMarkup(<AbilityTile ability={{...ability,icon:'/learn/abilities/'+ability.id+'.webp'}}/>);
  expect(image).toContain('<img');expect(image).toContain('loading="lazy"');expect(image).toContain('decoding="async"');expect(image).not.toContain('data-placeholder');
- expect(renderToStaticMarkup(<AbilityTile ability={ability}/>)).toContain('data-placeholder="true"');
+ expect(renderToStaticMarkup(<AbilityTile ability={{...ability,icon:null}}/>)).toContain('data-placeholder="true"');
 });
 it('상태 점은 공개·초안·없음을 구분하고 수식과 label을 렌더한다',()=>{
  const published=renderToStaticMarkup(<AbilityTile ability={all.find(a=>a.lessons.some(l=>l.published))!}/>);

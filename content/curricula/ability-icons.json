@@ -1,4 +1,35 @@
 {
   "note": "npm run abilities:icons로 실제 webp 파일 목록을 갱신합니다.",
-  "icons": []
+  "icons": [
+    "a.basic.number.01",
+    "a.basic.number.02",
+    "a.basic.number.03",
+    "a.basic.number.04",
+    "a.basic.number.05",
+    "a.basic.number.06",
+    "a.basic.number.07",
+    "a.basic.expr.01",
+    "a.basic.expr.02",
+    "a.basic.expr.03",
+    "a.basic.expr.04",
+    "a.basic.expr.05",
+    "a.basic.expr.06",
+    "a.basic.expr.07",
+    "a.basic.expr.08",
+    "a.basic.expr.09",
+    "a.basic.fraction.01",
+    "a.basic.fraction.02",
+    "a.basic.fraction.03",
+    "a.basic.fraction.04",
+    "a.basic.fraction.05",
+    "a.basic.fraction.06",
+    "a.basic.fraction.07",
+    "a.basic.fraction.08",
+    "a.basic.abs.01",
+    "a.basic.abs.02",
+    "a.basic.abs.03",
+    "a.basic.abs.04",
+    "a.basic.abs.05",
+    "a.basic.abs.06"
+  ]
 }
