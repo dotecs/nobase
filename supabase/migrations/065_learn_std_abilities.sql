@@ -1,7 +1,7 @@
 -- Purpose: 팩과 무관한 표준 성취 능력 목록과, 옛 능력·개념·강의를 표준 능력에 잇는 연결표.
 --   원본은 content/curricula/abilities.json 과 ability-links.json 이고, scripts/abilities-seed.mjs 가 이 표에 올린다.
 --   기존 표(learn_abilities, learn_concepts, learn_lessons)와 그 열은 건드리지 않는다.
--- Application: not applied; 적용일·적용자 미정.
+-- Application: applied 2026-11-15, Supabase MCP apply_migration (대표 지시로 Claude가 적용). 같은 날 abilities-seed 로 능력 933개·연결 218개를 올림.
 create table public.learn_std_abilities (
  id text primary key, topic_key text not null, "order" int not null check("order">0), text_md text not null,
  created_at timestamptz not null default now(), unique(topic_key,"order")
