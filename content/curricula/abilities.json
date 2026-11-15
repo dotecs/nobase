@@ -1,0 +1,4670 @@
+{
+ "note": "표준 성취 능력 목록. 팩과 무관하다. 과목·단원·주제는 master.json을 따르고, 여기에는 주제(topic key)별 능력만 둔다. 번호는 한번 쓰이면 바꾸지 않는다: 문장을 고칠 때는 id를 그대로 두고, 새 능력은 그 주제의 마지막 번호 뒤에 더한다.",
+ "abilities": [
+  {
+   "id": "a.basic.number.01",
+   "topic": "basic.number",
+   "text": "자연수, 정수, 유리수, 무리수, 실수의 포함 관계를 설명할 수 있다."
+  },
+  {
+   "id": "a.basic.number.02",
+   "topic": "basic.number",
+   "text": "주어진 수를 유리수와 무리수로 분류할 수 있다."
+  },
+  {
+   "id": "a.basic.number.03",
+   "topic": "basic.number",
+   "text": "정수와 유리수를 수직선 위에 나타낼 수 있다."
+  },
+  {
+   "id": "a.basic.number.04",
+   "topic": "basic.number",
+   "text": "두 실수의 대소를 비교할 수 있다."
+  },
+  {
+   "id": "a.basic.number.05",
+   "topic": "basic.number",
+   "text": "음수를 포함한 사칙연산을 할 수 있다."
+  },
+  {
+   "id": "a.basic.number.06",
+   "topic": "basic.number",
+   "text": "음수의 거듭제곱에서 부호를 판단할 수 있다."
+  },
+  {
+   "id": "a.basic.expr.01",
+   "topic": "basic.expr",
+   "text": "수량 사이의 관계를 문자를 사용한 식으로 나타낼 수 있다."
+  },
+  {
+   "id": "a.basic.expr.02",
+   "topic": "basic.expr",
+   "text": "곱셈 기호와 나눗셈 기호가 생략된 식을 읽고 쓸 수 있다."
+  },
+  {
+   "id": "a.basic.expr.03",
+   "topic": "basic.expr",
+   "text": "식에서 항과 상수항을 부호와 함께 찾을 수 있다."
+  },
+  {
+   "id": "a.basic.expr.04",
+   "topic": "basic.expr",
+   "text": "항의 계수, 지수, 차수를 말할 수 있다."
+  },
+  {
+   "id": "a.basic.expr.05",
+   "topic": "basic.expr",
+   "text": "문자에 수를 대입하여 식의 값을 구할 수 있다."
+  },
+  {
+   "id": "a.basic.expr.06",
+   "topic": "basic.expr",
+   "text": "동류항을 찾아 정리할 수 있다."
+  },
+  {
+   "id": "a.basic.expr.07",
+   "topic": "basic.expr",
+   "text": "분배법칙으로 괄호를 풀 수 있다."
+  },
+  {
+   "id": "a.basic.expr.08",
+   "topic": "basic.expr",
+   "text": "괄호 앞에 음수가 있을 때 부호를 바르게 바꿀 수 있다."
+  },
+  {
+   "id": "a.basic.expr.09",
+   "topic": "basic.expr",
+   "text": "공통인 수나 문자를 묶어 낼 수 있다."
+  },
+  {
+   "id": "a.basic.fraction.01",
+   "topic": "basic.fraction",
+   "text": "분수를 전체를 똑같이 나눈 것 중의 몇, 그리고 나눗셈의 몫으로 설명할 수 있다."
+  },
+  {
+   "id": "a.basic.fraction.02",
+   "topic": "basic.fraction",
+   "text": "분수를 약분하여 기약분수로 나타낼 수 있다."
+  },
+  {
+   "id": "a.basic.fraction.03",
+   "topic": "basic.fraction",
+   "text": "분모가 다른 분수를 통분하여 더하고 뺄 수 있다."
+  },
+  {
+   "id": "a.basic.fraction.04",
+   "topic": "basic.fraction",
+   "text": "분수의 곱셈과 나눗셈을 할 수 있다."
+  },
+  {
+   "id": "a.basic.fraction.05",
+   "topic": "basic.fraction",
+   "text": "번분수를 간단한 분수로 고칠 수 있다."
+  },
+  {
+   "id": "a.basic.fraction.06",
+   "topic": "basic.fraction",
+   "text": "음수가 포함된 분수를 계산할 수 있다."
+  },
+  {
+   "id": "a.basic.fraction.07",
+   "topic": "basic.fraction",
+   "text": "분수와 소수를 서로 바꿀 수 있다."
+  },
+  {
+   "id": "a.basic.fraction.08",
+   "topic": "basic.fraction",
+   "text": "분모가 0이 될 수 없는 이유를 설명할 수 있다."
+  },
+  {
+   "id": "a.basic.abs.01",
+   "topic": "basic.abs",
+   "text": "절댓값을 수직선 위의 거리로 설명할 수 있다."
+  },
+  {
+   "id": "a.basic.abs.02",
+   "topic": "basic.abs",
+   "text": "수의 절댓값을 구할 수 있다."
+  },
+  {
+   "id": "a.basic.abs.03",
+   "topic": "basic.abs",
+   "text": "문자의 부호에 따라 절댓값 기호를 없앨 수 있다."
+  },
+  {
+   "id": "a.basic.abs.04",
+   "topic": "basic.abs",
+   "text": "절댓값이 하나 있는 방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.basic.abs.05",
+   "topic": "basic.abs",
+   "text": "절댓값이 하나 있는 부등식을 풀 수 있다."
+  },
+  {
+   "id": "a.basic.abs.06",
+   "topic": "basic.abs",
+   "text": "절댓값이 두 개 있는 식을 범위를 나누어 정리할 수 있다."
+  },
+  {
+   "id": "a.basic.ratio.01",
+   "topic": "basic.ratio",
+   "text": "비례식에서 내항의 곱과 외항의 곱이 같음을 이용해 미지수를 구할 수 있다."
+  },
+  {
+   "id": "a.basic.ratio.02",
+   "topic": "basic.ratio",
+   "text": "백분율과 비율을 서로 바꿀 수 있다."
+  },
+  {
+   "id": "a.basic.ratio.03",
+   "topic": "basic.ratio",
+   "text": "정비례와 반비례 관계를 식으로 나타낼 수 있다."
+  },
+  {
+   "id": "a.basic.ratio.04",
+   "topic": "basic.ratio",
+   "text": "농도 문제를 식으로 세워 풀 수 있다."
+  },
+  {
+   "id": "a.basic.ratio.05",
+   "topic": "basic.ratio",
+   "text": "거리·속력·시간 문제를 식으로 세워 풀 수 있다."
+  },
+  {
+   "id": "a.basic.ratio.06",
+   "topic": "basic.ratio",
+   "text": "증가율과 감소율을 계산할 수 있다."
+  },
+  {
+   "id": "a.basic.equality.01",
+   "topic": "basic.equality",
+   "text": "등식, 방정식, 항등식을 구별할 수 있다."
+  },
+  {
+   "id": "a.basic.equality.02",
+   "topic": "basic.equality",
+   "text": "등식의 양변에 같은 수를 더하거나 곱해도 등식이 성립함을 이용할 수 있다."
+  },
+  {
+   "id": "a.basic.equality.03",
+   "topic": "basic.equality",
+   "text": "이항하여 일차방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.basic.equality.04",
+   "topic": "basic.equality",
+   "text": "계수가 분수나 소수인 일차방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.basic.equality.05",
+   "topic": "basic.equality",
+   "text": "구한 해를 방정식에 대입하여 검산할 수 있다."
+  },
+  {
+   "id": "a.basic.equality.06",
+   "topic": "basic.equality",
+   "text": "한 문자에 대하여 식을 정리할 수 있다."
+  },
+  {
+   "id": "a.basic.equality.07",
+   "topic": "basic.equality",
+   "text": "항등식의 성질로 미정계수를 구할 수 있다."
+  },
+  {
+   "id": "a.basic.ineq.01",
+   "topic": "basic.ineq",
+   "text": "부등식의 뜻을 말하고 부등호를 읽을 수 있다."
+  },
+  {
+   "id": "a.basic.ineq.02",
+   "topic": "basic.ineq",
+   "text": "부등식의 양변에 음수를 곱하면 부등호 방향이 바뀜을 이용할 수 있다."
+  },
+  {
+   "id": "a.basic.ineq.03",
+   "topic": "basic.ineq",
+   "text": "일차부등식을 풀 수 있다."
+  },
+  {
+   "id": "a.basic.ineq.04",
+   "topic": "basic.ineq",
+   "text": "부등식의 해를 수직선과 구간으로 나타낼 수 있다."
+  },
+  {
+   "id": "a.basic.ineq.05",
+   "topic": "basic.ineq",
+   "text": "연립일차부등식을 풀 수 있다."
+  },
+  {
+   "id": "a.basic.ineq.06",
+   "topic": "basic.ineq",
+   "text": "실생활 상황을 부등식으로 세워 풀 수 있다."
+  },
+  {
+   "id": "a.basic.amgm.01",
+   "topic": "basic.amgm",
+   "text": "두 양수의 산술평균과 기하평균을 구할 수 있다."
+  },
+  {
+   "id": "a.basic.amgm.02",
+   "topic": "basic.amgm",
+   "text": "산술·기하평균 부등식의 등호 성립 조건을 말할 수 있다."
+  },
+  {
+   "id": "a.basic.amgm.03",
+   "topic": "basic.amgm",
+   "text": "산술·기하평균 부등식으로 합의 최솟값을 구할 수 있다."
+  },
+  {
+   "id": "a.basic.amgm.04",
+   "topic": "basic.amgm",
+   "text": "산술·기하평균 부등식으로 곱의 최댓값을 구할 수 있다."
+  },
+  {
+   "id": "a.basic.exp.01",
+   "topic": "basic.exp",
+   "text": "거듭제곱을 밑과 지수로 나타낼 수 있다."
+  },
+  {
+   "id": "a.basic.exp.02",
+   "topic": "basic.exp",
+   "text": "밑이 같은 거듭제곱의 곱셈과 나눗셈을 지수의 합과 차로 계산할 수 있다."
+  },
+  {
+   "id": "a.basic.exp.03",
+   "topic": "basic.exp",
+   "text": "거듭제곱의 거듭제곱을 지수의 곱으로 계산할 수 있다."
+  },
+  {
+   "id": "a.basic.exp.04",
+   "topic": "basic.exp",
+   "text": "곱과 몫의 거듭제곱을 분배하여 계산할 수 있다."
+  },
+  {
+   "id": "a.basic.exp.05",
+   "topic": "basic.exp",
+   "text": "지수가 같은 거듭제곱의 곱과 몫을 하나의 거듭제곱으로 묶을 수 있다."
+  },
+  {
+   "id": "a.basic.exp.06",
+   "topic": "basic.exp",
+   "text": "지수가 0이거나 음의 정수인 거듭제곱의 값을 구할 수 있다."
+  },
+  {
+   "id": "a.basic.root.01",
+   "topic": "basic.root",
+   "text": "제곱근의 뜻을 설명하고 어떤 수의 제곱근을 구할 수 있다."
+  },
+  {
+   "id": "a.basic.root.02",
+   "topic": "basic.root",
+   "text": "수가 양수, 0, 음수인지에 따라 제곱근의 개수를 판단할 수 있다."
+  },
+  {
+   "id": "a.basic.root.03",
+   "topic": "basic.root",
+   "text": "근호 안의 제곱인수를 근호 밖으로 꺼낼 수 있다."
+  },
+  {
+   "id": "a.basic.root.04",
+   "topic": "basic.root",
+   "text": "제곱근의 곱셈과 나눗셈을 할 수 있다."
+  },
+  {
+   "id": "a.basic.root.05",
+   "topic": "basic.root",
+   "text": "근호 안이 같은 제곱근끼리 더하고 뺄 수 있다."
+  },
+  {
+   "id": "a.basic.root.06",
+   "topic": "basic.root",
+   "text": "문자의 부호를 고려하여 제곱의 제곱근을 절댓값으로 나타낼 수 있다."
+  },
+  {
+   "id": "a.basic.root.07",
+   "topic": "basic.root",
+   "text": "분모가 단항인 무리수를 유리화할 수 있다."
+  },
+  {
+   "id": "a.basic.root.08",
+   "topic": "basic.root",
+   "text": "켤레를 곱하여 분모가 이항인 무리수를 유리화할 수 있다."
+  },
+  {
+   "id": "a.basic.root.09",
+   "topic": "basic.root",
+   "text": "이중근호를 풀 수 있다."
+  },
+  {
+   "id": "a.basic.poly.factor.01",
+   "topic": "basic.poly.factor",
+   "text": "곱셈공식으로 완전제곱식과 합차의 곱을 전개할 수 있다."
+  },
+  {
+   "id": "a.basic.poly.factor.02",
+   "topic": "basic.poly.factor",
+   "text": "세제곱에 관한 곱셈공식을 전개에 쓸 수 있다."
+  },
+  {
+   "id": "a.basic.poly.factor.03",
+   "topic": "basic.poly.factor",
+   "text": "공통인수로 묶어 인수분해할 수 있다."
+  },
+  {
+   "id": "a.basic.poly.factor.04",
+   "topic": "basic.poly.factor",
+   "text": "완전제곱식 꼴과 제곱의 차 꼴을 인수분해할 수 있다."
+  },
+  {
+   "id": "a.basic.poly.factor.05",
+   "topic": "basic.poly.factor",
+   "text": "이차항의 계수가 1인 이차식을 인수분해할 수 있다."
+  },
+  {
+   "id": "a.basic.poly.factor.06",
+   "topic": "basic.poly.factor",
+   "text": "이차항의 계수가 1이 아닌 이차식을 인수분해할 수 있다."
+  },
+  {
+   "id": "a.basic.poly.factor.07",
+   "topic": "basic.poly.factor",
+   "text": "세제곱의 합과 차를 인수분해할 수 있다."
+  },
+  {
+   "id": "a.basic.poly.factor.08",
+   "topic": "basic.poly.factor",
+   "text": "치환을 이용해 복잡한 식을 인수분해할 수 있다."
+  },
+  {
+   "id": "a.basic.poly.factor.09",
+   "topic": "basic.poly.factor",
+   "text": "곱셈공식의 변형으로 식의 값을 구할 수 있다."
+  },
+  {
+   "id": "a.basic.poly.div.01",
+   "topic": "basic.poly.div",
+   "text": "다항식을 다항식으로 나누어 몫과 나머지를 구할 수 있다."
+  },
+  {
+   "id": "a.basic.poly.div.02",
+   "topic": "basic.poly.div",
+   "text": "조립제법으로 일차식으로 나눈 몫과 나머지를 구할 수 있다."
+  },
+  {
+   "id": "a.basic.poly.div.03",
+   "topic": "basic.poly.div",
+   "text": "나머지정리로 나머지를 구할 수 있다."
+  },
+  {
+   "id": "a.basic.poly.div.04",
+   "topic": "basic.poly.div",
+   "text": "인수정리로 일차식 인수를 찾을 수 있다."
+  },
+  {
+   "id": "a.basic.poly.div.05",
+   "topic": "basic.poly.div",
+   "text": "인수정리와 조립제법으로 삼차 이상의 식을 인수분해할 수 있다."
+  },
+  {
+   "id": "a.basic.frac.01",
+   "topic": "basic.frac",
+   "text": "유리식을 약분하고 통분할 수 있다."
+  },
+  {
+   "id": "a.basic.frac.02",
+   "topic": "basic.frac",
+   "text": "유리식의 사칙연산을 할 수 있다."
+  },
+  {
+   "id": "a.basic.frac.03",
+   "topic": "basic.frac",
+   "text": "분자의 차수가 분모보다 높은 유리식을 다항식과 진분수식의 합으로 고칠 수 있다."
+  },
+  {
+   "id": "a.basic.frac.04",
+   "topic": "basic.frac",
+   "text": "분모가 서로 다른 일차식의 곱인 유리식을 부분분수로 나눌 수 있다."
+  },
+  {
+   "id": "a.basic.frac.05",
+   "topic": "basic.frac",
+   "text": "분모에 중복 인수가 있는 유리식을 부분분수로 나눌 수 있다."
+  },
+  {
+   "id": "a.basic.frac.06",
+   "topic": "basic.frac",
+   "text": "분모에 인수분해되지 않는 이차식이 있는 유리식을 부분분수로 나눌 수 있다."
+  },
+  {
+   "id": "a.basic.eq.imag.01",
+   "topic": "basic.eq.imag",
+   "text": "허수 단위 $i$의 뜻을 말할 수 있다."
+  },
+  {
+   "id": "a.basic.eq.imag.02",
+   "topic": "basic.eq.imag",
+   "text": "음수의 제곱근을 $i$를 써서 나타낼 수 있다."
+  },
+  {
+   "id": "a.basic.eq.imag.03",
+   "topic": "basic.eq.imag",
+   "text": "복소수를 실수부분과 허수부분으로 나눌 수 있다."
+  },
+  {
+   "id": "a.basic.eq.imag.04",
+   "topic": "basic.eq.imag",
+   "text": "복소수의 덧셈, 뺄셈, 곱셈을 할 수 있다."
+  },
+  {
+   "id": "a.basic.eq.imag.05",
+   "topic": "basic.eq.imag",
+   "text": "켤레복소수를 이용해 복소수의 나눗셈을 할 수 있다."
+  },
+  {
+   "id": "a.basic.eq.solve.01",
+   "topic": "basic.eq.solve",
+   "text": "인수분해로 이차방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.basic.eq.solve.02",
+   "topic": "basic.eq.solve",
+   "text": "제곱근을 이용해 이차방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.basic.eq.solve.03",
+   "topic": "basic.eq.solve",
+   "text": "완전제곱식을 만들어 이차방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.basic.eq.solve.04",
+   "topic": "basic.eq.solve",
+   "text": "근과 계수의 관계로 두 근의 합과 곱을 구할 수 있다."
+  },
+  {
+   "id": "a.basic.eq.solve.05",
+   "topic": "basic.eq.solve",
+   "text": "두 근의 합과 곱으로 두 근에 대한 대칭식의 값을 구할 수 있다."
+  },
+  {
+   "id": "a.basic.eq.solve.06",
+   "topic": "basic.eq.solve",
+   "text": "두 근이 주어졌을 때 이차방정식을 만들 수 있다."
+  },
+  {
+   "id": "a.basic.eq.disc.01",
+   "topic": "basic.eq.disc",
+   "text": "근의 공식으로 이차방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.basic.eq.disc.02",
+   "topic": "basic.eq.disc",
+   "text": "일차항의 계수가 짝수일 때의 근의 공식을 쓸 수 있다."
+  },
+  {
+   "id": "a.basic.eq.disc.03",
+   "topic": "basic.eq.disc",
+   "text": "판별식으로 근의 종류를 판별할 수 있다."
+  },
+  {
+   "id": "a.basic.eq.disc.04",
+   "topic": "basic.eq.disc",
+   "text": "중근이나 실근을 가질 조건에서 미지수의 값이나 범위를 구할 수 있다."
+  },
+  {
+   "id": "a.basic.func.def.01",
+   "topic": "basic.func.def",
+   "text": "대응 관계가 함수인지 판별할 수 있다."
+  },
+  {
+   "id": "a.basic.func.def.02",
+   "topic": "basic.func.def",
+   "text": "함수의 정의역, 공역, 치역을 구할 수 있다."
+  },
+  {
+   "id": "a.basic.func.def.03",
+   "topic": "basic.func.def",
+   "text": "함숫값을 구할 수 있다."
+  },
+  {
+   "id": "a.basic.func.def.04",
+   "topic": "basic.func.def",
+   "text": "식이 정의되는 조건에서 정의역을 구할 수 있다."
+  },
+  {
+   "id": "a.basic.func.def.05",
+   "topic": "basic.func.def",
+   "text": "일대일함수와 일대일대응을 판별할 수 있다."
+  },
+  {
+   "id": "a.basic.func.comp.01",
+   "topic": "basic.func.comp",
+   "text": "$(f\\circ g)(x)$를 $f(g(x))$로 바꿔 읽을 수 있다."
+  },
+  {
+   "id": "a.basic.func.comp.02",
+   "topic": "basic.func.comp",
+   "text": "두 함수의 합성함수를 구할 수 있다."
+  },
+  {
+   "id": "a.basic.func.comp.03",
+   "topic": "basic.func.comp",
+   "text": "합성의 순서를 바꾸면 결과가 달라질 수 있음을 예로 보일 수 있다."
+  },
+  {
+   "id": "a.basic.func.comp.04",
+   "topic": "basic.func.comp",
+   "text": "역함수가 존재할 조건을 말할 수 있다."
+  },
+  {
+   "id": "a.basic.func.comp.05",
+   "topic": "basic.func.comp",
+   "text": "$f^{-1}(a)=b$를 $f(b)=a$로 바꿔 역함수의 값을 구할 수 있다."
+  },
+  {
+   "id": "a.basic.func.comp.06",
+   "topic": "basic.func.comp",
+   "text": "함수의 역함수를 구할 수 있다."
+  },
+  {
+   "id": "a.basic.func.comp.07",
+   "topic": "basic.func.comp",
+   "text": "함수와 역함수의 그래프가 직선 $y=x$에 대하여 대칭임을 이용할 수 있다."
+  },
+  {
+   "id": "a.basic.func.comp.08",
+   "topic": "basic.func.comp",
+   "text": "합성함수와 역함수가 섞인 식의 값을 구할 수 있다."
+  },
+  {
+   "id": "a.basic.func.graph.01",
+   "topic": "basic.func.graph",
+   "text": "순서쌍을 좌표평면 위의 점으로 나타낼 수 있다."
+  },
+  {
+   "id": "a.basic.func.graph.02",
+   "topic": "basic.func.graph",
+   "text": "함숫값의 표를 만들어 그래프를 그릴 수 있다."
+  },
+  {
+   "id": "a.basic.func.graph.03",
+   "topic": "basic.func.graph",
+   "text": "점이 그래프 위에 있는지 대입하여 판별할 수 있다."
+  },
+  {
+   "id": "a.basic.func.graph.04",
+   "topic": "basic.func.graph",
+   "text": "그래프 위의 점의 좌표를 관계식에 대입하여 미지수를 구할 수 있다."
+  },
+  {
+   "id": "a.basic.func.graph.05",
+   "topic": "basic.func.graph",
+   "text": "그래프에서 함숫값, 정의역, 치역을 읽을 수 있다."
+  },
+  {
+   "id": "a.basic.func.graph.06",
+   "topic": "basic.func.graph",
+   "text": "그래프에서 함수의 증가와 감소를 읽을 수 있다."
+  },
+  {
+   "id": "a.basic.func.eq.01",
+   "topic": "basic.func.eq",
+   "text": "방정식 $f(x)=0$의 해를 그래프와 $x$축의 교점으로 해석할 수 있다."
+  },
+  {
+   "id": "a.basic.func.eq.02",
+   "topic": "basic.func.eq",
+   "text": "방정식 $f(x)=g(x)$의 해를 두 그래프의 교점으로 해석할 수 있다."
+  },
+  {
+   "id": "a.basic.func.eq.03",
+   "topic": "basic.func.eq",
+   "text": "부등식 $f(x)>g(x)$의 해를 그래프의 위아래 관계로 해석할 수 있다."
+  },
+  {
+   "id": "a.basic.func.eq.04",
+   "topic": "basic.func.eq",
+   "text": "연립방정식을 풀어 두 그래프의 교점의 좌표를 구할 수 있다."
+  },
+  {
+   "id": "a.basic.func.move.01",
+   "topic": "basic.func.move",
+   "text": "점을 평행이동한 좌표를 구할 수 있다."
+  },
+  {
+   "id": "a.basic.func.move.02",
+   "topic": "basic.func.move",
+   "text": "그래프를 평행이동한 식을 구할 수 있다."
+  },
+  {
+   "id": "a.basic.func.move.03",
+   "topic": "basic.func.move",
+   "text": "그래프를 $x$축, $y$축, 원점에 대하여 대칭이동한 식을 구할 수 있다."
+  },
+  {
+   "id": "a.basic.func.move.04",
+   "topic": "basic.func.move",
+   "text": "그래프를 직선 $y=x$에 대하여 대칭이동한 식을 구할 수 있다."
+  },
+  {
+   "id": "a.basic.func.move.05",
+   "topic": "basic.func.move",
+   "text": "우함수와 기함수를 판별할 수 있다."
+  },
+  {
+   "id": "a.basic.func.move.06",
+   "topic": "basic.func.move",
+   "text": "절댓값 기호가 있는 함수의 그래프를 그릴 수 있다."
+  },
+  {
+   "id": "a.basic.func.frame.01",
+   "topic": "basic.func.frame",
+   "text": "새 함수를 정의, 관계식, 그래프, 평행이동, 방정식과 부등식의 순서로 정리할 수 있다."
+  },
+  {
+   "id": "a.basic.func.frame.02",
+   "topic": "basic.func.frame",
+   "text": "기본형 그래프에서 평행이동한 그래프를 유도할 수 있다."
+  },
+  {
+   "id": "a.const.01",
+   "topic": "const",
+   "text": "상수함수의 뜻을 말하고 그래프를 그릴 수 있다."
+  },
+  {
+   "id": "a.const.02",
+   "topic": "const",
+   "text": "$x$축에 평행한 직선과 $y$축에 평행한 직선의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.linear.01",
+   "topic": "linear",
+   "text": "일차함수의 관계식에서 기울기와 $y$절편을 읽을 수 있다."
+  },
+  {
+   "id": "a.linear.02",
+   "topic": "linear",
+   "text": "두 점의 좌표로 기울기를 구할 수 있다."
+  },
+  {
+   "id": "a.linear.03",
+   "topic": "linear",
+   "text": "일차함수의 $x$절편과 $y$절편을 구할 수 있다."
+  },
+  {
+   "id": "a.linear.04",
+   "topic": "linear",
+   "text": "기울기와 절편을 이용해 일차함수의 그래프를 그릴 수 있다."
+  },
+  {
+   "id": "a.linear.05",
+   "topic": "linear",
+   "text": "기울기와 한 점으로 직선의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.linear.06",
+   "topic": "linear",
+   "text": "두 점을 지나는 직선의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.linear.07",
+   "topic": "linear",
+   "text": "두 직선이 평행할 조건과 수직일 조건을 이용할 수 있다."
+  },
+  {
+   "id": "a.linear.08",
+   "topic": "linear",
+   "text": "두 직선의 교점을 구할 수 있다."
+  },
+  {
+   "id": "a.quad.graph.01",
+   "topic": "quad.graph",
+   "text": "이차함수의 기본형, 표준형, 일반형을 구별할 수 있다."
+  },
+  {
+   "id": "a.quad.graph.02",
+   "topic": "quad.graph",
+   "text": "$y=ax^2$에서 $a$의 부호와 크기로 그래프의 방향과 폭을 판단할 수 있다."
+  },
+  {
+   "id": "a.quad.graph.03",
+   "topic": "quad.graph",
+   "text": "표준형에서 꼭짓점과 축을 읽을 수 있다."
+  },
+  {
+   "id": "a.quad.graph.04",
+   "topic": "quad.graph",
+   "text": "일반형을 완전제곱식을 만들어 표준형으로 고칠 수 있다."
+  },
+  {
+   "id": "a.quad.graph.05",
+   "topic": "quad.graph",
+   "text": "꼭짓점, 축, 절편을 구해 이차함수의 그래프를 그릴 수 있다."
+  },
+  {
+   "id": "a.quad.graph.06",
+   "topic": "quad.graph",
+   "text": "포물선을 평행이동한 식을 구할 수 있다."
+  },
+  {
+   "id": "a.quad.app.01",
+   "topic": "quad.app",
+   "text": "꼭짓점과 한 점으로 이차함수의 식을 구할 수 있다."
+  },
+  {
+   "id": "a.quad.app.02",
+   "topic": "quad.app",
+   "text": "세 점을 지나는 이차함수의 식을 구할 수 있다."
+  },
+  {
+   "id": "a.quad.app.03",
+   "topic": "quad.app",
+   "text": "$x$절편 두 개와 한 점으로 이차함수의 식을 구할 수 있다."
+  },
+  {
+   "id": "a.quad.app.04",
+   "topic": "quad.app",
+   "text": "이차함수의 최댓값과 최솟값을 구할 수 있다."
+  },
+  {
+   "id": "a.quad.app.05",
+   "topic": "quad.app",
+   "text": "제한된 범위에서 이차함수의 최댓값과 최솟값을 구할 수 있다."
+  },
+  {
+   "id": "a.quad.app.06",
+   "topic": "quad.app",
+   "text": "포물선과 직선의 교점을 구할 수 있다."
+  },
+  {
+   "id": "a.quad.app.07",
+   "topic": "quad.app",
+   "text": "포물선과 직선의 위치 관계를 판별식으로 판단할 수 있다."
+  },
+  {
+   "id": "a.quad.disc.01",
+   "topic": "quad.disc",
+   "text": "판별식의 부호로 포물선과 $x$축의 교점의 개수를 판단할 수 있다."
+  },
+  {
+   "id": "a.quad.disc.02",
+   "topic": "quad.disc",
+   "text": "포물선이 $x$축에 접할 조건으로 미지수를 구할 수 있다."
+  },
+  {
+   "id": "a.quad.disc.03",
+   "topic": "quad.disc",
+   "text": "포물선이 $x$축과 만나지 않을 조건으로 미지수의 범위를 구할 수 있다."
+  },
+  {
+   "id": "a.quad.ineq.01",
+   "topic": "quad.ineq",
+   "text": "이차부등식의 해를 포물선과 $x$축의 위치 관계로 구할 수 있다."
+  },
+  {
+   "id": "a.quad.ineq.02",
+   "topic": "quad.ineq",
+   "text": "인수분해되는 이차부등식을 풀 수 있다."
+  },
+  {
+   "id": "a.quad.ineq.03",
+   "topic": "quad.ineq",
+   "text": "판별식이 0이거나 음수인 이차부등식을 풀 수 있다."
+  },
+  {
+   "id": "a.quad.ineq.04",
+   "topic": "quad.ineq",
+   "text": "모든 실수에서 이차부등식이 성립할 조건을 구할 수 있다."
+  },
+  {
+   "id": "a.quad.ineq.05",
+   "topic": "quad.ineq",
+   "text": "해가 주어진 이차부등식의 계수를 구할 수 있다."
+  },
+  {
+   "id": "a.quad.ineq.06",
+   "topic": "quad.ineq",
+   "text": "연립이차부등식을 풀 수 있다."
+  },
+  {
+   "id": "a.rational.graph.01",
+   "topic": "rational.graph",
+   "text": "$y=\\dfrac{k}{x}$의 그래프를 $k$의 부호에 따라 그릴 수 있다."
+  },
+  {
+   "id": "a.rational.graph.02",
+   "topic": "rational.graph",
+   "text": "분수함수의 점근선을 구할 수 있다."
+  },
+  {
+   "id": "a.rational.graph.03",
+   "topic": "rational.graph",
+   "text": "$y=\\dfrac{ax+b}{cx+d}$ 꼴을 $y=\\dfrac{k}{x-p}+q$ 꼴로 고칠 수 있다."
+  },
+  {
+   "id": "a.rational.graph.04",
+   "topic": "rational.graph",
+   "text": "평행이동을 이용해 분수함수의 그래프를 그릴 수 있다."
+  },
+  {
+   "id": "a.rational.graph.05",
+   "topic": "rational.graph",
+   "text": "분수함수의 정의역과 치역을 구할 수 있다."
+  },
+  {
+   "id": "a.rational.graph.06",
+   "topic": "rational.graph",
+   "text": "분수함수의 역함수를 구할 수 있다."
+  },
+  {
+   "id": "a.rational.ineq.01",
+   "topic": "rational.ineq",
+   "text": "분모를 없애 분수방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.rational.ineq.02",
+   "topic": "rational.ineq",
+   "text": "분수방정식에서 분모를 0으로 만드는 무연근을 가려낼 수 있다."
+  },
+  {
+   "id": "a.rational.ineq.03",
+   "topic": "rational.ineq",
+   "text": "한쪽으로 모아 통분하여 분수부등식을 풀 수 있다."
+  },
+  {
+   "id": "a.rational.ineq.04",
+   "topic": "rational.ineq",
+   "text": "분수부등식에서 부호표를 만들어 해를 구할 수 있다."
+  },
+  {
+   "id": "a.irrational.01",
+   "topic": "irrational",
+   "text": "근호 안이 0 이상일 조건에서 무리함수의 정의역을 구할 수 있다."
+  },
+  {
+   "id": "a.irrational.02",
+   "topic": "irrational",
+   "text": "$y=\\sqrt{ax}$의 그래프를 $a$의 부호에 따라 그릴 수 있다."
+  },
+  {
+   "id": "a.irrational.03",
+   "topic": "irrational",
+   "text": "평행이동을 이용해 $y=\\sqrt{a(x-p)}+q$의 그래프를 그릴 수 있다."
+  },
+  {
+   "id": "a.irrational.04",
+   "topic": "irrational",
+   "text": "무리함수의 치역을 구할 수 있다."
+  },
+  {
+   "id": "a.irrational.05",
+   "topic": "irrational",
+   "text": "무리함수의 역함수를 정의역에 주의하여 구할 수 있다."
+  },
+  {
+   "id": "a.irrational.06",
+   "topic": "irrational",
+   "text": "양변을 제곱하여 무리방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.irrational.07",
+   "topic": "irrational",
+   "text": "무리방정식에서 무연근을 가려낼 수 있다."
+  },
+  {
+   "id": "a.irrational.08",
+   "topic": "irrational",
+   "text": "무리함수의 그래프와 직선의 위치 관계를 판단할 수 있다."
+  },
+  {
+   "id": "a.exp.law.01",
+   "topic": "exp.law",
+   "text": "거듭제곱근의 뜻을 말하고 값을 구할 수 있다."
+  },
+  {
+   "id": "a.exp.law.02",
+   "topic": "exp.law",
+   "text": "거듭제곱근을 유리수 지수로 나타낼 수 있다."
+  },
+  {
+   "id": "a.exp.law.03",
+   "topic": "exp.law",
+   "text": "유리수 지수와 실수 지수에서 지수법칙을 쓸 수 있다."
+  },
+  {
+   "id": "a.exp.law.04",
+   "topic": "exp.law",
+   "text": "밑을 통일하여 지수가 포함된 식을 간단히 할 수 있다."
+  },
+  {
+   "id": "a.exp.func.01",
+   "topic": "exp.func",
+   "text": "밑이 1보다 클 때와 0과 1 사이일 때의 지수함수 그래프를 그릴 수 있다."
+  },
+  {
+   "id": "a.exp.func.02",
+   "topic": "exp.func",
+   "text": "지수함수의 정의역, 치역, 점근선을 구할 수 있다."
+  },
+  {
+   "id": "a.exp.func.03",
+   "topic": "exp.func",
+   "text": "지수함수의 그래프를 평행이동, 대칭이동할 수 있다."
+  },
+  {
+   "id": "a.exp.func.04",
+   "topic": "exp.func",
+   "text": "밑의 크기에 따라 지수가 포함된 수의 대소를 비교할 수 있다."
+  },
+  {
+   "id": "a.exp.func.05",
+   "topic": "exp.func",
+   "text": "제한된 범위에서 지수함수의 최댓값과 최솟값을 구할 수 있다."
+  },
+  {
+   "id": "a.exp.eq.01",
+   "topic": "exp.eq",
+   "text": "밑을 같게 하여 지수방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.exp.eq.02",
+   "topic": "exp.eq",
+   "text": "치환하여 이차방정식 꼴의 지수방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.exp.eq.03",
+   "topic": "exp.eq",
+   "text": "양변에 로그를 취해 밑이 다른 지수방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.exp.ineq.01",
+   "topic": "exp.ineq",
+   "text": "밑이 1보다 큰 지수부등식을 풀 수 있다."
+  },
+  {
+   "id": "a.exp.ineq.02",
+   "topic": "exp.ineq",
+   "text": "밑이 0과 1 사이일 때 부등호 방향을 바꾸어 지수부등식을 풀 수 있다."
+  },
+  {
+   "id": "a.exp.ineq.03",
+   "topic": "exp.ineq",
+   "text": "치환하여 이차부등식 꼴의 지수부등식을 풀 수 있다."
+  },
+  {
+   "id": "a.exp.app.01",
+   "topic": "exp.app",
+   "text": "일정한 비율로 증가하거나 감소하는 상황을 지수식으로 나타낼 수 있다."
+  },
+  {
+   "id": "a.exp.app.02",
+   "topic": "exp.app",
+   "text": "반감기 문제를 지수식으로 풀 수 있다."
+  },
+  {
+   "id": "a.exp.app.03",
+   "topic": "exp.app",
+   "text": "복리 문제를 지수식으로 풀 수 있다."
+  },
+  {
+   "id": "a.log.def.01",
+   "topic": "log.def",
+   "text": "지수 표현과 로그 표현을 서로 바꿀 수 있다."
+  },
+  {
+   "id": "a.log.def.02",
+   "topic": "log.def",
+   "text": "밑의 조건과 진수의 조건으로 로그가 정의되는 범위를 구할 수 있다."
+  },
+  {
+   "id": "a.log.def.03",
+   "topic": "log.def",
+   "text": "로그의 값을 정의로부터 구할 수 있다."
+  },
+  {
+   "id": "a.log.prop.01",
+   "topic": "log.prop",
+   "text": "곱과 몫의 로그를 로그의 합과 차로 바꿀 수 있다."
+  },
+  {
+   "id": "a.log.prop.02",
+   "topic": "log.prop",
+   "text": "거듭제곱의 로그에서 지수를 앞으로 꺼낼 수 있다."
+  },
+  {
+   "id": "a.log.prop.03",
+   "topic": "log.prop",
+   "text": "밑의 변환 공식으로 로그의 밑을 바꿀 수 있다."
+  },
+  {
+   "id": "a.log.prop.04",
+   "topic": "log.prop",
+   "text": "$a^{\\log_a x}=x$를 이용해 식을 간단히 할 수 있다."
+  },
+  {
+   "id": "a.log.prop.05",
+   "topic": "log.prop",
+   "text": "로그의 성질로 로그가 포함된 식의 값을 구할 수 있다."
+  },
+  {
+   "id": "a.log.func.01",
+   "topic": "log.func",
+   "text": "로그함수가 지수함수의 역함수임을 설명할 수 있다."
+  },
+  {
+   "id": "a.log.func.02",
+   "topic": "log.func",
+   "text": "밑이 1보다 클 때와 0과 1 사이일 때의 로그함수 그래프를 그릴 수 있다."
+  },
+  {
+   "id": "a.log.func.03",
+   "topic": "log.func",
+   "text": "로그함수의 정의역, 치역, 점근선을 구할 수 있다."
+  },
+  {
+   "id": "a.log.func.04",
+   "topic": "log.func",
+   "text": "로그함수의 그래프를 평행이동, 대칭이동할 수 있다."
+  },
+  {
+   "id": "a.log.func.05",
+   "topic": "log.func",
+   "text": "로그가 포함된 수의 대소를 비교할 수 있다."
+  },
+  {
+   "id": "a.log.func.06",
+   "topic": "log.func",
+   "text": "제한된 범위에서 로그함수의 최댓값과 최솟값을 구할 수 있다."
+  },
+  {
+   "id": "a.log.eq.01",
+   "topic": "log.eq",
+   "text": "밑을 같게 하여 로그방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.log.eq.02",
+   "topic": "log.eq",
+   "text": "치환하여 이차방정식 꼴의 로그방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.log.eq.03",
+   "topic": "log.eq",
+   "text": "로그방정식의 해가 진수 조건을 만족하는지 확인할 수 있다."
+  },
+  {
+   "id": "a.log.eq.04",
+   "topic": "log.eq",
+   "text": "밑의 크기에 따라 부등호 방향을 정해 로그부등식을 풀 수 있다."
+  },
+  {
+   "id": "a.log.eq.05",
+   "topic": "log.eq",
+   "text": "진수 조건과 부등식의 해의 공통 범위를 구할 수 있다."
+  },
+  {
+   "id": "a.log.common.01",
+   "topic": "log.common",
+   "text": "상용로그의 정수 부분과 소수 부분을 구할 수 있다."
+  },
+  {
+   "id": "a.log.common.02",
+   "topic": "log.common",
+   "text": "상용로그표에서 값을 찾을 수 있다."
+  },
+  {
+   "id": "a.log.common.03",
+   "topic": "log.common",
+   "text": "상용로그로 큰 수의 자릿수를 구할 수 있다."
+  },
+  {
+   "id": "a.log.common.04",
+   "topic": "log.common",
+   "text": "상용로그로 작은 수에서 소수점 아래 처음 0이 아닌 숫자가 나오는 자리를 구할 수 있다."
+  },
+  {
+   "id": "a.log.common.05",
+   "topic": "log.common",
+   "text": "자연로그와 상용로그를 서로 바꿀 수 있다."
+  },
+  {
+   "id": "a.log.app.01",
+   "topic": "log.app",
+   "text": "로그로 정의된 척도(소리의 세기, 산성도, 지진 규모) 문제를 풀 수 있다."
+  },
+  {
+   "id": "a.log.app.02",
+   "topic": "log.app",
+   "text": "지수적으로 변하는 양이 목표값에 이르는 시간을 로그로 구할 수 있다."
+  },
+  {
+   "id": "a.trig.radian.01",
+   "topic": "trig.radian",
+   "text": "도와 라디안을 서로 바꿀 수 있다."
+  },
+  {
+   "id": "a.trig.radian.02",
+   "topic": "trig.radian",
+   "text": "일반각을 동경으로 나타내고 사분면을 판단할 수 있다."
+  },
+  {
+   "id": "a.trig.radian.03",
+   "topic": "trig.radian",
+   "text": "부채꼴의 호의 길이를 구할 수 있다."
+  },
+  {
+   "id": "a.trig.radian.04",
+   "topic": "trig.radian",
+   "text": "부채꼴의 넓이를 구할 수 있다."
+  },
+  {
+   "id": "a.trig.def.01",
+   "topic": "trig.def",
+   "text": "직각삼각형에서 삼각비를 구할 수 있다."
+  },
+  {
+   "id": "a.trig.def.02",
+   "topic": "trig.def",
+   "text": "동경 위의 점의 좌표로 삼각함수의 값을 구할 수 있다."
+  },
+  {
+   "id": "a.trig.def.03",
+   "topic": "trig.def",
+   "text": "사분면에 따라 삼각함수의 부호를 판단할 수 있다."
+  },
+  {
+   "id": "a.trig.def.04",
+   "topic": "trig.def",
+   "text": "특수각의 삼각함수 값을 말할 수 있다."
+  },
+  {
+   "id": "a.trig.def.05",
+   "topic": "trig.def",
+   "text": "$\\sin^2\\theta+\\cos^2\\theta=1$을 이용해 한 삼각함수 값에서 나머지 값을 구할 수 있다."
+  },
+  {
+   "id": "a.trig.def.06",
+   "topic": "trig.def",
+   "text": "시컨트, 코시컨트, 코탄젠트를 사인과 코사인으로 나타낼 수 있다."
+  },
+  {
+   "id": "a.trig.def.07",
+   "topic": "trig.def",
+   "text": "$1+\\tan^2\\theta=\\sec^2\\theta$를 이용해 식을 변형할 수 있다."
+  },
+  {
+   "id": "a.trig.graph.01",
+   "topic": "trig.graph",
+   "text": "사인함수와 코사인함수의 그래프를 그릴 수 있다."
+  },
+  {
+   "id": "a.trig.graph.02",
+   "topic": "trig.graph",
+   "text": "탄젠트함수의 그래프와 점근선을 그릴 수 있다."
+  },
+  {
+   "id": "a.trig.graph.03",
+   "topic": "trig.graph",
+   "text": "$y=a\\sin(bx+c)+d$에서 진폭, 주기, 최댓값, 최솟값을 구할 수 있다."
+  },
+  {
+   "id": "a.trig.graph.04",
+   "topic": "trig.graph",
+   "text": "삼각함수의 그래프를 평행이동할 수 있다."
+  },
+  {
+   "id": "a.trig.graph.05",
+   "topic": "trig.graph",
+   "text": "치환하여 삼각함수가 포함된 식의 최댓값과 최솟값을 구할 수 있다."
+  },
+  {
+   "id": "a.trig.graph.06",
+   "topic": "trig.graph",
+   "text": "주기적으로 변하는 현상을 삼각함수 식으로 나타낼 수 있다."
+  },
+  {
+   "id": "a.trig.prop.01",
+   "topic": "trig.prop",
+   "text": "$-\\theta$의 삼각함수를 $\\theta$의 삼각함수로 나타낼 수 있다."
+  },
+  {
+   "id": "a.trig.prop.02",
+   "topic": "trig.prop",
+   "text": "$\\pi\\pm\\theta$의 삼각함수를 $\\theta$의 삼각함수로 나타낼 수 있다."
+  },
+  {
+   "id": "a.trig.prop.03",
+   "topic": "trig.prop",
+   "text": "$\\dfrac{\\pi}{2}\\pm\\theta$의 삼각함수를 $\\theta$의 삼각함수로 나타낼 수 있다."
+  },
+  {
+   "id": "a.trig.prop.04",
+   "topic": "trig.prop",
+   "text": "각의 변환으로 일반각의 삼각함수 값을 구할 수 있다."
+  },
+  {
+   "id": "a.trig.table.01",
+   "topic": "trig.table",
+   "text": "삼각함수표에서 예각의 삼각함수 값을 찾을 수 있다."
+  },
+  {
+   "id": "a.trig.table.02",
+   "topic": "trig.table",
+   "text": "삼각함수표와 각의 변환으로 임의의 각의 삼각함수 값을 구할 수 있다."
+  },
+  {
+   "id": "a.trig.add.01",
+   "topic": "trig.add",
+   "text": "사인, 코사인, 탄젠트의 덧셈정리로 값을 구할 수 있다."
+  },
+  {
+   "id": "a.trig.add.02",
+   "topic": "trig.add",
+   "text": "덧셈정리로 두 직선이 이루는 각을 구할 수 있다."
+  },
+  {
+   "id": "a.trig.add.03",
+   "topic": "trig.add",
+   "text": "배각공식으로 식을 변형할 수 있다."
+  },
+  {
+   "id": "a.trig.add.04",
+   "topic": "trig.add",
+   "text": "반각공식으로 값을 구하거나 차수를 낮출 수 있다."
+  },
+  {
+   "id": "a.trig.add.05",
+   "topic": "trig.add",
+   "text": "곱을 합이나 차로 바꾸는 공식을 쓸 수 있다."
+  },
+  {
+   "id": "a.trig.add.06",
+   "topic": "trig.add",
+   "text": "합이나 차를 곱으로 바꾸는 공식을 쓸 수 있다."
+  },
+  {
+   "id": "a.trig.comp.01",
+   "topic": "trig.comp",
+   "text": "$a\\sin\\theta+b\\cos\\theta$를 하나의 사인함수로 합성할 수 있다."
+  },
+  {
+   "id": "a.trig.comp.02",
+   "topic": "trig.comp",
+   "text": "합성을 이용해 최댓값과 최솟값을 구할 수 있다."
+  },
+  {
+   "id": "a.trig.eq.01",
+   "topic": "trig.eq",
+   "text": "그래프나 단위원을 이용해 기본 삼각방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.trig.eq.02",
+   "topic": "trig.eq",
+   "text": "한 종류의 삼각함수로 통일하여 삼각방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.trig.eq.03",
+   "topic": "trig.eq",
+   "text": "삼각방정식의 일반해를 구할 수 있다."
+  },
+  {
+   "id": "a.trig.eq.04",
+   "topic": "trig.eq",
+   "text": "그래프를 이용해 삼각부등식을 풀 수 있다."
+  },
+  {
+   "id": "a.trig.app.01",
+   "topic": "trig.app",
+   "text": "사인법칙으로 삼각형의 변의 길이와 각의 크기를 구할 수 있다."
+  },
+  {
+   "id": "a.trig.app.02",
+   "topic": "trig.app",
+   "text": "사인법칙으로 외접원의 반지름을 구할 수 있다."
+  },
+  {
+   "id": "a.trig.app.03",
+   "topic": "trig.app",
+   "text": "코사인법칙으로 변의 길이를 구할 수 있다."
+  },
+  {
+   "id": "a.trig.app.04",
+   "topic": "trig.app",
+   "text": "코사인법칙으로 각의 크기를 구할 수 있다."
+  },
+  {
+   "id": "a.trig.app.05",
+   "topic": "trig.app",
+   "text": "두 변과 끼인각으로 삼각형의 넓이를 구할 수 있다."
+  },
+  {
+   "id": "a.trig.app.06",
+   "topic": "trig.app",
+   "text": "세 변의 길이로 삼각형의 넓이를 구할 수 있다."
+  },
+  {
+   "id": "a.inv.trig.01",
+   "topic": "inv.trig",
+   "text": "역삼각함수를 정의하기 위해 정의역을 제한하는 이유를 설명할 수 있다."
+  },
+  {
+   "id": "a.inv.trig.02",
+   "topic": "inv.trig",
+   "text": "역사인, 역코사인, 역탄젠트의 정의역과 치역을 말할 수 있다."
+  },
+  {
+   "id": "a.inv.trig.03",
+   "topic": "inv.trig",
+   "text": "역삼각함수의 값을 구할 수 있다."
+  },
+  {
+   "id": "a.inv.trig.04",
+   "topic": "inv.trig",
+   "text": "역삼각함수의 그래프를 그릴 수 있다."
+  },
+  {
+   "id": "a.inv.trig.05",
+   "topic": "inv.trig",
+   "text": "삼각함수와 역삼각함수의 합성 값을 구할 수 있다."
+  },
+  {
+   "id": "a.inv.trig.06",
+   "topic": "inv.trig",
+   "text": "$\\sin^{-1}x+\\cos^{-1}x=\\dfrac{\\pi}{2}$ 같은 항등식을 이용할 수 있다."
+  },
+  {
+   "id": "a.diff-01.s2.01",
+   "topic": "diff-01.s2",
+   "text": "쌍곡사인, 쌍곡코사인, 쌍곡탄젠트를 지수함수로 나타낼 수 있다."
+  },
+  {
+   "id": "a.diff-01.s2.02",
+   "topic": "diff-01.s2",
+   "text": "쌍곡선함수의 값을 구할 수 있다."
+  },
+  {
+   "id": "a.diff-01.s2.03",
+   "topic": "diff-01.s2",
+   "text": "쌍곡선함수의 그래프를 그릴 수 있다."
+  },
+  {
+   "id": "a.diff-01.s2.04",
+   "topic": "diff-01.s2",
+   "text": "$\\cosh^2x-\\sinh^2x=1$을 이용해 식을 변형할 수 있다."
+  },
+  {
+   "id": "a.diff-01.s2.05",
+   "topic": "diff-01.s2",
+   "text": "쌍곡선함수의 덧셈정리와 배각공식을 쓸 수 있다."
+  },
+  {
+   "id": "a.diff-01.s2.06",
+   "topic": "diff-01.s2",
+   "text": "역쌍곡선함수를 로그로 나타낼 수 있다."
+  },
+  {
+   "id": "a.seq.basic.01",
+   "topic": "seq.basic",
+   "text": "등차수열의 일반항을 구할 수 있다."
+  },
+  {
+   "id": "a.seq.basic.02",
+   "topic": "seq.basic",
+   "text": "등차수열의 합을 구할 수 있다."
+  },
+  {
+   "id": "a.seq.basic.03",
+   "topic": "seq.basic",
+   "text": "등비수열의 일반항을 구할 수 있다."
+  },
+  {
+   "id": "a.seq.basic.04",
+   "topic": "seq.basic",
+   "text": "등비수열의 합을 구할 수 있다."
+  },
+  {
+   "id": "a.seq.basic.05",
+   "topic": "seq.basic",
+   "text": "등차중항과 등비중항을 이용할 수 있다."
+  },
+  {
+   "id": "a.seq.basic.06",
+   "topic": "seq.basic",
+   "text": "수열의 합에서 일반항을 구할 수 있다."
+  },
+  {
+   "id": "a.seq.sigma.01",
+   "topic": "seq.sigma",
+   "text": "수열의 합을 Σ 기호로 나타내고 풀어 쓸 수 있다."
+  },
+  {
+   "id": "a.seq.sigma.02",
+   "topic": "seq.sigma",
+   "text": "Σ의 성질로 합을 나누어 계산할 수 있다."
+  },
+  {
+   "id": "a.seq.sigma.03",
+   "topic": "seq.sigma",
+   "text": "자연수의 거듭제곱의 합 공식을 쓸 수 있다."
+  },
+  {
+   "id": "a.seq.sigma.04",
+   "topic": "seq.sigma",
+   "text": "부분분수로 나누어 소거되는 합을 구할 수 있다."
+  },
+  {
+   "id": "a.seq.sigma.05",
+   "topic": "seq.sigma",
+   "text": "유리화하여 소거되는 합을 구할 수 있다."
+  },
+  {
+   "id": "a.seq.induction.01",
+   "topic": "seq.induction",
+   "text": "귀납적으로 정의된 수열의 항을 구할 수 있다."
+  },
+  {
+   "id": "a.seq.induction.02",
+   "topic": "seq.induction",
+   "text": "수학적 귀납법의 두 단계를 설명할 수 있다."
+  },
+  {
+   "id": "a.seq.induction.03",
+   "topic": "seq.induction",
+   "text": "수학적 귀납법으로 등식을 증명할 수 있다."
+  },
+  {
+   "id": "a.seq.induction.04",
+   "topic": "seq.induction",
+   "text": "수학적 귀납법으로 부등식을 증명할 수 있다."
+  },
+  {
+   "id": "a.circle.01",
+   "topic": "circle",
+   "text": "두 점 사이의 거리를 구할 수 있다."
+  },
+  {
+   "id": "a.circle.02",
+   "topic": "circle",
+   "text": "중심과 반지름으로 원의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.circle.03",
+   "topic": "circle",
+   "text": "일반형을 완전제곱식으로 고쳐 중심과 반지름을 구할 수 있다."
+  },
+  {
+   "id": "a.circle.04",
+   "topic": "circle",
+   "text": "세 점을 지나는 원의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.circle.05",
+   "topic": "circle",
+   "text": "점과 직선 사이의 거리를 구할 수 있다."
+  },
+  {
+   "id": "a.circle.06",
+   "topic": "circle",
+   "text": "원과 직선의 위치 관계를 판단할 수 있다."
+  },
+  {
+   "id": "a.circle.07",
+   "topic": "circle",
+   "text": "원 위의 점에서의 접선의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.circle.08",
+   "topic": "circle",
+   "text": "원 밖의 점에서 그은 접선의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.complex.basic.01",
+   "topic": "complex.basic",
+   "text": "복소수를 복소평면 위의 점으로 나타낼 수 있다."
+  },
+  {
+   "id": "a.complex.basic.02",
+   "topic": "complex.basic",
+   "text": "복소수의 절댓값을 구할 수 있다."
+  },
+  {
+   "id": "a.complex.basic.03",
+   "topic": "complex.basic",
+   "text": "복소수의 편각을 구할 수 있다."
+  },
+  {
+   "id": "a.complex.basic.04",
+   "topic": "complex.basic",
+   "text": "켤레복소수의 성질을 이용할 수 있다."
+  },
+  {
+   "id": "a.complex.basic.05",
+   "topic": "complex.basic",
+   "text": "오일러 공식으로 복소수를 지수 형태로 나타낼 수 있다."
+  },
+  {
+   "id": "a.complex.to_polar.01",
+   "topic": "complex.to_polar",
+   "text": "복소수가 놓인 사분면을 판단하여 편각을 정할 수 있다."
+  },
+  {
+   "id": "a.complex.to_polar.02",
+   "topic": "complex.to_polar",
+   "text": "직교형식의 복소수를 극형식으로 바꿀 수 있다."
+  },
+  {
+   "id": "a.complex.to_rect.01",
+   "topic": "complex.to_rect",
+   "text": "극형식의 복소수를 직교형식으로 바꿀 수 있다."
+  },
+  {
+   "id": "a.complex.to_rect.02",
+   "topic": "complex.to_rect",
+   "text": "극형식으로 복소수의 곱셈과 나눗셈을 할 수 있다."
+  },
+  {
+   "id": "a.complex.to_rect.03",
+   "topic": "complex.to_rect",
+   "text": "드무아브르 정리로 복소수의 거듭제곱을 구할 수 있다."
+  },
+  {
+   "id": "a.complex.to_rect.04",
+   "topic": "complex.to_rect",
+   "text": "복소수의 $n$제곱근을 구할 수 있다."
+  },
+  {
+   "id": "a.complex.table.01",
+   "topic": "complex.table",
+   "text": "삼각함수표를 이용해 특수각이 아닌 편각을 구할 수 있다."
+  },
+  {
+   "id": "a.complex.table.02",
+   "topic": "complex.table",
+   "text": "삼각함수표를 이용해 극형식을 직교형식으로 바꿀 수 있다."
+  },
+  {
+   "id": "a.integ-04.s1.01",
+   "topic": "integ-04.s1",
+   "text": "점을 극좌표로 나타낼 수 있다."
+  },
+  {
+   "id": "a.integ-04.s1.02",
+   "topic": "integ-04.s1",
+   "text": "극좌표와 직교좌표를 서로 바꿀 수 있다."
+  },
+  {
+   "id": "a.integ-04.s1.03",
+   "topic": "integ-04.s1",
+   "text": "직교좌표 방정식을 극방정식으로 바꿀 수 있다."
+  },
+  {
+   "id": "a.integ-04.s1.04",
+   "topic": "integ-04.s1",
+   "text": "극방정식을 직교좌표 방정식으로 바꿀 수 있다."
+  },
+  {
+   "id": "a.integ-04.s2.01",
+   "topic": "integ-04.s2",
+   "text": "원과 직선의 극방정식을 그래프로 그릴 수 있다."
+  },
+  {
+   "id": "a.integ-04.s2.02",
+   "topic": "integ-04.s2",
+   "text": "심장형 곡선과 리마송을 그릴 수 있다."
+  },
+  {
+   "id": "a.integ-04.s2.03",
+   "topic": "integ-04.s2",
+   "text": "장미 곡선의 잎의 개수를 판단하고 그릴 수 있다."
+  },
+  {
+   "id": "a.integ-04.s2.04",
+   "topic": "integ-04.s2",
+   "text": "연주형 곡선을 그릴 수 있다."
+  },
+  {
+   "id": "a.integ-04.s2.05",
+   "topic": "integ-04.s2",
+   "text": "극곡선의 대칭성을 판별할 수 있다."
+  },
+  {
+   "id": "a.integ-04.s2.06",
+   "topic": "integ-04.s2",
+   "text": "두 극곡선의 교점을 구할 수 있다."
+  },
+  {
+   "id": "a.lim.def.01",
+   "topic": "lim.def",
+   "text": "그래프에서 좌극한과 우극한을 읽을 수 있다."
+  },
+  {
+   "id": "a.lim.def.02",
+   "topic": "lim.def",
+   "text": "좌극한과 우극한을 비교해 극한의 존재를 판단할 수 있다."
+  },
+  {
+   "id": "a.lim.def.03",
+   "topic": "lim.def",
+   "text": "극한의 성질로 합, 곱, 몫의 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.lim.def.04",
+   "topic": "lim.def",
+   "text": "무한대로 발산하는 극한과 수직점근선을 판단할 수 있다."
+  },
+  {
+   "id": "a.lim.def.05",
+   "topic": "lim.def",
+   "text": "샌드위치 정리로 극한값을 구할 수 있다."
+  },
+  {
+   "id": "a.lim.def.06",
+   "topic": "lim.def",
+   "text": "극한값이 존재할 조건에서 미정계수를 구할 수 있다."
+  },
+  {
+   "id": "a.lim.calc.01",
+   "topic": "lim.calc",
+   "text": "인수분해하고 약분하여 $\\dfrac{0}{0}$ 꼴의 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.lim.calc.02",
+   "topic": "lim.calc",
+   "text": "유리화하여 무리식이 포함된 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.lim.calc.03",
+   "topic": "lim.calc",
+   "text": "통분하여 $\\infty-\\infty$ 꼴의 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.lim.calc.04",
+   "topic": "lim.calc",
+   "text": "최고차항으로 나누어 $\\dfrac{\\infty}{\\infty}$ 꼴의 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.lim.calc.05",
+   "topic": "lim.calc",
+   "text": "$x\\to-\\infty$일 때 부호에 주의하여 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.lim.calc.06",
+   "topic": "lim.calc",
+   "text": "수평점근선을 구할 수 있다."
+  },
+  {
+   "id": "a.lim.trig.01",
+   "topic": "lim.trig",
+   "text": "$\\lim\\limits_{x\\to0}\\dfrac{\\sin x}{x}=1$을 이용해 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.lim.trig.02",
+   "topic": "lim.trig",
+   "text": "$\\lim\\limits_{x\\to0}\\dfrac{\\tan x}{x}=1$을 이용해 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.lim.trig.03",
+   "topic": "lim.trig",
+   "text": "$1-\\cos x$가 포함된 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.lim.trig.04",
+   "topic": "lim.trig",
+   "text": "치환하여 $x\\to a$인 삼각함수의 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.lim.trig.05",
+   "topic": "lim.trig",
+   "text": "역삼각함수가 포함된 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.lim.e.01",
+   "topic": "lim.e",
+   "text": "$e$를 극한으로 정의할 수 있다."
+  },
+  {
+   "id": "a.lim.e.02",
+   "topic": "lim.e",
+   "text": "$(1+x)^{\\frac1x}$ 꼴의 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.lim.e.03",
+   "topic": "lim.e",
+   "text": "$\\lim\\limits_{x\\to0}\\dfrac{e^x-1}{x}=1$을 이용해 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.lim.e.04",
+   "topic": "lim.e",
+   "text": "$\\lim\\limits_{x\\to0}\\dfrac{\\ln(1+x)}{x}=1$을 이용해 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.lim.e.05",
+   "topic": "lim.e",
+   "text": "$1^\\infty$ 꼴의 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.lim.cont.01",
+   "topic": "lim.cont",
+   "text": "한 점에서 함수가 연속인지 판단할 수 있다."
+  },
+  {
+   "id": "a.lim.cont.02",
+   "topic": "lim.cont",
+   "text": "불연속점의 종류를 구별할 수 있다."
+  },
+  {
+   "id": "a.lim.cont.03",
+   "topic": "lim.cont",
+   "text": "함수가 연속이 되도록 미정계수를 정할 수 있다."
+  },
+  {
+   "id": "a.lim.cont.04",
+   "topic": "lim.cont",
+   "text": "중간값의 정리로 방정식의 실근이 존재함을 보일 수 있다."
+  },
+  {
+   "id": "a.lim.cont.05",
+   "topic": "lim.cont",
+   "text": "닫힌구간에서 연속인 함수가 최댓값과 최솟값을 가짐을 이용할 수 있다."
+  },
+  {
+   "id": "a.der.def.01",
+   "topic": "der.def",
+   "text": "평균변화율을 구할 수 있다."
+  },
+  {
+   "id": "a.der.def.02",
+   "topic": "der.def",
+   "text": "정의를 이용해 미분계수를 구할 수 있다."
+  },
+  {
+   "id": "a.der.def.03",
+   "topic": "der.def",
+   "text": "미분계수를 접선의 기울기로 해석할 수 있다."
+  },
+  {
+   "id": "a.der.def.04",
+   "topic": "der.def",
+   "text": "정의를 이용해 도함수를 구할 수 있다."
+  },
+  {
+   "id": "a.der.def.05",
+   "topic": "der.def",
+   "text": "한 점에서 미분가능한지 판단할 수 있다."
+  },
+  {
+   "id": "a.der.def.06",
+   "topic": "der.def",
+   "text": "미분가능성과 연속성의 관계를 설명할 수 있다."
+  },
+  {
+   "id": "a.der.def.07",
+   "topic": "der.def",
+   "text": "미분계수의 정의를 이용해 극한값을 구할 수 있다."
+  },
+  {
+   "id": "a.der.rules.01",
+   "topic": "der.rules",
+   "text": "거듭제곱함수를 미분할 수 있다."
+  },
+  {
+   "id": "a.der.rules.02",
+   "topic": "der.rules",
+   "text": "합, 차, 상수배를 미분할 수 있다."
+  },
+  {
+   "id": "a.der.rules.03",
+   "topic": "der.rules",
+   "text": "곱의 미분법을 쓸 수 있다."
+  },
+  {
+   "id": "a.der.rules.04",
+   "topic": "der.rules",
+   "text": "몫의 미분법을 쓸 수 있다."
+  },
+  {
+   "id": "a.der.rules.05",
+   "topic": "der.rules",
+   "text": "합성함수를 연쇄법칙으로 미분할 수 있다."
+  },
+  {
+   "id": "a.der.rules.06",
+   "topic": "der.rules",
+   "text": "세 겹 이상의 합성함수를 미분할 수 있다."
+  },
+  {
+   "id": "a.diff-03.s2.01",
+   "topic": "diff-03.s2",
+   "text": "삼각함수를 미분할 수 있다."
+  },
+  {
+   "id": "a.diff-03.s2.02",
+   "topic": "diff-03.s2",
+   "text": "지수함수를 미분할 수 있다."
+  },
+  {
+   "id": "a.diff-03.s2.03",
+   "topic": "diff-03.s2",
+   "text": "로그함수를 미분할 수 있다."
+  },
+  {
+   "id": "a.diff-03.s2.04",
+   "topic": "diff-03.s2",
+   "text": "역삼각함수를 미분할 수 있다."
+  },
+  {
+   "id": "a.diff-03.s2.05",
+   "topic": "diff-03.s2",
+   "text": "쌍곡선함수와 역쌍곡선함수를 미분할 수 있다."
+  },
+  {
+   "id": "a.diff-03.s2.06",
+   "topic": "diff-03.s2",
+   "text": "음함수를 미분할 수 있다."
+  },
+  {
+   "id": "a.diff-03.s2.07",
+   "topic": "diff-03.s2",
+   "text": "역함수의 미분계수를 구할 수 있다."
+  },
+  {
+   "id": "a.diff-03.s2.08",
+   "topic": "diff-03.s2",
+   "text": "매개변수로 나타낸 함수를 미분할 수 있다."
+  },
+  {
+   "id": "a.diff-03.s2.09",
+   "topic": "diff-03.s2",
+   "text": "로그미분법으로 밑과 지수에 모두 변수가 있는 함수를 미분할 수 있다."
+  },
+  {
+   "id": "a.diff-03.s2.10",
+   "topic": "diff-03.s2",
+   "text": "극곡선의 접선의 기울기를 구할 수 있다."
+  },
+  {
+   "id": "a.diff-03.s3.01",
+   "topic": "diff-03.s3",
+   "text": "2계 도함수를 구할 수 있다."
+  },
+  {
+   "id": "a.diff-03.s3.02",
+   "topic": "diff-03.s3",
+   "text": "음함수의 2계 도함수를 구할 수 있다."
+  },
+  {
+   "id": "a.diff-03.s3.03",
+   "topic": "diff-03.s3",
+   "text": "매개변수로 나타낸 함수의 2계 도함수를 구할 수 있다."
+  },
+  {
+   "id": "a.diff-03.s3.04",
+   "topic": "diff-03.s3",
+   "text": "규칙을 찾아 $n$계 도함수를 구할 수 있다."
+  },
+  {
+   "id": "a.diff-03.s4.01",
+   "topic": "diff-03.s4",
+   "text": "뉴턴 방법의 점화식을 세울 수 있다."
+  },
+  {
+   "id": "a.diff-03.s4.02",
+   "topic": "diff-03.s4",
+   "text": "뉴턴 방법으로 방정식의 근의 근삿값을 구할 수 있다."
+  },
+  {
+   "id": "a.diff-03.s4.03",
+   "topic": "diff-03.s4",
+   "text": "라이프니츠 법칙으로 곱의 $n$계 도함수를 구할 수 있다."
+  },
+  {
+   "id": "a.der.tangent.01",
+   "topic": "der.tangent",
+   "text": "곡선 위의 점에서의 접선의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.der.tangent.02",
+   "topic": "der.tangent",
+   "text": "기울기가 주어진 접선의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.der.tangent.03",
+   "topic": "der.tangent",
+   "text": "곡선 밖의 점에서 그은 접선의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.der.tangent.04",
+   "topic": "der.tangent",
+   "text": "법선의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.der.tangent.05",
+   "topic": "der.tangent",
+   "text": "음함수와 매개변수 곡선의 접선의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.der.tangent.06",
+   "topic": "der.tangent",
+   "text": "두 곡선이 접할 조건을 이용할 수 있다."
+  },
+  {
+   "id": "a.der.lhopital.01",
+   "topic": "der.lhopital",
+   "text": "로피탈 정리를 쓸 수 있는 꼴인지 판단할 수 있다."
+  },
+  {
+   "id": "a.der.lhopital.02",
+   "topic": "der.lhopital",
+   "text": "로피탈 정리로 $\\dfrac00$, $\\dfrac\\infty\\infty$ 꼴의 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.der.lhopital.03",
+   "topic": "der.lhopital",
+   "text": "$0\\cdot\\infty$ 꼴을 분수 꼴로 바꾸어 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.der.lhopital.04",
+   "topic": "der.lhopital",
+   "text": "$\\infty-\\infty$ 꼴을 분수 꼴로 바꾸어 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.der.lhopital.05",
+   "topic": "der.lhopital",
+   "text": "로그를 취해 $1^\\infty$, $0^0$, $\\infty^0$ 꼴의 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.der.taylor.01",
+   "topic": "der.taylor",
+   "text": "함수의 매클로린 다항식을 구할 수 있다."
+  },
+  {
+   "id": "a.der.taylor.02",
+   "topic": "der.taylor",
+   "text": "$e^x$, $\\sin x$, $\\cos x$, $\\ln(1+x)$, $\\dfrac1{1-x}$의 매클로린 급수를 쓸 수 있다."
+  },
+  {
+   "id": "a.der.taylor.03",
+   "topic": "der.taylor",
+   "text": "알려진 급수에 대입하거나 곱하여 새 함수의 급수를 구할 수 있다."
+  },
+  {
+   "id": "a.der.taylor.04",
+   "topic": "der.taylor",
+   "text": "한 점을 중심으로 한 테일러 급수를 구할 수 있다."
+  },
+  {
+   "id": "a.der.taylor.05",
+   "topic": "der.taylor",
+   "text": "급수의 계수에서 고계 미분계수를 구할 수 있다."
+  },
+  {
+   "id": "a.der.taylor.06",
+   "topic": "der.taylor",
+   "text": "급수 전개로 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.diff-04.s2.01",
+   "topic": "diff-04.s2",
+   "text": "롤의 정리의 조건을 확인하고 적용할 수 있다."
+  },
+  {
+   "id": "a.diff-04.s2.02",
+   "topic": "diff-04.s2",
+   "text": "평균값 정리를 만족하는 점을 구할 수 있다."
+  },
+  {
+   "id": "a.diff-04.s2.03",
+   "topic": "diff-04.s2",
+   "text": "평균값 정리로 부등식을 보일 수 있다."
+  },
+  {
+   "id": "a.diff-04.s2.04",
+   "topic": "diff-04.s2",
+   "text": "코시의 평균값 정리를 적용할 수 있다."
+  },
+  {
+   "id": "a.diff-04.s5.01",
+   "topic": "diff-04.s5",
+   "text": "선형근사식으로 함숫값의 근삿값을 구할 수 있다."
+  },
+  {
+   "id": "a.diff-04.s5.02",
+   "topic": "diff-04.s5",
+   "text": "미분으로 변화량의 근삿값을 구할 수 있다."
+  },
+  {
+   "id": "a.diff-04.s5.03",
+   "topic": "diff-04.s5",
+   "text": "테일러 다항식으로 근삿값을 구할 수 있다."
+  },
+  {
+   "id": "a.diff-04.s5.04",
+   "topic": "diff-04.s5",
+   "text": "나머지항으로 오차의 한계를 구할 수 있다."
+  },
+  {
+   "id": "a.der.graph.01",
+   "topic": "der.graph",
+   "text": "도함수의 부호로 함수의 증가와 감소를 판단할 수 있다."
+  },
+  {
+   "id": "a.der.graph.02",
+   "topic": "der.graph",
+   "text": "임계점을 구할 수 있다."
+  },
+  {
+   "id": "a.der.graph.03",
+   "topic": "der.graph",
+   "text": "1계 도함수 판정법으로 극값을 구할 수 있다."
+  },
+  {
+   "id": "a.der.graph.04",
+   "topic": "der.graph",
+   "text": "2계 도함수 판정법으로 극값을 구할 수 있다."
+  },
+  {
+   "id": "a.der.graph.05",
+   "topic": "der.graph",
+   "text": "2계 도함수의 부호로 곡선의 오목과 볼록을 판단할 수 있다."
+  },
+  {
+   "id": "a.der.graph.06",
+   "topic": "der.graph",
+   "text": "변곡점을 구할 수 있다."
+  },
+  {
+   "id": "a.der.graph.07",
+   "topic": "der.graph",
+   "text": "점근선을 구할 수 있다."
+  },
+  {
+   "id": "a.der.graph.08",
+   "topic": "der.graph",
+   "text": "증감표를 만들어 그래프의 개형을 그릴 수 있다."
+  },
+  {
+   "id": "a.der.extrema.01",
+   "topic": "der.extrema",
+   "text": "닫힌구간에서 함수의 최댓값과 최솟값을 구할 수 있다."
+  },
+  {
+   "id": "a.der.extrema.02",
+   "topic": "der.extrema",
+   "text": "상황을 한 변수의 함수로 세워 최적화 문제를 풀 수 있다."
+  },
+  {
+   "id": "a.der.extrema.03",
+   "topic": "der.extrema",
+   "text": "방정식의 실근의 개수를 그래프로 구할 수 있다."
+  },
+  {
+   "id": "a.der.extrema.04",
+   "topic": "der.extrema",
+   "text": "미분으로 부등식을 증명할 수 있다."
+  },
+  {
+   "id": "a.der.rate.01",
+   "topic": "der.rate",
+   "text": "위치의 함수에서 속도와 가속도를 구할 수 있다."
+  },
+  {
+   "id": "a.der.rate.02",
+   "topic": "der.rate",
+   "text": "운동 방향이 바뀌는 시각을 구할 수 있다."
+  },
+  {
+   "id": "a.der.rate.03",
+   "topic": "der.rate",
+   "text": "관련된 두 양의 변화율 사이의 관계식을 세울 수 있다."
+  },
+  {
+   "id": "a.der.rate.04",
+   "topic": "der.rate",
+   "text": "연관 변화율 문제를 풀 수 있다."
+  },
+  {
+   "id": "a.der.rate.05",
+   "topic": "der.rate",
+   "text": "곡선의 곡률을 구할 수 있다."
+  },
+  {
+   "id": "a.int.indef.01",
+   "topic": "int.indef",
+   "text": "부정적분의 뜻과 적분상수를 설명할 수 있다."
+  },
+  {
+   "id": "a.int.indef.02",
+   "topic": "int.indef",
+   "text": "거듭제곱함수의 부정적분을 구할 수 있다."
+  },
+  {
+   "id": "a.int.indef.03",
+   "topic": "int.indef",
+   "text": "지수함수와 $\\dfrac1x$의 부정적분을 구할 수 있다."
+  },
+  {
+   "id": "a.int.indef.04",
+   "topic": "int.indef",
+   "text": "삼각함수의 부정적분을 구할 수 있다."
+  },
+  {
+   "id": "a.int.indef.05",
+   "topic": "int.indef",
+   "text": "결과가 역삼각함수가 되는 기본 적분을 구할 수 있다."
+  },
+  {
+   "id": "a.int.indef.06",
+   "topic": "int.indef",
+   "text": "식을 전개하거나 나누어 기본 적분 꼴로 고칠 수 있다."
+  },
+  {
+   "id": "a.integ-01.s2.01",
+   "topic": "integ-01.s2",
+   "text": "적절한 치환 대상을 찾아 치환적분을 할 수 있다."
+  },
+  {
+   "id": "a.integ-01.s2.02",
+   "topic": "integ-01.s2",
+   "text": "$\\dfrac{f'(x)}{f(x)}$ 꼴을 적분할 수 있다."
+  },
+  {
+   "id": "a.integ-01.s2.03",
+   "topic": "integ-01.s2",
+   "text": "$f(ax+b)$ 꼴을 적분할 수 있다."
+  },
+  {
+   "id": "a.integ-01.s2.04",
+   "topic": "integ-01.s2",
+   "text": "삼각치환으로 $\\sqrt{a^2-x^2}$, $\\sqrt{a^2+x^2}$, $\\sqrt{x^2-a^2}$이 포함된 적분을 할 수 있다."
+  },
+  {
+   "id": "a.integ-01.s2.05",
+   "topic": "integ-01.s2",
+   "text": "치환한 결과를 원래 변수로 되돌릴 수 있다."
+  },
+  {
+   "id": "a.integ-01.s3.01",
+   "topic": "integ-01.s3",
+   "text": "부분적분에서 미분할 함수와 적분할 함수를 정할 수 있다."
+  },
+  {
+   "id": "a.integ-01.s3.02",
+   "topic": "integ-01.s3",
+   "text": "다항함수와 지수·삼각함수의 곱을 부분적분할 수 있다."
+  },
+  {
+   "id": "a.integ-01.s3.03",
+   "topic": "integ-01.s3",
+   "text": "로그함수와 역삼각함수를 부분적분할 수 있다."
+  },
+  {
+   "id": "a.integ-01.s3.04",
+   "topic": "integ-01.s3",
+   "text": "부분적분을 반복하여 적분할 수 있다."
+  },
+  {
+   "id": "a.integ-01.s3.05",
+   "topic": "integ-01.s3",
+   "text": "같은 적분이 다시 나오는 순환형 부분적분을 풀 수 있다."
+  },
+  {
+   "id": "a.integ-01.s3.06",
+   "topic": "integ-01.s3",
+   "text": "표를 이용해 반복 부분적분을 빠르게 할 수 있다."
+  },
+  {
+   "id": "a.integ-01.s4.01",
+   "topic": "integ-01.s4",
+   "text": "분자의 차수를 낮춘 뒤 유리함수를 적분할 수 있다."
+  },
+  {
+   "id": "a.integ-01.s4.02",
+   "topic": "integ-01.s4",
+   "text": "부분분수로 나누어 유리함수를 적분할 수 있다."
+  },
+  {
+   "id": "a.integ-01.s4.03",
+   "topic": "integ-01.s4",
+   "text": "분모가 인수분해되지 않는 이차식일 때 완전제곱식을 만들어 적분할 수 있다."
+  },
+  {
+   "id": "a.integ-01.s4.04",
+   "topic": "integ-01.s4",
+   "text": "근호 전체를 치환하여 무리함수를 적분할 수 있다."
+  },
+  {
+   "id": "a.integ-01.s5.01",
+   "topic": "integ-01.s5",
+   "text": "사인과 코사인의 거듭제곱의 곱을 적분할 수 있다."
+  },
+  {
+   "id": "a.integ-01.s5.02",
+   "topic": "integ-01.s5",
+   "text": "탄젠트와 시컨트의 거듭제곱의 곱을 적분할 수 있다."
+  },
+  {
+   "id": "a.integ-01.s5.03",
+   "topic": "integ-01.s5",
+   "text": "반각공식으로 차수를 낮추어 적분할 수 있다."
+  },
+  {
+   "id": "a.integ-01.s5.04",
+   "topic": "integ-01.s5",
+   "text": "곱을 합으로 바꾸어 적분할 수 있다."
+  },
+  {
+   "id": "a.integ-01.s5.05",
+   "topic": "integ-01.s5",
+   "text": "$\\tan\\dfrac x2=t$ 치환으로 삼각함수의 유리식을 적분할 수 있다."
+  },
+  {
+   "id": "a.integ-01.s5.06",
+   "topic": "integ-01.s5",
+   "text": "쌍곡선함수가 포함된 식을 적분할 수 있다."
+  },
+  {
+   "id": "a.integ-01.s5.07",
+   "topic": "integ-01.s5",
+   "text": "점화식을 세워 적분할 수 있다."
+  },
+  {
+   "id": "a.int.def.01",
+   "topic": "int.def",
+   "text": "구분구적법으로 넓이를 극한으로 나타낼 수 있다."
+  },
+  {
+   "id": "a.int.def.02",
+   "topic": "int.def",
+   "text": "리만 합으로 정적분을 정의할 수 있다."
+  },
+  {
+   "id": "a.int.def.03",
+   "topic": "int.def",
+   "text": "미적분의 기본정리로 정적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.int.def.04",
+   "topic": "int.def",
+   "text": "구간을 나누거나 위끝과 아래끝을 바꾸는 정적분의 성질을 쓸 수 있다."
+  },
+  {
+   "id": "a.int.def.05",
+   "topic": "int.def",
+   "text": "정적분의 값의 범위를 부등식으로 어림할 수 있다."
+  },
+  {
+   "id": "a.int.calc.basic.01",
+   "topic": "int.calc.basic",
+   "text": "절댓값이 포함된 함수를 구간을 나누어 적분할 수 있다."
+  },
+  {
+   "id": "a.int.calc.basic.02",
+   "topic": "int.calc.basic",
+   "text": "구간에 따라 다르게 정의된 함수를 적분할 수 있다."
+  },
+  {
+   "id": "a.int.calc.basic.03",
+   "topic": "int.calc.basic",
+   "text": "우함수와 기함수의 대칭성을 이용해 정적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.int.calc.basic.04",
+   "topic": "int.calc.basic",
+   "text": "주기함수의 정적분을 한 주기의 적분으로 계산할 수 있다."
+  },
+  {
+   "id": "a.int.calc.sub.01",
+   "topic": "int.calc.sub",
+   "text": "치환에 맞추어 적분 구간을 바꿀 수 있다."
+  },
+  {
+   "id": "a.int.calc.sub.02",
+   "topic": "int.calc.sub",
+   "text": "치환적분으로 정적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.int.calc.sub.03",
+   "topic": "int.calc.sub",
+   "text": "삼각치환으로 정적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.int.calc.sub.04",
+   "topic": "int.calc.sub",
+   "text": "$x\\to a+b-x$ 치환으로 정적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.int.calc.parts.01",
+   "topic": "int.calc.parts",
+   "text": "부분적분으로 정적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.int.calc.parts.02",
+   "topic": "int.calc.parts",
+   "text": "부분적분을 반복하여 정적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.int.calc.frac.01",
+   "topic": "int.calc.frac",
+   "text": "부분분수로 나누어 유리함수의 정적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.int.calc.frac.02",
+   "topic": "int.calc.frac",
+   "text": "로그의 성질로 계산 결과를 정리할 수 있다."
+  },
+  {
+   "id": "a.int.calc.trig.01",
+   "topic": "int.calc.trig",
+   "text": "삼각함수의 거듭제곱의 정적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.int.calc.trig.02",
+   "topic": "int.calc.trig",
+   "text": "사인과 코사인의 곱의 정적분에서 직교성을 이용할 수 있다."
+  },
+  {
+   "id": "a.int.calc.trig.03",
+   "topic": "int.calc.trig",
+   "text": "$0$부터 $\\dfrac\\pi2$까지에서 사인과 코사인을 바꾸는 대칭성을 이용할 수 있다."
+  },
+  {
+   "id": "a.int.func.01",
+   "topic": "int.func",
+   "text": "위끝이 변수인 정적분을 미분할 수 있다."
+  },
+  {
+   "id": "a.int.func.02",
+   "topic": "int.func",
+   "text": "위끝과 아래끝이 모두 함수인 정적분을 미분할 수 있다."
+  },
+  {
+   "id": "a.int.func.03",
+   "topic": "int.func",
+   "text": "정적분이 포함된 등식에서 함수를 구할 수 있다."
+  },
+  {
+   "id": "a.int.func.04",
+   "topic": "int.func",
+   "text": "정적분으로 정의된 함수의 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.int.func.05",
+   "topic": "int.func",
+   "text": "급수의 합의 극한을 정적분으로 바꾸어 구할 수 있다."
+  },
+  {
+   "id": "a.integ-02.s2.01",
+   "topic": "integ-02.s2",
+   "text": "넓이 관계를 이용해 역함수의 정적분을 구할 수 있다."
+  },
+  {
+   "id": "a.integ-02.s2.02",
+   "topic": "integ-02.s2",
+   "text": "왈리스 공식으로 사인과 코사인 거듭제곱의 정적분을 구할 수 있다."
+  },
+  {
+   "id": "a.integ-02.s3.01",
+   "topic": "integ-02.s3",
+   "text": "넓이를 비교하여 정적분과 급수 사이의 부등식을 세울 수 있다."
+  },
+  {
+   "id": "a.integ-02.s3.02",
+   "topic": "integ-02.s3",
+   "text": "평균값 정리로 함수의 평균값을 구할 수 있다."
+  },
+  {
+   "id": "a.integ-02.s4.01",
+   "topic": "integ-02.s4",
+   "text": "사다리꼴 공식으로 정적분의 근삿값을 구할 수 있다."
+  },
+  {
+   "id": "a.integ-02.s4.02",
+   "topic": "integ-02.s4",
+   "text": "심프슨 공식으로 정적분의 근삿값을 구할 수 있다."
+  },
+  {
+   "id": "a.integ-02.s4.03",
+   "topic": "integ-02.s4",
+   "text": "근삿값의 오차 한계를 구할 수 있다."
+  },
+  {
+   "id": "a.integ-03.s1.01",
+   "topic": "integ-03.s1",
+   "text": "적분 구간이 무한인 이상적분을 극한으로 계산할 수 있다."
+  },
+  {
+   "id": "a.integ-03.s1.02",
+   "topic": "integ-03.s1",
+   "text": "피적분함수가 구간 안에서 발산하는 이상적분을 극한으로 계산할 수 있다."
+  },
+  {
+   "id": "a.integ-03.s1.03",
+   "topic": "integ-03.s1",
+   "text": "구간 안쪽의 특이점을 찾아 구간을 나눌 수 있다."
+  },
+  {
+   "id": "a.integ-03.s1.04",
+   "topic": "integ-03.s1",
+   "text": "$\\displaystyle\\int_1^\\infty\\dfrac{1}{x^p}\\,dx$와 $\\displaystyle\\int_0^1\\dfrac{1}{x^p}\\,dx$의 수렴 조건을 말할 수 있다."
+  },
+  {
+   "id": "a.integ-03.s2.01",
+   "topic": "integ-03.s2",
+   "text": "비교 판정법으로 이상적분의 수렴과 발산을 판정할 수 있다."
+  },
+  {
+   "id": "a.integ-03.s2.02",
+   "topic": "integ-03.s2",
+   "text": "극한 비교 판정법으로 이상적분의 수렴과 발산을 판정할 수 있다."
+  },
+  {
+   "id": "a.integ-03.s2.03",
+   "topic": "integ-03.s2",
+   "text": "이상적분이 수렴하도록 하는 지수의 범위를 구할 수 있다."
+  },
+  {
+   "id": "a.integ-03.s3.01",
+   "topic": "integ-03.s3",
+   "text": "감마함수를 이상적분으로 정의할 수 있다."
+  },
+  {
+   "id": "a.integ-03.s3.02",
+   "topic": "integ-03.s3",
+   "text": "$\\Gamma(n+1)=n\\,\\Gamma(n)$을 이용해 감마함수의 값을 구할 수 있다."
+  },
+  {
+   "id": "a.integ-03.s3.03",
+   "topic": "integ-03.s3",
+   "text": "$\\Gamma\\!\\left(\\dfrac12\\right)=\\sqrt\\pi$를 이용해 반정수에서의 값을 구할 수 있다."
+  },
+  {
+   "id": "a.integ-03.s3.04",
+   "topic": "integ-03.s3",
+   "text": "치환하여 이상적분을 감마함수로 나타내고 계산할 수 있다."
+  },
+  {
+   "id": "a.integ-03.s3.05",
+   "topic": "integ-03.s3",
+   "text": "베타함수를 감마함수로 나타내어 적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.int.area.01",
+   "topic": "int.area",
+   "text": "곡선과 $x$축 사이의 넓이를 정적분으로 구할 수 있다."
+  },
+  {
+   "id": "a.int.area.02",
+   "topic": "int.area",
+   "text": "두 곡선 사이의 넓이를 구할 수 있다."
+  },
+  {
+   "id": "a.int.area.03",
+   "topic": "int.area",
+   "text": "$y$에 대하여 적분하여 넓이를 구할 수 있다."
+  },
+  {
+   "id": "a.int.area.04",
+   "topic": "int.area",
+   "text": "매개변수 곡선으로 둘러싸인 넓이를 구할 수 있다."
+  },
+  {
+   "id": "a.int.area.05",
+   "topic": "int.area",
+   "text": "극곡선으로 둘러싸인 넓이를 구할 수 있다."
+  },
+  {
+   "id": "a.int.area.06",
+   "topic": "int.area",
+   "text": "두 극곡선 사이의 넓이를 구할 수 있다."
+  },
+  {
+   "id": "a.int.volume.01",
+   "topic": "int.volume",
+   "text": "단면의 넓이를 적분하여 입체의 부피를 구할 수 있다."
+  },
+  {
+   "id": "a.int.volume.02",
+   "topic": "int.volume",
+   "text": "원판법으로 회전체의 부피를 구할 수 있다."
+  },
+  {
+   "id": "a.int.volume.03",
+   "topic": "int.volume",
+   "text": "와셔법으로 속이 빈 회전체의 부피를 구할 수 있다."
+  },
+  {
+   "id": "a.int.volume.04",
+   "topic": "int.volume",
+   "text": "원통껍질법으로 회전체의 부피를 구할 수 있다."
+  },
+  {
+   "id": "a.int.volume.05",
+   "topic": "int.volume",
+   "text": "축이 아닌 직선을 회전축으로 하는 회전체의 부피를 구할 수 있다."
+  },
+  {
+   "id": "a.int.volume.06",
+   "topic": "int.volume",
+   "text": "파푸스 정리로 회전체의 부피를 구할 수 있다."
+  },
+  {
+   "id": "a.int.length.01",
+   "topic": "int.length",
+   "text": "$y=f(x)$ 꼴 곡선의 길이를 구할 수 있다."
+  },
+  {
+   "id": "a.int.length.02",
+   "topic": "int.length",
+   "text": "매개변수 곡선의 길이를 구할 수 있다."
+  },
+  {
+   "id": "a.int.length.03",
+   "topic": "int.length",
+   "text": "극곡선의 길이를 구할 수 있다."
+  },
+  {
+   "id": "a.integ-06.s2.01",
+   "topic": "integ-06.s2",
+   "text": "곡선을 $x$축 둘레로 회전시킨 회전면의 넓이를 구할 수 있다."
+  },
+  {
+   "id": "a.integ-06.s2.02",
+   "topic": "integ-06.s2",
+   "text": "곡선을 $y$축 둘레로 회전시킨 회전면의 넓이를 구할 수 있다."
+  },
+  {
+   "id": "a.integ-06.s2.03",
+   "topic": "integ-06.s2",
+   "text": "매개변수 곡선과 극곡선의 회전면의 넓이를 구할 수 있다."
+  },
+  {
+   "id": "a.integ-06.s3.01",
+   "topic": "integ-06.s3",
+   "text": "속도를 적분하여 위치의 변화량을 구할 수 있다."
+  },
+  {
+   "id": "a.integ-06.s3.02",
+   "topic": "integ-06.s3",
+   "text": "속력을 적분하여 움직인 거리를 구할 수 있다."
+  },
+  {
+   "id": "a.integ-06.s3.03",
+   "topic": "integ-06.s3",
+   "text": "가속도와 초기 조건에서 속도와 위치를 구할 수 있다."
+  },
+  {
+   "id": "a.integ-06.s4.01",
+   "topic": "integ-06.s4",
+   "text": "넓이, 부피, 길이, 겉넓이 공식 가운데 상황에 맞는 것을 고를 수 있다."
+  },
+  {
+   "id": "a.integ-06.s4.02",
+   "topic": "integ-06.s4",
+   "text": "직교좌표, 매개변수, 극좌표 표현에 따라 공식을 바꾸어 쓸 수 있다."
+  },
+  {
+   "id": "a.multi-07.s1.01",
+   "topic": "multi-07.s1",
+   "text": "수열의 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-07.s1.02",
+   "topic": "multi-07.s1",
+   "text": "부분합의 극한으로 무한급수의 합을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-07.s1.03",
+   "topic": "multi-07.s1",
+   "text": "무한등비급수의 수렴 조건과 합을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-07.s1.04",
+   "topic": "multi-07.s1",
+   "text": "소거되는 급수의 합을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-07.s1.05",
+   "topic": "multi-07.s1",
+   "text": "일반항이 0으로 수렴하지 않으면 급수가 발산함을 이용할 수 있다."
+  },
+  {
+   "id": "a.multi-07.s2.01",
+   "topic": "multi-07.s2",
+   "text": "적분 판정법으로 급수의 수렴과 발산을 판정할 수 있다."
+  },
+  {
+   "id": "a.multi-07.s2.02",
+   "topic": "multi-07.s2",
+   "text": "$p$급수의 수렴 조건을 이용할 수 있다."
+  },
+  {
+   "id": "a.multi-07.s2.03",
+   "topic": "multi-07.s2",
+   "text": "비율 판정법으로 급수의 수렴과 발산을 판정할 수 있다."
+  },
+  {
+   "id": "a.multi-07.s2.04",
+   "topic": "multi-07.s2",
+   "text": "근 판정법으로 급수의 수렴과 발산을 판정할 수 있다."
+  },
+  {
+   "id": "a.multi-07.s2.05",
+   "topic": "multi-07.s2",
+   "text": "일반항의 꼴을 보고 알맞은 판정법을 고를 수 있다."
+  },
+  {
+   "id": "a.multi-07.s3.01",
+   "topic": "multi-07.s3",
+   "text": "비교 판정법으로 급수의 수렴과 발산을 판정할 수 있다."
+  },
+  {
+   "id": "a.multi-07.s3.02",
+   "topic": "multi-07.s3",
+   "text": "극한 비교 판정법으로 급수의 수렴과 발산을 판정할 수 있다."
+  },
+  {
+   "id": "a.multi-07.s3.03",
+   "topic": "multi-07.s3",
+   "text": "비교할 기준 급수를 정할 수 있다."
+  },
+  {
+   "id": "a.multi-07.s4.01",
+   "topic": "multi-07.s4",
+   "text": "교대급수 판정법으로 교대급수의 수렴을 판정할 수 있다."
+  },
+  {
+   "id": "a.multi-07.s4.02",
+   "topic": "multi-07.s4",
+   "text": "급수가 절대수렴하는지 조건부수렴하는지 구별할 수 있다."
+  },
+  {
+   "id": "a.multi-07.s4.03",
+   "topic": "multi-07.s4",
+   "text": "교대급수의 부분합으로 합을 어림할 때 오차의 한계를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-08.s1.01",
+   "topic": "multi-08.s1",
+   "text": "멱급수의 수렴 반지름을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-08.s1.02",
+   "topic": "multi-08.s1",
+   "text": "끝점에서의 수렴을 조사하여 수렴 구간을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-08.s1.03",
+   "topic": "multi-08.s1",
+   "text": "멱급수를 항별로 미분하고 적분할 수 있다."
+  },
+  {
+   "id": "a.multi-08.s1.04",
+   "topic": "multi-08.s1",
+   "text": "기하급수를 변형하여 함수를 멱급수로 나타낼 수 있다."
+  },
+  {
+   "id": "a.multi-08.s2.01",
+   "topic": "multi-08.s2",
+   "text": "알려진 매클로린 급수에 값을 대입하여 급수의 합을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-08.s2.02",
+   "topic": "multi-08.s2",
+   "text": "항별 미분과 적분을 이용해 급수의 합을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-08.s2.03",
+   "topic": "multi-08.s2",
+   "text": "급수 전개로 정적분의 근삿값을 구할 수 있다."
+  },
+  {
+   "id": "a.la.matrix.01",
+   "topic": "la.matrix",
+   "text": "행렬의 크기와 성분을 말할 수 있다."
+  },
+  {
+   "id": "a.la.matrix.02",
+   "topic": "la.matrix",
+   "text": "행렬의 덧셈, 뺄셈, 실수배를 할 수 있다."
+  },
+  {
+   "id": "a.la.matrix.03",
+   "topic": "la.matrix",
+   "text": "행렬의 곱셈이 정의되는지 판단하고 곱을 구할 수 있다."
+  },
+  {
+   "id": "a.la.matrix.04",
+   "topic": "la.matrix",
+   "text": "행렬의 곱셈에서 교환법칙이 성립하지 않음을 예로 보일 수 있다."
+  },
+  {
+   "id": "a.la.matrix.05",
+   "topic": "la.matrix",
+   "text": "전치행렬을 구하고 그 성질을 이용할 수 있다."
+  },
+  {
+   "id": "a.la.matrix.06",
+   "topic": "la.matrix",
+   "text": "행렬의 거듭제곱을 구할 수 있다."
+  },
+  {
+   "id": "a.la.matrix.07",
+   "topic": "la.matrix",
+   "text": "행렬의 대각합을 구하고 그 성질을 이용할 수 있다."
+  },
+  {
+   "id": "a.linalg-01.s2.01",
+   "topic": "linalg-01.s2",
+   "text": "단위행렬, 대각행렬, 삼각행렬을 구별할 수 있다."
+  },
+  {
+   "id": "a.linalg-01.s2.02",
+   "topic": "linalg-01.s2",
+   "text": "대칭행렬과 교대행렬을 판별할 수 있다."
+  },
+  {
+   "id": "a.linalg-01.s2.03",
+   "topic": "linalg-01.s2",
+   "text": "정사각행렬을 대칭행렬과 교대행렬의 합으로 나타낼 수 있다."
+  },
+  {
+   "id": "a.linalg-01.s2.04",
+   "topic": "linalg-01.s2",
+   "text": "직교행렬을 판별할 수 있다."
+  },
+  {
+   "id": "a.linalg-01.s2.05",
+   "topic": "linalg-01.s2",
+   "text": "에르미트 행렬과 유니타리 행렬을 판별할 수 있다."
+  },
+  {
+   "id": "a.linalg-01.s3.01",
+   "topic": "linalg-01.s3",
+   "text": "2차와 3차 행렬식을 계산할 수 있다."
+  },
+  {
+   "id": "a.linalg-01.s3.02",
+   "topic": "linalg-01.s3",
+   "text": "여인수 전개로 행렬식을 계산할 수 있다."
+  },
+  {
+   "id": "a.linalg-01.s3.03",
+   "topic": "linalg-01.s3",
+   "text": "행 연산이 행렬식의 값에 주는 영향을 이용할 수 있다."
+  },
+  {
+   "id": "a.linalg-01.s3.04",
+   "topic": "linalg-01.s3",
+   "text": "삼각행렬로 만들어 행렬식을 계산할 수 있다."
+  },
+  {
+   "id": "a.linalg-01.s3.05",
+   "topic": "linalg-01.s3",
+   "text": "곱, 전치, 역행렬, 실수배의 행렬식 성질을 이용할 수 있다."
+  },
+  {
+   "id": "a.linalg-01.s3.06",
+   "topic": "linalg-01.s3",
+   "text": "행렬식이 0이 되는 조건을 판단할 수 있다."
+  },
+  {
+   "id": "a.linalg-01.s3.07",
+   "topic": "linalg-01.s3",
+   "text": "블록 삼각행렬의 행렬식을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-02.s1.01",
+   "topic": "linalg-02.s1",
+   "text": "소행렬식과 여인수를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-02.s1.02",
+   "topic": "linalg-02.s1",
+   "text": "수반행렬을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-02.s1.03",
+   "topic": "linalg-02.s1",
+   "text": "$A\\,\\mathrm{adj}(A)=\\det(A)\\,I$를 이용할 수 있다."
+  },
+  {
+   "id": "a.linalg-02.s1.04",
+   "topic": "linalg-02.s1",
+   "text": "수반행렬의 행렬식을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-02.s2.01",
+   "topic": "linalg-02.s2",
+   "text": "행렬식으로 역행렬의 존재를 판단할 수 있다."
+  },
+  {
+   "id": "a.linalg-02.s2.02",
+   "topic": "linalg-02.s2",
+   "text": "2차 정사각행렬의 역행렬을 공식으로 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-02.s2.03",
+   "topic": "linalg-02.s2",
+   "text": "수반행렬로 역행렬을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-02.s2.04",
+   "topic": "linalg-02.s2",
+   "text": "가우스-조르당 소거법으로 역행렬을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-02.s2.05",
+   "topic": "linalg-02.s2",
+   "text": "곱과 전치의 역행렬 성질을 이용할 수 있다."
+  },
+  {
+   "id": "a.linalg-02.s2.06",
+   "topic": "linalg-02.s2",
+   "text": "행렬방정식을 역행렬로 풀 수 있다."
+  },
+  {
+   "id": "a.linalg-03.s1.01",
+   "topic": "linalg-03.s1",
+   "text": "기본 행 연산을 할 수 있다."
+  },
+  {
+   "id": "a.linalg-03.s1.02",
+   "topic": "linalg-03.s1",
+   "text": "행렬을 행 사다리꼴로 만들 수 있다."
+  },
+  {
+   "id": "a.linalg-03.s1.03",
+   "topic": "linalg-03.s1",
+   "text": "행렬을 기약 행 사다리꼴로 만들 수 있다."
+  },
+  {
+   "id": "a.linalg-03.s1.04",
+   "topic": "linalg-03.s1",
+   "text": "행렬의 계수를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-03.s1.05",
+   "topic": "linalg-03.s1",
+   "text": "기본행렬로 행 연산을 나타낼 수 있다."
+  },
+  {
+   "id": "a.linalg-03.s2.01",
+   "topic": "linalg-03.s2",
+   "text": "연립방정식을 첨가행렬로 나타낼 수 있다."
+  },
+  {
+   "id": "a.linalg-03.s2.02",
+   "topic": "linalg-03.s2",
+   "text": "가우스 소거법으로 연립방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.linalg-03.s2.03",
+   "topic": "linalg-03.s2",
+   "text": "계수를 비교해 해가 유일한지, 무수히 많은지, 없는지 판단할 수 있다."
+  },
+  {
+   "id": "a.linalg-03.s2.04",
+   "topic": "linalg-03.s2",
+   "text": "자유변수를 써서 일반해를 나타낼 수 있다."
+  },
+  {
+   "id": "a.linalg-03.s2.05",
+   "topic": "linalg-03.s2",
+   "text": "제차 연립방정식이 자명하지 않은 해를 가질 조건을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-03.s2.06",
+   "topic": "linalg-03.s2",
+   "text": "크래머 공식으로 연립방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.linalg-03.s2.07",
+   "topic": "linalg-03.s2",
+   "text": "해의 종류가 정해지도록 미지수의 값을 구할 수 있다."
+  },
+  {
+   "id": "a.la.vector.01",
+   "topic": "la.vector",
+   "text": "벡터의 덧셈, 뺄셈, 실수배를 할 수 있다."
+  },
+  {
+   "id": "a.la.vector.02",
+   "topic": "la.vector",
+   "text": "벡터의 크기를 구할 수 있다."
+  },
+  {
+   "id": "a.la.vector.03",
+   "topic": "la.vector",
+   "text": "단위벡터를 구할 수 있다."
+  },
+  {
+   "id": "a.la.vector.04",
+   "topic": "la.vector",
+   "text": "두 점을 잇는 벡터를 성분으로 나타낼 수 있다."
+  },
+  {
+   "id": "a.la.vector.05",
+   "topic": "la.vector",
+   "text": "두 벡터가 평행한지 판단할 수 있다."
+  },
+  {
+   "id": "a.la.vector.06",
+   "topic": "la.vector",
+   "text": "방향코사인을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-04.s2.01",
+   "topic": "linalg-04.s2",
+   "text": "성분으로 내적을 계산할 수 있다."
+  },
+  {
+   "id": "a.linalg-04.s2.02",
+   "topic": "linalg-04.s2",
+   "text": "내적으로 두 벡터가 이루는 각을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-04.s2.03",
+   "topic": "linalg-04.s2",
+   "text": "내적으로 두 벡터가 수직인지 판단할 수 있다."
+  },
+  {
+   "id": "a.linalg-04.s2.04",
+   "topic": "linalg-04.s2",
+   "text": "한 벡터를 다른 벡터 위로 정사영한 벡터를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-04.s2.05",
+   "topic": "linalg-04.s2",
+   "text": "코시-슈바르츠 부등식을 이용할 수 있다."
+  },
+  {
+   "id": "a.linalg-04.s3.01",
+   "topic": "linalg-04.s3",
+   "text": "성분으로 외적을 계산할 수 있다."
+  },
+  {
+   "id": "a.linalg-04.s3.02",
+   "topic": "linalg-04.s3",
+   "text": "외적으로 두 벡터에 모두 수직인 벡터를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-04.s3.03",
+   "topic": "linalg-04.s3",
+   "text": "외적으로 평행사변형과 삼각형의 넓이를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-04.s3.04",
+   "topic": "linalg-04.s3",
+   "text": "스칼라 삼중적으로 평행육면체와 사면체의 부피를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-04.s3.05",
+   "topic": "linalg-04.s3",
+   "text": "스칼라 삼중적으로 세 벡터가 한 평면 위에 있는지 판단할 수 있다."
+  },
+  {
+   "id": "a.linalg-05.s1.01",
+   "topic": "linalg-05.s1",
+   "text": "한 점과 방향벡터로 직선의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-05.s1.02",
+   "topic": "linalg-05.s1",
+   "text": "공간에서 두 점을 지나는 직선의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-05.s1.03",
+   "topic": "linalg-05.s1",
+   "text": "직선의 매개변수 방정식과 대칭 방정식을 서로 바꿀 수 있다."
+  },
+  {
+   "id": "a.linalg-05.s1.04",
+   "topic": "linalg-05.s1",
+   "text": "한 점과 법선벡터로 평면의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-05.s1.05",
+   "topic": "linalg-05.s1",
+   "text": "세 점을 지나는 평면의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-05.s1.06",
+   "topic": "linalg-05.s1",
+   "text": "두 평면의 교선의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-05.s2.01",
+   "topic": "linalg-05.s2",
+   "text": "두 직선이 평행한지, 만나는지, 꼬인 위치인지 판단할 수 있다."
+  },
+  {
+   "id": "a.linalg-05.s2.02",
+   "topic": "linalg-05.s2",
+   "text": "직선과 평면의 교점을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-05.s2.03",
+   "topic": "linalg-05.s2",
+   "text": "점과 평면 사이의 거리를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-05.s2.04",
+   "topic": "linalg-05.s2",
+   "text": "공간에서 점과 직선 사이의 거리를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-05.s2.05",
+   "topic": "linalg-05.s2",
+   "text": "꼬인 위치에 있는 두 직선 사이의 거리를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-05.s2.06",
+   "topic": "linalg-05.s2",
+   "text": "평행한 두 평면 사이의 거리를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-05.s3.01",
+   "topic": "linalg-05.s3",
+   "text": "두 직선이 이루는 각을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-05.s3.02",
+   "topic": "linalg-05.s3",
+   "text": "두 평면이 이루는 각을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-05.s3.03",
+   "topic": "linalg-05.s3",
+   "text": "직선과 평면이 이루는 각을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-06.s1.01",
+   "topic": "linalg-06.s1",
+   "text": "주어진 집합이 부분공간인지 판단할 수 있다."
+  },
+  {
+   "id": "a.linalg-06.s1.02",
+   "topic": "linalg-06.s1",
+   "text": "벡터를 다른 벡터들의 일차결합으로 나타낼 수 있다."
+  },
+  {
+   "id": "a.linalg-06.s1.03",
+   "topic": "linalg-06.s1",
+   "text": "벡터들이 일차독립인지 판단할 수 있다."
+  },
+  {
+   "id": "a.linalg-06.s1.04",
+   "topic": "linalg-06.s1",
+   "text": "론스키안으로 함수들이 일차독립인지 판단할 수 있다."
+  },
+  {
+   "id": "a.linalg-06.s2.01",
+   "topic": "linalg-06.s2",
+   "text": "벡터들이 주어진 공간을 생성하는지 판단할 수 있다."
+  },
+  {
+   "id": "a.linalg-06.s2.02",
+   "topic": "linalg-06.s2",
+   "text": "벡터들이 기저를 이루는지 판단할 수 있다."
+  },
+  {
+   "id": "a.linalg-06.s2.03",
+   "topic": "linalg-06.s2",
+   "text": "부분공간의 기저와 차원을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-06.s2.04",
+   "topic": "linalg-06.s2",
+   "text": "기저에 대한 좌표벡터를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-06.s2.05",
+   "topic": "linalg-06.s2",
+   "text": "두 부분공간의 합과 교집합의 차원을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-06.s3.01",
+   "topic": "linalg-06.s3",
+   "text": "행공간의 기저를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-06.s3.02",
+   "topic": "linalg-06.s3",
+   "text": "열공간의 기저를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-06.s3.03",
+   "topic": "linalg-06.s3",
+   "text": "영공간의 기저를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-06.s3.04",
+   "topic": "linalg-06.s3",
+   "text": "차원 정리로 계수와 영공간의 차원 사이의 관계를 이용할 수 있다."
+  },
+  {
+   "id": "a.linalg-06.s3.05",
+   "topic": "linalg-06.s3",
+   "text": "직교여공간을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-07.s1.01",
+   "topic": "linalg-07.s1",
+   "text": "특성방정식을 세워 고윳값을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-07.s1.02",
+   "topic": "linalg-07.s1",
+   "text": "고윳값에 대응하는 고유벡터와 고유공간을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-07.s1.03",
+   "topic": "linalg-07.s1",
+   "text": "대수적 중복도와 기하적 중복도를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-07.s1.04",
+   "topic": "linalg-07.s1",
+   "text": "고윳값의 합이 대각합, 곱이 행렬식임을 이용할 수 있다."
+  },
+  {
+   "id": "a.linalg-07.s1.05",
+   "topic": "linalg-07.s1",
+   "text": "거듭제곱, 역행렬, 다항식 행렬의 고윳값을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-07.s1.06",
+   "topic": "linalg-07.s1",
+   "text": "케일리-해밀턴 정리로 행렬의 거듭제곱이나 역행렬을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-07.s2.01",
+   "topic": "linalg-07.s2",
+   "text": "두 행렬이 닮았을 때 보존되는 양을 말할 수 있다."
+  },
+  {
+   "id": "a.linalg-07.s2.02",
+   "topic": "linalg-07.s2",
+   "text": "행렬이 대각화 가능한지 판단할 수 있다."
+  },
+  {
+   "id": "a.linalg-07.s2.03",
+   "topic": "linalg-07.s2",
+   "text": "행렬을 대각화하는 행렬과 대각행렬을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-07.s2.04",
+   "topic": "linalg-07.s2",
+   "text": "대각화를 이용해 행렬의 거듭제곱을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-07.s2.05",
+   "topic": "linalg-07.s2",
+   "text": "대각화를 이용해 행렬의 지수함수를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-07.s3.01",
+   "topic": "linalg-07.s3",
+   "text": "직교행렬의 고윳값과 행렬식의 성질을 이용할 수 있다."
+  },
+  {
+   "id": "a.linalg-07.s3.02",
+   "topic": "linalg-07.s3",
+   "text": "멱등행렬의 고윳값을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-07.s3.03",
+   "topic": "linalg-07.s3",
+   "text": "멱영행렬의 고윳값을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-07.s3.04",
+   "topic": "linalg-07.s3",
+   "text": "대칭행렬의 고윳값이 실수이고 고유벡터가 직교함을 이용할 수 있다."
+  },
+  {
+   "id": "a.linalg-07.s4.01",
+   "topic": "linalg-07.s4",
+   "text": "그람-슈미트 과정으로 정규직교기저를 만들 수 있다."
+  },
+  {
+   "id": "a.linalg-07.s4.02",
+   "topic": "linalg-07.s4",
+   "text": "대칭행렬을 직교 대각화할 수 있다."
+  },
+  {
+   "id": "a.linalg-07.s4.03",
+   "topic": "linalg-07.s4",
+   "text": "스펙트럼 분해로 대칭행렬을 나타낼 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s1.01",
+   "topic": "linalg-08.s1",
+   "text": "사상이 선형인지 판단할 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s1.02",
+   "topic": "linalg-08.s1",
+   "text": "표준기저에 대한 선형사상의 행렬을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s1.03",
+   "topic": "linalg-08.s1",
+   "text": "임의의 기저에 대한 선형사상의 행렬을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s1.04",
+   "topic": "linalg-08.s1",
+   "text": "선형사상의 핵과 상을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s1.05",
+   "topic": "linalg-08.s1",
+   "text": "합성사상의 행렬을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s2.01",
+   "topic": "linalg-08.s2",
+   "text": "선형사상이 단사인지 전사인지 판단할 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s2.02",
+   "topic": "linalg-08.s2",
+   "text": "선형사상의 계수와 퇴화차수를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s2.03",
+   "topic": "linalg-08.s2",
+   "text": "역사상이 존재하는지 판단하고 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s2.04",
+   "topic": "linalg-08.s2",
+   "text": "선형사상의 고윳값과 고유벡터를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s3.01",
+   "topic": "linalg-08.s3",
+   "text": "평면에서 회전변환의 행렬을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s3.02",
+   "topic": "linalg-08.s3",
+   "text": "직선에 대한 반사변환의 행렬을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s3.03",
+   "topic": "linalg-08.s3",
+   "text": "직선이나 평면 위로의 사영변환의 행렬을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s3.04",
+   "topic": "linalg-08.s3",
+   "text": "공간에서 좌표축 둘레의 회전변환의 행렬을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s3.05",
+   "topic": "linalg-08.s3",
+   "text": "주어진 행렬이 회전인지 반사인지 행렬식으로 구별할 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s4.01",
+   "topic": "linalg-08.s4",
+   "text": "행렬식의 절댓값으로 넓이의 변화 비율을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s4.02",
+   "topic": "linalg-08.s4",
+   "text": "행렬식의 절댓값으로 부피의 변화 비율을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s4.03",
+   "topic": "linalg-08.s4",
+   "text": "선형사상으로 옮겨진 도형의 넓이나 부피를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s5.01",
+   "topic": "linalg-08.s5",
+   "text": "기저변환 행렬을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s5.02",
+   "topic": "linalg-08.s5",
+   "text": "기저를 바꾸었을 때의 좌표벡터를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-08.s5.03",
+   "topic": "linalg-08.s5",
+   "text": "기저를 바꾸었을 때의 선형사상의 행렬을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-09.s1.01",
+   "topic": "linalg-09.s1",
+   "text": "주어진 연산이 내적의 조건을 만족하는지 판단할 수 있다."
+  },
+  {
+   "id": "a.linalg-09.s1.02",
+   "topic": "linalg-09.s1",
+   "text": "내적으로 벡터의 크기와 각을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-09.s1.03",
+   "topic": "linalg-09.s1",
+   "text": "함수 공간에서 적분으로 정의된 내적을 계산할 수 있다."
+  },
+  {
+   "id": "a.linalg-09.s1.04",
+   "topic": "linalg-09.s1",
+   "text": "부분공간 위로의 직교사영을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-09.s1.05",
+   "topic": "linalg-09.s1",
+   "text": "사영행렬을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-09.s1.06",
+   "topic": "linalg-09.s1",
+   "text": "QR 분해를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-09.s2.01",
+   "topic": "linalg-09.s2",
+   "text": "정규방정식을 세울 수 있다."
+  },
+  {
+   "id": "a.linalg-09.s2.02",
+   "topic": "linalg-09.s2",
+   "text": "해가 없는 연립방정식의 최소제곱해를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-09.s2.03",
+   "topic": "linalg-09.s2",
+   "text": "자료에 가장 잘 맞는 직선을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-09.s2.04",
+   "topic": "linalg-09.s2",
+   "text": "최소제곱 오차를 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-09.s3.01",
+   "topic": "linalg-09.s3",
+   "text": "이차형식을 대칭행렬로 나타낼 수 있다."
+  },
+  {
+   "id": "a.linalg-09.s3.02",
+   "topic": "linalg-09.s3",
+   "text": "직교 대각화로 이차형식의 교차항을 없앨 수 있다."
+  },
+  {
+   "id": "a.linalg-09.s3.03",
+   "topic": "linalg-09.s3",
+   "text": "이차형식이 양의 정부호인지 판별할 수 있다."
+  },
+  {
+   "id": "a.linalg-09.s3.04",
+   "topic": "linalg-09.s3",
+   "text": "크기가 1인 벡터에서 이차형식의 최댓값과 최솟값을 구할 수 있다."
+  },
+  {
+   "id": "a.linalg-09.s3.05",
+   "topic": "linalg-09.s3",
+   "text": "이차곡선과 이차곡면을 표준형으로 고쳐 종류를 판별할 수 있다."
+  },
+  {
+   "id": "a.multi-01.s1.01",
+   "topic": "multi-01.s1",
+   "text": "이변수함수의 정의역을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-01.s1.02",
+   "topic": "multi-01.s1",
+   "text": "등위곡선과 등위곡면을 그릴 수 있다."
+  },
+  {
+   "id": "a.multi-01.s1.03",
+   "topic": "multi-01.s1",
+   "text": "서로 다른 경로로 접근하여 극한이 존재하지 않음을 보일 수 있다."
+  },
+  {
+   "id": "a.multi-01.s1.04",
+   "topic": "multi-01.s1",
+   "text": "극좌표 치환이나 샌드위치 정리로 이변수함수의 극한을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-01.s1.05",
+   "topic": "multi-01.s1",
+   "text": "이변수함수가 한 점에서 연속인지 판단할 수 있다."
+  },
+  {
+   "id": "a.multi-01.s2.01",
+   "topic": "multi-01.s2",
+   "text": "편도함수를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-01.s2.02",
+   "topic": "multi-01.s2",
+   "text": "정의를 이용해 한 점에서의 편미분계수를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-01.s2.03",
+   "topic": "multi-01.s2",
+   "text": "2계 편도함수를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-01.s2.04",
+   "topic": "multi-01.s2",
+   "text": "혼합 편도함수가 같아지는 조건을 이용할 수 있다."
+  },
+  {
+   "id": "a.multi-01.s2.05",
+   "topic": "multi-01.s2",
+   "text": "함수가 라플라스 방정식을 만족하는지 확인할 수 있다."
+  },
+  {
+   "id": "a.multi-01.s3.01",
+   "topic": "multi-01.s3",
+   "text": "연쇄법칙으로 합성함수를 한 변수에 대해 미분할 수 있다."
+  },
+  {
+   "id": "a.multi-01.s3.02",
+   "topic": "multi-01.s3",
+   "text": "연쇄법칙으로 합성함수의 편도함수를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-01.s3.03",
+   "topic": "multi-01.s3",
+   "text": "전미분을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-01.s3.04",
+   "topic": "multi-01.s3",
+   "text": "전미분으로 근삿값과 오차를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-01.s3.05",
+   "topic": "multi-01.s3",
+   "text": "곡면의 접평면의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-01.s3.06",
+   "topic": "multi-01.s3",
+   "text": "선형근사식을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-02.s1.01",
+   "topic": "multi-02.s1",
+   "text": "음함수 정리로 $\\dfrac{dy}{dx}$를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-02.s1.02",
+   "topic": "multi-02.s1",
+   "text": "음함수로 주어진 곡면에서 편도함수를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-02.s1.03",
+   "topic": "multi-02.s1",
+   "text": "연립된 음함수에서 야코비안으로 편도함수를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-02.s2.01",
+   "topic": "multi-02.s2",
+   "text": "기울기벡터를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-02.s2.02",
+   "topic": "multi-02.s2",
+   "text": "주어진 방향의 방향도함수를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-02.s2.03",
+   "topic": "multi-02.s2",
+   "text": "방향도함수가 최대가 되는 방향과 그 값을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-02.s2.04",
+   "topic": "multi-02.s2",
+   "text": "기울기벡터로 등위곡면의 접평면과 법선을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-02.s2.05",
+   "topic": "multi-02.s2",
+   "text": "두 곡면의 교선의 접선을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-03.s1.01",
+   "topic": "multi-03.s1",
+   "text": "벡터함수의 극한, 도함수, 적분을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-03.s1.02",
+   "topic": "multi-03.s1",
+   "text": "공간곡선을 매개변수로 나타낼 수 있다."
+  },
+  {
+   "id": "a.multi-03.s1.03",
+   "topic": "multi-03.s1",
+   "text": "벡터함수에서 속도, 속력, 가속도를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-03.s1.04",
+   "topic": "multi-03.s1",
+   "text": "공간곡선의 길이를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-03.s1.05",
+   "topic": "multi-03.s1",
+   "text": "호의 길이로 곡선을 다시 매개화할 수 있다."
+  },
+  {
+   "id": "a.multi-03.s2.01",
+   "topic": "multi-03.s2",
+   "text": "공간곡선 위의 점에서의 접선의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-03.s2.02",
+   "topic": "multi-03.s2",
+   "text": "공간곡선 위의 점에서의 법평면의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-03.s3.01",
+   "topic": "multi-03.s3",
+   "text": "단위접선벡터를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-03.s3.02",
+   "topic": "multi-03.s3",
+   "text": "단위법선벡터와 종법선벡터를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-03.s3.03",
+   "topic": "multi-03.s3",
+   "text": "공간곡선의 곡률을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-03.s3.04",
+   "topic": "multi-03.s3",
+   "text": "공간곡선의 열률을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-03.s3.05",
+   "topic": "multi-03.s3",
+   "text": "접촉평면의 방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-03.s3.06",
+   "topic": "multi-03.s3",
+   "text": "가속도를 접선 성분과 법선 성분으로 나눌 수 있다."
+  },
+  {
+   "id": "a.multi-04.s1.01",
+   "topic": "multi-04.s1",
+   "text": "이변수함수의 임계점을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-04.s1.02",
+   "topic": "multi-04.s1",
+   "text": "2계 편도함수 판정법으로 극대, 극소, 안장점을 판별할 수 있다."
+  },
+  {
+   "id": "a.multi-04.s1.03",
+   "topic": "multi-04.s1",
+   "text": "판정법으로 결정되지 않는 경우를 따로 조사할 수 있다."
+  },
+  {
+   "id": "a.multi-04.s2.01",
+   "topic": "multi-04.s2",
+   "text": "영역의 내부와 경계를 나누어 최댓값과 최솟값을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-04.s2.02",
+   "topic": "multi-04.s2",
+   "text": "라그랑주 승수법으로 제약 조건이 하나인 최적화 문제를 풀 수 있다."
+  },
+  {
+   "id": "a.multi-04.s2.03",
+   "topic": "multi-04.s2",
+   "text": "라그랑주 승수법으로 제약 조건이 둘인 최적화 문제를 풀 수 있다."
+  },
+  {
+   "id": "a.multi-04.s2.04",
+   "topic": "multi-04.s2",
+   "text": "점과 곡면 사이의 최단 거리를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-04.s3.01",
+   "topic": "multi-04.s3",
+   "text": "이변수함수의 2차 테일러 다항식을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-04.s3.02",
+   "topic": "multi-04.s3",
+   "text": "일변수 급수를 이용해 이변수함수의 급수를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-05.s1.01",
+   "topic": "multi-05.s1",
+   "text": "직사각형 영역에서 반복적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.multi-05.s1.02",
+   "topic": "multi-05.s1",
+   "text": "푸비니 정리로 적분 순서를 정할 수 있다."
+  },
+  {
+   "id": "a.multi-05.s1.03",
+   "topic": "multi-05.s1",
+   "text": "변수가 분리되는 이중적분을 두 적분의 곱으로 계산할 수 있다."
+  },
+  {
+   "id": "a.multi-05.s2.01",
+   "topic": "multi-05.s2",
+   "text": "영역을 그리고 적분 범위를 정할 수 있다."
+  },
+  {
+   "id": "a.multi-05.s2.02",
+   "topic": "multi-05.s2",
+   "text": "일반 영역에서 이중적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.multi-05.s2.03",
+   "topic": "multi-05.s2",
+   "text": "적분 순서를 바꾸어 이중적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.multi-05.s2.04",
+   "topic": "multi-05.s2",
+   "text": "영역의 대칭성을 이용해 이중적분을 간단히 할 수 있다."
+  },
+  {
+   "id": "a.multi-05.s3.01",
+   "topic": "multi-05.s3",
+   "text": "영역을 극좌표로 나타낼 수 있다."
+  },
+  {
+   "id": "a.multi-05.s3.02",
+   "topic": "multi-05.s3",
+   "text": "극좌표로 바꾸어 이중적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.multi-05.s3.03",
+   "topic": "multi-05.s3",
+   "text": "극좌표를 이용해 가우스 적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.multi-05.s4.01",
+   "topic": "multi-05.s4",
+   "text": "이중적분으로 곡면 아래 입체의 부피를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-05.s4.02",
+   "topic": "multi-05.s4",
+   "text": "두 곡면 사이 입체의 부피를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-05.s4.03",
+   "topic": "multi-05.s4",
+   "text": "곡면 $z=f(x,y)$의 넓이를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-05.s5.01",
+   "topic": "multi-05.s5",
+   "text": "변환의 야코비안을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-05.s5.02",
+   "topic": "multi-05.s5",
+   "text": "변수변환으로 영역을 단순하게 바꿀 수 있다."
+  },
+  {
+   "id": "a.multi-05.s5.03",
+   "topic": "multi-05.s5",
+   "text": "변수변환으로 이중적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.multi-05.s6.01",
+   "topic": "multi-05.s6",
+   "text": "결합확률밀도함수가 되도록 상수를 정할 수 있다."
+  },
+  {
+   "id": "a.multi-05.s6.02",
+   "topic": "multi-05.s6",
+   "text": "결합확률밀도함수로 확률을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-05.s6.03",
+   "topic": "multi-05.s6",
+   "text": "주변확률밀도함수와 기댓값을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-06.s1.01",
+   "topic": "multi-06.s1",
+   "text": "입체 영역의 적분 범위를 정할 수 있다."
+  },
+  {
+   "id": "a.multi-06.s1.02",
+   "topic": "multi-06.s1",
+   "text": "삼중적분을 반복적분으로 계산할 수 있다."
+  },
+  {
+   "id": "a.multi-06.s1.03",
+   "topic": "multi-06.s1",
+   "text": "삼중적분의 적분 순서를 바꿀 수 있다."
+  },
+  {
+   "id": "a.multi-06.s1.04",
+   "topic": "multi-06.s1",
+   "text": "삼중적분으로 입체의 부피를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-06.s2.01",
+   "topic": "multi-06.s2",
+   "text": "직교좌표와 원주좌표를 서로 바꿀 수 있다."
+  },
+  {
+   "id": "a.multi-06.s2.02",
+   "topic": "multi-06.s2",
+   "text": "영역을 원주좌표로 나타낼 수 있다."
+  },
+  {
+   "id": "a.multi-06.s2.03",
+   "topic": "multi-06.s2",
+   "text": "원주좌표로 삼중적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.multi-06.s3.01",
+   "topic": "multi-06.s3",
+   "text": "직교좌표와 구면좌표를 서로 바꿀 수 있다."
+  },
+  {
+   "id": "a.multi-06.s3.02",
+   "topic": "multi-06.s3",
+   "text": "영역을 구면좌표로 나타낼 수 있다."
+  },
+  {
+   "id": "a.multi-06.s3.03",
+   "topic": "multi-06.s3",
+   "text": "구면좌표로 삼중적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.multi-06.s3.04",
+   "topic": "multi-06.s3",
+   "text": "영역의 모양에 따라 알맞은 좌표계를 고를 수 있다."
+  },
+  {
+   "id": "a.multi-06.s4.01",
+   "topic": "multi-06.s4",
+   "text": "밀도함수를 적분하여 질량을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-06.s4.02",
+   "topic": "multi-06.s4",
+   "text": "평면 영역과 입체의 질량중심을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-06.s4.03",
+   "topic": "multi-06.s4",
+   "text": "관성모멘트를 구할 수 있다."
+  },
+  {
+   "id": "a.multi-09.s1.01",
+   "topic": "multi-09.s1",
+   "text": "스칼라장과 벡터장을 구별할 수 있다."
+  },
+  {
+   "id": "a.multi-09.s1.02",
+   "topic": "multi-09.s1",
+   "text": "스칼라장의 기울기벡터장을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-09.s1.03",
+   "topic": "multi-09.s1",
+   "text": "벡터장을 그림으로 나타낼 수 있다."
+  },
+  {
+   "id": "a.multi-09.s2.01",
+   "topic": "multi-09.s2",
+   "text": "벡터장의 발산을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-09.s2.02",
+   "topic": "multi-09.s2",
+   "text": "벡터장의 회전을 구할 수 있다."
+  },
+  {
+   "id": "a.multi-09.s2.03",
+   "topic": "multi-09.s2",
+   "text": "기울기의 회전이 영벡터이고 회전의 발산이 0임을 이용할 수 있다."
+  },
+  {
+   "id": "a.multi-09.s2.04",
+   "topic": "multi-09.s2",
+   "text": "벡터장이 비회전인지 비압축인지 판단할 수 있다."
+  },
+  {
+   "id": "a.multi-09.s2.05",
+   "topic": "multi-09.s2",
+   "text": "스칼라장의 라플라시안을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-01.s1.01",
+   "topic": "engmath-01.s1",
+   "text": "곡선을 매개변수로 나타낼 수 있다."
+  },
+  {
+   "id": "a.engmath-01.s1.02",
+   "topic": "engmath-01.s1",
+   "text": "호의 길이에 대한 스칼라함수의 선적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.engmath-01.s1.03",
+   "topic": "engmath-01.s1",
+   "text": "$x$와 $y$에 대한 선적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.engmath-01.s1.04",
+   "topic": "engmath-01.s1",
+   "text": "곡선의 방향을 바꾸면 선적분의 부호가 어떻게 되는지 말할 수 있다."
+  },
+  {
+   "id": "a.engmath-01.s2.01",
+   "topic": "engmath-01.s2",
+   "text": "벡터장의 선적분으로 일을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-01.s2.02",
+   "topic": "engmath-01.s2",
+   "text": "벡터장이 보존적인지 판단할 수 있다."
+  },
+  {
+   "id": "a.engmath-01.s2.03",
+   "topic": "engmath-01.s2",
+   "text": "보존적 벡터장의 퍼텐셜 함수를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-01.s2.04",
+   "topic": "engmath-01.s2",
+   "text": "선적분의 기본정리로 경로와 무관한 선적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.engmath-01.s3.01",
+   "topic": "engmath-01.s3",
+   "text": "그린 정리로 닫힌 곡선 위의 선적분을 이중적분으로 바꾸어 계산할 수 있다."
+  },
+  {
+   "id": "a.engmath-01.s3.02",
+   "topic": "engmath-01.s3",
+   "text": "그린 정리로 영역의 넓이를 선적분으로 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-01.s3.03",
+   "topic": "engmath-01.s3",
+   "text": "영역 안에 특이점이 있을 때 경로를 바꾸어 그린 정리를 적용할 수 있다."
+  },
+  {
+   "id": "a.engmath-02.s1.01",
+   "topic": "engmath-02.s1",
+   "text": "곡면을 매개변수로 나타낼 수 있다."
+  },
+  {
+   "id": "a.engmath-02.s1.02",
+   "topic": "engmath-02.s1",
+   "text": "곡면의 넓이 요소를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-02.s1.03",
+   "topic": "engmath-02.s1",
+   "text": "스칼라함수의 면적분을 계산할 수 있다."
+  },
+  {
+   "id": "a.engmath-02.s2.01",
+   "topic": "engmath-02.s2",
+   "text": "곡면의 단위법선벡터와 방향을 정할 수 있다."
+  },
+  {
+   "id": "a.engmath-02.s2.02",
+   "topic": "engmath-02.s2",
+   "text": "벡터장의 유속(플럭스)을 면적분으로 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-02.s3.01",
+   "topic": "engmath-02.s3",
+   "text": "발산정리로 닫힌 곡면 위의 유속을 삼중적분으로 바꾸어 계산할 수 있다."
+  },
+  {
+   "id": "a.engmath-02.s3.02",
+   "topic": "engmath-02.s3",
+   "text": "열린 곡면에 면을 덧붙여 발산정리를 적용할 수 있다."
+  },
+  {
+   "id": "a.engmath-02.s3.03",
+   "topic": "engmath-02.s3",
+   "text": "스토크스 정리로 선적분을 면적분으로 바꾸어 계산할 수 있다."
+  },
+  {
+   "id": "a.engmath-02.s3.04",
+   "topic": "engmath-02.s3",
+   "text": "스토크스 정리에서 경계가 같은 더 쉬운 곡면으로 바꿀 수 있다."
+  },
+  {
+   "id": "a.engmath-02.s3.05",
+   "topic": "engmath-02.s3",
+   "text": "문제의 조건에 따라 그린, 발산, 스토크스 정리 가운데 알맞은 것을 고를 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s1.01",
+   "topic": "engmath-03.s1",
+   "text": "미분방정식의 계수와 차수를 말할 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s1.02",
+   "topic": "engmath-03.s1",
+   "text": "미분방정식이 선형인지 비선형인지 구별할 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s1.03",
+   "topic": "engmath-03.s1",
+   "text": "주어진 함수가 미분방정식의 해인지 확인할 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s1.04",
+   "topic": "engmath-03.s1",
+   "text": "일반해, 특수해, 특이해를 구별할 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s1.05",
+   "topic": "engmath-03.s1",
+   "text": "초기 조건으로 임의 상수를 정할 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s1.06",
+   "topic": "engmath-03.s1",
+   "text": "곡선족에서 임의 상수를 소거하여 미분방정식을 만들 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s2.01",
+   "topic": "engmath-03.s2",
+   "text": "미분방정식이 변수분리형인지 판단할 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s2.02",
+   "topic": "engmath-03.s2",
+   "text": "변수를 분리하고 적분하여 해를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s2.03",
+   "topic": "engmath-03.s2",
+   "text": "$ax+by+c$를 치환하여 변수분리형으로 고칠 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s3.01",
+   "topic": "engmath-03.s3",
+   "text": "미분방정식이 동차형인지 판단할 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s3.02",
+   "topic": "engmath-03.s3",
+   "text": "$y=ux$로 치환하여 동차형 미분방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s4.01",
+   "topic": "engmath-03.s4",
+   "text": "완전미분방정식인지 판정할 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s4.02",
+   "topic": "engmath-03.s4",
+   "text": "완전미분방정식의 해를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s5.01",
+   "topic": "engmath-03.s5",
+   "text": "한 변수만의 함수인 적분인수를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s5.02",
+   "topic": "engmath-03.s5",
+   "text": "적분인수를 곱해 완전미분방정식으로 고쳐 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s5.03",
+   "topic": "engmath-03.s5",
+   "text": "1계 선형미분방정식을 표준형으로 고칠 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s5.04",
+   "topic": "engmath-03.s5",
+   "text": "적분인수로 1계 선형미분방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s6.01",
+   "topic": "engmath-03.s6",
+   "text": "치환하여 베르누이 미분방정식을 선형으로 고쳐 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s6.02",
+   "topic": "engmath-03.s6",
+   "text": "자율형 미분방정식의 평형해를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s6.03",
+   "topic": "engmath-03.s6",
+   "text": "평형해가 안정한지 불안정한지 판별할 수 있다."
+  },
+  {
+   "id": "a.engmath-03.s6.04",
+   "topic": "engmath-03.s6",
+   "text": "주어진 곡선족의 직교절선을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-04.s1.01",
+   "topic": "engmath-04.s1",
+   "text": "특성방정식의 근이 서로 다른 두 실근일 때 일반해를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-04.s1.02",
+   "topic": "engmath-04.s1",
+   "text": "특성방정식의 근이 중근일 때 일반해를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-04.s1.03",
+   "topic": "engmath-04.s1",
+   "text": "특성방정식의 근이 허근일 때 일반해를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-04.s1.04",
+   "topic": "engmath-04.s1",
+   "text": "초기값 문제를 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-04.s1.05",
+   "topic": "engmath-04.s1",
+   "text": "경계값 문제를 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-04.s1.06",
+   "topic": "engmath-04.s1",
+   "text": "론스키안으로 두 해가 일차독립인지 확인할 수 있다."
+  },
+  {
+   "id": "a.engmath-04.s2.01",
+   "topic": "engmath-04.s2",
+   "text": "일반해가 제차해와 특수해의 합임을 이용할 수 있다."
+  },
+  {
+   "id": "a.engmath-04.s2.02",
+   "topic": "engmath-04.s2",
+   "text": "미정계수법에서 특수해의 꼴을 정할 수 있다."
+  },
+  {
+   "id": "a.engmath-04.s2.03",
+   "topic": "engmath-04.s2",
+   "text": "미정계수법으로 특수해를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-04.s2.04",
+   "topic": "engmath-04.s2",
+   "text": "우변이 제차해와 겹칠 때 특수해의 꼴을 수정할 수 있다."
+  },
+  {
+   "id": "a.engmath-04.s2.05",
+   "topic": "engmath-04.s2",
+   "text": "우변이 여러 항의 합일 때 중첩의 원리를 쓸 수 있다."
+  },
+  {
+   "id": "a.engmath-04.s3.01",
+   "topic": "engmath-04.s3",
+   "text": "미분연산자로 미분방정식을 나타낼 수 있다."
+  },
+  {
+   "id": "a.engmath-04.s3.02",
+   "topic": "engmath-04.s3",
+   "text": "우변이 지수함수일 때 역연산자로 특수해를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-04.s3.03",
+   "topic": "engmath-04.s3",
+   "text": "우변이 사인이나 코사인일 때 역연산자로 특수해를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-04.s3.04",
+   "topic": "engmath-04.s3",
+   "text": "우변이 다항식일 때 역연산자로 특수해를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-04.s3.05",
+   "topic": "engmath-04.s3",
+   "text": "우변이 지수함수와 다른 함수의 곱일 때 역연산자로 특수해를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-04.s4.01",
+   "topic": "engmath-04.s4",
+   "text": "매개변수변화법으로 특수해를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-04.s4.02",
+   "topic": "engmath-04.s4",
+   "text": "한 해를 알 때 차수축소법으로 다른 해를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-05.s1.01",
+   "topic": "engmath-05.s1",
+   "text": "고계 특성방정식의 근으로 제차 방정식의 일반해를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-05.s1.02",
+   "topic": "engmath-05.s1",
+   "text": "중복근과 중복 허근이 있을 때 일반해를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-05.s1.03",
+   "topic": "engmath-05.s1",
+   "text": "고계 비제차 방정식의 특수해를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-05.s1.04",
+   "topic": "engmath-05.s1",
+   "text": "일반해에서 원래의 미분방정식을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-06.s1.01",
+   "topic": "engmath-06.s1",
+   "text": "코시-오일러 방정식의 보조방정식을 세울 수 있다."
+  },
+  {
+   "id": "a.engmath-06.s1.02",
+   "topic": "engmath-06.s1",
+   "text": "보조방정식의 근의 종류에 따라 일반해를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-06.s1.03",
+   "topic": "engmath-06.s1",
+   "text": "$x=e^t$로 치환하여 상수계수 방정식으로 고칠 수 있다."
+  },
+  {
+   "id": "a.engmath-06.s1.04",
+   "topic": "engmath-06.s1",
+   "text": "비제차 코시-오일러 방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-06.s2.01",
+   "topic": "engmath-06.s2",
+   "text": "정상점과 특이점을 구별할 수 있다."
+  },
+  {
+   "id": "a.engmath-06.s2.02",
+   "topic": "engmath-06.s2",
+   "text": "정상점 근방에서 멱급수해의 점화식을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-06.s2.03",
+   "topic": "engmath-06.s2",
+   "text": "멱급수해의 처음 몇 항을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-06.s2.04",
+   "topic": "engmath-06.s2",
+   "text": "정칙특이점에서 결정방정식을 세워 지수를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-06.s2.05",
+   "topic": "engmath-06.s2",
+   "text": "멱급수해의 수렴 반지름의 하한을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-07.s1.01",
+   "topic": "engmath-07.s1",
+   "text": "소거법으로 연립미분방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-07.s1.02",
+   "topic": "engmath-07.s1",
+   "text": "연립미분방정식을 행렬 꼴로 나타낼 수 있다."
+  },
+  {
+   "id": "a.engmath-07.s1.03",
+   "topic": "engmath-07.s1",
+   "text": "고윳값이 서로 다른 실수일 때 일반해를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-07.s1.04",
+   "topic": "engmath-07.s1",
+   "text": "고윳값이 허수이거나 중복일 때 일반해를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-07.s1.05",
+   "topic": "engmath-07.s1",
+   "text": "고계 미분방정식을 1계 연립방정식으로 고칠 수 있다."
+  },
+  {
+   "id": "a.engmath-07.s2.01",
+   "topic": "engmath-07.s2",
+   "text": "평형점을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-07.s2.02",
+   "topic": "engmath-07.s2",
+   "text": "고윳값으로 평형점의 종류(마디점, 안장점, 나선점, 중심)를 판별할 수 있다."
+  },
+  {
+   "id": "a.engmath-07.s2.03",
+   "topic": "engmath-07.s2",
+   "text": "평형점의 안정성을 판별할 수 있다."
+  },
+  {
+   "id": "a.engmath-07.s2.04",
+   "topic": "engmath-07.s2",
+   "text": "비선형 연립방정식을 평형점 근방에서 선형화할 수 있다."
+  },
+  {
+   "id": "a.engmath-08.s1.01",
+   "topic": "engmath-08.s1",
+   "text": "인구 증가와 방사성 붕괴를 미분방정식으로 세워 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-08.s1.02",
+   "topic": "engmath-08.s1",
+   "text": "뉴턴의 냉각 법칙 문제를 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-08.s1.03",
+   "topic": "engmath-08.s1",
+   "text": "로지스틱 모델을 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-08.s1.04",
+   "topic": "engmath-08.s1",
+   "text": "농도가 변하는 혼합 문제를 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-08.s1.05",
+   "topic": "engmath-08.s1",
+   "text": "저항이 있는 낙하 운동 문제를 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-08.s1.06",
+   "topic": "engmath-08.s1",
+   "text": "전기 회로 문제를 미분방정식으로 세워 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-08.s2.01",
+   "topic": "engmath-08.s2",
+   "text": "두 탱크의 혼합 문제를 연립미분방정식으로 세울 수 있다."
+  },
+  {
+   "id": "a.engmath-08.s2.02",
+   "topic": "engmath-08.s2",
+   "text": "용수철-질량 계의 운동을 미분방정식으로 세워 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-08.s2.03",
+   "topic": "engmath-08.s2",
+   "text": "감쇠 진동을 과감쇠, 임계감쇠, 부족감쇠로 분류할 수 있다."
+  },
+  {
+   "id": "a.engmath-08.s2.04",
+   "topic": "engmath-08.s2",
+   "text": "강제 진동에서 공명이 일어나는 조건을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s1.01",
+   "topic": "engmath-09.s1",
+   "text": "정의에 따라 라플라스 변환을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s1.02",
+   "topic": "engmath-09.s1",
+   "text": "기본 함수의 라플라스 변환을 쓸 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s1.03",
+   "topic": "engmath-09.s1",
+   "text": "선형성으로 합의 라플라스 변환을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s1.04",
+   "topic": "engmath-09.s1",
+   "text": "부분분수로 나누어 역변환을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s2.01",
+   "topic": "engmath-09.s2",
+   "text": "지수함수가 곱해진 함수의 라플라스 변환을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s2.02",
+   "topic": "engmath-09.s2",
+   "text": "$s$가 이동된 식의 역변환을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s2.03",
+   "topic": "engmath-09.s2",
+   "text": "분모를 완전제곱식으로 고쳐 역변환을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s3.01",
+   "topic": "engmath-09.s3",
+   "text": "$t$가 곱해진 함수의 라플라스 변환을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s3.02",
+   "topic": "engmath-09.s3",
+   "text": "$t$로 나눈 함수의 라플라스 변환을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s3.03",
+   "topic": "engmath-09.s3",
+   "text": "변환의 미분을 이용해 로그나 역탄젠트 꼴의 역변환을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s3.04",
+   "topic": "engmath-09.s3",
+   "text": "라플라스 변환으로 이상적분의 값을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s4.01",
+   "topic": "engmath-09.s4",
+   "text": "도함수의 라플라스 변환을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s4.02",
+   "topic": "engmath-09.s4",
+   "text": "적분의 라플라스 변환을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s4.03",
+   "topic": "engmath-09.s4",
+   "text": "라플라스 변환으로 초기값 문제를 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s5.01",
+   "topic": "engmath-09.s5",
+   "text": "구간별로 정의된 함수를 단위계단함수로 나타낼 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s5.02",
+   "topic": "engmath-09.s5",
+   "text": "디랙 델타함수의 라플라스 변환을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s5.03",
+   "topic": "engmath-09.s5",
+   "text": "주기함수의 라플라스 변환을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s6.01",
+   "topic": "engmath-09.s6",
+   "text": "단위계단함수가 곱해진 함수의 라플라스 변환을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s6.02",
+   "topic": "engmath-09.s6",
+   "text": "지수함수가 곱해진 식의 역변환을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s6.03",
+   "topic": "engmath-09.s6",
+   "text": "우변이 구간별로 정의된 초기값 문제를 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s7.01",
+   "topic": "engmath-09.s7",
+   "text": "두 함수의 합성곱을 계산할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s7.02",
+   "topic": "engmath-09.s7",
+   "text": "합성곱 정리로 곱의 역변환을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s7.03",
+   "topic": "engmath-09.s7",
+   "text": "합성곱이 포함된 적분방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s8.01",
+   "topic": "engmath-09.s8",
+   "text": "라플라스 변환으로 연립미분방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s8.02",
+   "topic": "engmath-09.s8",
+   "text": "충격 입력이 있는 계의 응답을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-09.s8.03",
+   "topic": "engmath-09.s8",
+   "text": "미적분방정식을 풀 수 있다."
+  },
+  {
+   "id": "a.engmath-10.s1.01",
+   "topic": "engmath-10.s1",
+   "text": "주기함수의 푸리에 계수를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-10.s1.02",
+   "topic": "engmath-10.s1",
+   "text": "우함수와 기함수의 푸리에 급수를 코사인 급수와 사인 급수로 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-10.s1.03",
+   "topic": "engmath-10.s1",
+   "text": "반구간 전개를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-10.s1.04",
+   "topic": "engmath-10.s1",
+   "text": "불연속점에서 푸리에 급수가 수렴하는 값을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-10.s1.05",
+   "topic": "engmath-10.s1",
+   "text": "푸리에 급수에 값을 대입하여 급수의 합을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-10.s1.06",
+   "topic": "engmath-10.s1",
+   "text": "파르스발 등식을 이용할 수 있다."
+  },
+  {
+   "id": "a.engmath-10.s1.07",
+   "topic": "engmath-10.s1",
+   "text": "복소 푸리에 급수를 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-10.s2.01",
+   "topic": "engmath-10.s2",
+   "text": "푸리에 적분 표현을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-10.s2.02",
+   "topic": "engmath-10.s2",
+   "text": "푸리에 코사인 적분과 사인 적분을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-10.s2.03",
+   "topic": "engmath-10.s2",
+   "text": "정의에 따라 푸리에 변환을 구할 수 있다."
+  },
+  {
+   "id": "a.engmath-10.s2.04",
+   "topic": "engmath-10.s2",
+   "text": "푸리에 변환의 이동 성질과 미분 성질을 이용할 수 있다."
+  },
+  {
+   "id": "a.engmath-10.s2.05",
+   "topic": "engmath-10.s2",
+   "text": "푸리에 적분으로 이상적분의 값을 구할 수 있다."
+  },
+  {
+   "id": "a.prob.count.01",
+   "topic": "prob.count",
+   "text": "집합의 원소의 개수를 포함과 배제로 구할 수 있다."
+  },
+  {
+   "id": "a.prob.count.02",
+   "topic": "prob.count",
+   "text": "합의 법칙으로 경우의 수를 구할 수 있다."
+  },
+  {
+   "id": "a.prob.count.03",
+   "topic": "prob.count",
+   "text": "곱의 법칙으로 경우의 수를 구할 수 있다."
+  },
+  {
+   "id": "a.prob.count.04",
+   "topic": "prob.count",
+   "text": "수형도나 표로 경우를 빠짐없이 셀 수 있다."
+  },
+  {
+   "id": "a.prob.count.05",
+   "topic": "prob.count",
+   "text": "약수의 개수를 구할 수 있다."
+  },
+  {
+   "id": "a.prob.perm.01",
+   "topic": "prob.perm",
+   "text": "순열의 수를 구할 수 있다."
+  },
+  {
+   "id": "a.prob.perm.02",
+   "topic": "prob.perm",
+   "text": "조합의 수를 구할 수 있다."
+  },
+  {
+   "id": "a.prob.perm.03",
+   "topic": "prob.perm",
+   "text": "이웃하거나 이웃하지 않는 조건이 있는 배열의 수를 구할 수 있다."
+  },
+  {
+   "id": "a.prob.perm.04",
+   "topic": "prob.perm",
+   "text": "원순열의 수를 구할 수 있다."
+  },
+  {
+   "id": "a.prob.perm.05",
+   "topic": "prob.perm",
+   "text": "중복순열의 수를 구할 수 있다."
+  },
+  {
+   "id": "a.prob.perm.06",
+   "topic": "prob.perm",
+   "text": "같은 것이 있는 순열의 수를 구할 수 있다."
+  },
+  {
+   "id": "a.prob.perm.07",
+   "topic": "prob.perm",
+   "text": "중복조합의 수를 구할 수 있다."
+  },
+  {
+   "id": "a.prob.perm.08",
+   "topic": "prob.perm",
+   "text": "조를 나누는 방법의 수를 구할 수 있다."
+  },
+  {
+   "id": "a.prob.binom.01",
+   "topic": "prob.binom",
+   "text": "이항정리로 식을 전개할 수 있다."
+  },
+  {
+   "id": "a.prob.binom.02",
+   "topic": "prob.binom",
+   "text": "전개식에서 특정한 항의 계수를 구할 수 있다."
+  },
+  {
+   "id": "a.prob.binom.03",
+   "topic": "prob.binom",
+   "text": "파스칼의 삼각형의 성질을 이용할 수 있다."
+  },
+  {
+   "id": "a.prob.binom.04",
+   "topic": "prob.binom",
+   "text": "이항계수의 합을 구할 수 있다."
+  },
+  {
+   "id": "a.prob.binom.05",
+   "topic": "prob.binom",
+   "text": "다항정리로 특정한 항의 계수를 구할 수 있다."
+  },
+  {
+   "id": "a.prob.prob.01",
+   "topic": "prob.prob",
+   "text": "표본공간과 사건을 집합으로 나타낼 수 있다."
+  },
+  {
+   "id": "a.prob.prob.02",
+   "topic": "prob.prob",
+   "text": "수학적 확률을 구할 수 있다."
+  },
+  {
+   "id": "a.prob.prob.03",
+   "topic": "prob.prob",
+   "text": "확률의 덧셈정리를 쓸 수 있다."
+  },
+  {
+   "id": "a.prob.prob.04",
+   "topic": "prob.prob",
+   "text": "여사건의 확률을 이용할 수 있다."
+  },
+  {
+   "id": "a.prob.prob.05",
+   "topic": "prob.prob",
+   "text": "조건부확률을 구할 수 있다."
+  },
+  {
+   "id": "a.prob.prob.06",
+   "topic": "prob.prob",
+   "text": "확률의 곱셈정리를 쓸 수 있다."
+  },
+  {
+   "id": "a.prob.prob.07",
+   "topic": "prob.prob",
+   "text": "두 사건이 독립인지 판단할 수 있다."
+  },
+  {
+   "id": "a.prob.prob.08",
+   "topic": "prob.prob",
+   "text": "독립시행의 확률을 구할 수 있다."
+  },
+  {
+   "id": "a.prob.prob.09",
+   "topic": "prob.prob",
+   "text": "베이즈 정리로 원인의 확률을 구할 수 있다."
+  },
+  {
+   "id": "a.prob.stat.01",
+   "topic": "prob.stat",
+   "text": "자료의 평균, 분산, 표준편차를 구할 수 있다."
+  },
+  {
+   "id": "a.prob.stat.02",
+   "topic": "prob.stat",
+   "text": "이산확률변수의 기댓값과 분산을 구할 수 있다."
+  },
+  {
+   "id": "a.prob.stat.03",
+   "topic": "prob.stat",
+   "text": "$aX+b$의 평균과 분산을 구할 수 있다."
+  },
+  {
+   "id": "a.prob.stat.04",
+   "topic": "prob.stat",
+   "text": "이항분포의 평균과 분산을 구할 수 있다."
+  },
+  {
+   "id": "a.prob.stat.05",
+   "topic": "prob.stat",
+   "text": "연속확률변수의 확률을 확률밀도함수로 구할 수 있다."
+  },
+  {
+   "id": "a.prob.stat.06",
+   "topic": "prob.stat",
+   "text": "정규분포를 표준화하여 확률을 구할 수 있다."
+  },
+  {
+   "id": "a.prob.stat.07",
+   "topic": "prob.stat",
+   "text": "표본평균의 분포를 이용해 모평균을 추정할 수 있다."
+  }
+ ]
+}

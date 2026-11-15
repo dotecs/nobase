@@ -10,7 +10,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "lesson:check": "node scripts/lesson-check.mjs",
-    "lesson:seed": "node scripts/lesson-seed.mjs"
+    "lesson:seed": "node scripts/lesson-seed.mjs",
+    "abilities:doc": "node scripts/abilities-doc.mjs",
+    "abilities:seed": "node scripts/abilities-seed.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.3.0",

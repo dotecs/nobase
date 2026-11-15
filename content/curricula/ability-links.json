@@ -1,0 +1,531 @@
+{
+ "note": "기존 자료가 표준 능력(abilities.json)의 어느 항목에 해당하는지. legacy는 옛 능력 목록(content/learn/packs/<출처>/abilities.yaml), concepts는 개념 노드, lessons는 강의. 새 강의나 개념을 만들면 여기에 한 줄을 더한다.",
+ "legacy": {
+  "root-math": {
+   "01-1": [
+    "a.basic.number.03"
+   ],
+   "01-2": [
+    "a.basic.number.02",
+    "a.basic.number.01"
+   ],
+   "01-3": [
+    "a.basic.number.06"
+   ],
+   "01-4": [
+    "a.basic.number.05"
+   ],
+   "02-1": [
+    "a.basic.expr.02"
+   ],
+   "02-2": [
+    "a.basic.expr.03"
+   ],
+   "02-3": [
+    "a.basic.expr.04"
+   ],
+   "02-4": [
+    "a.basic.expr.06"
+   ],
+   "02-5": [
+    "a.basic.expr.05"
+   ],
+   "03-1": [
+    "a.basic.expr.07",
+    "a.basic.expr.08"
+   ],
+   "03-2": [
+    "a.basic.expr.09"
+   ],
+   "04-1": [
+    "a.basic.fraction.01"
+   ],
+   "04-2": [
+    "a.basic.fraction.02"
+   ],
+   "04-3": [
+    "a.basic.fraction.03"
+   ],
+   "04-4": [
+    "a.basic.fraction.04"
+   ],
+   "04-5": [
+    "a.basic.fraction.05",
+    "a.basic.fraction.04"
+   ],
+   "04-6": [
+    "a.basic.fraction.06"
+   ],
+   "05-1": [
+    "a.basic.equality.01"
+   ],
+   "05-2": [
+    "a.basic.equality.02"
+   ],
+   "05-3": [
+    "a.basic.equality.03"
+   ],
+   "05-4": [
+    "a.basic.equality.04",
+    "a.basic.equality.05"
+   ],
+   "06-1": [
+    "a.basic.ineq.01"
+   ],
+   "06-2": [
+    "a.basic.ineq.02"
+   ],
+   "06-3": [
+    "a.basic.ineq.03"
+   ],
+   "07-1": [
+    "a.basic.exp.01",
+    "a.basic.exp.02",
+    "a.basic.exp.03"
+   ],
+   "07-2": [
+    "a.basic.exp.02",
+    "a.basic.exp.06"
+   ],
+   "07-3": [
+    "a.basic.exp.04",
+    "a.basic.exp.05"
+   ],
+   "08-1": [
+    "a.basic.root.01"
+   ],
+   "08-2": [
+    "a.basic.root.04"
+   ],
+   "08-3": [
+    "a.basic.root.02"
+   ],
+   "12-1": [
+    "a.basic.func.def.01"
+   ],
+   "12-2": [
+    "a.basic.func.def.02"
+   ],
+   "12-3": [
+    "a.basic.func.def.03"
+   ],
+   "13-1": [
+    "a.basic.func.comp.01"
+   ],
+   "13-2": [
+    "a.basic.func.comp.02"
+   ],
+   "14-1": [
+    "a.basic.func.def.05",
+    "a.basic.func.comp.04"
+   ],
+   "14-2": [
+    "a.basic.func.comp.05"
+   ],
+   "15-1": [
+    "a.basic.func.graph.01"
+   ],
+   "15-2": [
+    "a.basic.func.graph.04"
+   ],
+   "16-1": [
+    "a.basic.func.eq.02"
+   ],
+   "16-2": [
+    "a.basic.func.eq.03"
+   ],
+   "17-1": [
+    "a.basic.func.move.02"
+   ],
+   "18-1": [
+    "a.basic.func.move.03"
+   ],
+   "19-1": [
+    "a.basic.func.frame.01"
+   ],
+   "20-1": [
+    "a.const.01",
+    "a.const.02"
+   ]
+  }
+ },
+ "concepts": {
+  "c.equation": [
+   "a.basic.equality.01"
+  ],
+  "c.quadratic-expr": [
+   "a.basic.expr.04"
+  ],
+  "c.quadratic-eq": [
+   "a.basic.eq.solve.01"
+  ],
+  "c.equality-props": [
+   "a.basic.equality.02"
+  ],
+  "c.perfect-square": [
+   "a.basic.poly.factor.04"
+  ],
+  "c.fraction-props": [
+   "a.basic.fraction.03"
+  ],
+  "c.sqrt-props": [
+   "a.basic.root.02"
+  ],
+  "c.quadratic-formula": [
+   "a.basic.eq.disc.01"
+  ],
+  "c.discriminant": [
+   "a.basic.eq.disc.03"
+  ],
+  "c.discriminant-meaning": [
+   "a.basic.eq.disc.03"
+  ],
+  "c.graph-xaxis": [
+   "a.basic.func.eq.01"
+  ],
+  "c.ineq-props": [
+   "a.basic.ineq.02"
+  ],
+  "c.integer": [
+   "a.basic.number.03"
+  ],
+  "c.rational": [
+   "a.basic.number.02"
+  ],
+  "c.irrational": [
+   "a.basic.number.02"
+  ],
+  "c.real": [
+   "a.basic.number.01"
+  ],
+  "c.real-square": [
+   "a.basic.number.06"
+  ],
+  "c.term": [
+   "a.basic.expr.03"
+  ],
+  "c.coefficient": [
+   "a.basic.expr.04"
+  ],
+  "c.exponent-degree": [
+   "a.basic.expr.04"
+  ],
+  "c.like-terms": [
+   "a.basic.expr.06"
+  ],
+  "c.distributive": [
+   "a.basic.expr.07"
+  ],
+  "c.reciprocal": [
+   "a.basic.fraction.04"
+  ],
+  "c.common-factor": [
+   "a.basic.expr.09"
+  ],
+  "c.fraction": [
+   "a.basic.fraction.01"
+  ],
+  "c.reduce": [
+   "a.basic.fraction.02"
+  ],
+  "c.fraction-add": [
+   "a.basic.fraction.03"
+  ],
+  "c.fraction-mul": [
+   "a.basic.fraction.04"
+  ],
+  "c.complex-fraction": [
+   "a.basic.fraction.05"
+  ],
+  "c.equality": [
+   "a.basic.equality.01"
+  ],
+  "c.linear-eq-solve": [
+   "a.basic.equality.03"
+  ],
+  "c.inequality": [
+   "a.basic.ineq.01"
+  ],
+  "c.linear-ineq-solve": [
+   "a.basic.ineq.03"
+  ],
+  "c.power": [
+   "a.basic.exp.01"
+  ],
+  "c.exp-add": [
+   "a.basic.exp.02",
+   "a.basic.exp.03"
+  ],
+  "c.exp-sub": [
+   "a.basic.exp.02",
+   "a.basic.exp.06"
+  ],
+  "c.exp-dist": [
+   "a.basic.exp.04"
+  ],
+  "c.sqrt": [
+   "a.basic.root.01"
+  ],
+  "c.sqrt-mul": [
+   "a.basic.root.04"
+  ],
+  "c.factoring": [
+   "a.basic.poly.factor.01"
+  ],
+  "c.cross-mult": [
+   "a.basic.poly.factor.06"
+  ],
+  "c.diff-squares": [
+   "a.basic.poly.factor.04"
+  ],
+  "c.sqrt-solve": [
+   "a.basic.eq.solve.02"
+  ],
+  "c.zero-product": [
+   "a.basic.eq.solve.01"
+  ],
+  "c.root-coef": [
+   "a.basic.eq.solve.04"
+  ],
+  "c.function": [
+   "a.basic.func.def.01"
+  ],
+  "c.domain-range": [
+   "a.basic.func.def.02"
+  ],
+  "c.function-condition": [
+   "a.basic.func.def.01"
+  ],
+  "c.function-notation": [
+   "a.basic.func.def.03"
+  ],
+  "c.composite": [
+   "a.basic.func.comp.02"
+  ],
+  "c.composite-notation": [
+   "a.basic.func.comp.01"
+  ],
+  "c.one-to-one": [
+   "a.basic.func.def.05"
+  ],
+  "c.inverse": [
+   "a.basic.func.comp.05",
+   "a.basic.func.comp.04"
+  ],
+  "c.coordinate-plane": [
+   "a.basic.func.graph.01"
+  ],
+  "c.function-graph": [
+   "a.basic.func.graph.02"
+  ],
+  "c.point-on-graph": [
+   "a.basic.func.graph.03",
+   "a.basic.func.graph.04"
+  ],
+  "c.eq-graph": [
+   "a.basic.func.eq.02"
+  ],
+  "c.ineq-graph": [
+   "a.basic.func.eq.03"
+  ],
+  "c.translation": [
+   "a.basic.func.move.02"
+  ],
+  "c.reflection": [
+   "a.basic.func.move.03"
+  ],
+  "c.function-framework": [
+   "a.basic.func.frame.01"
+  ],
+  "c.constant-function": [
+   "a.const.01"
+  ],
+  "c.vertical-line": [
+   "a.const.02"
+  ],
+  "c.quad-forms": [
+   "a.quad.graph.01"
+  ],
+  "c.parabola-basic": [
+   "a.quad.graph.02"
+  ],
+  "c.parabola-a": [
+   "a.quad.graph.02"
+  ],
+  "c.vertex-form": [
+   "a.quad.graph.03"
+  ],
+  "c.linear-function": [
+   "a.linear.04"
+  ],
+  "c.slope": [
+   "a.linear.02"
+  ],
+  "c.intercepts": [
+   "a.linear.03"
+  ],
+  "c.slope-intercept": [
+   "a.linear.01"
+  ],
+  "c.point-slope": [
+   "a.linear.05"
+  ],
+  "c.quad-standardize": [
+   "a.quad.graph.04"
+  ],
+  "c.quad-maxmin": [
+   "a.quad.app.04",
+   "a.quad.app.05"
+  ],
+  "c.quad-inequality": [
+   "a.quad.ineq.01",
+   "a.quad.ineq.02"
+  ]
+ },
+ "lessons": {
+  "rm-01": [
+   "a.basic.number.01",
+   "a.basic.number.02",
+   "a.basic.number.03",
+   "a.basic.number.06"
+  ],
+  "rm-02": [
+   "a.basic.expr.03",
+   "a.basic.expr.04",
+   "a.basic.expr.06"
+  ],
+  "rm-03": [
+   "a.basic.expr.07",
+   "a.basic.expr.09",
+   "a.basic.fraction.04"
+  ],
+  "rm-04": [
+   "a.basic.fraction.01",
+   "a.basic.fraction.02",
+   "a.basic.fraction.03",
+   "a.basic.fraction.04",
+   "a.basic.fraction.05"
+  ],
+  "rm-05": [
+   "a.basic.equality.01",
+   "a.basic.equality.02",
+   "a.basic.equality.03"
+  ],
+  "rm-06": [
+   "a.basic.ineq.01",
+   "a.basic.ineq.02",
+   "a.basic.ineq.03"
+  ],
+  "rm-07": [
+   "a.basic.exp.01",
+   "a.basic.exp.02",
+   "a.basic.exp.03",
+   "a.basic.exp.04",
+   "a.basic.exp.06"
+  ],
+  "rm-08": [
+   "a.basic.root.01",
+   "a.basic.root.02",
+   "a.basic.root.04"
+  ],
+  "rm-09": [
+   "a.basic.poly.factor.01",
+   "a.basic.poly.factor.04",
+   "a.basic.poly.factor.05",
+   "a.basic.poly.factor.06"
+  ],
+  "rm-10": [
+   "a.basic.eq.solve.01",
+   "a.basic.eq.solve.02",
+   "a.basic.eq.solve.04"
+  ],
+  "rm-11-w1": [
+   "a.basic.eq.disc.03",
+   "a.basic.eq.disc.04"
+  ],
+  "rm-11": [
+   "a.basic.eq.disc.01",
+   "a.basic.eq.disc.03"
+  ],
+  "rm-12": [
+   "a.basic.func.def.01",
+   "a.basic.func.def.02",
+   "a.basic.func.def.03"
+  ],
+  "rm-13": [
+   "a.basic.func.comp.01",
+   "a.basic.func.comp.02"
+  ],
+  "rm-14": [
+   "a.basic.func.def.05",
+   "a.basic.func.comp.04",
+   "a.basic.func.comp.05"
+  ],
+  "rm-15": [
+   "a.basic.func.graph.01",
+   "a.basic.func.graph.02",
+   "a.basic.func.graph.03",
+   "a.basic.func.graph.04"
+  ],
+  "rm-16": [
+   "a.basic.func.eq.01",
+   "a.basic.func.eq.02",
+   "a.basic.func.eq.03"
+  ],
+  "rm-17": [
+   "a.basic.func.move.02"
+  ],
+  "rm-18": [
+   "a.basic.func.move.03"
+  ],
+  "rm-19": [
+   "a.basic.func.frame.01"
+  ],
+  "rm-20": [
+   "a.const.01",
+   "a.const.02"
+  ],
+  "rm-21-w1": [
+   "a.linear.02",
+   "a.linear.05",
+   "a.linear.06"
+  ],
+  "rm-21": [
+   "a.linear.01",
+   "a.linear.02",
+   "a.linear.03",
+   "a.linear.04"
+  ],
+  "rm-22-1": [
+   "a.quad.graph.01",
+   "a.quad.graph.02",
+   "a.quad.graph.03",
+   "a.quad.graph.04",
+   "a.quad.graph.05"
+  ],
+  "rm-22-w1": [
+   "a.quad.graph.06",
+   "a.quad.disc.02"
+  ],
+  "rm-22-w2": [
+   "a.quad.graph.06"
+  ],
+  "rm-22-w3": [
+   "a.quad.app.01"
+  ],
+  "rm-22-w4": [
+   "a.quad.app.04",
+   "a.quad.app.05"
+  ],
+  "rm-22-w5": [
+   "a.quad.app.07"
+  ],
+  "rm-22-w6": [
+   "a.quad.ineq.01",
+   "a.quad.ineq.02"
+  ],
+  "rm-22-w7": [
+   "a.quad.ineq.04"
+  ]
+ }
+}

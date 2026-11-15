@@ -4,6 +4,7 @@ import { curriculumIds, type Curriculum } from './curriculum';
 /**
  * 팩 = 상품 단위. 전 과목 마스터(content/curricula/master.json)에서 강의를 골라 순서대로 늘어놓은 목록과 접근 규칙이다.
  * 강 번호는 강의가 아니라 팩이 정한다(같은 강의가 팩마다 다른 번호를 가질 수 있다).
+ * 팩은 범위(강의 목록)만 정한다. 팩이 다루는 성취 능력은 강의에서 따라 나온다(abilities.ts 의 packAbilityIds).
  * learn_* 테이블의 pack_id(root-math)는 문항·능력의 출처를 가리키는 옛 이름이고 이 팩과 다르다.
  */
 export type PackAccess =
