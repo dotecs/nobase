@@ -7,9 +7,11 @@ vi.mock('@/lib/learn/lessons/data',()=>({lessonDb:()=>({from:()=>({select:(colum
 vi.mock('next/navigation',()=>({useRouter:()=>({replace:vi.fn()})}));
 import Page from '@/app/(admin)/admin/learn/abilities/page';
 import {AbilityTile} from '@/app/(admin)/admin/learn/abilities/AbilityTile';
-import {AbilityAtlas} from '@/app/(admin)/admin/learn/abilities/AbilityAtlas';
+import {AbilityAtlas,AtlasResults} from '@/app/(admin)/admin/learn/abilities/AbilityAtlas';
+import {AbilityDetail} from '@/app/(admin)/admin/learn/abilities/AbilityDetail';
+import {findAtlasAbilities} from '@/app/(admin)/admin/learn/abilities/actions';
 import {buildAtlas} from './ability-atlas';
-import {atlasPageData,filterAtlasSubject,type AtlasView} from './ability-atlas-view';
+import {atlasPageData,atlasHits,searchAtlas,filterAtlasSubject,type AtlasView} from './ability-atlas-view';
 import {lessonStates} from './master';
 const atlas=buildAtlas(lessonStates(rows));
 const all=atlas.subjects.flatMap(s=>s.units.flatMap(u=>u.topics.flatMap(t=>t.abilities)));
@@ -48,4 +50,35 @@ it('권한 실패 때 DB 조회를 하지 않고 조회 오류를 안내한다',
  mocks.guard.mockRejectedValueOnce(new Error('관리자만 이용할 수 있습니다.'));
  expect(renderToStaticMarkup(await Page({searchParams:Promise.resolve({})}))).toContain('관리자만 이용할 수 있습니다.');expect(mocks.select).not.toHaveBeenCalled();
  mocks.error=new Error('조회 실패');expect(renderToStaticMarkup(await Page({searchParams:Promise.resolve({})}))).toContain('role="alert"');
+});
+
+it('다른 과목의 능력 직접 주소는 과목을 맞추고 상세 전문과 경로를 표시한다',async()=>{
+ const data=atlasPageData(atlas,'basic','a.quad.ineq.04');expect(data.subject.id).toBe('func');expect(data.activeId).toBe('a.quad.ineq.04');
+ expect(atlasPageData(atlas,'basic','bad').activeId).toBeNull();
+ const html=renderToStaticMarkup(await Page({searchParams:Promise.resolve({a:'a.quad.ineq.04'})}));
+ expect(html).toContain('<dialog');expect(html).toContain('a.quad.ineq.04');expect(html).toContain('기본 함수');expect(html).toContain('이차부등식');
+ expect(html).toContain('?draft=1');expect(html).toContain('target="_blank"');expect(html).toContain('rel="noopener noreferrer"');
+});
+it('상세에는 수식·강의·개념·옛 번호와 복사할 파일 이름이 보인다',()=>{
+ const hit=atlasHits(atlas).find(h=>h.ability.id==='a.basic.func.comp.01')!;
+ const html=renderToStaticMarkup(<AbilityDetail hit={hit} previous={null} next="a.basic.func.comp.02" onMove={()=>{}} onClose={()=>{}}/>);
+ expect(html).toContain('class="katex"');expect(html).toContain('합성함수');expect(html).toContain('c.composite-notation');expect(html).toContain('root-math 13-1');expect(html).toContain('a.basic.func.comp.01.webp');
+ const empty=atlasHits(atlas).find(h=>!h.ability.lessons.length&&!h.ability.concepts.length&&!h.ability.legacy.length)!;
+ const blank=renderToStaticMarkup(<AbilityDetail hit={empty} previous={null} next={null} onMove={()=>{}} onClose={()=>{}}/>);
+ expect(blank).toContain('이 능력을 다루는 강의가 아직 없습니다.');expect(blank).not.toContain('<h3>개념');expect(blank).not.toContain('<h3>옛 번호');
+});
+it('전 과목 검색은 공백·대소문자를 정규화하고 과목별 경로와 200건 상한을 표시한다',()=>{
+ const result=searchAtlas(atlas,' 덧셈정리 ','all');expect(result.total).toBeGreaterThan(1);expect(new Set(result.items.map(h=>h.subject.id)).size).toBeGreaterThan(1);
+ const html=renderToStaticMarkup(<AtlasResults result={result} query="덧셈정리" selected={null} onSelect={()=>{}}/>);
+ expect(html).toContain('덧셈정리');expect(html).toContain('기본 함수');expect(html).toContain('확률과 통계');
+ expect(searchAtlas(atlas,'A.BASIC.FUNC.COMP.01','all').items[0].ability.id).toBe('a.basic.func.comp.01');
+ const large=searchAtlas(atlas,'수 있다','all');expect(large.total).toBe(933);expect(large.items).toHaveLength(200);
+ expect(renderToStaticMarkup(<AtlasResults result={large} query="수 있다" selected={null} onSelect={()=>{}}/>)).toContain('더 좁혀서 찾아 주세요.');
+ const none=searchAtlas(atlas,'존재하지않는검색','all');expect(renderToStaticMarkup(<AtlasResults result={none} query="없음" selected={null} onSelect={()=>{}}/>)).toContain('찾는 능력이 없습니다.');
+ expect(searchAtlas(atlas,'수 있다','taught').total).toBe(78);
+});
+it('검색 서버 액션도 권한을 검사하고 읽기만 수행한다',async()=>{
+ const result=await findAtlasAbilities('덧셈정리','all');expect(result.result?.total).toBeGreaterThan(1);expect(mocks.guard).toHaveBeenCalledOnce();
+ mocks.select.mockClear();mocks.guard.mockRejectedValueOnce(new Error('관리자 로그인이 필요합니다.'));
+ expect((await findAtlasAbilities('수 있다','all')).error).toContain('관리자 로그인이 필요합니다.');expect(mocks.select).not.toHaveBeenCalled();
 });

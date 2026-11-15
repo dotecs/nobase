@@ -1,15 +1,17 @@
 'use client';
-import {useState,type CSSProperties} from 'react';
+import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import type {AtlasAbility} from '@/lib/learn/lessons/ability-atlas';
 import {LessonText} from '@/components/learn/lesson/LessonText';
 import styles from './abilities.module.css';
 export const subjectStyle=(id:string)=>({'--atlas-color':`var(--atlas-${id})`} as CSSProperties);
 export function AbilityIcon({ability}:{ability:Pick<AtlasAbility,'id'|'icon'|'order'>}){
  const [failed,setFailed]=useState<string|null>(null);
+ const image=useRef<HTMLImageElement>(null);
+ useEffect(()=>{if(ability.icon&&image.current?.complete&&!image.current.naturalWidth)setFailed(ability.icon);},[ability.icon]);
  return ability.icon&&failed!==ability.icon
   // Images already include their frame; avoid hundreds of optimization requests.
   // eslint-disable-next-line @next/next/no-img-element
-  ? <img className={styles.image} src={ability.icon} alt="" loading="lazy" decoding="async" width="192" height="192" onError={()=>setFailed(ability.icon)}/>
+  ? <img ref={image} className={styles.image} src={ability.icon} alt="" loading="lazy" decoding="async" width="192" height="192" onError={()=>setFailed(ability.icon)}/>
   : <span className={styles.placeholder} data-placeholder="true" aria-hidden="true">{ability.order}</span>;
 }
 export function AbilityTile({ability,selected=false,onSelect}:{ability:AtlasAbility;selected?:boolean;onSelect?:(id:string,button:HTMLButtonElement)=>void}){

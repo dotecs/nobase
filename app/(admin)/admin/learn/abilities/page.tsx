@@ -12,6 +12,6 @@ export default async function AbilitiesPage({searchParams}:{searchParams:Promise
   const rows=await lessonDb().from('learn_lessons').select('id,version,title,kind,status').order('id').order('version');
   if(rows.error)throw rows.error;
   const query=await searchParams,atlas=buildAtlas(lessonStates(rows.data??[]));
-  return <AbilityAtlas {...atlasPageData(atlas,query.s)} view={atlasView(query.v)} activeId={query.a??null}/>;
+  return <AbilityAtlas {...atlasPageData(atlas,query.s,query.a)} view={atlasView(query.v)}/>;
  }catch(error){return <section className={styles.page}><h1>성취 능력 도감</h1><p role="alert">{runtimeError(error,'admin.abilities')}</p></section>;}
 }
