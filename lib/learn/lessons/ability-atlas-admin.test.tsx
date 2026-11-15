@@ -94,3 +94,16 @@ it('주소로 연 능력은 처음부터 상세가 열려 있고, 없는 능력�
  expect(renderToStaticMarkup(<AbilityAtlas {...data} view="all"/>)).toContain('<dialog');
  expect(renderToStaticMarkup(<AbilityAtlas {...atlasPageData(atlas,'func')} view="all"/>)).not.toContain('<dialog');
 });
+
+it('시범 아이콘 30개는 label·상세 이미지로 렌더되고 아이콘 없음 보기에서 빠진다',()=>{
+ const pilot=all.filter(a=>a.icon);expect(pilot).toHaveLength(30);
+ const noIcons=filterAtlasSubject(atlas.subjects[0],'noicon').units.flatMap(u=>u.topics.flatMap(t=>t.abilities));
+ for(const ability of pilot){
+  expect(ability.label).toBeTruthy();expect(ability.label!.length).toBeLessThanOrEqual(14);
+  expect(renderToStaticMarkup(<AbilityTile ability={ability}/>)).toContain('aria-label="'+ability.label+'"');
+  expect(noIcons.some(a=>a.id===ability.id)).toBe(false);
+  const hit=atlasHits(atlas).find(h=>h.ability.id===ability.id)!;
+  const detail=renderToStaticMarkup(<AbilityDetail hit={hit} previous={null} next={null} onMove={()=>{}} onClose={()=>{}}/>);
+  expect(detail).toContain('src="'+ability.icon+'"');
+ }
+});

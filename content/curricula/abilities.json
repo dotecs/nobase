@@ -4,151 +4,181 @@
   {
    "id": "a.basic.number.01",
    "topic": "basic.number",
+   "label": "수의 포함 관계",
    "text": "자연수, 정수, 유리수, 무리수, 실수의 포함 관계를 설명할 수 있다."
   },
   {
    "id": "a.basic.number.02",
    "topic": "basic.number",
+   "label": "유리수·무리수 분류",
    "text": "주어진 수를 유리수와 무리수로 분류할 수 있다."
   },
   {
    "id": "a.basic.number.03",
    "topic": "basic.number",
+   "label": "수직선에 나타내기",
    "text": "정수와 유리수를 수직선 위에 나타낼 수 있다."
   },
   {
    "id": "a.basic.number.04",
    "topic": "basic.number",
+   "label": "실수의 대소 비교",
    "text": "두 실수의 대소를 비교할 수 있다."
   },
   {
    "id": "a.basic.number.05",
    "topic": "basic.number",
+   "label": "음수의 사칙연산",
    "text": "음수를 포함한 사칙연산을 할 수 있다."
   },
   {
    "id": "a.basic.number.06",
    "topic": "basic.number",
+   "label": "음수 거듭제곱의 부호",
    "text": "음수의 거듭제곱에서 부호를 판단할 수 있다."
   },
   {
    "id": "a.basic.number.07",
    "topic": "basic.number",
+   "label": "제곱은 0 이상",
    "text": "실수의 제곱이 0 이상임을 이용할 수 있다."
   },
   {
    "id": "a.basic.expr.01",
    "topic": "basic.expr",
+   "label": "문자로 식 세우기",
    "text": "수량 사이의 관계를 문자를 사용한 식으로 나타낼 수 있다."
   },
   {
    "id": "a.basic.expr.02",
    "topic": "basic.expr",
+   "label": "생략된 기호 읽기",
    "text": "곱셈 기호와 나눗셈 기호가 생략된 식을 읽고 쓸 수 있다."
   },
   {
    "id": "a.basic.expr.03",
    "topic": "basic.expr",
+   "label": "항 찾기",
    "text": "식에서 항과 상수항을 부호와 함께 찾을 수 있다."
   },
   {
    "id": "a.basic.expr.04",
    "topic": "basic.expr",
+   "label": "계수·지수·차수",
    "text": "항의 계수, 지수, 차수를 말할 수 있다."
   },
   {
    "id": "a.basic.expr.05",
    "topic": "basic.expr",
+   "label": "대입하여 식의 값",
    "text": "문자에 수를 대입하여 식의 값을 구할 수 있다."
   },
   {
    "id": "a.basic.expr.06",
    "topic": "basic.expr",
+   "label": "동류항 정리",
    "text": "동류항을 찾아 정리할 수 있다."
   },
   {
    "id": "a.basic.expr.07",
    "topic": "basic.expr",
+   "label": "분배법칙",
    "text": "분배법칙으로 괄호를 풀 수 있다."
   },
   {
    "id": "a.basic.expr.08",
    "topic": "basic.expr",
+   "label": "괄호 앞 음수",
    "text": "괄호 앞에 음수가 있을 때 부호를 바르게 바꿀 수 있다."
   },
   {
    "id": "a.basic.expr.09",
    "topic": "basic.expr",
+   "label": "공통인수 묶기",
    "text": "공통인 수나 문자를 묶어 낼 수 있다."
   },
   {
    "id": "a.basic.fraction.01",
    "topic": "basic.fraction",
+   "label": "분수의 뜻",
    "text": "분수를 전체를 똑같이 나눈 것 중의 몇, 그리고 나눗셈의 몫으로 설명할 수 있다."
   },
   {
    "id": "a.basic.fraction.02",
    "topic": "basic.fraction",
+   "label": "약분",
    "text": "분수를 약분하여 기약분수로 나타낼 수 있다."
   },
   {
    "id": "a.basic.fraction.03",
    "topic": "basic.fraction",
+   "label": "통분하여 덧셈",
    "text": "분모가 다른 분수를 통분하여 더하고 뺄 수 있다."
   },
   {
    "id": "a.basic.fraction.04",
    "topic": "basic.fraction",
+   "label": "분수의 곱셈·나눗셈",
    "text": "분수의 곱셈과 나눗셈을 할 수 있다."
   },
   {
    "id": "a.basic.fraction.05",
    "topic": "basic.fraction",
+   "label": "번분수",
    "text": "번분수를 간단한 분수로 고칠 수 있다."
   },
   {
    "id": "a.basic.fraction.06",
    "topic": "basic.fraction",
+   "label": "음수가 있는 분수",
    "text": "음수가 포함된 분수를 계산할 수 있다."
   },
   {
    "id": "a.basic.fraction.07",
    "topic": "basic.fraction",
+   "label": "분수와 소수",
    "text": "분수와 소수를 서로 바꿀 수 있다."
   },
   {
    "id": "a.basic.fraction.08",
    "topic": "basic.fraction",
+   "label": "분모는 0이 아님",
    "text": "분모가 0이 될 수 없는 이유를 설명할 수 있다."
   },
   {
    "id": "a.basic.abs.01",
    "topic": "basic.abs",
+   "label": "절댓값은 거리",
    "text": "절댓값을 수직선 위의 거리로 설명할 수 있다."
   },
   {
    "id": "a.basic.abs.02",
    "topic": "basic.abs",
+   "label": "절댓값 구하기",
    "text": "수의 절댓값을 구할 수 있다."
   },
   {
    "id": "a.basic.abs.03",
    "topic": "basic.abs",
+   "label": "절댓값 기호 없애기",
    "text": "문자의 부호에 따라 절댓값 기호를 없앨 수 있다."
   },
   {
    "id": "a.basic.abs.04",
    "topic": "basic.abs",
+   "label": "절댓값 방정식",
    "text": "절댓값이 하나 있는 방정식을 풀 수 있다."
   },
   {
    "id": "a.basic.abs.05",
    "topic": "basic.abs",
+   "label": "절댓값 부등식",
    "text": "절댓값이 하나 있는 부등식을 풀 수 있다."
   },
   {
    "id": "a.basic.abs.06",
    "topic": "basic.abs",
+   "label": "절댓값이 두 개인 식",
    "text": "절댓값이 두 개 있는 식을 범위를 나누어 정리할 수 있다."
   },
   {

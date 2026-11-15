@@ -11,7 +11,7 @@ describe('표준 성취 능력', () => {
   });
 
   it('능력 id는 팩 이름을 담지 않고 주제 key와 순번으로만 정해진다', () => {
-    expect(ABILITIES[0]).toEqual({ id: 'a.basic.number.01', topic: 'basic.number', text: '자연수, 정수, 유리수, 무리수, 실수의 포함 관계를 설명할 수 있다.' });
+    expect(ABILITIES[0]).toMatchObject({ id: 'a.basic.number.01', topic: 'basic.number', text: '자연수, 정수, 유리수, 무리수, 실수의 포함 관계를 설명할 수 있다.' });
     expect(ABILITIES.some(ability => /root-math|free-/.test(ability.id))).toBe(false);
   });
 
