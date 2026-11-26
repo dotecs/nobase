@@ -10,3 +10,46 @@ describe('server lesson audio',()=>{
  it('sends the requested model, voice settings and output format',async()=>{const fetcher=vi.fn<typeof fetch>().mockResolvedValue(response());await requestSpeech('대본','voice','secret',1000,fetcher);expect(fetcher.mock.calls[0][0]).toContain('/with-timestamps?output_format=mp3_44100_128');const options=fetcher.mock.calls[0][1] as RequestInit;expect(JSON.parse(String(options.body))).toMatchObject({model_id:'eleven_v4',voice_settings:{stability:.5,similarity_boost:.8,style:0,use_speaker_boost:true}});});
  it('aborts a stalled speech request',async()=>{const fetcher=vi.fn<typeof fetch>((...args)=>new Promise<Response>((_resolve,reject)=>args[1]?.signal?.addEventListener('abort',()=>reject(new Error('aborted')))));await expect(requestSpeech('대본','voice','secret',5,fetcher)).rejects.toThrow('aborted');});
 });
+
+// Values calculated with the original audio.ts before the professor change.
+import {createHash} from 'node:crypto';
+import {readFileSync,readdirSync} from 'node:fs';
+import {lessonVoice,LESSON_VOICE} from './audio';
+import type {Lesson} from './schema';
+import legacyHashes from './legacy-audio-hashes.json';
+const stampedVoice={id:'test-professor',stability:.5,similarity_boost:.8,style:0,speed:1};
+it('preserves the original fixed hash with no voice column or null',()=>{vi.stubEnv('ELEVENLABS_VOICE_ID','');try{for(const row of [{},{voice:null}])expect(audioHash({id:'fixed',role:'say',text:'안녕하세요'},lessonVoice(row))).toBe('6e9fed642760c593ceaed0f433fd18c911ad6d3ce6f4d52bc13ed7b8f06bb43e');}finally{vi.unstubAllEnvs();}});
+it('preserves every hash across all 31 existing lessons (616 sentences)',()=>{vi.stubEnv('ELEVENLABS_VOICE_ID','');try{const files=readdirSync('content/lessons').filter(f=>f.endsWith('.json')).sort();expect(files).toHaveLength(31);const hashes=files.flatMap(f=>(JSON.parse(readFileSync('content/lessons/'+f,'utf8')) as Lesson).scenes.flatMap(s=>s.narration.map(n=>audioHash(n,lessonVoice({})))));expect(hashes).toHaveLength(616);expect(createHash('sha256').update(JSON.stringify(hashes)).digest('hex')).toBe('36e44ade4694e68e2d9105a6d226ff4102fff943f57bfde1ad08b0f198a45bec');}finally{vi.unstubAllEnvs();}});
+it('falls back to the environment and prioritizes a stamped voice',()=>{vi.stubEnv('ELEVENLABS_VOICE_ID','test-env');try{expect(lessonVoice({})).toBe('test-env');expect(lessonVoice({voice:null})).toBe('test-env');expect(lessonVoice({voice:stampedVoice})).toEqual(stampedVoice);vi.stubEnv('ELEVENLABS_VOICE_ID','');expect(lessonVoice({})).toBe(LESSON_VOICE);}finally{vi.unstubAllEnvs();}});
+it.each(['id','stability','similarity_boost','style','speed'] as const)('hashes stamped voice field %s',key=>{const sentence={id:'s',role:'say' as const,text:'안녕하세요'},hash=audioHash(sentence,stampedVoice);expect(audioHash(sentence,{...stampedVoice,[key]:key==='id'?'other':.7})).not.toBe(hash);expect(audioHash(sentence,stampedVoice.id)).not.toBe(hash);});
+it('uses one stamped voice and all settings for every sentence in a version',async()=>{const lesson=prototypeLesson();lesson.scenes=[lesson.scenes[0]];const fetcher=vi.fn<typeof fetch>().mockImplementation(async()=>response()),save=vi.fn();const result=await generateLessonAudio(lesson,4,{key:'test',voice:lessonVoice({voice:stampedVoice}),existing:[],save,fetcher});expect(result.generated).toBe(lesson.scenes[0].narration.length);for(const [url,options] of fetcher.mock.calls){expect(url).toContain('/test-professor/');expect(JSON.parse(String(options?.body)).voice_settings).toEqual({stability:.5,similarity_boost:.8,style:0,speed:1,use_speaker_boost:true});}expect(save.mock.calls.map(([row])=>row.text_hash)).toEqual(lesson.scenes[0].narration.map(s=>audioHash(s,stampedVoice)));});
+
+it.each(Object.entries(legacyHashes.lessons))('preserves each pre-change sentence hash in %s', (file, expected) => {
+ vi.stubEnv('ELEVENLABS_VOICE_ID','');
+ try {
+  const lesson=JSON.parse(readFileSync('content/lessons/'+file,'utf8')) as Lesson;
+  for(const row of [{},{voice:null}]) {
+   expect(lesson.scenes.flatMap(scene=>scene.narration.map(sentence=>({id:sentence.id,hash:audioHash(sentence,lessonVoice(row))})))).toEqual(expected);
+  }
+ } finally {vi.unstubAllEnvs();}
+});
+it('ignores JSONB key ordering but keeps all stamped settings',()=>{
+ const sentence={id:'s',role:'say' as const,text:'안녕하세요'};
+ const reordered={speed:stampedVoice.speed,style:stampedVoice.style,similarity_boost:stampedVoice.similarity_boost,stability:stampedVoice.stability,id:stampedVoice.id};
+ expect(audioHash(sentence,reordered)).toBe(audioHash(sentence,stampedVoice));
+});
+it('keeps a stamped version stable when the environment voice changes',()=>{
+ try {
+  vi.stubEnv('ELEVENLABS_VOICE_ID','old-test-voice');
+  const lesson=prototypeLesson(),sentence=lesson.scenes[0].narration[0];
+  const stamped=audioHash(sentence,lessonVoice({voice:stampedVoice})),legacy=audioHash(sentence,lessonVoice({}));
+  vi.stubEnv('ELEVENLABS_VOICE_ID','new-test-voice');
+  expect(audioHash(sentence,lessonVoice({voice:stampedVoice}))).toBe(stamped);
+  expect(audioHash(sentence,lessonVoice({}))).not.toBe(legacy);
+ } finally {vi.unstubAllEnvs();}
+});
+it('keeps the exact legacy request settings without adding speed',async()=>{
+ const fetcher=vi.fn<typeof fetch>().mockResolvedValue(response());
+ await requestSpeech('대본','legacy-test','test-key',1000,fetcher);
+ expect(JSON.parse(String(fetcher.mock.calls[0][1]?.body)).voice_settings).toEqual({stability:.5,similarity_boost:.8,style:0,use_speaker_boost:true});
+});

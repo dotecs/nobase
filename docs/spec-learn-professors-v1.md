@@ -12,7 +12,7 @@
 
 | 항목 | 상태 |
 |---|---|
-| 강의 | `content/lessons/` 31개, 모두 수학 기초. 과목 연결은 `content/curricula/lesson-topics.json` → `master.json`의 소단원 키(`basic.*`) |
+| 강의 | `content/lessons/` 31개. 수학 기초 20개, 기본 함수 11개(`rm-20`~`rm-22-*`). 과목 연결은 `content/curricula/lesson-topics.json`의 소단원 키 → `master.json` |
 | 과목 | `master.json`에 9개: `basic` `func` `alggeo` `diff` `integ` `linalg` `multi` `engmath` `prob` |
 | 문장 음성 | `lib/learn/lessons/audio.ts`가 ElevenLabs로 문장마다 생성. 행은 `learn_lesson_audio`(강의·버전·문장이 기본키) |
 | 목소리 | 하나로 고정. `process.env.ELEVENLABS_VOICE_ID \|\| LESSON_VOICE`를 네 곳에서 읽는다(아래 3-3) |
@@ -63,7 +63,7 @@
 
 ### 3-2. 강의가 교수를 찾는 길
 
-`professorForLesson(lessonId)`: `lesson-topics.json`의 소단원 키 → 앞머리(`basic`) → `subject_ids`에 그 과목이 든 교수. 소단원이 여러 과목에 걸치면 첫 키를 쓴다. 못 찾으면 `undefined`이고, 그 강의는 지금과 똑같이 동작한다.
+`professorForLesson(lessonId)`: `lesson-topics.json`의 첫 소단원 키 → `master.json`에서 그 키가 든 과목 → `subject_ids`에 그 과목이 든 교수. **키의 앞머리로 과목을 짐작하지 않는다**(`linear`·`quad.*`는 `func` 과목이다. 소단원 239개 가운데 212개가 앞머리와 과목 id가 다르다). 못 찾으면 `undefined`이고, 그 강의는 지금과 똑같이 동작한다.
 
 배경과 배경음악은 재생할 때 이 함수로 바로 읽는다(자산 파일만 바꾸면 모든 강의에 반영).
 

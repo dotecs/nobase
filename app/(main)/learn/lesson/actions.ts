@@ -5,7 +5,7 @@ import { createServerSupabaseClient } from '@/lib/supabase-server';
 import { lessonDb,publishedLesson,audioUrls,conceptCardData } from '@/lib/learn/lessons/data';
 import { lessonEventsSchema } from '@/lib/learn/lessons/events';
 import { audioDurationSchema } from '@/lib/learn/lessons/audio-duration';
-import { audioHash,LESSON_VOICE } from '@/lib/learn/lessons/audio';
+import { audioHash,lessonVoice } from '@/lib/learn/lessons/audio';
 import type { LessonEvent } from '@/lib/learn/lessons/types';
 import { isStudioTheme,saveStudioTheme } from '@/lib/learn/user-settings';
 import { lessonUserId,isGuestLesson,lessonViewer } from '@/lib/learn/lessons/free-access';
@@ -27,7 +27,7 @@ export async function refreshLessonAudio(id:string,version:number):Promise<Recor
 // Playback metadata only; never used for grading or learner state decisions.
 export async function recordLessonAudioDuration(id:string,version:number,sentenceId:string,durationMs:number):Promise<{error?:string}>{
  try{if(!await canPlay(id))throw new LearnUserError('로그인 후 이용할 수 있습니다.');const input=audioDurationSchema.parse({sentenceId,durationMs}),lesson=await publishedLesson(id,version);const sentence=lesson?.body.scenes.flatMap(s=>s.narration).find(s=>s.id===input.sentenceId);if(!sentence)throw new Error('Published lesson sentence missing');
- const result=await lessonDb().from('learn_lesson_audio').update({duration_ms:input.durationMs}).eq('lesson_id',id).eq('lesson_version',version).eq('sentence_id',input.sentenceId).eq('text_hash',audioHash(sentence,process.env.ELEVENLABS_VOICE_ID||LESSON_VOICE)).is('duration_ms',null);if(result.error)throw result.error;return {};
+ const result=await lessonDb().from('learn_lesson_audio').update({duration_ms:input.durationMs}).eq('lesson_id',id).eq('lesson_version',version).eq('sentence_id',input.sentenceId).eq('text_hash',audioHash(sentence,lessonVoice(lesson!))).is('duration_ms',null);if(result.error)throw result.error;return {};
  }catch(error){return {error:runtimeError(error,'lesson.audioDuration')};}
 }
 
