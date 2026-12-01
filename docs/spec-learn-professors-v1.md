@@ -12,7 +12,7 @@
 
 | 항목 | 상태 |
 |---|---|
-| 강의 | `content/lessons/` 31개, 모두 수학 기초. 과목 연결은 `content/curricula/lesson-topics.json` → `master.json`의 소단원 키(`basic.*`) |
+| 강의 | `content/lessons/` 31개. 수학 기초 20개, 기본 함수 11개(`rm-20`~`rm-22-*`). 과목 연결은 `content/curricula/lesson-topics.json`의 소단원 키 → `master.json` |
 | 과목 | `master.json`에 9개: `basic` `func` `alggeo` `diff` `integ` `linalg` `multi` `engmath` `prob` |
 | 문장 음성 | `lib/learn/lessons/audio.ts`가 ElevenLabs로 문장마다 생성. 행은 `learn_lesson_audio`(강의·버전·문장이 기본키) |
 | 목소리 | 하나로 고정. `process.env.ELEVENLABS_VOICE_ID \|\| LESSON_VOICE`를 네 곳에서 읽는다(아래 3-3) |
@@ -29,41 +29,39 @@
 | 만드는 것 | 교수 등록부, 강의 버전의 목소리 도장, 스튜디오 배경 층, 배경음악 트랙과 켜고 끄기, 자산 출처 기록 |
 | 자산 | 수학 기초 교수 한 명분: 목소리 1, 배경 이미지 한 벌, 배경음악 1곡 |
 | 고치는 것 | `lib/learn/lessons/audio.ts`, `data.ts`, 강의 관리자 화면과 액션, 학습자 강의 액션, `scripts/lesson-seed.mjs`와 `seed.ts`, 스튜디오 컴포넌트, `lib/learn/user-settings.ts` |
-| DB | 열 추가 2건(4절). 추가만 한다 |
+| DB | 열 추가 2건과 교수 표 1개(4절). 추가만 한다 |
 | 범위 밖 | 나머지 일곱 교수의 자산, 교수 초상·캐릭터 그림, 교수 소개 페이지, 강의 대본을 카드 말투로 다시 쓰는 일, 유머·관계 대사 삽입, `prob`(확률과 통계) 교수 지정, 세계관 공개 장치 |
 
 ## 3. 교수 등록부
 
-### 3-1. 파일
+### 3-1. 저장 위치
 
-`content/professors/professors.json` 하나. zod 스키마는 `lib/learn/professors/schema.ts`, 조회 함수는 `lib/learn/professors/index.ts`.
+> 2026-11-29 변경: 처음에는 `content/professors/professors.json` 파일이었다. 지금은 Supabase 표 `learn_professors`(067 마이그레이션)가 유일한 원본이고, JSON 파일은 지웠다. 관리는 어드민 `/admin/learn/professors` 화면에서 한다.
 
-```json
-{
-  "note": "교수 등록부. 공개 카드에서 화면과 제작에 필요한 값만 옮긴다. 내부 세계관 문서의 내용은 적지 않는다.",
-  "card_version": "0.3.4",
-  "professors": [
-    {
-      "id": "maren",
-      "name": "마렌 토브",
-      "subject_ids": ["basic"],
-      "intro": "자주 막히는 지점을 하나씩 짚어, 첫 줄부터 다시 시작합니다.",
-      "voice": { "id": "<ElevenLabs voice id>", "stability": 0.5, "similarity_boost": 0.8, "style": 0, "speed": 1 },
-      "background": { "light": "/learn/professors/maren/bg-light.webp", "dark": "/learn/professors/maren/bg-dark.webp", "portrait_light": "/learn/professors/maren/bg-portrait-light.webp", "portrait_dark": "/learn/professors/maren/bg-portrait-dark.webp" },
-      "music": { "main": "/learn/professors/maren/bgm-main.mp3" }
-    }
-  ]
-}
-```
+표 `learn_professors`는 교수 한 명이 한 행이다(8행). 행 검사 스키마는 `lib/learn/professors/personas.ts`의 `professorRowSchema`, 등록부 모양은 `lib/learn/professors/schema.ts`, 조회 함수는 `lib/learn/professors/index.ts`의 `loadRegistry(client)`.
 
-- `id`는 한 번 정하면 바꾸지 않는다. 이름은 초안이라 바뀔 수 있고, 그때는 `name`만 고친다.
-- `voice`, `background`, `music`은 각각 선택 항목이다. 없으면 그 기능만 꺼진다(목소리는 옛 방식으로 돌아간다).
-- 한 과목에 교수는 한 명이다. `subject_ids`가 겹치면 스키마 검사에서 실패시킨다.
+| 열 | 내용 |
+|---|---|
+| `id` | `maren` 같은 고정 id. 한 번 정하면 바꾸지 않는다 |
+| `subject_id` | 담당 과목 하나. unique |
+| `sort` | 화면 순서 |
+| `name`, `intro` | 학습자 화면에 쓰는 이름과 공개 소개 |
+| `registered` | `true`인 교수만 등록부로 쓴다(강의 seed가 읽는다). 지금은 마렌 한 명 |
+| `voice` | `{ "id": "<ElevenLabs voice id>", "stability": 0.5, "similarity_boost": 0.8, "style": 0, "speed": 1 }` 또는 null |
+| `background` | `{ "light", "dark", "portrait_light", "portrait_dark" }`(`/learn/professors/<id>/...webp`) 또는 null |
+| `music` | `{ "main": "/learn/professors/<id>/bgm-main.mp3" }` 또는 null |
+| `persona` | 공개 카드의 제작용 정보(성별·보이는 나이·외형·말투 등). 어드민과 대본 작성용이며 학습자 화면에는 쓰지 않는다 |
+| `card_version`, `updated_at`, `updated_by` | 카드 판, 마지막 수정 시각과 수정자 |
+
+- 이름은 초안이라 바뀔 수 있고, 그때는 `name`만 고친다.
+- `voice`, `background`, `music`은 각각 선택 항목이다. 없으면 그 기능만 꺼진다(목소리는 옛 방식으로 돌아간다). 어드민 화면에서는 바꾸지 않는다.
+- 한 과목에 교수는 한 명이다. `subject_id`가 unique이고, 등록부 스키마도 과목·id 중복을 거부한다.
+- RLS를 켜고 정책을 두지 않는다. 서버 코드가 서비스 키로만 읽고 쓴다.
 - 등록부에 **적지 않는 것**: 출신, 과거, 소속, 세계관, 내부 문서의 어떤 문장도. 공개 카드의 유머·관계 대사도 옮기지 않는다(대본 작업의 몫).
 
 ### 3-2. 강의가 교수를 찾는 길
 
-`professorForLesson(lessonId)`: `lesson-topics.json`의 소단원 키 → 앞머리(`basic`) → `subject_ids`에 그 과목이 든 교수. 소단원이 여러 과목에 걸치면 첫 키를 쓴다. 못 찾으면 `undefined`이고, 그 강의는 지금과 똑같이 동작한다.
+`professorForLesson(lessonId)`: `lesson-topics.json`의 첫 소단원 키 → `master.json`에서 그 키가 든 과목 → 등록부(`registered=true`인 행)에서 그 과목을 맡은 교수. **키의 앞머리로 과목을 짐작하지 않는다**(`linear`·`quad.*`는 `func` 과목이다. 소단원 239개 가운데 212개가 앞머리와 과목 id가 다르다). 못 찾으면 `undefined`이고, 그 강의는 지금과 똑같이 동작한다.
 
 배경과 배경음악은 재생할 때 이 함수로 바로 읽는다(자산 파일만 바꾸면 모든 강의에 반영).
 
@@ -95,8 +93,9 @@
 
 | 파일 | 내용 |
 |---|---|
-| `066_learn_lesson_professor.sql` | `ALTER TABLE public.learn_lessons ADD COLUMN IF NOT EXISTS professor_id text, ADD COLUMN IF NOT EXISTS voice jsonb;` |
-| `067_learn_user_settings_bgm.sql` | `ALTER TABLE public.learn_user_settings ADD COLUMN IF NOT EXISTS studio_bgm text NOT NULL DEFAULT 'off' CHECK (studio_bgm IN ('off','on'));` |
+| `066_learn_lesson_professor.sql` | `ALTER TABLE public.learn_lessons ADD COLUMN IF NOT EXISTS professor_id text, ADD COLUMN IF NOT EXISTS voice jsonb;` (2026-11-29 적용) |
+| `067_learn_professors.sql` | 교수 등록부·페르소나 표 `learn_professors` 생성과 8행 입력 (2026-11-29 적용, 3-1) |
+| `068_learn_user_settings_bgm.sql` | `ALTER TABLE public.learn_user_settings ADD COLUMN IF NOT EXISTS studio_bgm text NOT NULL DEFAULT 'off' CHECK (studio_bgm IN ('off','on'));` (처음 계획은 067번이었으나 번호를 교수 표에 넘겼다. 아직 파일 없음) |
 
 - 코드는 두 열이 **아직 없어도** 죽지 않아야 한다(`loadStudioTheme`처럼 오류면 기본값). 마이그레이션 적용 전에 배포될 수 있다.
 - 060·062번 파일 머리말에는 "미적용"이라고 적혀 있다. 구현 전에 원격 DB의 실제 상태를 대표에게 확인하고, 머리말이 틀렸으면 이 작업에서 고치지 말고 보고만 한다.
@@ -180,7 +179,7 @@ A는 혼자 배포할 수 있다. B·C·D는 서로 기다리지 않는다. 일�
 - `lib/learn/professors/*.test.ts`: 스키마(과목 중복, 경로 형식), `professorForLesson`(있는 과목, 없는 과목, `prob`).
 - `audio.test.ts`: 옛 해시 고정값, 새 해시의 설정 민감도, 한 버전 안에서 목소리가 하나인지.
 - `seed.test.ts`: 도장 찍기, 교수 없는 강의는 null.
-- `migrations.test.ts`: 066·067이 추가만 하는지.
+- `migrations.test.ts`: 066·068이 추가만 하는지. 067(교수 표)은 `personas.test.ts`가 8행의 페르소나를 검사한다.
 - 스튜디오: 배경 층 유무, 단추 유무, 꺼짐일 때 `src` 없음, 재생·정지 연동.
 - `npm run test`, `npm run lint`, `npm run build`가 통과해야 한다.
 

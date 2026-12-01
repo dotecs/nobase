@@ -11,6 +11,7 @@ import {
   FaQuestionCircle,
   FaArrowLeft,
   FaUserShield,
+  FaUserTie,
 } from 'react-icons/fa';
 import styles from './admin-shell.module.css';
 
@@ -40,6 +41,7 @@ export default function AdminSidebar({ counts }: { counts: AdminBadgeCounts }) {
     { href: '/admin/learn/curriculum', label: '전체 커리큘럼', icon: <FaBook /> },
     { href: '/admin/learn/abilities', label: '성취 능력 도감', icon: <FaThLarge /> },
     { href: '/admin/learn/lessons', label: '시각 레슨', icon: <FaBook /> },
+    { href: '/admin/learn/professors', label: '교수진', icon: <FaUserTie /> },
     { href: '/admin/learn/learners', label: '학습자', icon: <FaUsers /> },
     { href: '/admin/learn/free-viewers', label: '무료 강의 시청자', icon: <FaUsers /> },
     { href: '/admin/cohorts', label: '기수 관리', icon: <FaCalendarAlt /> },
