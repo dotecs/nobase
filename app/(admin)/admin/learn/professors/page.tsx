@@ -17,7 +17,7 @@ export default async function ProfessorsPage({searchParams}:{searchParams:Promis
   const subjects=Object.fromEntries(subjectList.map(subject=>[subject.id,subject.title]));
   const lessons=lessonIdsBySubject();
   const status:Record<string,RegistryStatus>=Object.fromEntries(rows.map(row=>[row.id,{
-   voice:row.voice,background:!!row.background,music:!!row.music,lessons:lessons.get(row.subject_id)?.length??0,updatedAt:row.updated_at,cardVersion:row.card_version,
+   voice:row.voice,background:!!row.background,music:!!row.music,lessons:lessons.get(row.subject_id)?.length??0,updatedAt:row.updated_at,cardVersion:row.card_version,portrait:row.portrait,
   }]));
   const unassigned=subjectList.filter(subject=>!rows.some(row=>row.subject_id===subject.id)).map(subject=>subject.title);
   return <ProfessorsAdmin professors={rows.map(rowToPersona)} subjects={subjects} status={status} unassigned={unassigned} initial={query.p}/>;

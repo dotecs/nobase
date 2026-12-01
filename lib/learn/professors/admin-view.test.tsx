@@ -5,7 +5,7 @@ import {ProfessorsAdmin} from '@/app/(admin)/admin/learn/professors/ProfessorsAd
 import {rowToPersona} from './personas';
 import {professorRowsFixture} from './fixture';
 
-const rows=professorRowsFixture(),status=Object.fromEntries(rows.map(r=>[r.id,{voice:null,background:false,music:false,lessons:3,updatedAt:r.updated_at,cardVersion:r.card_version}]));
+const rows=professorRowsFixture(),status=Object.fromEntries(rows.map(r=>[r.id,{voice:null,background:false,music:false,lessons:3,updatedAt:r.updated_at,cardVersion:r.card_version,portrait:{src:`/learn/professors/${r.id}/portrait-v1.webp`,width:640,height:800}}]));
 it('lists professors with registry state and shows the chosen one',()=>{
  const html=renderToStaticMarkup(<ProfessorsAdmin professors={rows.map(rowToPersona)} subjects={{basic:'기초 수학',diff:'미분법'}} status={status} unassigned={['확률과 통계']} initial="serin"/>);
  for(const r of rows)expect(html).toContain(r.name);
@@ -15,4 +15,10 @@ it('lists professors with registry state and shows the chosen one',()=>{
  expect(html).toContain('교수가 없는 과목: 확률과 통계');
  expect(html).toContain('카드 v0.3.5');
  expect(html).toContain('>편집<');
+});
+it('shows each professor portrait as a row avatar and in the detail header',()=>{
+ const html=renderToStaticMarkup(<ProfessorsAdmin professors={rows.map(rowToPersona)} subjects={{basic:'기초 수학',diff:'미분법'}} status={status} unassigned={[]} initial="serin"/>);
+ for(const r of rows)expect(html).toContain(encodeURIComponent(`/learn/professors/${r.id}/portrait-v1.webp`));
+ expect(html).toContain('alt="세린 아르크 교수 초상화"');
+ expect(html).not.toContain('alt="마렌 토브 교수 초상화"');
 });

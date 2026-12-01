@@ -1,12 +1,13 @@
 'use client';
+import Image from 'next/image';
 import {useMemo,useState,useTransition} from 'react';
 import AdminPageHeader from '../../AdminPageHeader';
 import {GENDER_LABEL,type Persona} from '@/lib/learn/professors/personas';
-import type {ProfessorVoice} from '@/lib/learn/professors/schema';
+import type {ProfessorPortrait,ProfessorVoice} from '@/lib/learn/professors/schema';
 import {savePersona} from './actions';
 import styles from './professors.module.css';
 
-export interface RegistryStatus{voice:ProfessorVoice|null;background:boolean;music:boolean;lessons:number;updatedAt:string;cardVersion:string|null}
+export interface RegistryStatus{voice:ProfessorVoice|null;background:boolean;music:boolean;lessons:number;updatedAt:string;cardVersion:string|null;portrait:ProfessorPortrait|null}
 interface Props{professors:Persona[];subjects:Record<string,string>;status:Record<string,RegistryStatus>;unassigned:string[];initial?:string}
 
 const LIST_FIELDS=[['wrong_answers','조건부 오답 예시'],['humor','유머 예시'],['relations','관계 대사 예시'],['tastes','허용 취향']] as const;
@@ -15,6 +16,13 @@ const LOOK_FIELDS=[['body','체형'],['face_hair','얼굴·머리'],['outfit','�
 
 const tone=(id:string)=>styles[id]??'';
 function Check({on,label}:{on:boolean;label:string}){return <span className={on?styles.chipOn:styles.chip}>{on?'✓ ':''}{label}</span>;}
+/** 초상화는 4:5 원본을 그대로 쓰고 자르기는 표시(object-fit)로만 한다. 없으면 교수 색 점. */
+function Avatar({portrait:p}:{portrait?:ProfessorPortrait|null}){
+ return p?<Image src={p.src} width={p.width} height={p.height} sizes="32px" alt="" className={styles.avatar}/>:<span className={styles.dot}/>;
+}
+function Portrait({portrait:p,name}:{portrait?:ProfessorPortrait|null;name:string}){
+ return p?<Image src={p.src} width={p.width} height={p.height} sizes="(max-width: 640px) 112px, 160px" alt={`${name} 교수 초상화`} className={styles.portrait} priority/>:null;
+}
 
 export function ProfessorsAdmin({professors,subjects,status:initialStatus,unassigned,initial}:Props){
  const [list,setList]=useState(professors);
@@ -34,7 +42,7 @@ export function ProfessorsAdmin({professors,subjects,status:initialStatus,unassi
   <div className={styles.tableWrap}><table className={styles.table}>
    <thead><tr><th>교수</th><th>과목</th><th>성별 · 보이는 나이</th><th>목소리 결</th><th>등록부</th><th>자산</th><th>강의</th></tr></thead>
    <tbody>{list.map(p=>{const s=status[p.id];return <tr key={p.id} className={`${tone(p.id)} ${p.id===selected?styles.current:''}`} onClick={()=>select(p.id)}>
-    <td><button type="button" className={styles.nameButton} onClick={event=>{event.stopPropagation();select(p.id);}} aria-current={p.id===selected}><span className={styles.dot}/>{p.name}</button></td>
+    <td><button type="button" className={styles.nameButton} onClick={event=>{event.stopPropagation();select(p.id);}} aria-current={p.id===selected}><Avatar portrait={s?.portrait}/>{p.name}</button></td>
     <td>{subjects[p.subject_id]??p.subject_id}</td>
     <td>{GENDER_LABEL[p.gender]} · {p.apparent_age}</td>
     <td>{p.voice_tone.split('.')[0]}</td>
@@ -55,7 +63,7 @@ function Lines({items}:{items:string[]}){return items.length?<ul>{items.map((x,i
 function PersonaView({persona:p,subject,status,onEdit}:{persona:Persona;subject?:string;status?:RegistryStatus;onEdit?:()=>void}){
  return <article className={`${styles.detail} ${tone(p.id)}`}>
   <header className={styles.detailHead}>
-   <div><div className={styles.subject}>{subject??p.subject_id}</div><h2>{p.name}</h2><p className={styles.intro}>{p.intro}</p></div>
+   <div className={styles.headMain}><Portrait portrait={status?.portrait} name={p.name}/><div><div className={styles.subject}>{subject??p.subject_id}</div><h2>{p.name}</h2><p className={styles.intro}>{p.intro}</p></div></div>
    {onEdit&&<button type="button" className={styles.button} onClick={onEdit}>편집</button>}
   </header>
   <p className={styles.muted}>{p.registered?'등록부에 올라 있습니다.':'등록부에 없습니다. 이 과목의 새 강의에는 교수가 찍히지 않습니다.'} 목소리 {status?.voice?<code>{status.voice.id}</code>:'없음(기본 목소리)'} · 마지막 수정 {status?.updatedAt?new Date(status.updatedAt).toLocaleString('ko-KR'):'-'}</p>

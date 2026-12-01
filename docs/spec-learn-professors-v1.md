@@ -50,6 +50,7 @@
 | `voice` | `{ "id": "<ElevenLabs voice id>", "stability": 0.5, "similarity_boost": 0.8, "style": 0, "speed": 1 }` 또는 null |
 | `background` | `{ "light", "dark", "portrait_light", "portrait_dark" }`(`/learn/professors/<id>/...webp`) 또는 null |
 | `music` | `{ "main": "/learn/professors/<id>/bgm-main.mp3" }` 또는 null |
+| `portrait` | `{ "src": "/learn/professors/<id>/portrait-v1.webp", "width": 640, "height": 800 }` 또는 null. 어드민 교수진 화면의 초상화(069, 2026-12-01 추가). 학습자 화면에는 아직 쓰지 않는다 |
 | `persona` | 공개 카드의 제작용 정보(성별·보이는 나이·외형·말투 등). 어드민과 대본 작성용이며 학습자 화면에는 쓰지 않는다 |
 | `card_version`, `updated_at`, `updated_by` | 카드 판, 마지막 수정 시각과 수정자 |
 
@@ -95,6 +96,7 @@
 |---|---|
 | `066_learn_lesson_professor.sql` | `ALTER TABLE public.learn_lessons ADD COLUMN IF NOT EXISTS professor_id text, ADD COLUMN IF NOT EXISTS voice jsonb;` (2026-11-29 적용) |
 | `067_learn_professors.sql` | 교수 등록부·페르소나 표 `learn_professors` 생성과 8행 입력 (2026-11-29 적용, 3-1) |
+| `069_learn_professor_portrait.sql` | `ALTER TABLE public.learn_professors ADD COLUMN IF NOT EXISTS portrait jsonb;` (2026-12-01 적용. 8행 값은 적용 직후 UPDATE로 채움. 파일은 `scripts/convert-professor-portraits.mjs`로 만든다) |
 | `068_learn_user_settings_bgm.sql` | `ALTER TABLE public.learn_user_settings ADD COLUMN IF NOT EXISTS studio_bgm text NOT NULL DEFAULT 'off' CHECK (studio_bgm IN ('off','on'));` (처음 계획은 067번이었으나 번호를 교수 표에 넘겼다. 아직 파일 없음) |
 
 - 코드는 두 열이 **아직 없어도** 죽지 않아야 한다(`loadStudioTheme`처럼 오류면 기본값). 마이그레이션 적용 전에 배포될 수 있다.
@@ -179,7 +181,7 @@ A는 혼자 배포할 수 있다. B·C·D는 서로 기다리지 않는다. 일�
 - `lib/learn/professors/*.test.ts`: 스키마(과목 중복, 경로 형식), `professorForLesson`(있는 과목, 없는 과목, `prob`).
 - `audio.test.ts`: 옛 해시 고정값, 새 해시의 설정 민감도, 한 버전 안에서 목소리가 하나인지.
 - `seed.test.ts`: 도장 찍기, 교수 없는 강의는 null.
-- `migrations.test.ts`: 066·068이 추가만 하는지. 067(교수 표)은 `personas.test.ts`가 8행의 페르소나를 검사한다.
+- `migrations.test.ts`: 066·068이 추가만 하는지. 067(교수 표)은 `personas.test.ts`가 8행의 페르소나를, 069(초상화 열)는 `portraits.test.ts`가 열과 파일을 검사한다.
 - 스튜디오: 배경 층 유무, 단추 유무, 꺼짐일 때 `src` 없음, 재생·정지 연동.
 - `npm run test`, `npm run lint`, `npm run build`가 통과해야 한다.
 

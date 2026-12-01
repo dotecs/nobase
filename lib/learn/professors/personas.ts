@@ -1,6 +1,6 @@
 import {z} from 'zod';
 import type {SupabaseClient} from '@supabase/supabase-js';
-import {professorBackgroundSchema,professorMusicSchema,professorVoiceSchema,type Professor} from './schema';
+import {professorBackgroundSchema,professorMusicSchema,professorPortraitSchema,professorVoiceSchema,type Professor} from './schema';
 
 /** 교수 페르소나(내부 제작용). learn_professors.persona 열에 담긴다. 학습자 화면에는 name·intro만 쓴다. */
 const text=z.string();
@@ -29,7 +29,7 @@ const id=z.string().regex(/^[a-z][a-z0-9-]*$/);
 /** learn_professors 한 행 */
 export const professorRowSchema=z.object({
  id,subject_id:z.string().min(1),sort:z.number().int(),name:z.string().min(1),intro:text,registered:z.boolean(),
- voice:professorVoiceSchema.nullable(),background:professorBackgroundSchema.nullable(),music:professorMusicSchema.nullable(),
+ voice:professorVoiceSchema.nullable(),background:professorBackgroundSchema.nullable(),music:professorMusicSchema.nullable(),portrait:professorPortraitSchema.nullable().default(null),
  persona:personaBodySchema,card_version:z.string().nullable(),updated_at:z.string(),updated_by:z.string().nullable(),
 });
 export type ProfessorRow=z.infer<typeof professorRowSchema>;

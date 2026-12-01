@@ -29,6 +29,10 @@
 .current { box-shadow: inset 3px 0 0 var(--c); background: var(--color-bg-secondary); }
 .nameButton { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; box-shadow: 0 0 0 2px var(--c); flex: none; }
+.headMain { display: flex; align-items: flex-start; gap: 16px; min-width: 0; }
+.portrait { width: 160px; height: auto; aspect-ratio: 4 / 5; border-radius: 10px; object-fit: cover; border: 1px solid var(--border-color, #cbd5e1); flex: none; }
+@media (max-width: 640px) { .portrait { width: 112px; } .headMain { gap: 12px; } }
 .chips { white-space: nowrap; }
 .chip, .chipOn, .chipWarn { display: inline-block; margin: 2px 4px 2px 0; padding: 1px 8px; border: 1px solid var(--border-color, #cbd5e1); border-radius: 999px; font-size: 12px; color: var(--color-text-secondary); }
 .chipOn { border-color: var(--c, var(--color-primary)); color: var(--c, var(--color-primary)); }
