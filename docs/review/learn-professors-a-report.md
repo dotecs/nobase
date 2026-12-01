@@ -1,5 +1,7 @@
 # 교수 등록부 A단계 구현 보고
 
+> 2026-11-29 덧붙임: 이 보고는 당시 기록이라 본문을 고치지 않았다. 그 뒤 등록부는 `content/professors/professors.json`에서 Supabase 표 `learn_professors`(067 마이그레이션, 적용됨)로 옮겼고 JSON 파일은 지웠다. 066도 2026-11-29에 운영 DB에 적용했다. 지금 구조는 `docs/spec-learn-professors-v1.md` 3-1과 4절을 본다.
+
 2026-11-24 · 검수 요청용 · DB 미접속 / 066 미적용 / 자산 미제작
 
 ## 결과와 작업 범위

@@ -1,6 +1,8 @@
 # 교수 등록부 — A단계 지시문 (Codex용)
 
 > 2026-11-24 작성 · 스펙: [spec-learn-professors-v1.md](../spec-learn-professors-v1.md) · 이 지시문은 스펙 7절의 **A단계만** 다룬다.
+>
+> 2026-11-29 덧붙임: 당시 지시문이라 본문을 고치지 않았다. 등록부는 이제 `content/professors/professors.json`이 아니라 Supabase 표 `learn_professors`(067)이고, 배경음악 설정 마이그레이션은 068번으로 밀렸다. 지금 구조는 스펙 3-1과 4절을 본다.
 
 ## 작업 폴더
 

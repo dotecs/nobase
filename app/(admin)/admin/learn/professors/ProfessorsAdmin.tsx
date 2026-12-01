@@ -1,0 +1,118 @@
+'use client';
+import {useMemo,useState,useTransition} from 'react';
+import AdminPageHeader from '../../AdminPageHeader';
+import {GENDER_LABEL,type Persona} from '@/lib/learn/professors/personas';
+import type {ProfessorVoice} from '@/lib/learn/professors/schema';
+import {savePersona} from './actions';
+import styles from './professors.module.css';
+
+export interface RegistryStatus{voice:ProfessorVoice|null;background:boolean;music:boolean;lessons:number;updatedAt:string;cardVersion:string|null}
+interface Props{professors:Persona[];subjects:Record<string,string>;status:Record<string,RegistryStatus>;unassigned:string[];initial?:string}
+
+const LIST_FIELDS=[['wrong_answers','조건부 오답 예시'],['humor','유머 예시'],['relations','관계 대사 예시'],['tastes','허용 취향']] as const;
+const TEXT_FIELDS=[['voice_tone','말투'],['endings','종결어미와 학생 호칭'],['method','수업 행동'],['signature_line','대표 대사'],['limit','스스로 알아채는 한계'],['self_correction','자기 교정'],['never','하지 않는 것'],['emblem_spot','공통 문양 위치']] as const;
+const LOOK_FIELDS=[['body','체형'],['face_hair','얼굴·머리'],['outfit','옷'],['gesture','몸짓']] as const;
+
+const tone=(id:string)=>styles[id]??'';
+function Check({on,label}:{on:boolean;label:string}){return <span className={on?styles.chipOn:styles.chip}>{on?'✓ ':''}{label}</span>;}
+
+export function ProfessorsAdmin({professors,subjects,status:initialStatus,unassigned,initial}:Props){
+ const [list,setList]=useState(professors);
+ const [status,setStatus]=useState(initialStatus);
+ const [selected,setSelected]=useState(list.some(p=>p.id===initial)?initial!:list[0]?.id);
+ const [editing,setEditing]=useState(false);
+ const persona=list.find(p=>p.id===selected);
+ const select=(id:string)=>{setSelected(id);setEditing(false);const url=new URL(window.location.href);url.searchParams.set('p',id);window.history.replaceState(null,'',url);};
+ const downloadFile=()=>{const blob=new Blob([JSON.stringify(list,null,1)+'\n'],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='learn_professors.json';a.click();URL.revokeObjectURL(a.href);};
+ const versions=[...new Set(Object.values(status).map(s=>s.cardVersion).filter(Boolean))];
+ return <section className={styles.page}>
+  <AdminPageHeader title="교수진" description={`과목별 교수 등록부와 페르소나${versions.length?` · 카드 v${versions.join(', v')}`:''}`} actions={<button type="button" className={styles.button} onClick={downloadFile}>JSON 내려받기</button>}/>
+  <p className={styles.notice}>
+   이 표(learn_professors)가 교수 등록부입니다. <b>등록됨</b>인 교수만 새 강의 버전에 교수와 목소리로 찍힙니다. 학습자 화면에는 <b>이름·담당·공개 소개</b>만 나갑니다. 성별·나이·외형은 배경 이미지용이고, 나머지는 대본 작성용 내부 정보입니다.
+   {unassigned.length>0&&<> 교수가 없는 과목: {unassigned.join(', ')}.</>}
+  </p>
+  <div className={styles.tableWrap}><table className={styles.table}>
+   <thead><tr><th>교수</th><th>과목</th><th>성별 · 보이는 나이</th><th>목소리 결</th><th>등록부</th><th>자산</th><th>강의</th></tr></thead>
+   <tbody>{list.map(p=>{const s=status[p.id];return <tr key={p.id} className={`${tone(p.id)} ${p.id===selected?styles.current:''}`} onClick={()=>select(p.id)}>
+    <td><button type="button" className={styles.nameButton} onClick={event=>{event.stopPropagation();select(p.id);}} aria-current={p.id===selected}><span className={styles.dot}/>{p.name}</button></td>
+    <td>{subjects[p.subject_id]??p.subject_id}</td>
+    <td>{GENDER_LABEL[p.gender]} · {p.apparent_age}</td>
+    <td>{p.voice_tone.split('.')[0]}</td>
+    <td>{p.registered?<span className={styles.chipOn}>등록됨</span>:<span className={styles.chip}>미등록</span>}</td>
+    <td className={styles.chips}><Check on={!!s?.voice} label="목소리"/><Check on={!!s?.background} label="배경"/><Check on={!!s?.music} label="음악"/></td>
+    <td>{s?.lessons??0}</td>
+   </tr>;})}</tbody>
+  </table></div>
+  {persona&&(editing
+   ?<PersonaForm key={persona.id} persona={persona} updatedAt={status[persona.id]?.updatedAt??''} subject={subjects[persona.subject_id]} onCancel={()=>setEditing(false)} onSaved={(next,updatedAt)=>{setList(all=>all.map(p=>p.id===next.id?next:p));setStatus(all=>({...all,[next.id]:{...all[next.id],updatedAt}}));setEditing(false);}}/>
+   :<PersonaView persona={persona} subject={subjects[persona.subject_id]} status={status[persona.id]} onEdit={()=>setEditing(true)}/>)}
+ </section>;
+}
+
+function Block({title,children}:{title:string;children:React.ReactNode}){return <div className={styles.block}><h3>{title}</h3>{children}</div>;}
+function Lines({items}:{items:string[]}){return items.length?<ul>{items.map((x,i)=><li key={i}>{x}</li>)}</ul>:<p className={styles.muted}>없음</p>;}
+
+function PersonaView({persona:p,subject,status,onEdit}:{persona:Persona;subject?:string;status?:RegistryStatus;onEdit?:()=>void}){
+ return <article className={`${styles.detail} ${tone(p.id)}`}>
+  <header className={styles.detailHead}>
+   <div><div className={styles.subject}>{subject??p.subject_id}</div><h2>{p.name}</h2><p className={styles.intro}>{p.intro}</p></div>
+   {onEdit&&<button type="button" className={styles.button} onClick={onEdit}>편집</button>}
+  </header>
+  <p className={styles.muted}>{p.registered?'등록부에 올라 있습니다.':'등록부에 없습니다. 이 과목의 새 강의에는 교수가 찍히지 않습니다.'} 목소리 {status?.voice?<code>{status.voice.id}</code>:'없음(기본 목소리)'} · 마지막 수정 {status?.updatedAt?new Date(status.updatedAt).toLocaleString('ko-KR'):'-'}</p>
+  <div className={styles.columns}>
+   <Block title={`외형 · ${GENDER_LABEL[p.gender]} · 보이는 나이 ${p.apparent_age}`}><dl className={styles.dl}>{LOOK_FIELDS.map(([k,label])=><div key={k}><dt>{label}</dt><dd>{p.look[k]}</dd></div>)}</dl></Block>
+   <Block title="말투와 수업"><dl className={styles.dl}>{TEXT_FIELDS.filter(([k])=>k!=='signature_line'&&k!=='self_correction'&&p[k]).map(([k,label])=><div key={k}><dt>{label}</dt><dd>{p[k]}</dd></div>)}</dl></Block>
+   <Block title="녹화용 대사"><dl className={styles.dl}><div><dt>대표 대사</dt><dd className={styles.quote}>{p.signature_line}</dd></div><div><dt>자기 교정 (강의당 최대 1회)</dt><dd className={styles.quote}>{p.self_correction}</dd></div></dl>
+    {LIST_FIELDS.filter(([k])=>k!=='tastes').map(([k,label])=><div key={k} className={styles.sub}><h4>{label}</h4><Lines items={p[k]}/></div>)}</Block>
+   <Block title="소품과 취향">
+    <table className={styles.mini}><thead><tr><th>소품</th><th>하는 일</th><th>하지 않는 일</th></tr></thead><tbody>{p.props.map((x,i)=><tr key={i}><td>{x.name}</td><td>{x.does}</td><td>{x.not}</td></tr>)}</tbody></table>
+    <div className={styles.sub}><h4>허용 취향</h4><Lines items={p.tastes}/></div>
+    {p.notes?.map((n,i)=><div key={i} className={styles.sub}><h4>{n.title}</h4><p className={styles.pre}>{n.text}</p></div>)}
+   </Block>
+  </div>
+ </article>;
+}
+
+const toLines=(v:string)=>v.split('\n').map(x=>x.trim()).filter(Boolean);
+function PersonaForm({persona,updatedAt,subject,onCancel,onSaved}:{persona:Persona;updatedAt:string;subject?:string;onCancel:()=>void;onSaved:(p:Persona,updatedAt:string)=>void}){
+ const [draft,setDraft]=useState(persona);
+ const [props,setProps]=useState(persona.props.map(x=>`${x.name} | ${x.does} | ${x.not}`).join('\n'));
+ const [lists,setLists]=useState(Object.fromEntries(LIST_FIELDS.map(([k])=>[k,persona[k].join('\n')])) as Record<typeof LIST_FIELDS[number][0],string>);
+ const [error,setError]=useState<string>();
+ const [pending,start]=useTransition();
+ const set=<K extends keyof Persona>(k:K,v:Persona[K])=>setDraft(d=>({...d,[k]:v}));
+ const built=useMemo(()=>({...draft,...Object.fromEntries(LIST_FIELDS.map(([k])=>[k,toLines(lists[k])])),
+  props:toLines(props).map(line=>{const [name='',does='',not='']=line.split('|').map(x=>x.trim());return {name,does,not};})}) as Persona,[draft,lists,props]);
+ const submit=(event:React.FormEvent)=>{event.preventDefault();setError(undefined);start(async()=>{const result=await savePersona(built,updatedAt);if(result.error)setError(result.error);else if(result.persona&&result.updatedAt)onSaved(result.persona,result.updatedAt);});};
+ const area=(value:string,onChange:(v:string)=>void,rows=2)=><textarea value={value} rows={rows} onChange={e=>onChange(e.target.value)}/>;
+ return <form className={`${styles.detail} ${tone(persona.id)}`} onSubmit={submit}>
+  <header className={styles.detailHead}>
+   <div><div className={styles.subject}>{subject??persona.subject_id} · {persona.id}</div><h2>{persona.name} 편집</h2></div>
+   <div className={styles.actions}><button type="button" className={styles.button} onClick={onCancel} disabled={pending}>취소</button><button type="submit" className={styles.primary} disabled={pending}>{pending?'저장 중…':'저장'}</button></div>
+  </header>
+  {error&&<p className={styles.warn} role="alert">{error}</p>}
+  <p className={styles.muted}>저장하면 Supabase의 learn_professors 행이 바로 바뀝니다. 담당 과목·id·목소리·배경·음악은 여기서 바꾸지 않습니다(이미 만든 강의 음성과 이어져 있음).</p>
+  <div className={styles.columns}>
+   <Block title="기본">
+    <label className={styles.check}><input type="checkbox" checked={draft.registered} onChange={e=>set('registered',e.target.checked)}/>등록부에 올림 (새 강의 버전에 이 교수를 찍음)</label>
+    <label>이름<input value={draft.name} onChange={e=>set('name',e.target.value)}/></label>
+    <label>공개 소개{area(draft.intro,v=>set('intro',v))}</label>
+    <div className={styles.row2}>
+     <label>성별<select value={draft.gender} onChange={e=>set('gender',e.target.value as Persona['gender'])}><option value="female">여성</option><option value="male">남성</option></select></label>
+     <label>보이는 나이<input value={draft.apparent_age} onChange={e=>set('apparent_age',e.target.value)}/></label>
+    </div>
+    {LOOK_FIELDS.map(([k,label])=><label key={k}>{label}{area(draft.look[k],v=>set('look',{...draft.look,[k]:v}))}</label>)}
+   </Block>
+   <Block title="말투·수업·대사">
+    {TEXT_FIELDS.map(([k,label])=><label key={k}>{label}{area(draft[k]??'',v=>set(k,v),3)}</label>)}
+   </Block>
+   <Block title="예시 목록 (한 줄에 하나)">
+    {LIST_FIELDS.map(([k,label])=><label key={k}>{label}{area(lists[k],v=>setLists(l=>({...l,[k]:v})),4)}</label>)}
+   </Block>
+   <Block title="소품 (이름 | 하는 일 | 하지 않는 일)">
+    {area(props,setProps,5)}
+    <p className={styles.muted}>카드 규칙: 소품에 감지·예측·판정·변형 기능을 주지 않습니다. 새 소품·과거·출신을 지어내지 않습니다.</p>
+   </Block>
+  </div>
+ </form>;
+}
