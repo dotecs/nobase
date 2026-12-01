@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerSupabaseClient, getUser } from '@/lib/supabase-server';
+import { courseEnrollmentAccess, COHORT_CLOSED_API_ERROR } from '@/lib/cohort-closure';
 
 // 자동 완료 임계치 (영상의 90% 도달 시 자동으로 completed=true)
 const AUTO_COMPLETE_THRESHOLD = 0.9;
@@ -41,16 +42,13 @@ export async function POST(
     return NextResponse.json({ error: '레슨을 찾을 수 없습니다.' }, { status: 404 });
   }
   if (!lesson.is_free) {
-    const { data: enr } = await supabase
-      .from('enrollments')
-      .select('id, cohorts!inner(course_id)')
-      .eq('user_id', user.id)
-      .eq('status', 'active')
-      .eq('cohorts.course_id', lesson.course_id)
-      .limit(1)
-      .maybeSingle();
-    if (!enr) {
-      return NextResponse.json({ error: '수강 등록이 필요합니다.' }, { status: 403 });
+    // 종료된 기수의 수강 등록은 근거가 되지 않는다
+    const access = await courseEnrollmentAccess(supabase, user.id, lesson.course_id);
+    if (!access.granted) {
+      return NextResponse.json(
+        { error: access.reason === 'cohort_closed' ? COHORT_CLOSED_API_ERROR : '수강 등록이 필요합니다.', reason: access.reason },
+        { status: 403 },
+      );
     }
   }
 

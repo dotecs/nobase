@@ -5,6 +5,7 @@ import { createAdminSupabaseClient } from '@/lib/supabase-admin';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
 import type { Database, Json } from '@/lib/database.types';
 import { hasLearnAccess } from './access';
+import { learnDeniedMessage } from './denied';
 import type { RulePack, RuleContext } from './rules/types';
 import { loadRuleConfigs } from './rules/config';
 export type Learner = Database['public']['Tables']['learn_learners']['Row'];
@@ -21,7 +22,7 @@ export async function requireLearnerAccess() {
   const client = await createServerSupabaseClient(); const {data:{user}} = await client.auth.getUser();
   if (!user) throw new LearnUserError('코칭 과정 등록 후 이용할 수 있습니다.');
   const access=await hasLearnAccess(user.id);
-  if (!access.granted) throw new LearnUserError('코칭 과정 등록 후 이용할 수 있습니다.');
+  if (!access.granted) throw new LearnUserError(learnDeniedMessage(access));
   return {user,access};
 }
 export async function requireCoach() {
@@ -33,7 +34,7 @@ export async function requireCoach() {
 }
 export async function learnerRow(userId: string, create = false): Promise<Learner> {
   const client = createAdminSupabaseClient();
-  if (create && !(await hasLearnAccess(userId,{requireEnrollment:true})).granted) throw new LearnUserError('코칭 과정 등록 후 이용할 수 있습니다.');
+  if (create) { const enrolled=await hasLearnAccess(userId,{requireEnrollment:true}); if(!enrolled.granted) throw new LearnUserError(learnDeniedMessage(enrolled)); }
   if (create) { const result = await client.from('learn_learners').upsert({user_id:userId,pack_id:'root-math',goal_id:'g-linear-eq-basic'} as never,{onConflict:'user_id',ignoreDuplicates:true}); if(result.error)throw result.error; }
   const result = await client.from('learn_learners').select('*').eq('user_id',userId).single(); if(result.error)throw result.error; return result.data as unknown as Learner;
 }

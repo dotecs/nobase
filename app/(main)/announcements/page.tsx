@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { createServerSupabaseClient, getUser, getProfile } from '@/lib/supabase-server';
 import { Header } from '@/components';
 import { Profile } from '@/lib/database.types';
+import { isCohortClosed } from '@/lib/cohort-closure';
 import { FaBullhorn, FaInbox, FaThumbtack } from 'react-icons/fa';
 import styles from './announcements.module.css';
 
@@ -46,13 +47,15 @@ export default async function AnnouncementsPage() {
       cohorts (
         id,
         title,
+        closed_at,
         courses (title)
       )
     `)
     .eq('user_id', user.id)
     .eq('status', 'active');
 
-  const enrollments = (enrollmentsData || []) as any[];
+  // 종료된 기수의 공지는 보여 주지 않는다
+  const enrollments = ((enrollmentsData || []) as any[]).filter(e => e.cohorts && !isCohortClosed(e.cohorts));
   const cohortIds = enrollments.map(e => e.cohort_id);
 
   // 공지사항 조회
