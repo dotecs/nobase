@@ -5,6 +5,7 @@ import { packForLesson } from '@/lib/learn/lessons/packs';
 import { resolveLessonRefs } from '@/lib/learn/lessons/lesson-refs';
 import { originalVideoUrl } from '@/lib/learn/lessons/free-materials';
 import { vimeoEmbedUrl } from '@/lib/video-embed';
+import { lessonBackground } from '@/lib/learn/professors/background';
 import { lessonViewer, lessonLoginHref, nextNeedsLogin, COACHING_CTA } from '@/lib/learn/lessons/free-access';
 export const metadata={title:'러닝 스튜디오',robots:{index:false,follow:false}};
 export default async function LessonPage({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<{frame?:string;chrome?:string;autoplay?:string;video?:string;pack?:string;draft?:string}>}){
@@ -21,6 +22,6 @@ export default async function LessonPage({params,searchParams}:{params:Promise<{
   // 관리자가 미리보기 중이거나 팩에 없는 강의를 보면, 목차에 팩 밖 강의와 초안까지 모두 보여 준다.
   const adminAll=full&&viewer.admin&&(draft||!pack);
   const title=pack?.chapters.flatMap(ch=>ch.items).find(item=>item.lesson_id===id)?.title;
-  const [audio,graph,course,theme,videoUrl]=await Promise.all([audioPlayback(id,row.version,draft),conceptGraph(row.pack_id),adminAll?loadAdminCurriculum(userId):pack?loadCurriculum(pack.id,userId):undefined,userId?loadStudioTheme(userId):null,title?originalVideoUrl(title):null]);
-  return <StudioViewer key={row.id+':'+row.version} initialTheme={theme??undefined} saveTheme={userId?saveLessonTheme:undefined} autoplayFirst={query.autoplay==='1'} admin={full&&viewer.admin} course={course} lesson={resolveLessonRefs(row.body,pack)} graph={graph} audio={audio.urls} alignments={audio.alignments} durations={audio.durations} record={userId&&!draft?recordLessonEvents.bind(null,id,row.version):undefined} refreshAudio={refreshLessonAudio.bind(null,id,row.version)} recordDuration={recordLessonAudioDuration.bind(null,id,row.version)} loadConcept={loadConceptCard} startPractice={full?startSession:undefined} cta={full?undefined:COACHING_CTA} guest={viewer.kind==='guest'&&nextNeedsLogin(id)} video={title&&videoUrl?{title,src:vimeoEmbedUrl(videoUrl),open:query.video==='1'}:undefined} frame={query.frame==='16x9'} chrome={query.chrome!=='0'}/>;
+  const [audio,graph,course,theme,videoUrl,background]=await Promise.all([audioPlayback(id,row.version,draft),conceptGraph(row.pack_id),adminAll?loadAdminCurriculum(userId):pack?loadCurriculum(pack.id,userId):undefined,userId?loadStudioTheme(userId):null,title?originalVideoUrl(title):null,lessonBackground(id)]);
+  return <StudioViewer key={row.id+':'+row.version} initialTheme={theme??undefined} saveTheme={userId?saveLessonTheme:undefined} autoplayFirst={query.autoplay==='1'} admin={full&&viewer.admin} course={course} lesson={resolveLessonRefs(row.body,pack)} graph={graph} audio={audio.urls} alignments={audio.alignments} durations={audio.durations} record={userId&&!draft?recordLessonEvents.bind(null,id,row.version):undefined} refreshAudio={refreshLessonAudio.bind(null,id,row.version)} recordDuration={recordLessonAudioDuration.bind(null,id,row.version)} loadConcept={loadConceptCard} startPractice={full?startSession:undefined} cta={full?undefined:COACHING_CTA} guest={viewer.kind==='guest'&&nextNeedsLogin(id)} video={title&&videoUrl?{title,src:vimeoEmbedUrl(videoUrl),open:query.video==='1'}:undefined} frame={query.frame==='16x9'} chrome={query.chrome!=='0'} background={background}/>;
 }

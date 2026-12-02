@@ -3,6 +3,7 @@ export const professorVoiceSchema=z.object({id:z.string().min(1),stability:z.num
 export type ProfessorVoice=z.infer<typeof professorVoiceSchema>;
 const asset=z.string().startsWith('/learn/professors/');
 export const professorBackgroundSchema=z.object({light:asset,dark:asset,portrait_light:asset,portrait_dark:asset});
+export type ProfessorBackground=z.infer<typeof professorBackgroundSchema>;
 export const professorMusicSchema=z.object({main:asset});
 /** 교수 초상화(어드민 교수진 화면). 069 마이그레이션의 learn_professors.portrait. */
 export const professorPortraitSchema=z.object({src:asset,width:z.number().int().positive(),height:z.number().int().positive()});

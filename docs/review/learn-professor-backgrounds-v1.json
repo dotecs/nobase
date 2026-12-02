@@ -1,0 +1,614 @@
+{
+ "manifest": "lecture-backgrounds-32-manifest.json",
+ "manifest_date": "2026-12-01",
+ "files": [
+  {
+   "professor": "maren",
+   "subject": "basic",
+   "field": "light",
+   "source": "01-maren-basic-bg-landscape-light-v4.png",
+   "source_version": "v4",
+   "source_size": "1672x941",
+   "source_sha256": "5f6c285a2d6b12799a83efedbfead3f90bd6d6ed6021338b48a0d9f4026ef8f2",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/maren/bg-landscape-light-v1.webp",
+   "url": "/learn/professors/maren/bg-landscape-light-v1.webp",
+   "quality": 90,
+   "bytes": 58486
+  },
+  {
+   "professor": "maren",
+   "subject": "basic",
+   "field": "dark",
+   "source": "01-maren-basic-bg-landscape-dark-v4.png",
+   "source_version": "v4",
+   "source_size": "1672x941",
+   "source_sha256": "b089cba7312de07772f3df428811c9d364e362641e3645eddfe45d088428ef19",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/maren/bg-landscape-dark-v1.webp",
+   "url": "/learn/professors/maren/bg-landscape-dark-v1.webp",
+   "quality": 90,
+   "bytes": 62250
+  },
+  {
+   "professor": "maren",
+   "subject": "basic",
+   "field": "portrait_light",
+   "source": "01-maren-basic-bg-portrait-light-v5.png",
+   "source_version": "v5",
+   "source_size": "940x1672",
+   "source_sha256": "1980a05f4ab7e48bce93a66e855e5603634f8ffbf1fba8c71f40a581073af080",
+   "crop": {
+    "left": 2,
+    "top": 4,
+    "width": 936,
+    "height": 1664
+   },
+   "output": "public/learn/professors/maren/bg-portrait-light-v1.webp",
+   "url": "/learn/professors/maren/bg-portrait-light-v1.webp",
+   "quality": 90,
+   "bytes": 57978
+  },
+  {
+   "professor": "maren",
+   "subject": "basic",
+   "field": "portrait_dark",
+   "source": "01-maren-basic-bg-portrait-dark-v5.png",
+   "source_version": "v5",
+   "source_size": "940x1672",
+   "source_sha256": "f3eef3e990dddd35b458445d8d1e6fad7d5e99c5403415a4a94638af891c66a3",
+   "crop": {
+    "left": 2,
+    "top": 4,
+    "width": 936,
+    "height": 1664
+   },
+   "output": "public/learn/professors/maren/bg-portrait-dark-v1.webp",
+   "url": "/learn/professors/maren/bg-portrait-dark-v1.webp",
+   "quality": 90,
+   "bytes": 47720
+  },
+  {
+   "professor": "rio",
+   "subject": "func",
+   "field": "light",
+   "source": "02-rio-func-bg-landscape-light-v1.png",
+   "source_version": "v1",
+   "source_size": "1672x941",
+   "source_sha256": "02f1b4874433a937747ff532bbef034cd81b3a0f49bd6f316ec80b6677a02ff3",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/rio/bg-landscape-light-v1.webp",
+   "url": "/learn/professors/rio/bg-landscape-light-v1.webp",
+   "quality": 90,
+   "bytes": 60178
+  },
+  {
+   "professor": "rio",
+   "subject": "func",
+   "field": "dark",
+   "source": "02-rio-func-bg-landscape-dark-v1.png",
+   "source_version": "v1",
+   "source_size": "1672x941",
+   "source_sha256": "72cda3f9d7fa1096f6bc776879e5ab4833141f9c64f3923b8610b72456544e1d",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/rio/bg-landscape-dark-v1.webp",
+   "url": "/learn/professors/rio/bg-landscape-dark-v1.webp",
+   "quality": 90,
+   "bytes": 41512
+  },
+  {
+   "professor": "rio",
+   "subject": "func",
+   "field": "portrait_light",
+   "source": "02-rio-func-bg-portrait-light-v1.png",
+   "source_version": "v1",
+   "source_size": "941x1672",
+   "source_sha256": "a5c4c787a015a02d9745cc7375c38d915f6e3d4725ac281d8352a80e3bc25d0a",
+   "crop": {
+    "left": 2,
+    "top": 4,
+    "width": 936,
+    "height": 1664
+   },
+   "output": "public/learn/professors/rio/bg-portrait-light-v1.webp",
+   "url": "/learn/professors/rio/bg-portrait-light-v1.webp",
+   "quality": 90,
+   "bytes": 53194
+  },
+  {
+   "professor": "rio",
+   "subject": "func",
+   "field": "portrait_dark",
+   "source": "02-rio-func-bg-portrait-dark-v1.png",
+   "source_version": "v1",
+   "source_size": "941x1672",
+   "source_sha256": "aa36fbcc060f35735f8a73f0bd242e9f2d60f7a97c19dd3a9781eba5a9b42b81",
+   "crop": {
+    "left": 2,
+    "top": 4,
+    "width": 936,
+    "height": 1664
+   },
+   "output": "public/learn/professors/rio/bg-portrait-dark-v1.webp",
+   "url": "/learn/professors/rio/bg-portrait-dark-v1.webp",
+   "quality": 90,
+   "bytes": 40930
+  },
+  {
+   "professor": "ordin",
+   "subject": "alggeo",
+   "field": "light",
+   "source": "03-ordin-alggeo-bg-landscape-light-v1.png",
+   "source_version": "v1",
+   "source_size": "1672x941",
+   "source_sha256": "6c8f8551e7e7407ba4f3fa6ca34bb90c1df970fae9ec757b71817720d527195f",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/ordin/bg-landscape-light-v1.webp",
+   "url": "/learn/professors/ordin/bg-landscape-light-v1.webp",
+   "quality": 90,
+   "bytes": 70712
+  },
+  {
+   "professor": "ordin",
+   "subject": "alggeo",
+   "field": "dark",
+   "source": "03-ordin-alggeo-bg-landscape-dark-v1.png",
+   "source_version": "v1",
+   "source_size": "1672x941",
+   "source_sha256": "49c8628bd046663055eaaf9d1279c63209db849d239d939ffc7ce6a240955d12",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/ordin/bg-landscape-dark-v1.webp",
+   "url": "/learn/professors/ordin/bg-landscape-dark-v1.webp",
+   "quality": 90,
+   "bytes": 50252
+  },
+  {
+   "professor": "ordin",
+   "subject": "alggeo",
+   "field": "portrait_light",
+   "source": "03-ordin-alggeo-bg-portrait-light-v1.png",
+   "source_version": "v1",
+   "source_size": "940x1672",
+   "source_sha256": "5481ab993ba77051231d79b6d4d05220b2f2a8605c4f258dd681c41d25b0ab3a",
+   "crop": {
+    "left": 2,
+    "top": 4,
+    "width": 936,
+    "height": 1664
+   },
+   "output": "public/learn/professors/ordin/bg-portrait-light-v1.webp",
+   "url": "/learn/professors/ordin/bg-portrait-light-v1.webp",
+   "quality": 90,
+   "bytes": 50828
+  },
+  {
+   "professor": "ordin",
+   "subject": "alggeo",
+   "field": "portrait_dark",
+   "source": "03-ordin-alggeo-bg-portrait-dark-v1.png",
+   "source_version": "v1",
+   "source_size": "941x1672",
+   "source_sha256": "b35378a5e84e475f7a6c865092f42ebdc6952ed94781a7682438620fcecff6ed",
+   "crop": {
+    "left": 2,
+    "top": 4,
+    "width": 936,
+    "height": 1664
+   },
+   "output": "public/learn/professors/ordin/bg-portrait-dark-v1.webp",
+   "url": "/learn/professors/ordin/bg-portrait-dark-v1.webp",
+   "quality": 90,
+   "bytes": 39414
+  },
+  {
+   "professor": "serin",
+   "subject": "diff",
+   "field": "light",
+   "source": "04-serin-diff-bg-landscape-light-v1.png",
+   "source_version": "v1",
+   "source_size": "1672x941",
+   "source_sha256": "cb696b0fc2a1bacf2741b4d0564019eaf0e0219afc2451ecc93789e89f9df745",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/serin/bg-landscape-light-v1.webp",
+   "url": "/learn/professors/serin/bg-landscape-light-v1.webp",
+   "quality": 90,
+   "bytes": 47566
+  },
+  {
+   "professor": "serin",
+   "subject": "diff",
+   "field": "dark",
+   "source": "04-serin-diff-bg-landscape-dark-v1.png",
+   "source_version": "v1",
+   "source_size": "1672x941",
+   "source_sha256": "895c85002df83e1a55374d42ca2bdc5a4a5675ae9e013c4f84b27eeeaa5b78c9",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/serin/bg-landscape-dark-v1.webp",
+   "url": "/learn/professors/serin/bg-landscape-dark-v1.webp",
+   "quality": 90,
+   "bytes": 34842
+  },
+  {
+   "professor": "serin",
+   "subject": "diff",
+   "field": "portrait_light",
+   "source": "04-serin-diff-bg-portrait-light-v1.png",
+   "source_version": "v1",
+   "source_size": "941x1672",
+   "source_sha256": "4a4148b129d755471606fb792ec842805d8c9b85bf4e98f97ca66995c6177dba",
+   "crop": {
+    "left": 2,
+    "top": 4,
+    "width": 936,
+    "height": 1664
+   },
+   "output": "public/learn/professors/serin/bg-portrait-light-v1.webp",
+   "url": "/learn/professors/serin/bg-portrait-light-v1.webp",
+   "quality": 90,
+   "bytes": 49696
+  },
+  {
+   "professor": "serin",
+   "subject": "diff",
+   "field": "portrait_dark",
+   "source": "04-serin-diff-bg-portrait-dark-v1.png",
+   "source_version": "v1",
+   "source_size": "941x1672",
+   "source_sha256": "33f869704d29319f9fe32b475fc6c5e3e180859af050d8e02e92f155e2495bb2",
+   "crop": {
+    "left": 2,
+    "top": 4,
+    "width": 936,
+    "height": 1664
+   },
+   "output": "public/learn/professors/serin/bg-portrait-dark-v1.webp",
+   "url": "/learn/professors/serin/bg-portrait-dark-v1.webp",
+   "quality": 90,
+   "bytes": 35052
+  },
+  {
+   "professor": "isol",
+   "subject": "integ",
+   "field": "light",
+   "source": "05-isol-integ-bg-landscape-light-v1.png",
+   "source_version": "v1",
+   "source_size": "1672x941",
+   "source_sha256": "af80ba94c9ad8497a68f4ebd0b2d473a5584b53e43c634c504669ec26a2465e2",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/isol/bg-landscape-light-v1.webp",
+   "url": "/learn/professors/isol/bg-landscape-light-v1.webp",
+   "quality": 90,
+   "bytes": 75458
+  },
+  {
+   "professor": "isol",
+   "subject": "integ",
+   "field": "dark",
+   "source": "05-isol-integ-bg-landscape-dark-v1.png",
+   "source_version": "v1",
+   "source_size": "1672x941",
+   "source_sha256": "d844cdc3d6e1c506a834f35ad9cd4f9aef18000ce29779938bdb9e4e60581f6e",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/isol/bg-landscape-dark-v1.webp",
+   "url": "/learn/professors/isol/bg-landscape-dark-v1.webp",
+   "quality": 90,
+   "bytes": 65530
+  },
+  {
+   "professor": "isol",
+   "subject": "integ",
+   "field": "portrait_light",
+   "source": "05-isol-integ-bg-portrait-light-v1.png",
+   "source_version": "v1",
+   "source_size": "941x1672",
+   "source_sha256": "8816ea426c8e8054a6389af756a0c73f824396a732f92ab478f5d18f661228a3",
+   "crop": {
+    "left": 2,
+    "top": 4,
+    "width": 936,
+    "height": 1664
+   },
+   "output": "public/learn/professors/isol/bg-portrait-light-v1.webp",
+   "url": "/learn/professors/isol/bg-portrait-light-v1.webp",
+   "quality": 90,
+   "bytes": 48464
+  },
+  {
+   "professor": "isol",
+   "subject": "integ",
+   "field": "portrait_dark",
+   "source": "05-isol-integ-bg-portrait-dark-v1.png",
+   "source_version": "v1",
+   "source_size": "941x1672",
+   "source_sha256": "ebd9305ae8e44b03907886c81a449e75e9df4df15b920fcfc0add4649c626c04",
+   "crop": {
+    "left": 2,
+    "top": 4,
+    "width": 936,
+    "height": 1664
+   },
+   "output": "public/learn/professors/isol/bg-portrait-dark-v1.webp",
+   "url": "/learn/professors/isol/bg-portrait-dark-v1.webp",
+   "quality": 90,
+   "bytes": 38292
+  },
+  {
+   "professor": "teo",
+   "subject": "linalg",
+   "field": "light",
+   "source": "06-teo-linalg-bg-landscape-light-v1.png",
+   "source_version": "v1",
+   "source_size": "1672x941",
+   "source_sha256": "8ac14d3fc0fb21b8a8fb53b092058f8ed7707ed6198b85e143c9c3b8d33614c7",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/teo/bg-landscape-light-v1.webp",
+   "url": "/learn/professors/teo/bg-landscape-light-v1.webp",
+   "quality": 90,
+   "bytes": 39486
+  },
+  {
+   "professor": "teo",
+   "subject": "linalg",
+   "field": "dark",
+   "source": "06-teo-linalg-bg-landscape-dark-v1.png",
+   "source_version": "v1",
+   "source_size": "1672x941",
+   "source_sha256": "3ac2a559cc8349479c7db241420b537cb33ee3468f83cef4fb4a49c934ad4ebf",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/teo/bg-landscape-dark-v1.webp",
+   "url": "/learn/professors/teo/bg-landscape-dark-v1.webp",
+   "quality": 90,
+   "bytes": 38722
+  },
+  {
+   "professor": "teo",
+   "subject": "linalg",
+   "field": "portrait_light",
+   "source": "06-teo-linalg-bg-portrait-light-v1.png",
+   "source_version": "v1",
+   "source_size": "941x1672",
+   "source_sha256": "c7dee3940f36408009134b18cd5e1c47e6289a1beea6a2c37794bee352100af3",
+   "crop": {
+    "left": 2,
+    "top": 4,
+    "width": 936,
+    "height": 1664
+   },
+   "output": "public/learn/professors/teo/bg-portrait-light-v1.webp",
+   "url": "/learn/professors/teo/bg-portrait-light-v1.webp",
+   "quality": 90,
+   "bytes": 35598
+  },
+  {
+   "professor": "teo",
+   "subject": "linalg",
+   "field": "portrait_dark",
+   "source": "06-teo-linalg-bg-portrait-dark-v1.png",
+   "source_version": "v1",
+   "source_size": "941x1672",
+   "source_sha256": "9e909ba8eb9a4eaf1b824b9d1240c5901cdacc8c73c60fde6ab30e98309a9d94",
+   "crop": {
+    "left": 2,
+    "top": 4,
+    "width": 936,
+    "height": 1664
+   },
+   "output": "public/learn/professors/teo/bg-portrait-dark-v1.webp",
+   "url": "/learn/professors/teo/bg-portrait-dark-v1.webp",
+   "quality": 90,
+   "bytes": 32330
+  },
+  {
+   "professor": "nadia",
+   "subject": "multi",
+   "field": "light",
+   "source": "07-nadia-multi-bg-landscape-light-v1.png",
+   "source_version": "v1",
+   "source_size": "1672x941",
+   "source_sha256": "7a091f06afb4acf9b19b7f6d933cd63e80a97d37ac7f1e786618339cf5a1ce95",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/nadia/bg-landscape-light-v1.webp",
+   "url": "/learn/professors/nadia/bg-landscape-light-v1.webp",
+   "quality": 90,
+   "bytes": 46138
+  },
+  {
+   "professor": "nadia",
+   "subject": "multi",
+   "field": "dark",
+   "source": "07-nadia-multi-bg-landscape-dark-v1.png",
+   "source_version": "v1",
+   "source_size": "1672x941",
+   "source_sha256": "f1deabb5d00d2d81f68a3b878b30070638c6577c9744b93ef44ed4d6a618937a",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/nadia/bg-landscape-dark-v1.webp",
+   "url": "/learn/professors/nadia/bg-landscape-dark-v1.webp",
+   "quality": 90,
+   "bytes": 37286
+  },
+  {
+   "professor": "nadia",
+   "subject": "multi",
+   "field": "portrait_light",
+   "source": "07-nadia-multi-bg-portrait-light-v1.png",
+   "source_version": "v1",
+   "source_size": "941x1672",
+   "source_sha256": "cab97311f096dbe5ecbdddfe751d535e299d4fdfdd5bfa98b326c9aae73d8092",
+   "crop": {
+    "left": 2,
+    "top": 4,
+    "width": 936,
+    "height": 1664
+   },
+   "output": "public/learn/professors/nadia/bg-portrait-light-v1.webp",
+   "url": "/learn/professors/nadia/bg-portrait-light-v1.webp",
+   "quality": 90,
+   "bytes": 32276
+  },
+  {
+   "professor": "nadia",
+   "subject": "multi",
+   "field": "portrait_dark",
+   "source": "07-nadia-multi-bg-portrait-dark-v1.png",
+   "source_version": "v1",
+   "source_size": "941x1672",
+   "source_sha256": "c49d50284a96584a47bf453a7b679834afd13c4a76bfb6f5a8c3f928b13360b8",
+   "crop": {
+    "left": 2,
+    "top": 4,
+    "width": 936,
+    "height": 1664
+   },
+   "output": "public/learn/professors/nadia/bg-portrait-dark-v1.webp",
+   "url": "/learn/professors/nadia/bg-portrait-dark-v1.webp",
+   "quality": 90,
+   "bytes": 29110
+  },
+  {
+   "professor": "kael",
+   "subject": "engmath",
+   "field": "light",
+   "source": "08-kael-engmath-bg-landscape-light-v1.png",
+   "source_version": "v1",
+   "source_size": "1672x941",
+   "source_sha256": "4658a15f56292abe42627e389587449f50ccafe187658f07c00d8a28e9e0ddd6",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/kael/bg-landscape-light-v1.webp",
+   "url": "/learn/professors/kael/bg-landscape-light-v1.webp",
+   "quality": 90,
+   "bytes": 67438
+  },
+  {
+   "professor": "kael",
+   "subject": "engmath",
+   "field": "dark",
+   "source": "08-kael-engmath-bg-landscape-dark-v1.png",
+   "source_version": "v1",
+   "source_size": "1672x941",
+   "source_sha256": "31557cdcc4f906bb7335ae3a6a4d60d18cf3aa44fc97e8cc663cd0ce7e092ddd",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/kael/bg-landscape-dark-v1.webp",
+   "url": "/learn/professors/kael/bg-landscape-dark-v1.webp",
+   "quality": 90,
+   "bytes": 58288
+  },
+  {
+   "professor": "kael",
+   "subject": "engmath",
+   "field": "portrait_light",
+   "source": "08-kael-engmath-bg-portrait-light-v1.png",
+   "source_version": "v1",
+   "source_size": "941x1672",
+   "source_sha256": "655a4c28a4c713d975c66112c0b7817fa6f8e1e23d7c10067b02bdd3b4926c59",
+   "crop": {
+    "left": 2,
+    "top": 4,
+    "width": 936,
+    "height": 1664
+   },
+   "output": "public/learn/professors/kael/bg-portrait-light-v1.webp",
+   "url": "/learn/professors/kael/bg-portrait-light-v1.webp",
+   "quality": 90,
+   "bytes": 56368
+  },
+  {
+   "professor": "kael",
+   "subject": "engmath",
+   "field": "portrait_dark",
+   "source": "08-kael-engmath-bg-portrait-dark-v1.png",
+   "source_version": "v1",
+   "source_size": "941x1672",
+   "source_sha256": "a7e00f27dfa7e71e4d018b20a0282a0e481bec556d67de20cfddfd7a2524f04a",
+   "crop": {
+    "left": 2,
+    "top": 4,
+    "width": 936,
+    "height": 1664
+   },
+   "output": "public/learn/professors/kael/bg-portrait-dark-v1.webp",
+   "url": "/learn/professors/kael/bg-portrait-dark-v1.webp",
+   "quality": 90,
+   "bytes": 38202
+  }
+ ]
+}

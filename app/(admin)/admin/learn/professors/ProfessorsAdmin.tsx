@@ -5,6 +5,7 @@ import AdminPageHeader from '../../AdminPageHeader';
 import {GENDER_LABEL,type Persona} from '@/lib/learn/professors/personas';
 import type {ProfessorPortrait,ProfessorVoice} from '@/lib/learn/professors/schema';
 import {savePersona} from './actions';
+import {professorCover,shippedBackground} from '@/lib/learn/professors/assets';
 import styles from './professors.module.css';
 
 export interface RegistryStatus{voice:ProfessorVoice|null;background:boolean;music:boolean;lessons:number;updatedAt:string;cardVersion:string|null;portrait:ProfessorPortrait|null}
@@ -22,6 +23,27 @@ function Avatar({portrait:p}:{portrait?:ProfessorPortrait|null}){
 }
 function Portrait({portrait:p,name}:{portrait?:ProfessorPortrait|null;name:string}){
  return p?<Image src={p.src} width={p.width} height={p.height} sizes="(max-width: 640px) 112px, 160px" alt={`${name} 교수 초상화`} className={styles.portrait} priority/>:null;
+}
+
+/** 강의 커버(16:9)와 강의실 미리보기. 제목은 이미지에 굽지 않고 HTML 글자로 얹는다. 이미지는 장식이라 alt는 비운다. */
+function LectureAssets({id,name,subject,registered,background}:{id:string;name:string;subject:string;registered:boolean;background:boolean}){
+ const cover=professorCover(id),files=!!shippedBackground(id),preview=(theme:'light'|'dark')=>`/admin/learn/professors/preview?p=${encodeURIComponent(id)}&theme=${theme}`;
+ return <section className={styles.assets} aria-label="강의 커버와 강의실">
+  <div className={styles.assetCol}>
+   <h3>강의 커버</h3>
+   {cover?<figure className={styles.cover}>
+    <Image src={cover.src} width={cover.width} height={cover.height} sizes="(max-width: 640px) calc(100vw - 88px), 440px" alt="" className={styles.coverImage}/>
+    <figcaption className={styles.coverText}><span>{subject}</span><strong>{name} 교수</strong></figcaption>
+   </figure>:<p className={styles.muted}>커버 파일이 없습니다.</p>}
+   {cover&&<p className={styles.muted}><code>{cover.src}</code> · 1664×936. 학습자 화면에는 아직 커버 자리가 없어 여기에서만 보입니다.</p>}
+  </div>
+  <div className={styles.assetCol}>
+   <h3>강의실 미리보기</h3>
+   <p className={styles.muted}>데모 강의를 이 교수의 강의 배경으로 엽니다. 테마는 열린 화면에서도 바꿀 수 있고, 가로·세로는 창 방향을 따릅니다.</p>
+   {files?<div className={styles.actions}><a className={styles.button} href={preview('light')} target="_blank" rel="noopener">라이트로 열기</a><a className={styles.button} href={preview('dark')} target="_blank" rel="noopener">다크로 열기</a></div>:<p className={styles.muted}>배경 파일이 없어 기본 배경으로만 열립니다.</p>}
+   <p className={styles.muted}>{background?'등록부에 배경이 들어 있습니다.':'등록부(background)에는 아직 없습니다. 미리보기는 저장소의 배경 파일로 보여 줍니다.'} {registered?'등록된 교수라 등록부에 배경이 있으면 실제 강의에도 나옵니다.':'미등록 교수라 실제 강의에는 나오지 않습니다.'}</p>
+  </div>
+ </section>;
 }
 
 export function ProfessorsAdmin({professors,subjects,status:initialStatus,unassigned,initial}:Props){
@@ -67,6 +89,7 @@ function PersonaView({persona:p,subject,status,onEdit}:{persona:Persona;subject?
    {onEdit&&<button type="button" className={styles.button} onClick={onEdit}>편집</button>}
   </header>
   <p className={styles.muted}>{p.registered?'등록부에 올라 있습니다.':'등록부에 없습니다. 이 과목의 새 강의에는 교수가 찍히지 않습니다.'} 목소리 {status?.voice?<code>{status.voice.id}</code>:'없음(기본 목소리)'} · 마지막 수정 {status?.updatedAt?new Date(status.updatedAt).toLocaleString('ko-KR'):'-'}</p>
+  <LectureAssets id={p.id} name={p.name} subject={subject??p.subject_id} registered={p.registered} background={!!status?.background}/>
   <div className={styles.columns}>
    <Block title={`외형 · ${GENDER_LABEL[p.gender]} · 보이는 나이 ${p.apparent_age}`}><dl className={styles.dl}>{LOOK_FIELDS.map(([k,label])=><div key={k}><dt>{label}</dt><dd>{p.look[k]}</dd></div>)}</dl></Block>
    <Block title="말투와 수업"><dl className={styles.dl}>{TEXT_FIELDS.filter(([k])=>k!=='signature_line'&&k!=='self_correction'&&p[k]).map(([k,label])=><div key={k}><dt>{label}</dt><dd>{p[k]}</dd></div>)}</dl></Block>

@@ -18,6 +18,7 @@ import {exploredState} from '@/lib/learn/lessons/stage-controls';
 import {ChalkSurface} from './ChalkSurface';
 import {StudioFrame} from './StudioFrame';
 import StudioShell from './StudioShell';
+import type {ProfessorBackground} from '@/lib/learn/professors/schema';
 import StudioPlayer from './StudioPlayer';
 import {LessonNavigation} from './LessonNavigation';
 import {LessonContents} from './LessonContents';
@@ -28,11 +29,11 @@ import {StudioStage} from './stages/StudioStage';
 import {StageControls} from './stages/StageControls';
 import {TraceDrawer} from './TraceDrawer';
 const EMPTY_AUDIO:Record<string,string>={},EMPTY_DURATIONS:Record<string,number|null>={},EMPTY_GRAPH={nodes:[] as ConceptNode[],edges:[] as ConceptEdge[]};
-export type StudioViewerProps={initialTheme?:'dark'|'light';saveTheme?:(theme:'dark'|'light')=>Promise<unknown>;autoplayFirst?:boolean;admin?:boolean;referenceLessonId?:string;course?:CurriculumView;alignments?:Record<string,Alignment|null>;frame?:boolean;chrome?:boolean;lesson:Lesson;graph?:typeof EMPTY_GRAPH;audio?:Record<string,string>;durations?:Record<string,number|null>;record?:(events:LessonEvent[])=>Promise<{error?:string}>;loadConcept?:ConceptLoader;recordDuration?:(id:string,ms:number)=>Promise<unknown>;refreshAudio?:()=>Promise<Record<string,string>>;startPractice?:()=>Promise<{id?:string;error?:string;empty_reason?:string|null}>;/** 무료 시청자에게 '연습 문제로' 대신 보여 줄 상담 버튼 */cta?:{label:string;href:string};/** 비로그인 시청자 — 다음 강의는 카카오 로그인 후 */guest?:boolean;/** 같은 강의의 원본 동영상(embed URL) */video?:{title:string;src:string;open?:boolean}};
+export type StudioViewerProps={initialTheme?:'dark'|'light';saveTheme?:(theme:'dark'|'light')=>Promise<unknown>;autoplayFirst?:boolean;admin?:boolean;referenceLessonId?:string;course?:CurriculumView;alignments?:Record<string,Alignment|null>;frame?:boolean;chrome?:boolean;lesson:Lesson;graph?:typeof EMPTY_GRAPH;audio?:Record<string,string>;durations?:Record<string,number|null>;record?:(events:LessonEvent[])=>Promise<{error?:string}>;loadConcept?:ConceptLoader;recordDuration?:(id:string,ms:number)=>Promise<unknown>;refreshAudio?:()=>Promise<Record<string,string>>;startPractice?:()=>Promise<{id?:string;error?:string;empty_reason?:string|null}>;/** 무료 시청자에게 '연습 문제로' 대신 보여 줄 상담 버튼 */cta?:{label:string;href:string};/** 비로그인 시청자 — 다음 강의는 카카오 로그인 후 */guest?:boolean;/** 같은 강의의 원본 동영상(embed URL) */video?:{title:string;src:string;open?:boolean};/** 강의를 맡은 교수의 스튜디오 배경 */background?:ProfessorBackground};
 
 export function StudioViewer(props:StudioViewerProps){return <LessonViewer key={props.lesson.id} {...props}/>;}
 
-function LessonViewer({lesson,course,alignments,graph=EMPTY_GRAPH,audio=EMPTY_AUDIO,durations=EMPTY_DURATIONS,record,loadConcept,recordDuration,startPractice,refreshAudio,frame=false,chrome=true,admin=false,referenceLessonId=lesson.id,autoplayFirst=false,initialTheme,saveTheme,cta,guest=false,video}:StudioViewerProps){
+function LessonViewer({lesson,course,alignments,graph=EMPTY_GRAPH,audio=EMPTY_AUDIO,durations=EMPTY_DURATIONS,record,loadConcept,recordDuration,startPractice,refreshAudio,frame=false,chrome=true,admin=false,referenceLessonId=lesson.id,autoplayFirst=false,initialTheme,saveTheme,cta,guest=false,video,background}:StudioViewerProps){
   const [videoOpen,setVideoOpen]=useState(Boolean(video?.open));
   const [measured,setMeasured]=useState<Record<string,number>>({});
   const known=useMemo(()=>({...durations,...measured}),[durations,measured]);
@@ -71,7 +72,7 @@ function LessonViewer({lesson,course,alignments,graph=EMPTY_GRAPH,audio=EMPTY_AU
       const explore=(value:number)=>{pause();seek(sentenceStart);setManual(value);};
       const player=<>{bar}{events.notice&&<p role="status">{events.notice}</p>}</>;
       return <StudioShell onOpenVideo={video?()=>{pause();setVideoOpen(true);}:undefined} lessonTitle={lesson.title} contents={<LessonContents scenes={lesson.scenes} index={index} completed={nav.completed} onSelect={target=>{pause();move(target);}}/>} transition={nav.phase}
-        adminMode={adminMode} onAdminModeChange={admin&&chrome?toggleAdminMode:undefined} frame={frame} chrome={chrome} focusMode={focused} onFocusChange={setFocused} theme={theme} onThemeChange={changeTheme} scene={scene}
+        adminMode={adminMode} onAdminModeChange={admin&&chrome?toggleAdminMode:undefined} frame={frame} chrome={chrome} focusMode={focused} onFocusChange={setFocused} theme={theme} onThemeChange={changeTheme} scene={scene} background={background}
         reference={adminOn&&chrome?<ReferenceChip key={referenceLessonId+'#'+scene.id} lessonId={referenceLessonId} id={scene.id}/>:undefined}
         sidebar={<CourseSidebar lesson={lesson} course={shownCourse} time={nav.time} total={clock.total}/>}
         controls={['graph','slider'].includes(scene.stage.type)?<StageControls scene={scene} value={value} onGrab={()=>explore(value)} onExplore={explore}/>:undefined}

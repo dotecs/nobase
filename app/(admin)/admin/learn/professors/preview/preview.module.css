@@ -1,0 +1,7 @@
+/* 어드민 레이아웃의 사이트 머리글(z-index:200) 위로 스튜디오를 올린다. 학습자 강의 화면에는 머리글이 없다. */
+.preview :global([data-studio]) { z-index: 300; }
+/* 스튜디오 위에 뜨는 작은 미리보기 표시. 스튜디오 상단 단추를 가리지 않게 위 가운데에 둔다. */
+.badge { position: fixed; z-index: 301; top: 8px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 220px); padding: 6px 12px; border-radius: 999px; background: rgba(15, 23, 42, .86); color: #fff; font-size: 12px; line-height: 1.4; box-shadow: 0 4px 16px rgba(0, 0, 0, .25); }
+.badge span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge a { flex: none; color: #fff; font-weight: 600; text-decoration: underline; }
+@media (max-width: 1023px) { .badge { top: 10px; left: 60px; right: 110px; transform: none; max-width: none; } }

@@ -121,10 +121,14 @@
 
 ### 5-3. 배경 이미지
 
-- 교수당 네 장: 가로(16:9) 밝은 것·어두운 것, 세로 밝은 것·어두운 것. WebP, 가로 1920×1080·세로 1080×1920, 장당 300KB 이하.
+- 교수당 네 장: 가로(16:9) 밝은 것·어두운 것, 세로 밝은 것·어두운 것. WebP, 장당 300KB 이하. 처음 기준은 가로 1920×1080·세로 1080×1920이었으나 생성 도구가 1672×941까지만 내므로, 확대하지 않고 가로 1664×936·세로 936×1664로 맞춘다(2026-12-01, `scripts/convert-professor-backgrounds.mjs`, 적용 기록 `docs/review/learn-professor-backgrounds-v1.md`).
 - 글자, 숫자, 사람, 얼굴, 로고를 넣지 않는다. 공개 카드에 없는 소품을 그리지 않는다.
 - 다른 차원·별·문·균열처럼 **출신이나 정체를 떠올리게 하는 것**을 넣지 않는다. 공통 문양은 넣지 않는다(넣으려면 대표 승인).
 - 판서와 수식보다 눈에 띄면 실패다. 채도와 대비를 낮추고, 무대가 놓이는 가운데는 비워 둔다.
+
+### 5-3-1. 강의 커버
+
+- 교수당 한 장, WebP 1664×936, 300KB 이하. `public/learn/professors/<id>/cover-v1.webp`(`scripts/convert-professor-covers.mjs`). 지금은 어드민 교수진 화면과 강의실 미리보기에서만 쓴다. 학습자 화면에 쓰려면 DB 열을 먼저 정한다(`docs/review/learn-professor-covers-v1.md`).
 
 ### 5-4. 배경음악
 
@@ -144,6 +148,7 @@
 - 테마(dark/light)와 화면 방향에 맞는 한 장만 불러온다. 이미지가 없거나 실패하면 지금 배경 그대로.
 - `frame=16x9`(영상 촬영용)와 `chrome=0`에서도 같은 규칙으로 나온다.
 - 어느 요소 뒤에 둘지는 `StudioShell`·`StudioFrame`·`StageLayout`을 읽고 Codex가 정해 QA 문서에 적는다. 기존 스냅샷·레이아웃 테스트가 깨지면 층 위치를 다시 잡는다.
+- 2026-12-01 구현: `components/studio/StudioBackdrop.tsx`(`.studio` 안 `z-index:-1`, 조작 받지 않음), 조회는 `lib/learn/professors/background.ts`의 `lessonBackground`. 위치와 확인 결과는 `docs/review/learn-professor-backgrounds-v1.md`.
 
 ### 6-2. 배경음악
 

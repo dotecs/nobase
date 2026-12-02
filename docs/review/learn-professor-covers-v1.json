@@ -1,0 +1,141 @@
+{
+ "selected_from": "outputs/professor-backgrounds/v1",
+ "files": [
+  {
+   "professor": "maren",
+   "subject": "basic",
+   "source": "01-maren-basic-cover-v7.png",
+   "source_size": "1672x941",
+   "source_sha256": "76c4d7c8a832b1813de959463654bd2ba1d8a691971841209e466c848b0cb68b",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/maren/cover-v1.webp",
+   "url": "/learn/professors/maren/cover-v1.webp",
+   "quality": 88,
+   "bytes": 275222
+  },
+  {
+   "professor": "rio",
+   "subject": "func",
+   "source": "02-rio-func-cover-v3.png",
+   "source_size": "1672x941",
+   "source_sha256": "74e258edd2824afd4b73104515543f5f804b975ed422a6f941009ef88fdaff93",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/rio/cover-v1.webp",
+   "url": "/learn/professors/rio/cover-v1.webp",
+   "quality": 88,
+   "bytes": 297328
+  },
+  {
+   "professor": "ordin",
+   "subject": "alggeo",
+   "source": "03-ordin-alggeo-cover-v1.png",
+   "source_size": "1672x941",
+   "source_sha256": "b67cbac5ea7cc8f02db749f6a5cbe13fd1ba7ad9bc5715b9515eb22bef690de4",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/ordin/cover-v1.webp",
+   "url": "/learn/professors/ordin/cover-v1.webp",
+   "quality": 88,
+   "bytes": 296760
+  },
+  {
+   "professor": "serin",
+   "subject": "diff",
+   "source": "04-serin-diff-cover-v1.png",
+   "source_size": "1672x941",
+   "source_sha256": "0b758b6ba810b45e2fb9340c2aaa68009a4f59cb8412bee18ace9050ac6c8ec4",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/serin/cover-v1.webp",
+   "url": "/learn/professors/serin/cover-v1.webp",
+   "quality": 90,
+   "bytes": 264924
+  },
+  {
+   "professor": "isol",
+   "subject": "integ",
+   "source": "05-isol-integ-cover-v1.png",
+   "source_size": "1672x941",
+   "source_sha256": "d3fb47fee257c0e83fade3d08f086210eea2c770c5c6f7664b8482e06d5dd26f",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/isol/cover-v1.webp",
+   "url": "/learn/professors/isol/cover-v1.webp",
+   "quality": 85,
+   "bytes": 305608
+  },
+  {
+   "professor": "teo",
+   "subject": "linalg",
+   "source": "06-teo-linalg-cover-v4.png",
+   "source_size": "1672x941",
+   "source_sha256": "31af1458b082b7f1ac52241152f982f5ba63d16909caf797a08ebd89b73e6094",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/teo/cover-v1.webp",
+   "url": "/learn/professors/teo/cover-v1.webp",
+   "quality": 92,
+   "bytes": 270118
+  },
+  {
+   "professor": "nadia",
+   "subject": "multi",
+   "source": "07-nadia-multi-cover-v2.png",
+   "source_size": "1672x941",
+   "source_sha256": "49b77f2782e4c855877deb7df17f7767a114029e2fe8882c0e4911ed77614496",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/nadia/cover-v1.webp",
+   "url": "/learn/professors/nadia/cover-v1.webp",
+   "quality": 90,
+   "bytes": 290866
+  },
+  {
+   "professor": "kael",
+   "subject": "engmath",
+   "source": "08-kael-engmath-cover-v1.png",
+   "source_size": "1672x941",
+   "source_sha256": "ba1bfe2ef8dce100aef83eb4626944970d8c38fa0e4a1b0334c9e439cb813834",
+   "crop": {
+    "left": 4,
+    "top": 2,
+    "width": 1664,
+    "height": 936
+   },
+   "output": "public/learn/professors/kael/cover-v1.webp",
+   "url": "/learn/professors/kael/cover-v1.webp",
+   "quality": 85,
+   "bytes": 251396
+  }
+ ]
+}
