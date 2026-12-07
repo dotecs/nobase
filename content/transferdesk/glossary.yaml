@@ -1,0 +1,307 @@
+status: draft
+title: 편입 용어 사전
+intro: 편입을 준비하며 처음 듣게 되는 말을 한 문장으로 풉니다.
+entries:
+  - term: 편입
+    category: 제도
+    id: transfer
+    aliases:
+      - 편입학
+    definition: 편입은 다니던 대학을 마치지 않고, 또는 졸업한 뒤에 다른 대학의 중간 학년으로 들어가는 것이다.
+    detail: 2027학년도 모집요강들은 일반편입과 학사편입 모두 3학년으로 들어가는 것으로 적고 있다.
+    source: 한양대학교 2027학년도 편입학 모집요강, 2026-12-07 확인
+    unverified: false
+  - term: 일반편입
+    category: 제도
+    id: general-transfer
+    aliases:
+      - 일반편입학
+    definition: 일반편입은 4년제 대학에서 2학년(4학기) 이상을 수료했거나 전문대학을 졸업한 사람이 다른 대학의 3학년으로 들어가는 전형이다.
+    detail: 수료에 필요한 학점 기준은 대학마다 다르게 적는다. 수료 예정자와 졸업 예정자도 지원할 수 있다.
+    source: 한양대학교·건국대학교·서강대학교 2027학년도 편입학 모집요강의 지원 자격, 2026-12-07 확인. **법령 확인 전**
+    unverified: true
+  - term: 학사편입
+    category: 제도
+    id: bachelor-transfer
+    aliases:
+      - 학사편입학
+    definition: 학사편입은 학사 학위가 있거나 받을 예정인 사람이 다른 대학의 3학년으로 들어가는 전형이다.
+    detail: 전문학사 학위로는 학사편입에 지원할 수 없다. 건국대 요강은 학사편입 자격을 갖춘 사람이 일반편입에도 지원할 수 있다고 적는다.
+    source: 건국대학교·서강대학교 2027학년도 편입학 모집요강의 지원 자격, 2026-12-07 확인. **법령 확인 전**
+    unverified: true
+  - term: 전적대
+    category: 제도
+    id: previous-university
+    aliases:
+      - 전적 대학
+      - 출신 대학
+    definition: 전적대는 편입하기 전에 다닌 대학을 가리키는 말이다.
+    detail: 모집요강에서는 "전적대학"이라고 쓴다. 전적대의 성적을 전형에 넣는 대학도 있고 넣지 않는 대학도 있다.
+  - term: 수료
+    category: 제도
+    id: completion
+    aliases:
+      - 2학년 수료
+      - 4학기 수료
+    definition: 수료는 출신 대학의 학칙이 정한 학년 이수 기준만큼 학기를 다니고 학점을 얻은 상태를 가리킨다.
+    detail: 일반편입에서는 2학년(4학기) 수료를 묻는다. 계절학기는 학기 수에 넣지 않는다고 적은 요강이 있다. 요강들은 수료 여부를 출신
+      대학에 직접 확인하고 지원하라고 적는다.
+    source: 서강대학교·건국대학교 2027학년도 편입학 모집요강, 2026-12-07 확인
+    unverified: false
+  - term: 전문학사
+    category: 제도
+    id: associate-degree
+    definition: 전문학사는 전문대학을 졸업하면 받는 학위다.
+    detail: 전문학사 학위는 일반편입의 지원 자격이 된다.
+    source: 한양대학교 2027학년도 편입학 모집요강의 지원 자격, 2026-12-07 확인
+    unverified: false
+  - term: 학점은행제
+    category: 제도
+    id: credit-bank
+    aliases:
+      - 학은제
+    definition: 학점은행제는 대학 밖에서 얻은 학점을 모아 전문학사나 학사 학위를 받을 수 있게 한 제도다.
+    detail: 모집요강들은 학점은행제로 전문학사 학위를 받았거나 학사 과정에서 일정 학점 이상을 얻은 사람을 일반편입 지원 자격에 넣는다. 기준
+      학점은 대학마다 다르다(2027학년도 요강에서 서강대 65학점, 한양대 70학점). 학점은행제로 학사 학위를 받으면 학사편입에 지원할
+      수 있다.
+    source: 한양대학교·서강대학교·건국대학교 2027학년도 편입학 모집요강, 2026-12-07 확인. **법령 확인 전**
+    unverified: true
+  - term: 독학학위제
+    category: 제도
+    id: self-study-degree
+    aliases:
+      - 독학사
+    definition: 독학학위제는 대학에 다니지 않고 시험을 거쳐 학사 학위를 받는 제도다.
+    detail: 모집요강들은 독학학위제로 받은 학사 학위를 편입 지원 자격에 넣는다.
+    source: 한양대학교·건국대학교 2027학년도 편입학 모집요강, 2026-12-07 확인. **법령 확인 전**
+    unverified: true
+  - term: 학년도
+    category: 제도
+    id: academic-year
+    definition: 학년도는 입학하는 해를 기준으로 전형을 부르는 말이다.
+    detail: 2027학년도 편입은 2026년 12월에 원서를 받고 2026년 12월에서 2027년 1월 사이에 시험을 본 뒤 2027년에
+      입학하는 전형이다.
+    source: 대학 10곳의 2027학년도 편입학 모집요강과 기본계획, 2026-12-07 확인
+    unverified: false
+  - term: 모집요강
+    category: 시험·전형
+    id: admission-guide
+    aliases:
+      - 요강
+    definition: 모집요강은 대학이 그해 편입 전형의 자격, 일정, 모집 인원, 시험 과목을 알리는 공식 문서다.
+    detail: 대학 입학처 누리집에 올라온다. 올린 뒤에 고쳐 다시 올리는 경우가 있으므로 수정 공지를 같이 봐야 한다.
+    relatedPage: /notices
+  - term: 필답고사
+    category: 시험·전형
+    id: written-exam
+    aliases:
+      - 필기시험
+      - 필기고사
+    definition: 필답고사는 대학이 직접 문제를 내는 편입 필기시험이다.
+    detail: 대학마다 부르는 이름이 다르다. 과목, 문항 수, 시간도 대학마다 다르다.
+    related:
+      - what-is-transfer-math
+  - term: 단계별 전형
+    category: 시험·전형
+    id: staged-selection
+    aliases:
+      - 1단계
+      - 2단계
+    definition: 단계별 전형은 1단계에서 일부를 먼저 뽑고 그 사람들만 2단계 평가를 받게 하는 선발 방식이다.
+    detail: 2027학년도 요강에서 여러 대학이 1단계를 필기시험 성적으로 뽑고 2단계에서 서류나 면접을 더한다. 단계 없이 한 번에 뽑는
+      대학도 있다.
+    source: 대학 10곳의 2027학년도 편입학 모집요강과 기본계획, 2026-12-07 확인
+    unverified: false
+  - term: 배수
+    category: 시험·전형
+    id: multiple
+    aliases:
+      - 3배수
+      - 5배수
+    definition: 배수는 1단계에서 모집 인원의 몇 배를 뽑는지를 나타내는 말이다.
+    detail: 모집 인원이 10명이고 5배수이면 1단계에서 50명을 뽑는다. 2027학년도 요강에서 배수는 대학과 모집단위에 따라 3배수에서
+      10배수까지 있었다.
+    source: 대학 10곳의 2027학년도 편입학 모집요강, 2026-12-07 확인
+    unverified: false
+  - term: 모집단위
+    category: 시험·전형
+    id: admission-unit
+    definition: 모집단위는 대학이 학생을 뽑는 단위가 되는 학과나 학부다.
+    detail: 같은 대학 안에서도 모집단위에 따라 시험 과목과 과목별 비중이 다를 수 있다.
+  - term: 자연계열
+    category: 시험·전형
+    id: natural-sciences-track
+    aliases:
+      - 자연계
+      - 이과
+    definition: 자연계열은 모집요강에서 이공계 학과들을 묶어 부르는 말이다.
+    detail: 편입 필기시험에서 수학을 보는 것은 주로 자연계열이다. 어떤 학과가 자연계열에 드는지는 대학의 모집요강에 적혀 있다.
+  - term: 서류평가
+    category: 시험·전형
+    id: document-review
+    aliases:
+      - 서류
+    definition: 서류평가는 지원자가 낸 성적증명서, 학업계획서 등을 보고 점수를 매기는 전형 요소다.
+    detail: 2027학년도 요강에서 여러 대학이 2단계에 서류평가를 둔다. 비중은 대학마다 다르다.
+    source: 대학 10곳의 2027학년도 편입학 모집요강, 2026-12-07 확인
+    unverified: false
+  - term: 최초 합격
+    category: 시험·전형
+    id: first-round-admission
+    aliases:
+      - 최초합
+    definition: 최초 합격은 대학이 처음 발표하는 합격자 명단에 든 것을 가리킨다.
+    detail: 2027학년도 요강에서 최초 합격자 발표는 2027년 2월 1일에서 15일 사이였다(확인한 9곳 기준).
+    source: 대학 10곳의 2027학년도 편입학 모집요강, 2026-12-07 확인
+    unverified: false
+  - term: 편입수학
+    category: 수학 과목
+    id: transfer-math
+    aliases:
+      - 편수
+    definition: 편입수학은 대학이 편입 필기시험에서 묻는 이공계 1~2학년 수학을 묶어 부르는 말이다.
+    detail: 정해진 과목 이름이 아니다. 보통 미적분, 다변수 미적분, 선형대수, 공학수학으로 나눈다.
+    related:
+      - what-is-transfer-math
+  - term: 고등수학
+    category: 수학 과목
+    id: high-school-math
+    aliases:
+      - 고교 수학
+    definition: 고등수학은 고등학교 교육과정에서 배우는 수학을 가리킨다.
+    detail: 편입수학의 미적분은 고등수학의 함수, 삼각함수, 지수·로그, 미분과 적분에서 이어진다.
+    related:
+      - high-school-math-before-start
+  - term: 미적분
+    category: 수학 과목
+    id: calculus
+    aliases:
+      - 미적
+      - 일변수 미적분
+      - 미적분학
+    definition: 미적분은 변수가 하나인 함수의 극한, 미분, 적분을 다루는 편입수학의 첫 과목이다.
+    related:
+      - what-is-transfer-math
+  - term: 급수
+    category: 수학 과목
+    id: series
+    aliases:
+      - 무한급수
+    definition: 급수는 수열의 항을 끝없이 더한 것이 어떤 값에 가까워지는지를 다루는 단원이다.
+    detail: 미적분 과목의 뒷부분에 들어간다. 테일러 급수가 여기에 있다.
+  - term: 다변수 미적분
+    category: 수학 과목
+    id: multivariable-calculus
+    aliases:
+      - 다변수
+      - 다변수 함수
+    definition: 다변수 미적분은 변수가 둘 이상인 함수의 미분과 적분을 다루는 과목이다.
+    detail: 편미분과 중적분이 중심이다.
+  - term: 벡터해석
+    category: 수학 과목
+    id: vector-calculus
+    aliases:
+      - 벡터 미적분
+    definition: 벡터해석은 벡터로 나타낸 함수의 미분과 적분을 다루는 단원이며 선적분과 면적분이 여기에 들어간다.
+    detail: 다변수 미적분의 뒷부분으로 배우는 경우가 많다. 연세대의 2027학년도 요강은 범위에 벡터해석을 따로 적었다.
+    source: 연세대학교 2027학년도 편입학 모집요강, 2026-12-07 확인
+    unverified: false
+  - term: 선형대수
+    category: 수학 과목
+    id: linear-algebra
+    aliases:
+      - 선대
+      - 선형대수학
+    definition: 선형대수는 행렬과 벡터, 연립일차방정식을 다루는 과목이다.
+    detail: 미적분과 내용이 거의 겹치지 않아 순서를 따로 정할 수 있다.
+  - term: 공학수학
+    category: 수학 과목
+    id: engineering-math
+    aliases:
+      - 공수
+      - 공업수학
+    definition: 공학수학은 미분방정식을 중심으로 라플라스 변환, 푸리에 급수 등을 다루는 과목이다.
+    detail: 대학에 따라 시험 범위에 들어가기도 하고 들어가지 않기도 한다.
+    related:
+      - engineering-math-needed
+  - term: 미분방정식
+    category: 수학 과목
+    id: differential-equations
+    aliases:
+      - 미방
+    definition: 미분방정식은 함수와 그 도함수 사이의 관계식에서 함수를 찾는 문제를 다루는 단원이다.
+    detail: 공학수학의 중심 내용이다.
+  - term: 노베이스
+    category: 공부 말
+    id: no-base
+    aliases:
+      - 노베
+    definition: 노베이스는 그 과목의 기초가 없는 상태를 가리키는 수험생 말이다.
+    detail: 말하는 사람마다 가리키는 수준이 다르다. 고등학교 미적분을 배우고 쉰 사람부터 중학교 수학이 기억나지 않는 사람까지 모두 이 말을
+      쓴다.
+    related:
+      - starting-after-long-break
+  - term: 회독
+    category: 공부 말
+    id: repeat-reading
+    aliases:
+      - N회독
+      - 회독 수
+    definition: 회독은 교재 한 권을 처음부터 끝까지 한 번 보는 것을 세는 말이다.
+    detail: '"3회독"은 같은 교재를 세 번 봤다는 뜻이다.'
+    related:
+      - forgetting-earlier-chapters
+  - term: 기출
+    category: 공부 말
+    id: past-exams
+    aliases:
+      - 기출문제
+    definition: 기출은 대학이 지난 시험에 실제로 낸 문제다.
+  - term: 모의고사
+    category: 공부 말
+    id: mock-exam
+    aliases:
+      - 모고
+    definition: 모의고사는 학원이나 강의하는 곳이 실제 시험을 본떠 만든 연습 시험이다.
+    detail: 학원에 다니는 수험생은 모의고사의 등수로 자기 위치를 본다.
+    related:
+      - academy-online-self-study
+  - term: 진도
+    category: 공부 말
+    id: progress
+    definition: 진도는 시험 범위 가운데 지금까지 배운 곳을 가리키는 말이다.
+    detail: '"진도를 뺀다"는 새 단원을 계속 나간다는 뜻으로 쓴다.'
+    related:
+      - when-to-start-and-monthly-pace
+  - term: 인강
+    category: 공부 말
+    id: online-lecture
+    aliases:
+      - 인터넷 강의
+      - 온라인 강의
+    definition: 인강은 녹화된 강의를 온라인으로 듣는 공부 방법이다.
+    related:
+      - academy-online-self-study
+  - term: 패스
+    category: 공부 말
+    id: pass
+    aliases:
+      - 프리패스
+      - 1년 수강권
+    definition: 패스는 정해진 기간 동안 한 곳의 강의를 모두 들을 수 있는 수강권이다.
+    detail: 기간은 보통 한 해 단위다.
+  - term: 단과
+    category: 공부 말
+    id: single-course
+    definition: 단과는 과목 하나나 단원 하나만 따로 듣는 강의다.
+  - term: 독학
+    category: 공부 말
+    id: self-study
+    definition: 독학은 강의를 듣지 않고 교재만으로 혼자 공부하는 것이다.
+    detail: 인강을 혼자 듣는 것을 "인강 독학"이라고 부르기도 한다.
+    related:
+      - academy-online-self-study
+  - term: 병행
+    category: 공부 말
+    id: studying-alongside
+    definition: 병행은 학교, 직장, 군 복무 같은 다른 일을 하면서 편입을 같이 준비하는 것이다.
