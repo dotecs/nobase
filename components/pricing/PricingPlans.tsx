@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { FiBookOpen, FiCheckSquare, FiCalendar } from 'react-icons/fi';
 import { pricingLabels } from '@/content/pricing/labels';
 import Link from 'next/link';
 import type { Cohort, Course } from '@/lib/database.types';
@@ -7,6 +8,8 @@ import { courseHref } from '@/lib/courses';
 import { matchPricingPlans } from '@/lib/pricing';
 import styles from './PricingPlans.module.css';
 import glass from '@/styles/glass.module.css';
+
+const benefitIcons = { book: FiBookOpen, check: FiCheckSquare, calendar: FiCalendar };
 
 interface Props {
   glassSurface?: boolean;
@@ -49,6 +52,8 @@ export default function PricingPlans({ course, cohorts, enrolledIds, content, is
                 <a className={styles.button} href={plan.checkoutUrl} target="_blank" rel="noopener noreferrer">
                   {pricingLabels.register}<span aria-hidden="true">›</span>
                 </a>
+              ) : content?.storeOnly ? (
+                <button className={styles.button} type="button" disabled>{content.unavailableLabel}</button>
               ) : (
                 <Link className={styles.button} href={`${courseHref(course)}/enroll/${cohort.id}`}>
                   {pricingLabels.register}<span aria-hidden="true">›</span>
@@ -61,13 +66,18 @@ export default function PricingPlans({ course, cohorts, enrolledIds, content, is
           {!isLoggedIn && <Link className={styles.button} href={`/login?returnTo=${encodeURIComponent(path)}`}>{pricingLabels.notify}</Link>}
         </section>}
 
+        {content?.capacityNote && <p className={styles.footnote}>{content.capacityNote}</p>}
+
         {content && <section className={styles.benefits}>
           <div className={styles.benefitHeading}>
             <h2>{content.commonBenefits.title}</h2>
             <p>{content.commonBenefits.subtitle}</p>
           </div>
           {content.commonBenefits.items.map(item => <div className={styles.benefit} key={item.title}>
-            <Image src={item.icon} width={48} height={48} alt="" />
+            {item.icon ? <Image src={item.icon} width={48} height={48} alt="" /> : item.symbol ? (() => {
+              const Icon = benefitIcons[item.symbol];
+              return <Icon className={styles.benefitIcon} size={48} aria-hidden="true" />;
+            })() : null}
             <div><h3>{item.title}</h3><p>{item.description}</p></div>
           </div>)}
         </section>}

@@ -7,6 +7,7 @@ import { Cohort, Profile } from '@/lib/database.types';
 import { courseHref, resolveCourse, isUuid, getPublicCurriculum, getFirstFreeLesson, getCourseCta } from '@/lib/courses';
 import { getCourseLanding } from '@/content/courses';
 import TrainingLanding from '@/components/landing/TrainingLanding';
+import TransferLanding from '@/components/landing/TransferLanding';
 import styles from './course.module.css';
 
 interface PageProps {
@@ -18,10 +19,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!course?.is_published) return {};
   const landing = course.slug ? getCourseLanding(course.slug) : null;
   return {
-    title: `${course.title} | 노베이스구조대`,
+    title: landing?.metadataTitle ? { absolute: landing.metadataTitle } : `${course.title} | 노베이스구조대`,
     description: landing?.tagline || course.description || undefined,
     openGraph: {
-      title: course.title,
+      title: landing?.metadataTitle || course.title,
       description: landing?.tagline || course.description || undefined,
       ...(course.thumbnail_url ? { images: [course.thumbnail_url] } : {}),
     },
@@ -37,10 +38,11 @@ export default async function CourseLandingPage({ params }: PageProps) {
   if (isUuid(courseId) && course.slug && course.slug !== courseId) {
     redirect(courseHref(course));
   }
+  const landing = course.slug ? getCourseLanding(course.slug) : null;
   const supabase = await createServerSupabaseClient();
   const [cohortsResult, curriculum, enrollmentResult] = await Promise.all([
     supabase.from('cohorts').select('*').eq('course_id', course.id).order('created_at'),
-    getPublicCurriculum(course.id),
+    landing?.transfer ? Promise.resolve({ subjects: [], lessons: [] }) : getPublicCurriculum(course.id),
     user
       ? supabase.from('enrollments').select('cohort_id').eq('user_id', user.id).eq('status', 'active')
       : Promise.resolve({ data: [], error: null }),
@@ -51,10 +53,9 @@ export default async function CourseLandingPage({ params }: PageProps) {
   const cohorts = allCohorts.filter(cohort => cohort.is_active);
   const enrolledIds = new Set(((enrollmentResult.data || []) as { cohort_id: string }[]).map(row => row.cohort_id));
   const activeCohortId = allCohorts.find(cohort => enrolledIds.has(cohort.id))?.id ?? null;
-  const firstFreeLesson = await getFirstFreeLesson(course.id);
+  const firstFreeLesson = landing?.transfer ? null : await getFirstFreeLesson(course.id);
   const cta = getCourseCta(course, cohorts, firstFreeLesson, activeCohortId, !!user);
   const profile = profileData as Profile | null;
-  const landing = course.slug ? getCourseLanding(course.slug) : null;
   const { subjects, lessons } = curriculum;
   const freeLessons = lessons.filter(lesson => lesson.is_free);
   const publicLessons = lessons.filter(lesson =>
@@ -65,6 +66,14 @@ export default async function CourseLandingPage({ params }: PageProps) {
   }));
   const ungrouped = publicLessons.filter(lesson => lesson.subject_id === null);
   if (ungrouped.length) groups.push({ id: 'ungrouped', title: '기타', lessons: ungrouped });
+
+  if (landing?.transfer) return <>
+    <Header isLoggedIn={!!user} userName={profile?.name || user?.email} userRole={profile?.role}
+      landingNavigation={landing.transfer.navigation}
+      landingCta={{ label: landing.transfer.cta.header, href: landing.transfer.links.pricing }} />
+    <TransferLanding content={landing.transfer} course={course} cohorts={cohorts}
+      enrolledIds={[...enrolledIds]} isLoggedIn={!!user} />
+  </>;
 
   if (landing?.redesign) return <>
     <Header isLoggedIn={!!user} userName={profile?.name || user?.email} userRole={profile?.role}
