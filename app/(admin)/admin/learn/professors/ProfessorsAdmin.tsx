@@ -108,12 +108,12 @@ function VoiceSection({persona:p,status,onSaved}:{persona:Persona;status?:Regist
  const submit=(event:React.FormEvent)=>{event.preventDefault();save({...draft,id:draft.id.trim()});};
  return <section className={styles.voice} aria-label="목소리">
   <div className={styles.assetCol}>
-   <h3>목소리 만들기 (ElevenLabs 음성 디자인)</h3>
+   <h3><span className={styles.step}>1</span>ElevenLabs 음성 디자인에 붙여 넣기</h3>
    <Copyable label="음성 설명" text={voicePrompt(p)} note="카드의 성별·보이는 나이와 말투에서 만든 글입니다. ElevenLabs의 Voice Design 설명 칸에 붙여 넣습니다."/>
    <Copyable label="미리 듣기 글" text={voiceSample(p)} note="카드의 대사에서 고른 글입니다. 대괄호 안은 웃음·쉼 같은 비언어 표시(v3 이후 모델용)입니다. 미리 듣기 글을 자동 생성하지 말고 이 글을 붙여 넣어야 한국어로 들립니다."/>
   </div>
   <form className={styles.assetCol} onSubmit={submit}>
-   <h3>등록부의 목소리</h3>
+   <h3><span className={styles.step}>2</span>만든 voice id 입력</h3>
    <p className={styles.muted}>{saved?<>지금 <code>{saved.id}</code></>:'지금은 없습니다(기본 목소리).'} {p.registered?'등록된 교수라 저장한 뒤 만드는 새 강의 버전부터 이 목소리가 찍힙니다.':'미등록 교수라 저장만 되고 강의에는 쓰이지 않습니다.'} 이미 만든 강의 버전의 음성은 바뀌지 않습니다.</p>
    <label className={styles.field}>voice id<input value={draft.id} onChange={e=>setDraft(d=>({...d,id:e.target.value}))} placeholder="ElevenLabs에서 만든 목소리의 ID" autoComplete="off" spellCheck={false} required pattern="[A-Za-z0-9]{8,64}"/></label>
    <div className={styles.row4}>{VOICE_NUMBERS.map(([k,label,min,max])=><label key={k} className={styles.field}>{label} ({min}~{max})<input type="number" step="0.05" min={min} max={max} value={draft[k]} onChange={e=>setDraft(d=>({...d,[k]:e.target.valueAsNumber}))} required/></label>)}</div>
@@ -167,18 +167,24 @@ function PersonaView({persona:p,subject,status,onEdit,onVoiceSaved}:{persona:Per
    {TABS.map(([key,label])=><button key={key} type="button" role="tab" id={`professor-tab-${key}`} aria-selected={tab===key} aria-controls={`professor-panel-${key}`} tabIndex={tab===key?0:-1} className={tab===key?styles.tabOn:styles.tab} onClick={()=>setTab(key)}>{label}</button>)}
   </div>
   {panel('card',<div className={styles.columns}>
-   <Block title="외형"><dl className={styles.dl}>{LOOK_FIELDS.map(([k,label])=><div key={k}><dt>{label}</dt><dd>{p.look[k]}</dd></div>)}</dl></Block>
-   <Block title="말투와 수업"><dl className={styles.dl}>{TEXT_FIELDS.filter(([k])=>k!=='signature_line'&&k!=='self_correction'&&p[k]).map(([k,label])=><div key={k}><dt>{label}</dt><dd>{p[k]}</dd></div>)}</dl></Block>
+   <Block title="외형"><dl className={styles.rows}>{LOOK_FIELDS.map(([k,label])=><div key={k}><dt>{label}</dt><dd>{p.look[k]}</dd></div>)}</dl></Block>
+   <Block title="말투와 수업"><dl className={styles.rows}>{TEXT_FIELDS.filter(([k])=>k!=='signature_line'&&k!=='self_correction'&&k!=='emblem_spot'&&p[k]).map(([k,label])=><div key={k}><dt>{label}</dt><dd>{p[k]}</dd></div>)}</dl></Block>
   </div>)}
-  {panel('lines',<div className={styles.columns}>
-   <Block title="녹화용 대사"><dl className={styles.dl}><div><dt>대표 대사</dt><dd className={styles.quote}>{p.signature_line}</dd></div><div><dt>자기 교정 (강의당 최대 1회)</dt><dd className={styles.quote}>{p.self_correction}</dd></div></dl></Block>
-   {LIST_FIELDS.filter(([k])=>k!=='tastes').map(([k,label])=><Block key={k} title={label}><Lines items={p[k]}/></Block>)}
-  </div>)}
-  {panel('props',<div className={styles.columns}>
-   <Block title="소품"><table className={styles.mini}><thead><tr><th>소품</th><th>하는 일</th><th>하지 않는 일</th></tr></thead><tbody>{p.props.map((x,i)=><tr key={i}><td>{x.name}</td><td>{x.does}</td><td>{x.not}</td></tr>)}</tbody></table></Block>
-   <Block title="허용 취향"><Lines items={p.tastes}/></Block>
-   {p.notes?.map((n,i)=><Block key={i} title={n.title}><p className={styles.pre}>{n.text}</p></Block>)}
-  </div>)}
+  {panel('lines',<>
+   <div className={styles.pair}>
+    <figure className={styles.hero}><figcaption>대표 대사</figcaption><blockquote>{p.signature_line}</blockquote></figure>
+    <figure className={styles.hero}><figcaption>자기 교정 <span>강의당 최대 1회</span></figcaption><blockquote>{p.self_correction}</blockquote></figure>
+   </div>
+   <div className={styles.columns}>{LIST_FIELDS.filter(([k])=>k!=='tastes').map(([k,label])=><Block key={k} title={`${label} · ${p[k].length}`}>{p[k].length?<ul className={styles.quotes}>{p[k].map((x,i)=><li key={i}>{x}</li>)}</ul>:<p className={styles.muted}>없음</p>}</Block>)}</div>
+  </>)}
+  {panel('props',<>
+   <div className={styles.propGrid}>{p.props.map((x,i)=><div key={i} className={styles.block}><h3>{x.name}</h3><dl className={styles.rows}><div><dt>하는 일</dt><dd>{x.does}</dd></div><div><dt>하지 않는 일</dt><dd>{x.not}</dd></div></dl></div>)}</div>
+   <div className={styles.columns}>
+    <Block title="허용 취향"><Lines items={p.tastes}/></Block>
+    {p.emblem_spot&&<Block title="공통 문양 위치"><p className={styles.pre}>{p.emblem_spot}</p></Block>}
+    {p.notes?.map((n,i)=><Block key={i} title={n.title}><p className={styles.pre}>{n.text}</p></Block>)}
+   </div>
+  </>)}
   {panel('voice',<VoiceSection key={p.id+(status?.voice?.id??'')} persona={p} status={status} onSaved={onVoiceSaved}/>)}
   {panel('music',musicPrompt(p.id)?<MusicSection id={p.id} music={!!status?.music}/>:<p className={styles.muted}>이 교수의 배경음악 글이 아직 없습니다.</p>)}
   {panel('assets',<LectureAssets id={p.id} name={p.name} subject={subject??p.subject_id} registered={p.registered} background={!!status?.background}/>)}
