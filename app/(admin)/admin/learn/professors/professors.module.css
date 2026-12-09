@@ -1,17 +1,9 @@
 .page { padding: 24px; max-width: 1200px; }
 .page h1 { margin-bottom: 16px; }
-.maren { --c: #b0703a; } .rio { --c: #2f6fd6; } .ordin { --c: #64748b; } .serin { --c: #7c3aed; }
-.isol { --c: #0f8f86; } .teo { --c: #c2410c; } .nadia { --c: #15803d; } .kael { --c: #8a5a2b; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .maren { --c: #e0a26b; } :root:not([data-theme="light"]) .rio { --c: #7aa8f5; }
-  :root:not([data-theme="light"]) .ordin { --c: #a3acb9; } :root:not([data-theme="light"]) .serin { --c: #b794f6; }
-  :root:not([data-theme="light"]) .isol { --c: #4fd1c5; } :root:not([data-theme="light"]) .teo { --c: #f59e6b; }
-  :root:not([data-theme="light"]) .nadia { --c: #6ee7a0; } :root:not([data-theme="light"]) .kael { --c: #d6a46c; }
-}
-:global([data-theme="dark"]) .maren { --c: #e0a26b; } :global([data-theme="dark"]) .rio { --c: #7aa8f5; }
-:global([data-theme="dark"]) .ordin { --c: #a3acb9; } :global([data-theme="dark"]) .serin { --c: #b794f6; }
-:global([data-theme="dark"]) .isol { --c: #4fd1c5; } :global([data-theme="dark"]) .teo { --c: #f59e6b; }
-:global([data-theme="dark"]) .nadia { --c: #6ee7a0; } :global([data-theme="dark"]) .kael { --c: #d6a46c; }
+/* 교수 색: 값은 lib/learn/professors/colors.ts에서 --c-light, --c-dark로 내려온다. */
+.tone { --c: var(--c-light, var(--color-primary)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tone { --c: var(--c-dark, var(--color-primary)); } }
+:global([data-theme="dark"]) .tone { --c: var(--c-dark, var(--color-primary)); }
 
 .notice { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--border-color, #cbd5e1); border-radius: 10px; background: var(--color-bg-secondary); color: var(--color-text-secondary); font-size: 14px; line-height: 1.6; }
 .button, .primary { padding: 8px 14px; border: 1px solid currentColor; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; font: inherit; font-size: 14px; }
@@ -150,4 +142,4 @@
 .scene .field input { padding: 9px 11px; font-size: 15px; }
 .scene .cover { max-width: 520px; }
 @media (max-width: 640px) { .rows > div, .propGrid .rows > div { grid-template-columns: 1fr; gap: 2px; } .hero blockquote { font-size: 16px; } .scene .columns, .pair { grid-template-columns: 1fr; } }
-
+.swatch { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; vertical-align: -1px; }

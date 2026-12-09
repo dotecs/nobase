@@ -6,6 +6,7 @@ import {GENDER_LABEL,type Persona} from '@/lib/learn/professors/personas';
 import type {ProfessorPortrait,ProfessorVoice} from '@/lib/learn/professors/schema';
 import {DEFAULT_VOICE_SETTINGS} from '@/lib/learn/professors/schema';
 import {voicePrompt,voiceSample} from '@/lib/learn/professors/voice-design';
+import {professorColor} from '@/lib/learn/professors/colors';
 import {musicPrompt,MUSIC_STRUCTURE} from '@/lib/learn/professors/music-prompts';
 import {savePersona,saveVoice} from './actions';
 import {professorCover,shippedBackground} from '@/lib/learn/professors/assets';
@@ -18,7 +19,9 @@ const LIST_FIELDS=[['wrong_answers','조건부 오답 예시'],['humor','유머 
 const TEXT_FIELDS=[['voice_tone','말투'],['endings','종결어미와 학생 호칭'],['method','수업 행동'],['signature_line','대표 대사'],['limit','스스로 알아채는 한계'],['self_correction','자기 교정'],['never','하지 않는 것'],['emblem_spot','공통 문양 위치']] as const;
 const LOOK_FIELDS=[['body','체형'],['face_hair','얼굴·머리'],['outfit','옷'],['gesture','몸짓']] as const;
 
-const tone=(id:string)=>styles[id]??'';
+const tone=styles.tone;
+/** 교수 색을 CSS 변수로 내려 준다. 밝은·어두운 테마의 선택은 CSS(.tone)가 한다. */
+const toneVars=(id:string)=>{const c=professorColor(id);return (c?{'--c-light':c.light,'--c-dark':c.dark}:{}) as React.CSSProperties;};
 function Check({on,label}:{on:boolean;label:string}){return <span className={on?styles.chipOn:styles.chip}>{on?'✓ ':''}{label}</span>;}
 /** 초상화는 4:5 원본을 그대로 쓰고 자르기는 표시(object-fit)로만 한다. 없으면 교수 색 점. */
 function Avatar({portrait:p}:{portrait?:ProfessorPortrait|null}){
@@ -66,7 +69,7 @@ export function ProfessorsAdmin({professors,subjects,status:initialStatus,unassi
   </p>
   <div className={styles.tableWrap}><table className={styles.table}>
    <thead><tr><th>교수</th><th>과목</th><th>성별 · 보이는 나이</th><th>목소리 결</th><th>등록부</th><th>자산</th><th>강의</th></tr></thead>
-   <tbody>{list.map(p=>{const s=status[p.id];return <tr key={p.id} className={`${tone(p.id)} ${p.id===selected?styles.current:''}`} onClick={()=>select(p.id)}>
+   <tbody>{list.map(p=>{const s=status[p.id];return <tr key={p.id} className={`${tone} ${p.id===selected?styles.current:''}`} style={toneVars(p.id)} onClick={()=>select(p.id)}>
     <td><button type="button" className={styles.nameButton} onClick={event=>{event.stopPropagation();select(p.id);}} aria-current={p.id===selected}><Avatar portrait={s?.portrait}/>{p.name}</button></td>
     <td>{subjects[p.subject_id]??p.subject_id}</td>
     <td>{GENDER_LABEL[p.gender]} · {p.apparent_age}</td>
@@ -147,17 +150,18 @@ type Tab=typeof TABS[number][0];
 /** 교수 한 명의 상세. 정보가 많아 탭으로 나눈다. 탭을 바꿔도 입력 중인 값이 남도록 안 보이는 탭은 hidden으로만 가린다. 바탕은 그 교수의 강의 배경이다. */
 function PersonaView({persona:p,subject,status,onEdit,onVoiceSaved}:{persona:Persona;subject?:string;status?:RegistryStatus;onEdit?:()=>void;onVoiceSaved?:(voice:ProfessorVoice|null,updatedAt:string)=>void}){
  const [tab,setTab]=useState<Tab>('card');
- const bg=shippedBackground(p.id),scene=bg?{'--bg-light':`url("${bg.light}")`,'--bg-dark':`url("${bg.dark}")`} as React.CSSProperties:undefined;
+ const color=professorColor(p.id),bg=shippedBackground(p.id),scene=bg?{'--bg-light':`url("${bg.light}")`,'--bg-dark':`url("${bg.dark}")`} as React.CSSProperties:undefined;
  const move=(event:React.KeyboardEvent)=>{const step=event.key==='ArrowRight'?1:event.key==='ArrowLeft'?-1:0;if(!step)return;event.preventDefault();
   const next=TABS[(TABS.findIndex(([k])=>k===tab)+step+TABS.length)%TABS.length][0];setTab(next);document.getElementById(`professor-tab-${next}`)?.focus();};
  const panel=(key:Tab,children:React.ReactNode)=><div role="tabpanel" id={`professor-panel-${key}`} aria-labelledby={`professor-tab-${key}`} hidden={tab!==key} className={styles.panel}>{children}</div>;
- return <article className={`${styles.detail} ${styles.scene} ${tone(p.id)}`} style={scene}>
+ return <article className={`${styles.detail} ${styles.scene} ${tone}`} style={{...toneVars(p.id),...scene}}>
   <header className={styles.detailHead}>
    <div className={styles.headMain}><Portrait portrait={status?.portrait} name={p.name}/><div><div className={styles.subject}>{subject??p.subject_id}</div><h2>{p.name}</h2><p className={styles.intro}>{p.intro}</p>
     <p className={styles.facts}>
      <span className={p.registered?styles.chipOn:styles.chip}>{p.registered?'등록됨':'미등록'}</span>
      <span className={styles.chip}>{GENDER_LABEL[p.gender]} · {p.apparent_age}</span>
      <Check on={!!status?.voice} label="목소리"/><Check on={!!status?.background} label="배경"/><Check on={!!status?.music} label="음악"/>
+     {color&&<><span className={styles.chip}><span className={styles.swatch} style={{background:color.light}}/>{color.name} <code>{color.light}</code></span><span className={styles.chip}><span className={styles.swatch} style={{background:color.dark}}/>다크 <code>{color.dark}</code></span></>}
     </p>
     <p className={styles.muted}>{p.registered?'등록부에 올라 있습니다.':'등록부에 없습니다. 이 과목의 새 강의에는 교수가 찍히지 않습니다.'} 마지막 수정 {status?.updatedAt?new Date(status.updatedAt).toLocaleString('ko-KR'):'-'}</p>
    </div></div>
@@ -203,7 +207,7 @@ function PersonaForm({persona,updatedAt,subject,onCancel,onSaved}:{persona:Perso
   props:toLines(props).map(line=>{const [name='',does='',not='']=line.split('|').map(x=>x.trim());return {name,does,not};})}) as Persona,[draft,lists,props]);
  const submit=(event:React.FormEvent)=>{event.preventDefault();setError(undefined);start(async()=>{const result=await savePersona(built,updatedAt);if(result.error)setError(result.error);else if(result.persona&&result.updatedAt)onSaved(result.persona,result.updatedAt);});};
  const area=(value:string,onChange:(v:string)=>void,rows=2)=><textarea value={value} rows={rows} onChange={e=>onChange(e.target.value)}/>;
- return <form className={`${styles.detail} ${tone(persona.id)}`} onSubmit={submit}>
+ return <form className={`${styles.detail} ${tone}`} style={toneVars(persona.id)} onSubmit={submit}>
   <header className={styles.detailHead}>
    <div><div className={styles.subject}>{subject??persona.subject_id} · {persona.id}</div><h2>{persona.name} 편집</h2></div>
    <div className={styles.actions}><button type="button" className={styles.button} onClick={onCancel} disabled={pending}>취소</button><button type="submit" className={styles.primary} disabled={pending}>{pending?'저장 중…':'저장'}</button></div>

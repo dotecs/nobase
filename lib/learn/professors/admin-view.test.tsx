@@ -45,3 +45,8 @@ it('splits the detail into tabs over the lecture background, showing one panel a
  expect(html.match(/role="tabpanel"/g)).toHaveLength(6);expect(html.match(/role="tabpanel"[^>]*hidden=""/g)).toHaveLength(5);
  expect(html).toContain('/learn/professors/serin/bg-landscape-light-v1.webp');expect(html).toContain('/learn/professors/serin/bg-landscape-dark-v1.webp');
 });
+it('passes each professor colour down as CSS variables and shows the codes',()=>{
+ const html=renderToStaticMarkup(<ProfessorsAdmin professors={rows.map(rowToPersona)} subjects={{basic:'기초 수학',diff:'미분법'}} status={status} unassigned={[]} initial="serin"/>);
+ expect(html).toContain('--c-light:#b0703a');expect(html).toContain('--c-light:#7c3aed;--c-dark:#b794f6');
+ expect(html).toContain('<code>#7c3aed</code>');expect(html).toContain('<code>#b794f6</code>');
+});
