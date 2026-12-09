@@ -31,11 +31,11 @@ it('shows the voice design text and the saved voice id',()=>{
  expect(html).toContain('미등록 교수라 저장만 되고');
  expect(html).toContain('>비우기<');
 });
-it('shows the Suno intro and lesson bgm text for the chosen professor',()=>{
+it('shows the Suno intro and study bgm text for the chosen professor',()=>{
  const html=renderToStaticMarkup(<ProfessorsAdmin professors={rows.map(rowToPersona)} subjects={{basic:'기초 수학',diff:'미분법'}} status={status} unassigned={[]} initial="serin"/>);
- expect(html).toContain('인트로 음악 (Suno)');expect(html).toContain('강의 BGM (Suno)');
- expect(html).toContain('solo violin and clear piano');expect(html).toContain('distant muted violin long notes');
- expect(html).toContain('[Final Chord]');expect(html).toContain('[Fade Out]');
+ expect(html).toContain('강의 인트로 화면 음악');expect(html).toContain('학습 배경음악 (강의 BGM)');
+ expect(html).toContain('Title: &quot;Serin&#x27;s Intro&quot;');expect(html).toContain('Title: &quot;Serin&#x27;s Study BGM&quot;');
+ expect(html).toContain('A crisp solo violin melody');expect(html).toContain('for students studying differentiation');
  expect(html).not.toContain('marimba');
 });
 it('splits the detail into tabs over the lecture background, showing one panel at a time',()=>{

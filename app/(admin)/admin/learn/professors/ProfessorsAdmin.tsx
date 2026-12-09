@@ -7,7 +7,7 @@ import type {ProfessorPortrait,ProfessorVoice} from '@/lib/learn/professors/sche
 import {DEFAULT_VOICE_SETTINGS} from '@/lib/learn/professors/schema';
 import {voicePrompt,voiceSample} from '@/lib/learn/professors/voice-design';
 import {professorColor} from '@/lib/learn/professors/colors';
-import {musicPrompt,MUSIC_STRUCTURE} from '@/lib/learn/professors/music-prompts';
+import {musicPrompt} from '@/lib/learn/professors/music-prompts';
 import {savePersona,saveVoice} from './actions';
 import {professorCover,shippedBackground} from '@/lib/learn/professors/assets';
 import styles from './professors.module.css';
@@ -126,22 +126,20 @@ function VoiceSection({persona:p,status,onSaved}:{persona:Persona;status?:Regist
  </section>;
 }
 
-/** 배경음악: Suno에 넣을 인트로·강의 BGM 글. 곡을 등록부에 넣는 기능은 아직 없다. */
+/** 배경음악: Suno Simple 모드에 한 덩어리로 넣는 인트로·학습 BGM 글. 곡을 등록부에 넣는 기능은 아직 없다. */
 function MusicSection({id,music}:{id:string;music:boolean}){
  const m=musicPrompt(id);
  if(!m)return null;
  return <section className={styles.voice} aria-label="배경음악">
   <div className={styles.assetCol}>
-   <h3>인트로 음악 (Suno)</h3>
-   <Copyable label="스타일" text={m.intro} note="강의 커버와 함께 나오는 곡입니다. 만든 곡의 앞 8~12초를 잘라 씁니다."/>
-   <Copyable label="구조 (가사 칸)" text={MUSIC_STRUCTURE.intro}/>
+   <h3>강의 인트로 화면 음악</h3>
+   <Copyable label="Suno에 넣을 글" text={m.intro} note="강의 커버와 함께 나오는 곡입니다. 주제가 크게 올라가는 부분이 들어가도록 8~12초를 잘라 씁니다."/>
   </div>
   <div className={styles.assetCol}>
-   <h3>강의 BGM (Suno)</h3>
-   <Copyable label="스타일" text={m.bgm} note="강의 중 말소리 밑에 까는 곡입니다. 2분 이상이고 귀에 남는 선율이 없는 것을 고릅니다."/>
-   <Copyable label="구조 (가사 칸)" text={MUSIC_STRUCTURE.bgm}/>
+   <h3>학습 배경음악 (강의 BGM)</h3>
+   <Copyable label="Suno에 넣을 글" text={m.bgm} note="강의 중 말소리 밑에 까는 곡입니다. 2분 이상이고 끝까지 조용한 것을 고른 뒤, 실제 강의 음성과 겹쳐 들어 봅니다."/>
   </div>
-  <p className={`${styles.muted} ${styles.wide}`}>Suno의 Custom 모드에서 Instrumental을 켜고 붙여 넣습니다. 생성이 거절되면 맨 앞의 <code>MapleStory game BGM feel, </code>만 지우고 다시 만듭니다. {music?'등록부에 음악이 들어 있습니다.':'등록부(music)에는 아직 없습니다.'} 만든 곡을 여기서 올리거나 강의에서 트는 기능은 아직 없습니다.</p>
+  <p className={`${styles.muted} ${styles.wide}`}>Suno의 Simple 모드에 글을 통째로 붙여 넣고 Instrumental을 켭니다. 제목은 글 첫머리에서 지정하지만, 다르게 붙으면 곡 메뉴에서 고칩니다. 원하지 않는 악기가 계속 섞이면 Custom 모드의 제외 칸에 그 악기를 넣습니다. {music?'등록부에 음악이 들어 있습니다.':'등록부(music)에는 아직 없습니다.'} 만든 곡을 여기서 올리거나 강의에서 트는 기능은 아직 없습니다.</p>
  </section>;
 }
 
