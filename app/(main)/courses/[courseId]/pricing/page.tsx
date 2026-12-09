@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title,
       description,
-      ...(content ? { images: [new URL(content.hero.brandImage, 'https://nobase911.com').href] } : {}),
+      ...(content?.hero.brandImage ? { images: [new URL(content.hero.brandImage, 'https://nobase911.com').href] } : {}),
     },
   };
 }
@@ -61,7 +61,7 @@ export default async function PricingPage({ params }: PageProps) {
             <h1>{content ? <>{content.hero.title[0]}<br /><span>{content.hero.title[1]}</span></> : course.title}</h1>
             <p>{content?.hero.subtitle ?? course.description}</p>
           </div>
-          {content && <Image className={styles.heroBrand} src={content.hero.brandImage} alt="" width={1200} height={600} priority sizes="(max-width: 700px) 90vw, 45vw" />}
+          {content?.hero.brandImage && <Image className={styles.heroBrand} src={content.hero.brandImage} alt="" width={1200} height={600} priority sizes="(max-width: 700px) 90vw, 45vw" />}
         </section>
 
         <div id="plans"><PricingPlans glassSurface course={course} cohorts={(cohortResult.data || []) as Cohort[]}

@@ -55,3 +55,6 @@
 .glassCard { --pricing-navy: var(--color-ink); color: var(--color-ink); }
 
 .glassCard :is(.eyebrow, .tagline, .originalPrice, .capacity) { color: var(--color-muted); }
+
+.button:disabled { cursor: not-allowed; background: var(--color-bg-secondary); color: var(--color-text-secondary); border-color: var(--color-border); }
+.benefitIcon { flex-shrink: 0; color: var(--color-primary); stroke-width: 1.75; }

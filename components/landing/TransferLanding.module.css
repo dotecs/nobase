@@ -1,0 +1,25 @@
+.page { overflow-wrap: anywhere; }
+.heroCopy { max-width: 880px; margin: 16px auto 56px; text-align: center; }
+.heroCopy h1 { font-size: clamp(48px, 7vw, 88px); }
+.heroCopy > div { justify-content: center; }
+.chips { flex-wrap: wrap; }
+.chips p { max-width: 100%; }
+.subjects { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0 0 40px; text-align: left; }
+.subjects th, .subjects td { padding: 20px 16px; border-bottom: 1px solid var(--color-border); line-height: 1.6; overflow-wrap: anywhere; }
+.subjects thead { color: var(--color-text-secondary); font-size: 13px; }
+.subjects th:first-child { width: 14%; }
+.subjects th:nth-child(2) { width: 40%; }
+.subjects td { color: var(--color-text-secondary); }
+.subjects .available { background: var(--landing-tint); }
+.subjects .available th, .subjects .status { color: var(--color-primary); font-weight: 700; }
+.ability { display: flex; align-items: flex-start; gap: 10px; }
+.ability svg { flex-shrink: 0; margin-top: 5px; color: var(--color-primary); }
+@media (max-width: 700px) {
+  .heroCopy { margin: 0 0 32px; text-align: left; }
+  .heroCopy h1 { font-size: 48px; }
+  .chips { overflow: visible; }
+  .chips p { flex-shrink: 1; border-radius: 16px; }
+  .subjects th, .subjects td { padding: 16px 8px; font-size: 14px; }
+  .subjects th:first-child { width: 16%; }
+  .subjects th:nth-child(2) { width: 38%; }
+}
