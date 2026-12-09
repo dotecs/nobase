@@ -6,6 +6,7 @@ import {GENDER_LABEL,type Persona} from '@/lib/learn/professors/personas';
 import type {ProfessorPortrait,ProfessorVoice} from '@/lib/learn/professors/schema';
 import {DEFAULT_VOICE_SETTINGS} from '@/lib/learn/professors/schema';
 import {voicePrompt,voiceSample} from '@/lib/learn/professors/voice-design';
+import {musicPrompt,MUSIC_STRUCTURE} from '@/lib/learn/professors/music-prompts';
 import {savePersona,saveVoice} from './actions';
 import {professorCover,shippedBackground} from '@/lib/learn/professors/assets';
 import styles from './professors.module.css';
@@ -122,6 +123,25 @@ function VoiceSection({persona:p,status,onSaved}:{persona:Persona;status?:Regist
  </section>;
 }
 
+/** 배경음악: Suno에 넣을 인트로·강의 BGM 글. 곡을 등록부에 넣는 기능은 아직 없다. */
+function MusicSection({id,music}:{id:string;music:boolean}){
+ const m=musicPrompt(id);
+ if(!m)return null;
+ return <section className={styles.voice} aria-label="배경음악">
+  <div className={styles.assetCol}>
+   <h3>인트로 음악 (Suno)</h3>
+   <Copyable label="스타일" text={m.intro} note="강의 커버와 함께 나오는 곡입니다. 만든 곡의 앞 8~12초를 잘라 씁니다."/>
+   <Copyable label="구조 (가사 칸)" text={MUSIC_STRUCTURE.intro}/>
+  </div>
+  <div className={styles.assetCol}>
+   <h3>강의 BGM (Suno)</h3>
+   <Copyable label="스타일" text={m.bgm} note="강의 중 말소리 밑에 까는 곡입니다. 2분 이상이고 귀에 남는 선율이 없는 것을 고릅니다."/>
+   <Copyable label="구조 (가사 칸)" text={MUSIC_STRUCTURE.bgm}/>
+  </div>
+  <p className={`${styles.muted} ${styles.wide}`}>Suno의 Custom 모드에서 Instrumental을 켜고 붙여 넣습니다. 생성이 거절되면 맨 앞의 <code>MapleStory game BGM feel, </code>만 지우고 다시 만듭니다. {music?'등록부에 음악이 들어 있습니다.':'등록부(music)에는 아직 없습니다.'} 만든 곡을 여기서 올리거나 강의에서 트는 기능은 아직 없습니다.</p>
+ </section>;
+}
+
 function PersonaView({persona:p,subject,status,onEdit,onVoiceSaved}:{persona:Persona;subject?:string;status?:RegistryStatus;onEdit?:()=>void;onVoiceSaved?:(voice:ProfessorVoice|null,updatedAt:string)=>void}){
  return <article className={`${styles.detail} ${tone(p.id)}`}>
   <header className={styles.detailHead}>
@@ -130,6 +150,7 @@ function PersonaView({persona:p,subject,status,onEdit,onVoiceSaved}:{persona:Per
   </header>
   <p className={styles.muted}>{p.registered?'등록부에 올라 있습니다.':'등록부에 없습니다. 이 과목의 새 강의에는 교수가 찍히지 않습니다.'} 목소리 {status?.voice?<code>{status.voice.id}</code>:'없음(기본 목소리)'} · 마지막 수정 {status?.updatedAt?new Date(status.updatedAt).toLocaleString('ko-KR'):'-'}</p>
   <VoiceSection key={p.id+(status?.voice?.id??'')} persona={p} status={status} onSaved={onVoiceSaved}/>
+  <MusicSection id={p.id} music={!!status?.music}/>
   <LectureAssets id={p.id} name={p.name} subject={subject??p.subject_id} registered={p.registered} background={!!status?.background}/>
   <div className={styles.columns}>
    <Block title={`외형 · ${GENDER_LABEL[p.gender]} · 보이는 나이 ${p.apparent_age}`}><dl className={styles.dl}>{LOOK_FIELDS.map(([k,label])=><div key={k}><dt>{label}</dt><dd>{p.look[k]}</dd></div>)}</dl></Block>
