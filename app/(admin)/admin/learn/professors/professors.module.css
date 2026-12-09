@@ -105,11 +105,10 @@
 .scene .columns, .scene .assets, .scene .voice { margin-top: 0; }
 .scene .muted, .scene .dl dt, .scene .block h4, .scene .mini th { color: var(--color-text); opacity: .72; }
 .facts { margin: 10px 0 0; }
-.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
-.tab, .tabOn { padding: 7px 14px; border: 1px solid var(--border-color, #cbd5e1); border-radius: 999px; background: var(--card, transparent); color: inherit; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
-.tab:hover { border-color: var(--c); }
-.tabOn { background: var(--c); border-color: var(--c); color: #fff; }
-:global([data-theme="dark"]) .tabOn { color: #0b1220; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tabOn { color: #0b1220; } }
-.tab:focus-visible, .tabOn:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.tabs { display: flex; gap: 4px; margin: 20px 0 16px; border-bottom: 1px solid var(--border-color, #cbd5e1); overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab, .tabOn { flex: none; margin-bottom: -1px; padding: 10px 16px; border: 0; border-bottom: 3px solid transparent; border-radius: 6px 6px 0 0; background: none; color: var(--color-text); opacity: .72; font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.tab:hover { opacity: 1; background: var(--card, transparent); }
+.tabOn { opacity: 1; color: var(--c); border-bottom-color: var(--c); }
+.tab:focus-visible, .tabOn:focus-visible { outline: 2px solid var(--c); outline-offset: -2px; }
 .panel[hidden] { display: none; }
