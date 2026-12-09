@@ -6,6 +6,7 @@ import {GENDER_LABEL,type Persona} from '@/lib/learn/professors/personas';
 import type {ProfessorPortrait,ProfessorVoice} from '@/lib/learn/professors/schema';
 import {DEFAULT_VOICE_SETTINGS} from '@/lib/learn/professors/schema';
 import {voicePrompt,voiceSample} from '@/lib/learn/professors/voice-design';
+import {professorIntroVoice} from '@/lib/learn/professors/audio-assets';
 import {professorColor} from '@/lib/learn/professors/colors';
 import {musicPrompt} from '@/lib/learn/professors/music-prompts';
 import {savePersona,saveVoice} from './actions';
@@ -101,7 +102,7 @@ function Copyable({label,text,note}:{label:string;text:string;note?:string}){
 const VOICE_NUMBERS=[['stability','안정성',0,1],['similarity_boost','유사도',0,1],['style','스타일',0,1],['speed','속도',.7,1.2]] as const;
 /** 목소리: ElevenLabs 음성 디자인에 넣을 글과, 만들어진 voice id를 등록부에 넣는 입력. */
 function VoiceSection({persona:p,status,onSaved}:{persona:Persona;status?:RegistryStatus;onSaved?:(voice:ProfessorVoice|null,updatedAt:string)=>void}){
- const saved=status?.voice??null;
+ const saved=status?.voice??null,introVoice=professorIntroVoice(p.id);
  const [draft,setDraft]=useState({id:saved?.id??'',...DEFAULT_VOICE_SETTINGS,...(saved?{stability:saved.stability,similarity_boost:saved.similarity_boost,style:saved.style,speed:saved.speed}:{})});
  const [message,setMessage]=useState<{error?:boolean;text:string}>();
  const [pending,start]=useTransition();
@@ -110,6 +111,7 @@ function VoiceSection({persona:p,status,onSaved}:{persona:Persona;status?:Regist
   else{onSaved?.(result.voice??null,result.updatedAt);if(!result.voice)setDraft({id:'',...DEFAULT_VOICE_SETTINGS});setMessage({text:result.voice?'저장했습니다.':'목소리를 비웠습니다.'});}});};
  const submit=(event:React.FormEvent)=>{event.preventDefault();save({...draft,id:draft.id.trim()});};
  return <section className={styles.voice} aria-label="목소리">
+  {introVoice&&<div className={`${styles.player} ${styles.wide}`}><h4>강의 소개 음성 <span className={styles.count}>약 {introVoice.seconds}초</span></h4><audio controls preload="none" src={introVoice.src}/><p className={styles.muted}><code>{introVoice.src}</code> · 이 교수가 자기 과목을 소개하는 음성입니다. 학습자 화면에는 아직 트는 자리가 없어 여기에서만 들립니다.</p></div>}
   <div className={styles.assetCol}>
    <h3><span className={styles.step}>1</span>ElevenLabs 음성 디자인에 붙여 넣기</h3>
    <Copyable label="음성 설명" text={voicePrompt(p)} note="카드의 성별·보이는 나이와 말투에서 만든 글입니다. ElevenLabs의 Voice Design 설명 칸에 붙여 넣습니다."/>

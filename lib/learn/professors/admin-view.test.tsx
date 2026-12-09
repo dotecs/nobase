@@ -57,3 +57,8 @@ it('plays the intro music that the registry holds',()=>{
  const none=renderToStaticMarkup(<ProfessorsAdmin professors={rows.map(rowToPersona)} subjects={{basic:'기초 수학',diff:'미분법'}} status={status} unassigned={[]} initial="serin"/>);
  expect(none).not.toContain('<audio');expect(none).toContain('등록부에 넣은 곡이 아직 없습니다.');
 });
+it('plays the lecture intro voice for a professor who has one',()=>{
+ const render=(initial:string)=>renderToStaticMarkup(<ProfessorsAdmin professors={rows.map(rowToPersona)} subjects={{basic:'기초 수학',diff:'미분법'}} status={status} unassigned={[]} initial={initial}/>);
+ expect(render('maren')).toContain('src="/learn/professors/maren/intro-voice-v1.mp3"');
+ expect(render('serin')).not.toContain('intro-voice-v1.mp3');
+});
