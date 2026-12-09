@@ -1,6 +1,6 @@
 import {expect,it,vi} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
-vi.mock('@/app/(admin)/admin/learn/professors/actions',()=>({savePersona:vi.fn()}));
+vi.mock('@/app/(admin)/admin/learn/professors/actions',()=>({savePersona:vi.fn(),saveVoice:vi.fn()}));
 import {ProfessorsAdmin} from '@/app/(admin)/admin/learn/professors/ProfessorsAdmin';
 import {rowToPersona} from './personas';
 import {professorRowsFixture} from './fixture';
@@ -21,4 +21,13 @@ it('shows each professor portrait as a row avatar and in the detail header',()=>
  for(const r of rows)expect(html).toContain(encodeURIComponent(`/learn/professors/${r.id}/portrait-v1.webp`));
  expect(html).toContain('alt="세린 아르크 교수 초상화"');
  expect(html).not.toContain('alt="마렌 토브 교수 초상화"');
+});
+it('shows the voice design text and the saved voice id',()=>{
+ const withVoice={...status,serin:{...status.serin,voice:{id:'abcDEF123456',stability:.4,similarity_boost:.7,style:.1,speed:.95}}};
+ const html=renderToStaticMarkup(<ProfessorsAdmin professors={rows.map(rowToPersona)} subjects={{basic:'기초 수학',diff:'미분법'}} status={withVoice} unassigned={[]} initial="serin"/>);
+ expect(html).toContain('A native Korean woman in her mid 30s');
+ expect(html).toContain('미리 듣기 글');
+ expect(html).toContain('value="abcDEF123456"');expect(html).toContain('value="0.95"');
+ expect(html).toContain('미등록 교수라 저장만 되고');
+ expect(html).toContain('>비우기<');
 });

@@ -2,7 +2,7 @@ import {existsSync,readFileSync,statSync} from 'node:fs';
 import sharp from 'sharp';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {expect,it,vi} from 'vitest';
-vi.mock('@/app/(admin)/admin/learn/professors/actions',()=>({savePersona:vi.fn()}));
+vi.mock('@/app/(admin)/admin/learn/professors/actions',()=>({savePersona:vi.fn(),saveVoice:vi.fn()}));
 import {ProfessorsAdmin} from '@/app/(admin)/admin/learn/professors/ProfessorsAdmin';
 import {SHIPPED_PROFESSOR_IDS,professorCover,shippedBackground} from './assets';
 import {rowToPersona} from './personas';

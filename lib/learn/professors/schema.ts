@@ -1,6 +1,10 @@
 import {z} from 'zod';
 export const professorVoiceSchema=z.object({id:z.string().min(1),stability:z.number(),similarity_boost:z.number(),style:z.number(),speed:z.number()});
 export type ProfessorVoice=z.infer<typeof professorVoiceSchema>;
+/** 어드민에서 목소리를 입력할 때의 검사. ElevenLabs voice id는 영문·숫자이고, 설정값은 ElevenLabs가 받는 범위다. */
+export const professorVoiceInputSchema=z.object({id:z.string().regex(/^[A-Za-z0-9]{8,64}$/),stability:z.number().min(0).max(1),similarity_boost:z.number().min(0).max(1),style:z.number().min(0).max(1),speed:z.number().min(.7).max(1.2)});
+/** 새로 입력할 때의 기본값. 등록부에 목소리가 없을 때 쓰는 기본 목소리의 설정과 같다. */
+export const DEFAULT_VOICE_SETTINGS={stability:.5,similarity_boost:.8,style:0,speed:1} as const;
 const asset=z.string().startsWith('/learn/professors/');
 export const professorBackgroundSchema=z.object({light:asset,dark:asset,portrait_light:asset,portrait_dark:asset});
 export type ProfessorBackground=z.infer<typeof professorBackgroundSchema>;

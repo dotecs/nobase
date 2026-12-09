@@ -4,7 +4,9 @@ import {useMemo,useState,useTransition} from 'react';
 import AdminPageHeader from '../../AdminPageHeader';
 import {GENDER_LABEL,type Persona} from '@/lib/learn/professors/personas';
 import type {ProfessorPortrait,ProfessorVoice} from '@/lib/learn/professors/schema';
-import {savePersona} from './actions';
+import {DEFAULT_VOICE_SETTINGS} from '@/lib/learn/professors/schema';
+import {voicePrompt,voiceSample} from '@/lib/learn/professors/voice-design';
+import {savePersona,saveVoice} from './actions';
 import {professorCover,shippedBackground} from '@/lib/learn/professors/assets';
 import styles from './professors.module.css';
 
@@ -75,20 +77,59 @@ export function ProfessorsAdmin({professors,subjects,status:initialStatus,unassi
   </table></div>
   {persona&&(editing
    ?<PersonaForm key={persona.id} persona={persona} updatedAt={status[persona.id]?.updatedAt??''} subject={subjects[persona.subject_id]} onCancel={()=>setEditing(false)} onSaved={(next,updatedAt)=>{setList(all=>all.map(p=>p.id===next.id?next:p));setStatus(all=>({...all,[next.id]:{...all[next.id],updatedAt}}));setEditing(false);}}/>
-   :<PersonaView persona={persona} subject={subjects[persona.subject_id]} status={status[persona.id]} onEdit={()=>setEditing(true)}/>)}
+   :<PersonaView persona={persona} subject={subjects[persona.subject_id]} status={status[persona.id]} onEdit={()=>setEditing(true)} onVoiceSaved={(voice,updatedAt)=>setStatus(all=>({...all,[persona.id]:{...all[persona.id],voice,updatedAt}}))}/>)}
  </section>;
 }
 
 function Block({title,children}:{title:string;children:React.ReactNode}){return <div className={styles.block}><h3>{title}</h3>{children}</div>;}
 function Lines({items}:{items:string[]}){return items.length?<ul>{items.map((x,i)=><li key={i}>{x}</li>)}</ul>:<p className={styles.muted}>없음</p>;}
 
-function PersonaView({persona:p,subject,status,onEdit}:{persona:Persona;subject?:string;status?:RegistryStatus;onEdit?:()=>void}){
+/** 붙여 넣을 글 한 덩이와 복사 버튼. */
+function Copyable({label,text,note}:{label:string;text:string;note?:string}){
+ const [copied,setCopied]=useState(false);
+ const copy=async()=>{try{await navigator.clipboard.writeText(text);setCopied(true);setTimeout(()=>setCopied(false),1500);}catch{setCopied(false);}};
+ return <div className={styles.copyable}>
+  <div className={styles.copyHead}><h4>{label} <span className={styles.count}>{text.length}자</span></h4><button type="button" className={styles.button} onClick={copy}>{copied?'복사됨':'복사'}</button></div>
+  <p className={styles.promptText}>{text}</p>
+  {note&&<p className={styles.muted}>{note}</p>}
+ </div>;
+}
+const VOICE_NUMBERS=[['stability','안정성',0,1],['similarity_boost','유사도',0,1],['style','스타일',0,1],['speed','속도',.7,1.2]] as const;
+/** 목소리: ElevenLabs 음성 디자인에 넣을 글과, 만들어진 voice id를 등록부에 넣는 입력. */
+function VoiceSection({persona:p,status,onSaved}:{persona:Persona;status?:RegistryStatus;onSaved?:(voice:ProfessorVoice|null,updatedAt:string)=>void}){
+ const saved=status?.voice??null;
+ const [draft,setDraft]=useState({id:saved?.id??'',...DEFAULT_VOICE_SETTINGS,...(saved?{stability:saved.stability,similarity_boost:saved.similarity_boost,style:saved.style,speed:saved.speed}:{})});
+ const [message,setMessage]=useState<{error?:boolean;text:string}>();
+ const [pending,start]=useTransition();
+ const save=(voice:ProfessorVoice|null)=>{setMessage(undefined);start(async()=>{const result=await saveVoice(p.id,voice,status?.updatedAt??'');
+  if(result.error||!result.updatedAt)setMessage({error:true,text:result.error??'저장하지 못했습니다.'});
+  else{onSaved?.(result.voice??null,result.updatedAt);if(!result.voice)setDraft({id:'',...DEFAULT_VOICE_SETTINGS});setMessage({text:result.voice?'저장했습니다.':'목소리를 비웠습니다.'});}});};
+ const submit=(event:React.FormEvent)=>{event.preventDefault();save({...draft,id:draft.id.trim()});};
+ return <section className={styles.voice} aria-label="목소리">
+  <div className={styles.assetCol}>
+   <h3>목소리 만들기 (ElevenLabs 음성 디자인)</h3>
+   <Copyable label="음성 설명" text={voicePrompt(p)} note="카드의 성별·보이는 나이와 말투에서 만든 글입니다. ElevenLabs의 Voice Design 설명 칸에 붙여 넣습니다."/>
+   <Copyable label="미리 듣기 글" text={voiceSample(p)} note="카드의 대사에서 고른 글입니다. 미리 듣기 글 칸에 붙여 넣습니다."/>
+  </div>
+  <form className={styles.assetCol} onSubmit={submit}>
+   <h3>등록부의 목소리</h3>
+   <p className={styles.muted}>{saved?<>지금 <code>{saved.id}</code></>:'지금은 없습니다(기본 목소리).'} {p.registered?'등록된 교수라 저장한 뒤 만드는 새 강의 버전부터 이 목소리가 찍힙니다.':'미등록 교수라 저장만 되고 강의에는 쓰이지 않습니다.'} 이미 만든 강의 버전의 음성은 바뀌지 않습니다.</p>
+   <label className={styles.field}>voice id<input value={draft.id} onChange={e=>setDraft(d=>({...d,id:e.target.value}))} placeholder="ElevenLabs에서 만든 목소리의 ID" autoComplete="off" spellCheck={false} required pattern="[A-Za-z0-9]{8,64}"/></label>
+   <div className={styles.row4}>{VOICE_NUMBERS.map(([k,label,min,max])=><label key={k} className={styles.field}>{label} ({min}~{max})<input type="number" step="0.05" min={min} max={max} value={draft[k]} onChange={e=>setDraft(d=>({...d,[k]:e.target.valueAsNumber}))} required/></label>)}</div>
+   {message&&<p className={message.error?styles.warn:styles.muted} role={message.error?'alert':'status'}>{message.text}</p>}
+   <div className={styles.actions}><button type="submit" className={styles.primary} disabled={pending}>{pending?'저장 중…':'목소리 저장'}</button>{saved&&<button type="button" className={styles.button} disabled={pending} onClick={()=>save(null)}>비우기</button>}</div>
+  </form>
+ </section>;
+}
+
+function PersonaView({persona:p,subject,status,onEdit,onVoiceSaved}:{persona:Persona;subject?:string;status?:RegistryStatus;onEdit?:()=>void;onVoiceSaved?:(voice:ProfessorVoice|null,updatedAt:string)=>void}){
  return <article className={`${styles.detail} ${tone(p.id)}`}>
   <header className={styles.detailHead}>
    <div className={styles.headMain}><Portrait portrait={status?.portrait} name={p.name}/><div><div className={styles.subject}>{subject??p.subject_id}</div><h2>{p.name}</h2><p className={styles.intro}>{p.intro}</p></div></div>
    {onEdit&&<button type="button" className={styles.button} onClick={onEdit}>편집</button>}
   </header>
   <p className={styles.muted}>{p.registered?'등록부에 올라 있습니다.':'등록부에 없습니다. 이 과목의 새 강의에는 교수가 찍히지 않습니다.'} 목소리 {status?.voice?<code>{status.voice.id}</code>:'없음(기본 목소리)'} · 마지막 수정 {status?.updatedAt?new Date(status.updatedAt).toLocaleString('ko-KR'):'-'}</p>
+  <VoiceSection key={p.id+(status?.voice?.id??'')} persona={p} status={status} onSaved={onVoiceSaved}/>
   <LectureAssets id={p.id} name={p.name} subject={subject??p.subject_id} registered={p.registered} background={!!status?.background}/>
   <div className={styles.columns}>
    <Block title={`외형 · ${GENDER_LABEL[p.gender]} · 보이는 나이 ${p.apparent_age}`}><dl className={styles.dl}>{LOOK_FIELDS.map(([k,label])=><div key={k}><dt>{label}</dt><dd>{p.look[k]}</dd></div>)}</dl></Block>
@@ -122,7 +163,7 @@ function PersonaForm({persona,updatedAt,subject,onCancel,onSaved}:{persona:Perso
    <div className={styles.actions}><button type="button" className={styles.button} onClick={onCancel} disabled={pending}>취소</button><button type="submit" className={styles.primary} disabled={pending}>{pending?'저장 중…':'저장'}</button></div>
   </header>
   {error&&<p className={styles.warn} role="alert">{error}</p>}
-  <p className={styles.muted}>저장하면 Supabase의 learn_professors 행이 바로 바뀝니다. 담당 과목·id·목소리·배경·음악은 여기서 바꾸지 않습니다(이미 만든 강의 음성과 이어져 있음).</p>
+  <p className={styles.muted}>저장하면 Supabase의 learn_professors 행이 바로 바뀝니다. 담당 과목·id·배경·음악은 여기서 바꾸지 않습니다. 목소리는 편집 화면 밖의 ‘등록부의 목소리’ 칸에서 따로 저장합니다.</p>
   <div className={styles.columns}>
    <Block title="기본">
     <label className={styles.check}><input type="checkbox" checked={draft.registered} onChange={e=>set('registered',e.target.checked)}/>등록부에 올림 (새 강의 버전에 이 교수를 찍음)</label>
