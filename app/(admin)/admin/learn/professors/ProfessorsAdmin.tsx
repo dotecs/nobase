@@ -12,7 +12,7 @@ import {savePersona,saveVoice} from './actions';
 import {professorCover,shippedBackground} from '@/lib/learn/professors/assets';
 import styles from './professors.module.css';
 
-export interface RegistryStatus{voice:ProfessorVoice|null;background:boolean;music:boolean;lessons:number;updatedAt:string;cardVersion:string|null;portrait:ProfessorPortrait|null}
+export interface RegistryStatus{voice:ProfessorVoice|null;background:boolean;music:boolean;musicMain?:string|null;lessons:number;updatedAt:string;cardVersion:string|null;portrait:ProfessorPortrait|null}
 interface Props{professors:Persona[];subjects:Record<string,string>;status:Record<string,RegistryStatus>;unassigned:string[];initial?:string}
 
 const LIST_FIELDS=[['wrong_answers','조건부 오답 예시'],['humor','유머 예시'],['relations','관계 대사 예시'],['tastes','허용 취향']] as const;
@@ -113,7 +113,7 @@ function VoiceSection({persona:p,status,onSaved}:{persona:Persona;status?:Regist
   <div className={styles.assetCol}>
    <h3><span className={styles.step}>1</span>ElevenLabs 음성 디자인에 붙여 넣기</h3>
    <Copyable label="음성 설명" text={voicePrompt(p)} note="카드의 성별·보이는 나이와 말투에서 만든 글입니다. ElevenLabs의 Voice Design 설명 칸에 붙여 넣습니다."/>
-   <Copyable label="미리 듣기 글" text={voiceSample(p)} note="카드의 대사에서 고른 글입니다. 대괄호 안은 웃음·쉼 같은 비언어 표시(v3 이후 모델용)입니다. 미리 듣기 글을 자동 생성하지 말고 이 글을 붙여 넣어야 한국어로 들립니다."/>
+   <Copyable label="미리 듣기 글" text={voiceSample(p)} note="교수가 자기 과목을 소개하는 글입니다. 대괄호 안은 웃음·쉼 같은 비언어 표시(v3 이후 모델용)입니다. 미리 듣기 글을 자동 생성하지 말고 이 글을 붙여 넣어야 한국어로 들립니다."/>
   </div>
   <form className={styles.assetCol} onSubmit={submit}>
    <h3><span className={styles.step}>2</span>만든 voice id 입력</h3>
@@ -127,19 +127,20 @@ function VoiceSection({persona:p,status,onSaved}:{persona:Persona;status?:Regist
 }
 
 /** 배경음악: Suno Simple 모드에 한 덩어리로 넣는 인트로·학습 BGM 글. 곡을 등록부에 넣는 기능은 아직 없다. */
-function MusicSection({id,music}:{id:string;music:boolean}){
+function MusicSection({id,main}:{id:string;main?:string|null}){
  const m=musicPrompt(id);
  if(!m)return null;
  return <section className={styles.voice} aria-label="배경음악">
   <div className={styles.assetCol}>
    <h3>강의 인트로 화면 음악</h3>
+   {main?<div className={styles.player}><h4>등록부의 곡</h4><audio controls preload="none" src={main}/><p className={styles.muted}><code>{main}</code></p></div>:<p className={styles.muted}>등록부에 넣은 곡이 아직 없습니다.</p>}
    <Copyable label="Suno에 넣을 글" text={m.intro} note="강의 커버와 함께 나오는 곡입니다. 주제가 크게 올라가는 부분이 들어가도록 8~12초를 잘라 씁니다."/>
   </div>
   <div className={styles.assetCol}>
    <h3>학습 배경음악 (강의 BGM)</h3>
    <Copyable label="Suno에 넣을 글" text={m.bgm} note="강의 중 말소리 밑에 까는 곡입니다. 2분 이상이고 끝까지 조용한 것을 고른 뒤, 실제 강의 음성과 겹쳐 들어 봅니다."/>
   </div>
-  <p className={`${styles.muted} ${styles.wide}`}>Suno의 Simple 모드에 글을 통째로 붙여 넣고 Instrumental을 켭니다. 제목은 글 첫머리에서 지정하지만, 다르게 붙으면 곡 메뉴에서 고칩니다. 원하지 않는 악기가 계속 섞이면 Custom 모드의 제외 칸에 그 악기를 넣습니다. {music?'등록부에 음악이 들어 있습니다.':'등록부(music)에는 아직 없습니다.'} 만든 곡을 여기서 올리거나 강의에서 트는 기능은 아직 없습니다.</p>
+  <p className={`${styles.muted} ${styles.wide}`}>Suno의 Simple 모드에 글을 통째로 붙여 넣고 Instrumental을 켭니다. 제목은 글 첫머리에서 지정하지만, 다르게 붙으면 곡 메뉴에서 고칩니다. 원하지 않는 악기가 계속 섞이면 Custom 모드의 제외 칸에 그 악기를 넣습니다. 등록부(music)는 지금 인트로 곡 하나(main)만 담습니다. 만든 곡을 여기서 올리거나 강의·커버 화면에서 트는 기능은 아직 없습니다.</p>
  </section>;
 }
 
@@ -188,7 +189,7 @@ function PersonaView({persona:p,subject,status,onEdit,onVoiceSaved}:{persona:Per
    </div>
   </>)}
   {panel('voice',<VoiceSection key={p.id+(status?.voice?.id??'')} persona={p} status={status} onSaved={onVoiceSaved}/>)}
-  {panel('music',musicPrompt(p.id)?<MusicSection id={p.id} music={!!status?.music}/>:<p className={styles.muted}>이 교수의 배경음악 글이 아직 없습니다.</p>)}
+  {panel('music',musicPrompt(p.id)?<MusicSection id={p.id} main={status?.musicMain}/>:<p className={styles.muted}>이 교수의 배경음악 글이 아직 없습니다.</p>)}
   {panel('assets',<LectureAssets id={p.id} name={p.name} subject={subject??p.subject_id} registered={p.registered} background={!!status?.background}/>)}
  </article>;
 }

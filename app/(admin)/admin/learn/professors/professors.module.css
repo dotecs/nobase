@@ -143,3 +143,6 @@
 .scene .cover { max-width: 520px; }
 @media (max-width: 640px) { .rows > div, .propGrid .rows > div { grid-template-columns: 1fr; gap: 2px; } .hero blockquote { font-size: 16px; } .scene .columns, .pair { grid-template-columns: 1fr; } }
 .swatch { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; vertical-align: -1px; }
+.player { margin-bottom: 16px; }
+.player h4 { margin: 0 0 6px; font-size: 14px; }
+.player audio { display: block; width: 100%; }

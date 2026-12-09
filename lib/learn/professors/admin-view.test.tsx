@@ -50,3 +50,10 @@ it('passes each professor colour down as CSS variables and shows the codes',()=>
  expect(html).toContain('--c-light:#b0703a');expect(html).toContain('--c-light:#7c3aed;--c-dark:#b794f6');
  expect(html).toContain('<code>#7c3aed</code>');expect(html).toContain('<code>#b794f6</code>');
 });
+it('plays the intro music that the registry holds',()=>{
+ const withMusic={...status,maren:{...status.maren,music:true,musicMain:'/learn/professors/maren/intro-v1.mp3'}};
+ const html=renderToStaticMarkup(<ProfessorsAdmin professors={rows.map(rowToPersona)} subjects={{basic:'기초 수학',diff:'미분법'}} status={withMusic} unassigned={[]} initial="maren"/>);
+ expect(html).toContain('<audio controls="" preload="none" src="/learn/professors/maren/intro-v1.mp3">');
+ const none=renderToStaticMarkup(<ProfessorsAdmin professors={rows.map(rowToPersona)} subjects={{basic:'기초 수학',diff:'미분법'}} status={status} unassigned={[]} initial="serin"/>);
+ expect(none).not.toContain('<audio');expect(none).toContain('등록부에 넣은 곡이 아직 없습니다.');
+});
