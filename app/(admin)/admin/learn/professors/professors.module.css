@@ -38,7 +38,7 @@
 .chipOn { border-color: var(--c, var(--color-primary)); color: var(--c, var(--color-primary)); }
 .chipWarn { border-color: #d97706; color: #d97706; }
 
-.detail { margin-top: 20px; padding: 20px; border: 1px solid var(--border-color, #cbd5e1); border-top: 4px solid var(--c); border-radius: 12px; }
+.detail { margin-top: 20px; padding: 20px; border: 1px solid var(--border-color, #cbd5e1); border-radius: 12px; }
 .detailHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
 .detailHead h2 { margin: 0; font-size: 22px; }
 .subject { color: var(--c); font-weight: 600; font-size: 13px; }
@@ -96,3 +96,20 @@
 .voice .actions { margin-top: 12px; }
 @media (max-width: 760px) { .voice { grid-template-columns: minmax(0, 1fr); } .row4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .wide { grid-column: 1 / -1; margin: 0; }
+
+/* 교수 상세: 그 교수의 강의 배경을 바탕에 깔고, 글이 읽히도록 옅은 막을 덮는다. 정보는 탭으로 나눈다. */
+.scene { --bg: var(--bg-light, none); --scrim: rgba(255, 255, 255, .5); --card: rgba(255, 255, 255, .84); min-height: 560px; background-color: var(--color-bg, #fff); background-image: linear-gradient(var(--scrim), var(--scrim)), var(--bg); background-size: cover; background-position: center top; background-repeat: no-repeat; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scene { --bg: var(--bg-dark, none); --scrim: rgba(10, 14, 24, .45); --card: rgba(17, 24, 39, .82); } }
+:global([data-theme="dark"]) .scene { --bg: var(--bg-dark, none); --scrim: rgba(10, 14, 24, .45); --card: rgba(17, 24, 39, .82); }
+.scene .block, .scene .assets, .scene .voice { background: var(--card); border: 1px solid var(--border-color, rgba(148, 163, 184, .35)); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.scene .columns, .scene .assets, .scene .voice { margin-top: 0; }
+.scene .muted, .scene .dl dt, .scene .block h4, .scene .mini th { color: var(--color-text); opacity: .72; }
+.facts { margin: 10px 0 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
+.tab, .tabOn { padding: 7px 14px; border: 1px solid var(--border-color, #cbd5e1); border-radius: 999px; background: var(--card, transparent); color: inherit; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.tab:hover { border-color: var(--c); }
+.tabOn { background: var(--c); border-color: var(--c); color: #fff; }
+:global([data-theme="dark"]) .tabOn { color: #0b1220; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tabOn { color: #0b1220; } }
+.tab:focus-visible, .tabOn:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.panel[hidden] { display: none; }

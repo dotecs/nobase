@@ -10,7 +10,7 @@ it('lists professors with registry state and shows the chosen one',()=>{
  const html=renderToStaticMarkup(<ProfessorsAdmin professors={rows.map(rowToPersona)} subjects={{basic:'기초 수학',diff:'미분법'}} status={status} unassigned={['확률과 통계']} initial="serin"/>);
  for(const r of rows)expect(html).toContain(r.name);
  expect(html).toContain('등록됨');expect(html).toContain('미등록');
- expect(html).toContain('여성 · 보이는 나이 30대 중반');
+ expect(html).toContain('>여성 · 30대 중반</span>');
  expect(html).toContain('관측 렌즈');
  expect(html).toContain('교수가 없는 과목: 확률과 통계');
  expect(html).toContain('카드 v0.3.5');
@@ -37,4 +37,11 @@ it('shows the Suno intro and lesson bgm text for the chosen professor',()=>{
  expect(html).toContain('solo violin and clear piano');expect(html).toContain('distant muted violin long notes');
  expect(html).toContain('[Final Chord]');expect(html).toContain('[Fade Out]');
  expect(html).not.toContain('marimba');
+});
+it('splits the detail into tabs over the lecture background, showing one panel at a time',()=>{
+ const html=renderToStaticMarkup(<ProfessorsAdmin professors={rows.map(rowToPersona)} subjects={{basic:'기초 수학',diff:'미분법'}} status={status} unassigned={[]} initial="serin"/>);
+ expect(html).toContain('role="tablist"');
+ expect(html.match(/role="tab"/g)).toHaveLength(6);expect(html.match(/aria-selected="true"/g)).toHaveLength(1);
+ expect(html.match(/role="tabpanel"/g)).toHaveLength(6);expect(html.match(/role="tabpanel"[^>]*hidden=""/g)).toHaveLength(5);
+ expect(html).toContain('/learn/professors/serin/bg-landscape-light-v1.webp');expect(html).toContain('/learn/professors/serin/bg-landscape-dark-v1.webp');
 });

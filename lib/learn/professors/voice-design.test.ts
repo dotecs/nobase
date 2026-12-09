@@ -17,12 +17,12 @@ it('builds the voice description from gender, age and timbre',()=>{
  expect(unknown).toContain('woman in her mid 30s');expect(unknown).toContain('또렷한 중고음.');
 });
 it('picks a preview text without quote marks or formulas, within the length limits',()=>{
- const text=voiceSample({signature_line:'“두 표현을 나란히 놓겠습니다. 같은 대상을 어떻게 다르게 적었는지 보이나요?”',self_correction:'“제가 기준 이름까지 줄였군요. 왼쪽과 오른쪽에 이름을 붙이죠.”',
+ const text=voiceSample({id:'teo',signature_line:'“두 표현을 나란히 놓겠습니다. 같은 대상을 어떻게 다르게 적었는지 보이나요?”',self_correction:'“제가 기준 이름까지 줄였군요. 왼쪽과 오른쪽에 이름을 붙이죠.”',
   humor:['“표기를 두 번 쓴다고 대상까지 두 개가 되지는 않습니다. 책상 자리만 두 칸이지요.”','“기호를 아끼다가 설명까지 절약했네요. 설명은 다시 돌려놓겠습니다.”'],relations:[],wrong_answers:['“diag(2,1)이 (1,1)을 (2,1)로 바꾼 일”']});
- expect(text).not.toMatch(/[“”]/);expect(text).not.toContain('diag');
+ expect(text).not.toMatch(/[“”]/);expect(text.startsWith('[matter-of-fact] 두 표현을')).toBe(true);expect(text).toContain('[deadpan] 표기를 두 번');expect(text).not.toContain('diag');
  expect(text.length).toBeGreaterThanOrEqual(VOICE_SAMPLE_MIN);expect(text.length).toBeLessThanOrEqual(VOICE_SAMPLE_MAX);
- const short=voiceSample({signature_line:'“대사”',self_correction:'',humor:[],relations:[],wrong_answers:['“1/2과 1/3”']});
- expect(short).toBe('대사 1/2과 1/3');
+ const short=voiceSample({id:'someone-new',signature_line:'“대사”',self_correction:'',humor:[],relations:[],wrong_answers:['“1/2과 1/3”']});
+ expect(short).toBe('[calmly] 대사 [chuckles] 1/2과 1/3');
 });
 it('checks the voice a coach types in',()=>{
  const ok={id:'apLXiNZEMBZ7cxxBoRlE',stability:.5,similarity_boost:.8,style:0,speed:1};

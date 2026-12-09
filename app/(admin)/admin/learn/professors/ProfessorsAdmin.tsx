@@ -110,7 +110,7 @@ function VoiceSection({persona:p,status,onSaved}:{persona:Persona;status?:Regist
   <div className={styles.assetCol}>
    <h3>목소리 만들기 (ElevenLabs 음성 디자인)</h3>
    <Copyable label="음성 설명" text={voicePrompt(p)} note="카드의 성별·보이는 나이와 말투에서 만든 글입니다. ElevenLabs의 Voice Design 설명 칸에 붙여 넣습니다."/>
-   <Copyable label="미리 듣기 글" text={voiceSample(p)} note="카드의 대사에서 고른 글입니다. 미리 듣기 글 칸에 붙여 넣습니다."/>
+   <Copyable label="미리 듣기 글" text={voiceSample(p)} note="카드의 대사에서 고른 글입니다. 대괄호 안은 웃음·쉼 같은 비언어 표시(v3 이후 모델용)입니다. 미리 듣기 글을 자동 생성하지 말고 이 글을 붙여 넣어야 한국어로 들립니다."/>
   </div>
   <form className={styles.assetCol} onSubmit={submit}>
    <h3>등록부의 목소리</h3>
@@ -142,27 +142,46 @@ function MusicSection({id,music}:{id:string;music:boolean}){
  </section>;
 }
 
+const TABS=[['card','외형·말투'],['lines','대사'],['props','소품·취향'],['voice','목소리'],['music','배경음악'],['assets','커버·강의실']] as const;
+type Tab=typeof TABS[number][0];
+/** 교수 한 명의 상세. 정보가 많아 탭으로 나눈다. 탭을 바꿔도 입력 중인 값이 남도록 안 보이는 탭은 hidden으로만 가린다. 바탕은 그 교수의 강의 배경이다. */
 function PersonaView({persona:p,subject,status,onEdit,onVoiceSaved}:{persona:Persona;subject?:string;status?:RegistryStatus;onEdit?:()=>void;onVoiceSaved?:(voice:ProfessorVoice|null,updatedAt:string)=>void}){
- return <article className={`${styles.detail} ${tone(p.id)}`}>
+ const [tab,setTab]=useState<Tab>('card');
+ const bg=shippedBackground(p.id),scene=bg?{'--bg-light':`url("${bg.light}")`,'--bg-dark':`url("${bg.dark}")`} as React.CSSProperties:undefined;
+ const move=(event:React.KeyboardEvent)=>{const step=event.key==='ArrowRight'?1:event.key==='ArrowLeft'?-1:0;if(!step)return;event.preventDefault();
+  const next=TABS[(TABS.findIndex(([k])=>k===tab)+step+TABS.length)%TABS.length][0];setTab(next);document.getElementById(`professor-tab-${next}`)?.focus();};
+ const panel=(key:Tab,children:React.ReactNode)=><div role="tabpanel" id={`professor-panel-${key}`} aria-labelledby={`professor-tab-${key}`} hidden={tab!==key} className={styles.panel}>{children}</div>;
+ return <article className={`${styles.detail} ${styles.scene} ${tone(p.id)}`} style={scene}>
   <header className={styles.detailHead}>
-   <div className={styles.headMain}><Portrait portrait={status?.portrait} name={p.name}/><div><div className={styles.subject}>{subject??p.subject_id}</div><h2>{p.name}</h2><p className={styles.intro}>{p.intro}</p></div></div>
+   <div className={styles.headMain}><Portrait portrait={status?.portrait} name={p.name}/><div><div className={styles.subject}>{subject??p.subject_id}</div><h2>{p.name}</h2><p className={styles.intro}>{p.intro}</p>
+    <p className={styles.facts}>
+     <span className={p.registered?styles.chipOn:styles.chip}>{p.registered?'등록됨':'미등록'}</span>
+     <span className={styles.chip}>{GENDER_LABEL[p.gender]} · {p.apparent_age}</span>
+     <Check on={!!status?.voice} label="목소리"/><Check on={!!status?.background} label="배경"/><Check on={!!status?.music} label="음악"/>
+    </p>
+    <p className={styles.muted}>{p.registered?'등록부에 올라 있습니다.':'등록부에 없습니다. 이 과목의 새 강의에는 교수가 찍히지 않습니다.'} 마지막 수정 {status?.updatedAt?new Date(status.updatedAt).toLocaleString('ko-KR'):'-'}</p>
+   </div></div>
    {onEdit&&<button type="button" className={styles.button} onClick={onEdit}>편집</button>}
   </header>
-  <p className={styles.muted}>{p.registered?'등록부에 올라 있습니다.':'등록부에 없습니다. 이 과목의 새 강의에는 교수가 찍히지 않습니다.'} 목소리 {status?.voice?<code>{status.voice.id}</code>:'없음(기본 목소리)'} · 마지막 수정 {status?.updatedAt?new Date(status.updatedAt).toLocaleString('ko-KR'):'-'}</p>
-  <VoiceSection key={p.id+(status?.voice?.id??'')} persona={p} status={status} onSaved={onVoiceSaved}/>
-  <MusicSection id={p.id} music={!!status?.music}/>
-  <LectureAssets id={p.id} name={p.name} subject={subject??p.subject_id} registered={p.registered} background={!!status?.background}/>
-  <div className={styles.columns}>
-   <Block title={`외형 · ${GENDER_LABEL[p.gender]} · 보이는 나이 ${p.apparent_age}`}><dl className={styles.dl}>{LOOK_FIELDS.map(([k,label])=><div key={k}><dt>{label}</dt><dd>{p.look[k]}</dd></div>)}</dl></Block>
-   <Block title="말투와 수업"><dl className={styles.dl}>{TEXT_FIELDS.filter(([k])=>k!=='signature_line'&&k!=='self_correction'&&p[k]).map(([k,label])=><div key={k}><dt>{label}</dt><dd>{p[k]}</dd></div>)}</dl></Block>
-   <Block title="녹화용 대사"><dl className={styles.dl}><div><dt>대표 대사</dt><dd className={styles.quote}>{p.signature_line}</dd></div><div><dt>자기 교정 (강의당 최대 1회)</dt><dd className={styles.quote}>{p.self_correction}</dd></div></dl>
-    {LIST_FIELDS.filter(([k])=>k!=='tastes').map(([k,label])=><div key={k} className={styles.sub}><h4>{label}</h4><Lines items={p[k]}/></div>)}</Block>
-   <Block title="소품과 취향">
-    <table className={styles.mini}><thead><tr><th>소품</th><th>하는 일</th><th>하지 않는 일</th></tr></thead><tbody>{p.props.map((x,i)=><tr key={i}><td>{x.name}</td><td>{x.does}</td><td>{x.not}</td></tr>)}</tbody></table>
-    <div className={styles.sub}><h4>허용 취향</h4><Lines items={p.tastes}/></div>
-    {p.notes?.map((n,i)=><div key={i} className={styles.sub}><h4>{n.title}</h4><p className={styles.pre}>{n.text}</p></div>)}
-   </Block>
+  <div role="tablist" aria-label={`${p.name} 교수 정보`} className={styles.tabs} onKeyDown={move}>
+   {TABS.map(([key,label])=><button key={key} type="button" role="tab" id={`professor-tab-${key}`} aria-selected={tab===key} aria-controls={`professor-panel-${key}`} tabIndex={tab===key?0:-1} className={tab===key?styles.tabOn:styles.tab} onClick={()=>setTab(key)}>{label}</button>)}
   </div>
+  {panel('card',<div className={styles.columns}>
+   <Block title="외형"><dl className={styles.dl}>{LOOK_FIELDS.map(([k,label])=><div key={k}><dt>{label}</dt><dd>{p.look[k]}</dd></div>)}</dl></Block>
+   <Block title="말투와 수업"><dl className={styles.dl}>{TEXT_FIELDS.filter(([k])=>k!=='signature_line'&&k!=='self_correction'&&p[k]).map(([k,label])=><div key={k}><dt>{label}</dt><dd>{p[k]}</dd></div>)}</dl></Block>
+  </div>)}
+  {panel('lines',<div className={styles.columns}>
+   <Block title="녹화용 대사"><dl className={styles.dl}><div><dt>대표 대사</dt><dd className={styles.quote}>{p.signature_line}</dd></div><div><dt>자기 교정 (강의당 최대 1회)</dt><dd className={styles.quote}>{p.self_correction}</dd></div></dl></Block>
+   {LIST_FIELDS.filter(([k])=>k!=='tastes').map(([k,label])=><Block key={k} title={label}><Lines items={p[k]}/></Block>)}
+  </div>)}
+  {panel('props',<div className={styles.columns}>
+   <Block title="소품"><table className={styles.mini}><thead><tr><th>소품</th><th>하는 일</th><th>하지 않는 일</th></tr></thead><tbody>{p.props.map((x,i)=><tr key={i}><td>{x.name}</td><td>{x.does}</td><td>{x.not}</td></tr>)}</tbody></table></Block>
+   <Block title="허용 취향"><Lines items={p.tastes}/></Block>
+   {p.notes?.map((n,i)=><Block key={i} title={n.title}><p className={styles.pre}>{n.text}</p></Block>)}
+  </div>)}
+  {panel('voice',<VoiceSection key={p.id+(status?.voice?.id??'')} persona={p} status={status} onSaved={onVoiceSaved}/>)}
+  {panel('music',musicPrompt(p.id)?<MusicSection id={p.id} music={!!status?.music}/>:<p className={styles.muted}>이 교수의 배경음악 글이 아직 없습니다.</p>)}
+  {panel('assets',<LectureAssets id={p.id} name={p.name} subject={subject??p.subject_id} registered={p.registered} background={!!status?.background}/>)}
  </article>;
 }
 

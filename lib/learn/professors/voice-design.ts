@@ -30,12 +30,28 @@ export function voicePrompt(p:Pick<Persona,'id'|'gender'|'apparent_age'|'voice_t
  const who=p.gender==='female'?['woman','her']:['man','his'];
  return `A native Korean ${who[0]} in ${who[1]} ${ageInEnglish(p.apparent_age)}, speaking standard Seoul Korean. ${TIMBRE[p.id]??p.voice_tone} A math professor narrating an online lesson: clear articulation, natural breathing, close studio microphone, no background noise, no music.`.slice(0,VOICE_PROMPT_MAX);
 }
-/** 미리 듣기 글: 대표 대사 + 유머·관계 대사. 100자가 안 되면 나머지 대사도 붙인다. */
-export function voiceSample(p:Pick<Persona,'signature_line'|'self_correction'|'humor'|'relations'|'wrong_answers'>){
+/**
+ * 미리 듣기 글에 넣는 비언어 표시(ElevenLabs v3 이후 모델의 대괄호 오디오 태그). 순서대로 첫 문장 앞, 둘째 문장(유머) 앞, 셋째 문장 앞.
+ * 교수 카드의 말투에 맞춰 골랐다. 여기 없는 교수는 DEFAULT_TAGS를 쓴다.
+ */
+const TAGS:Record<string,readonly [string,string,string]>={
+ maren:['[warmly, unhurried]','[chuckles softly]','[calm pause]'],
+ rio:['[curious, bright]','[laughs lightly]','[excited breath]'],
+ ordin:['[measured, firm]','[dry tone]','[clears throat]'],
+ serin:['[crisp, clear]','[small laugh]','[short pause]'],
+ isol:['[gently]','[soft chuckle]','[slow breath]'],
+ teo:['[matter-of-fact]','[deadpan]','[short pause]'],
+ nadia:['[confident, steady]','[light laugh]','[exhales]'],
+ kael:['[relaxed, friendly]','[chuckles]','[thoughtful pause]'],
+};
+const DEFAULT_TAGS=['[calmly]','[chuckles]','[short pause]'] as const;
+/** 미리 듣기 글: 대표 대사 + 유머·관계 대사, 앞의 세 문장에는 비언어 표시를 붙인다. 100자가 안 되면 나머지 대사도 붙인다. */
+export function voiceSample(p:Pick<Persona,'id'|'signature_line'|'self_correction'|'humor'|'relations'|'wrong_answers'>){
+ const tags=TAGS[p.id]??DEFAULT_TAGS;
  const pool=[p.signature_line,...p.humor,p.self_correction,...p.relations,...p.wrong_answers].map(bare).filter(Boolean);
  const picked=pool.filter(speakable);
  for(const line of pool){if(picked.join(' ').length>=VOICE_SAMPLE_MIN)break;if(!picked.includes(line))picked.push(line);}
  let text='';
- for(const line of picked){const next=text?text+' '+line:line;if(next.length>VOICE_SAMPLE_MAX)break;text=next;if(text.length>=260)break;}
+ for(const [i,raw] of picked.entries()){const line=tags[i]?tags[i]+' '+raw:raw,next=text?text+' '+line:line;if(next.length>VOICE_SAMPLE_MAX)break;text=next;if(text.length>=260)break;}
  return text;
 }
