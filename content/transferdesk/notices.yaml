@@ -1,4 +1,4 @@
-status: draft
+status: published
 year: 2027
 checked: 2026-12-07
 universities:
@@ -164,9 +164,8 @@ universities:
     announcement:
       text: 확인 중
       date: null
-    state: 예정
-    checked: 2026-12-07
+    state: 확정
+    checked: 2026-12-10
     admissions: https://admission.skku.edu/admission/html/transfer/notice.html
     notice: https://admission.skku.edu/admission/html/transfer/notice.html
-    guide: https://admission.skku.edu/admission/html/transfer/noticeView.html?idx=59518
-    guideNote: 모집요강 확인 중 · 기본계획
+    guide: https://admission.skku.edu/admission/html/transfer/noticeView.html?idx=59560
