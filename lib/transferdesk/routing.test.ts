@@ -131,6 +131,7 @@ describe('nobase regressions and discovery isolation', () => {
   });
   it('returns 404 for unimplemented information pages without streaming a 200 shell', async () => {
     expect(missing().status).toBe(404);
-    expect(await missing().text()).not.toContain('노베이스구조대');
+    // B adds the required operator disclosure in the footer, not nobase's shell.
+    expect(await missing().text()).toContain('<title>페이지를 찾을 수 없습니다 | 환승안내소</title>');
   });
 });

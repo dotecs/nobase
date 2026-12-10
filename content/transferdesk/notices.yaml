@@ -1,0 +1,172 @@
+status: draft
+year: 2027
+checked: 2026-12-07
+universities:
+  - name: 연세대
+    application:
+      text: 2026-12-01 10:00 ~ 12-03 17:00
+      start: 2026-12-01
+      end: 2026-12-03
+    exam:
+      text: 2026-12-19(토) 10:00 ~ 13:00 이내
+      date: 2026-12-19
+    announcement:
+      text: 2027-02-05 17:00
+      date: 2027-02-05
+    state: 확정
+    checked: 2026-12-07
+    admissions: https://admission.yonsei.ac.kr/seoul/admission/html/transfer/notice.asp
+    notice: https://admission.yonsei.ac.kr/seoul/admission/html/transfer/notice.asp
+    guide: https://admission.yonsei.ac.kr/seoul/admission/html/transfer/guide.asp
+  - name: 고려대
+    application:
+      text: 2026-12-01 10:00 ~ 12-03 17:00
+      start: 2026-12-01
+      end: 2026-12-03
+    exam:
+      text: 2026-12-19(토) 오후(시각은 요강에 없음)
+      date: 2026-12-19
+    announcement:
+      text: 2027-02-01 17:00
+      date: 2027-02-01
+    state: 확정
+    checked: 2026-12-07
+    admissions: https://oku.korea.ac.kr/oku/cms/FR_CON/index.do?MENU_ID=1770
+    notice: https://oku.korea.ac.kr/oku/cms/FR_CON/index.do?MENU_ID=1770
+    guide: https://oku.korea.ac.kr/oku/cms/FR_CON/index.do?MENU_ID=1770
+    guideNote: 같은 게시판의 "2027학년도 편입학 모집요강(2026.12.03. 수정)"
+  - name: 건국대
+    application:
+      text: 2026-12-01 10:00 ~ 12-03 17:00
+      start: 2026-12-01
+      end: 2026-12-03
+    exam:
+      text: 2026-12-24(목) 14:00 ~ 15:00
+      date: 2026-12-24
+    announcement:
+      text: 2027-02-05 14:00 예정
+      date: 2027-02-05
+    state: 확정
+    checked: 2026-12-07
+    admissions: https://admission.konkuk.ac.kr/admission/index.do
+    notice: https://admission.konkuk.ac.kr/admission/index.do
+    guide: https://admission.konkuk.ac.kr/admission/37889/subview.do
+    noticeNote: 공지 → 편입학
+  - name: 홍익대(서울)
+    application:
+      text: 2026-12-07 10:00 ~ 12-09 17:00
+      start: 2026-12-07
+      end: 2026-12-09
+    exam:
+      text: 2026-12-31(목), 시각은 요강에 없음
+      date: 2026-12-31
+    announcement:
+      text: 2027-02-15 19:00 이후
+      date: 2027-02-15
+    state: 확정
+    checked: 2026-12-07
+    admissions: https://www.hongik.ac.kr/kr/admission/notice-admission.do
+    notice: https://www.hongik.ac.kr/kr/admission/notice-admission.do
+    guide: https://www.hongik.ac.kr/kr/admission/recruitment-transfer.do?mode=view&articleNo=160942
+  - name: 경희대
+    application:
+      text: 2026-12-08 10:00 ~ 12-10 17:00
+      start: 2026-12-08
+      end: 2026-12-10
+    exam:
+      text: 2026-12-25(금) 15:00 ~ 16:30 (입실 마감 14:00)
+      date: 2026-12-25
+    announcement:
+      text: 2027-02-05 18:00
+      date: 2027-02-05
+    state: 확정
+    checked: 2026-12-07
+    admissions: https://iphak.khu.ac.kr/main.do
+    notice: https://iphak.khu.ac.kr/main.do
+    guide: https://iphak.khu.ac.kr/main.do
+    guideNote: 같은 곳의 "2027학년도 편입학 모집요강"(2026-12-02)
+    noticeNote: 공지사항 → 편입학
+  - name: 한양대
+    application:
+      text: 2026-12-08 10:00 ~ 12-10 17:00
+      start: 2026-12-08
+      end: 2026-12-10
+    exam:
+      text: 2027-01-09(토) 14:10 ~ 15:20
+      date: 2027-01-09
+    announcement:
+      text: 2027-02-05 14:00 이후
+      date: 2027-02-05
+    state: 확정
+    checked: 2026-12-07
+    admissions: https://go.hanyang.ac.kr/web/notice/notice_list.do?m_type=PYEONIP
+    notice: https://go.hanyang.ac.kr/web/notice/notice_list.do?m_type=PYEONIP
+    guide: https://go.hanyang.ac.kr/web/mojib/mojib.do?m_type=PYEONIP
+  - name: 중앙대
+    application:
+      text: 2026-12-08 10:00 ~ 12-10 18:00
+      start: 2026-12-08
+      end: 2026-12-10
+    exam:
+      text: 2027-01-10(일), 수학은 14:00 ~ 15:00
+      date: 2027-01-10
+    announcement:
+      text: 2027-02-11
+      date: 2027-02-11
+    state: 확정
+    checked: 2026-12-07
+    admissions: https://admission.cau.ac.kr/main.do
+    notice: https://admission.cau.ac.kr/main.do
+    guide: https://admission.cau.ac.kr/main.do
+    guideNote: 같은 곳의 "2027학년도 편입학 모집요강 공지"(2026-12-03)
+    noticeNote: 공지사항 → 편입
+  - name: 서울시립대
+    application:
+      text: 2026-12-08 10:00 ~ 12-10 17:00
+      start: 2026-12-08
+      end: 2026-12-10
+    exam:
+      text: 2027-01-06(수), 시각은 추후 공지
+      date: 2027-01-06
+    announcement:
+      text: 2027-02-05 17:00 예정
+      date: 2027-02-05
+    state: 확정
+    checked: 2026-12-07
+    admissions: https://admission.uos.ac.kr/admissionNew/noticeBoard/list.do?list_id=OB1&menuid=2002004001000000000
+    notice: https://admission.uos.ac.kr/admissionNew/noticeBoard/list.do?list_id=OB1&menuid=2002004001000000000
+    guide: https://admission.uos.ac.kr/admissionNew/noticeBoard/list.do?list_id=OB1&menuid=2002004001000000000
+    guideNote: 같은 게시판의 "2027학년도 편입학전형 모집요강 수정 공지"(2026-12-07)
+  - name: 서강대
+    application:
+      text: 2026-12-15 10:00 ~ 12-17 18:00
+      start: 2026-12-15
+      end: 2026-12-17
+    exam:
+      text: 2027-01-09(토) 10:00 ~ 12:00
+      date: 2027-01-09
+    announcement:
+      text: 2027-02-05
+      date: 2027-02-05
+    state: 확정
+    checked: 2026-12-07
+    admissions: https://admission.sogang.ac.kr/enter/html/transfer/notice.asp
+    notice: https://admission.sogang.ac.kr/enter/html/transfer/notice.asp
+    guide: https://admission.sogang.ac.kr/enter/html/transfer/noticeView.asp?idx=30049
+  - name: 성균관대
+    application:
+      text: 2026-12-16 10:00 ~ 12-18 17:00
+      start: 2026-12-16
+      end: 2026-12-18
+    exam:
+      text: 2027-01-02(토) 13:00
+      date: 2027-01-02
+    announcement:
+      text: 확인 중
+      date: null
+    state: 예정
+    checked: 2026-12-07
+    admissions: https://admission.skku.edu/admission/html/transfer/notice.html
+    notice: https://admission.skku.edu/admission/html/transfer/notice.html
+    guide: https://admission.skku.edu/admission/html/transfer/noticeView.html?idx=59518
+    guideNote: 모집요강 확인 중 · 기본계획

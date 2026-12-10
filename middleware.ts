@@ -28,7 +28,10 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Host isolation must also run on image-suffixed API paths. Existing nobase
-  // exclusions are retained in skippedByOriginalMatcher after the host branch.
-  matcher: ['/:path*'],
+  matcher: [
+    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    // Keep nobase assets outside middleware; catch all transferdesk paths.
+    { source: '/:path*', has: [{ type: 'host', value: '(www\\.)?transferdesk\\.net' }] },
+    '/td/:path*',
+  ],
 }
