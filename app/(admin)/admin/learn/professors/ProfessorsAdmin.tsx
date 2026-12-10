@@ -115,7 +115,7 @@ function VoiceSection({persona:p,status,onSaved}:{persona:Persona;status?:Regist
   <div className={styles.assetCol}>
    <h3><span className={styles.step}>1</span>ElevenLabs 음성 디자인에 붙여 넣기</h3>
    <Copyable label="음성 설명" text={voicePrompt(p)} note="카드의 성별·보이는 나이와 말투에서 만든 글입니다. ElevenLabs의 Voice Design 설명 칸에 붙여 넣습니다."/>
-   <Copyable label="미리 듣기 글" text={voiceSample(p)} note="교수가 자기 과목을 소개하는 글입니다. 대괄호 안은 웃음·쉼 같은 비언어 표시(v3 이후 모델용)입니다. 미리 듣기 글을 자동 생성하지 말고 이 글을 붙여 넣어야 한국어로 들립니다."/>
+   <Copyable label="강의 소개 스크립트 (미리 듣기 글)" text={voiceSample(p)} note="교수가 자기 과목을 소개하는 스크립트입니다. 소개 음성도 이 글로 만듭니다. 대괄호 안은 웃음·쉼 같은 비언어 표시(v3 이후 모델용)입니다. 미리 듣기 글을 자동 생성하지 말고 이 글을 붙여 넣어야 한국어로 들립니다."/>
   </div>
   <form className={styles.assetCol} onSubmit={submit}>
    <h3><span className={styles.step}>2</span>만든 voice id 입력</h3>

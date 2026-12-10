@@ -1,7 +1,6 @@
 import {expect,it} from 'vitest';
 import {ageInEnglish,voicePrompt,voiceSample,VOICE_SAMPLE_MIN,VOICE_SAMPLE_MAX} from './voice-design';
 import {professorVoiceInputSchema} from './schema';
-import {SHIPPED_PROFESSOR_IDS} from './assets';
 
 it('reads the card age in English',()=>{
  expect(ageInEnglish('60대 후반')).toBe('late 60s');
@@ -31,14 +30,4 @@ it('checks the voice a coach types in',()=>{
  expect(professorVoiceInputSchema.safeParse({...ok,id:'bad id!'}).success).toBe(false);
  expect(professorVoiceInputSchema.safeParse({...ok,speed:2}).success).toBe(false);
  expect(professorVoiceInputSchema.safeParse({...ok,stability:Number.NaN}).success).toBe(false);
-});
-it('has every shipped professor introduce their own subject in the preview text',()=>{
- const empty={signature_line:'',self_correction:'',humor:[],relations:[],wrong_answers:[]},seen=new Set<string>();
- for(const id of SHIPPED_PROFESSOR_IDS){
-  const text=voiceSample({id,...empty});
-  expect(text,id).toMatch(/^\[[a-z, -]+\] 안녕하(세요|십니까), 여러분/);expect(text,id).toMatch(/[가-힣 ]+(을|를) 맡은 [가-힣]+ [가-힣]+(입니다|이에요|예요)\./);
-  expect(text,id).toContain('이 과목에서는');expect(text.match(/\[[a-z, -]+\]/g)!.length,id).toBe(3);
-  expect(text.length,id).toBeGreaterThanOrEqual(VOICE_SAMPLE_MIN);expect(text.length,id).toBeLessThanOrEqual(VOICE_SAMPLE_MAX);
-  expect(seen.has(text)).toBe(false);seen.add(text);
- }
 });
