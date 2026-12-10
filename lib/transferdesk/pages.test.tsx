@@ -22,7 +22,7 @@ describe('transferdesk content validation', () => {
     expect(data.glossary.entries).toHaveLength(36);
     expect(data.glossary.entries.filter(t => t.unverified)).toHaveLength(4);
     expect(data.notices.universities).toHaveLength(10);
-    expect(data.notices.universities.filter(u => u.state === '예정').map(u => u.name)).toEqual(['성균관대']);
+    expect(data.notices.universities.filter(u => u.state === '예정').map(u => u.name)).toEqual([]);
   });
   it('maps five lines and 16 stations, including nine future stations', () => {
     expect(lines).toHaveLength(5);
