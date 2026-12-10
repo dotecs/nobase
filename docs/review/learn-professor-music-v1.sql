@@ -4,7 +4,7 @@
 --   무손실 원본(WAV)은 저장소 밖 C:\microSaas\nobase\outputs\professor-music\maren-intro-v1.wav 에 둔다.
 --   인트로로 쓸 때는 8~12초로 잘라야 한다. 지금 파일은 자르지 않은 전체 곡이다.
 -- 순서: 파일이 운영에 배포된 뒤에 실행한다(배포 전에 경로를 먼저 넣지 않는다).
--- 적용 여부: (적용 후 기록)
+-- 적용 여부: 2026-12-10 운영(nobase911)에 적용. 1행 갱신.
 update public.learn_professors set music='{"main":"/learn/professors/maren/intro-v1.mp3"}'::jsonb, updated_at=now() where id='maren' and music is null;
 
 -- 되돌리기
