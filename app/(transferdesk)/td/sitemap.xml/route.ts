@@ -1,7 +1,8 @@
-// Keep the nobase sitemap (and its Supabase query) out of this host from day one.
-// The search-metadata release will add published pages and lastmod values.
+import { canonical, publishedPages } from '@/lib/transferdesk/seo';
+export const dynamic = 'force-static';
 export function GET() {
-  return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>', {
+  const urls = publishedPages().map(page => `<url><loc>${canonical(page.path)}</loc>${page.updated ? `<lastmod>${page.updated}</lastmod>` : ''}</url>`).join('');
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`, {
     headers: { 'Content-Type': 'application/xml; charset=utf-8' },
   });
 }
