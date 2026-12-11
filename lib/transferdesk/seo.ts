@@ -4,6 +4,7 @@ import { loadContent } from './content';
 import { isPreview } from './settings';
 import { TRANSFERDESK_ORIGIN } from './routing';
 import { lineById } from '@/content/transferdesk/lines';
+import { crosstab, schools } from '@/content/transferdesk/crosstab/meta';
 
 export const siteName = '환승안내소';
 export const siteDescription = '편입을 준비하며 묻게 되는 질문에 하나씩 답합니다.';
@@ -52,6 +53,13 @@ export function publishedPages(data = loadContent()) {
   // The glossary has no editorial updated date yet; do not invent a lastmod.
   if (data.glossary.status === 'published') pages.push({ path: '/glossary' });
   for (const guide of data.guides) if (guide.status === 'published') pages.push({ path: `/guide/${guide.slug}`, updated: guide.updated });
+  if (crosstab.status === 'published') {
+    for (const path of ['/univ', ...schools.map(school => `/univ/${school.slug}`), '/exam-subjects']) pages.push({ path, updated: crosstab.reviewed });
+  }
   return pages;
+}
+export function breadcrumbStructuredData(items: { name: string; path: string }[]) {
+  return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: siteName, path: '/' }, ...items]
+    .map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: canonical(item.path) })) };
 }
 export function serializeJsonLd(data: unknown) { return JSON.stringify(data).replace(/</g, '\\u003c'); }

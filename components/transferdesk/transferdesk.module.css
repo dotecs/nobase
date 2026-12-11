@@ -131,6 +131,28 @@
 .universityLinks { display: grid; gap: 16px; }
 .universityLinks nav { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; }
 .universityLinks p { font-size: 13px; color: var(--td-muted); }
+.sub { display: block; color: var(--td-muted); font-size: 13px; font-weight: 400; line-height: 1.5; }
+.line { display: block; }
+.line small { color: var(--td-muted); }
+.dense { font-size: 14px; line-height: 1.6; }
+.dense th, .dense td { padding: 10px; }
+.site h4 { font-size: 15px; font-weight: 700; margin: 0 0 6px; }
+.methods { display: grid; gap: 12px; margin: 0 0 28px; }
+.method { border: 1px solid var(--td-border); border-radius: 12px; background: var(--td-panel); padding: 16px 18px; font-size: 15px; }
+.site .method p + p { margin-top: 4px; }
+.fold { border: 1px solid var(--td-border); border-radius: 12px; background: var(--td-panel); padding: 14px 18px; margin-bottom: 10px; font-size: 15px; }
+.fold summary { cursor: pointer; font-weight: 600; }
+.fold ul { list-style: disc; padding-left: 20px; margin-top: 10px; }
+.fold p { margin-top: 10px; }
+.scroll { overflow-x: auto; margin: 20px 0; border: 1px solid var(--td-border); border-radius: 12px; background: var(--td-panel); }
+.pivot { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.pivot caption { text-align: left; color: var(--td-muted); padding: 12px 12px 8px; }
+.pivot th, .pivot td { padding: 8px 12px; border-top: 1px solid var(--td-border); text-align: right; vertical-align: top; white-space: nowrap; }
+.pivot thead th { background: var(--td-soft); }
+.pivot th:first-child { text-align: left; white-space: normal; min-width: 150px; max-width: 260px; position: sticky; left: 0; background: var(--td-panel); }
+.pivot thead th:first-child { background: var(--td-soft); }
+.pivot tr[data-total] th, .pivot tr[data-total] td { font-weight: 700; border-top: 2px solid var(--td-border); }
+.site .tags a small { color: var(--td-muted); }
 .past { color: var(--td-muted); background: var(--td-bg); }
 .previewNote { padding: 8px 16px; background: var(--td-warm); text-align: center; font-size: 13px; }
 .srOnly { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -161,6 +183,9 @@
   .glossaryLayout { grid-template-columns: 156px minmax(0, 1fr); }
   .categoryNav { display: flex; flex-direction: column; position: sticky; top: 24px; align-self: start; }
   .universityLinks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dense th:first-child { width: 22%; }
+  .dense th:nth-child(3), .dense th:nth-child(4) { width: 11%; }
+  .schoolFirst th:first-child { width: 120px; white-space: nowrap; }
 }
 @media (min-width: 1024px) {
   .route { grid-template-columns: 218px minmax(0, 1fr); padding: 24px; }
