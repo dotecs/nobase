@@ -2,8 +2,8 @@ import type {ProfessorBackground} from './schema';
 
 /**
  * 저장소에 들어 있는 교수 정적 자산(public/learn/professors/<id>/). 파일 이름 규칙은 여기 한 곳에만 둔다.
- * - 강의 커버: scripts/convert-professor-covers.mjs → cover-v1.webp (1664×936). 지금은 어드민 교수진 화면에서만 쓴다.
- *   학습자 화면에는 커버를 놓을 자리가 아직 없고, 쓰게 되면 등록부 열(예: learn_professors.cover)로 옮길지 먼저 정한다.
+ * - 강의 커버: scripts/convert-professor-covers.mjs → cover-v1.webp (테오: cover-v2.webp, 1664×936). 전체 과목(/subjects)과 어드민 교수진 화면에서 쓴다.
+ *   과목 화면은 채택된 정적 커버만 사용한다. 강의 배경 및 등록부 값과는 별개다.
  * - 강의 배경: scripts/convert-professor-backgrounds.mjs → bg-*-v1.webp. 학습자 스튜디오는 등록부(learn_professors.background)만 읽는다.
  *   여기 값은 등록부에 아직 넣지 않은 교수를 어드민 강의실 미리보기로 보여 줄 때만 쓴다.
  * 파일이 실제로 있는지는 professors/assets.test.ts가 검사한다.
@@ -12,7 +12,7 @@ export const SHIPPED_PROFESSOR_IDS=['maren','rio','ordin','serin','isol','teo','
 const shipped=(id:string)=>(SHIPPED_PROFESSOR_IDS as readonly string[]).includes(id);
 
 export interface ProfessorCover{src:string;width:number;height:number}
-export const professorCover=(id:string):ProfessorCover|undefined=>shipped(id)?{src:`/learn/professors/${id}/cover-v1.webp`,width:1664,height:936}:undefined;
+export const professorCover=(id:string):ProfessorCover|undefined=>shipped(id)?{src:`/learn/professors/${id}/cover-v${id==='teo'?2:1}.webp`,width:1664,height:936}:undefined;
 
 export const shippedBackground=(id:string):ProfessorBackground|undefined=>shipped(id)?{
  light:`/learn/professors/${id}/bg-landscape-light-v1.webp`,dark:`/learn/professors/${id}/bg-landscape-dark-v1.webp`,

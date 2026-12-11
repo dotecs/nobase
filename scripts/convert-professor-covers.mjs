@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const SELECTED = [
   '01-maren-basic-cover-v7.png', '02-rio-func-cover-v3.png', '03-ordin-alggeo-cover-v1.png', '04-serin-diff-cover-v1.png',
-  '05-isol-integ-cover-v1.png', '06-teo-linalg-cover-v4.png', '07-nadia-multi-cover-v2.png', '08-kael-engmath-cover-v1.png',
+  '05-isol-integ-cover-v1.png', '06-teo-linalg-cover-v7.png', '07-nadia-multi-cover-v2.png', '08-kael-engmath-cover-v1.png',
 ];
 const SUBJECT = { maren: 'basic', rio: 'func', ordin: 'alggeo', serin: 'diff', isol: 'integ', teo: 'linalg', nadia: 'multi', kael: 'engmath' };
 const WIDTH = 1664, HEIGHT = 936, MAX_BYTES = 300 * 1024, QUALITIES = [92, 90, 88, 85, 82, 79, 76], OUTPUT = 'cover-v1.webp';
@@ -32,11 +32,11 @@ for (const file of SELECTED) {
     if (buffer.length <= MAX_BYTES) break;
   }
   if (buffer.length > MAX_BYTES) throw new Error(`${file}: still ${(buffer.length / 1024).toFixed(1)}KB at quality ${quality}; not compressing further`);
-  const destination = path.join(repo, 'public', 'learn', 'professors', id, OUTPUT);
+  const destination = path.join(repo, 'public', 'learn', 'professors', id, id === 'teo' ? 'cover-v2.webp' : OUTPUT);
   await mkdir(path.dirname(destination), { recursive: true });
   await writeFile(destination, buffer);
   records.push({ professor: id, subject, source: file, source_size: `${meta.width}x${meta.height}`, source_sha256: createHash('sha256').update(bytes).digest('hex'),
-    crop, output: `public/learn/professors/${id}/${OUTPUT}`, url: `/learn/professors/${id}/${OUTPUT}`, quality, bytes: buffer.length });
-  console.log(`${file} ${meta.width}x${meta.height} -> /learn/professors/${id}/${OUTPUT} ${WIDTH}x${HEIGHT} q${quality} ${(buffer.length / 1024).toFixed(1)}KB`);
+    crop, output: `public/learn/professors/${id}/${id === 'teo' ? 'cover-v2.webp' : OUTPUT}`, url: `/learn/professors/${id}/${id === 'teo' ? 'cover-v2.webp' : OUTPUT}`, quality, bytes: buffer.length });
+  console.log(`${file} ${meta.width}x${meta.height} -> /learn/professors/${id}/${id === 'teo' ? 'cover-v2.webp' : OUTPUT} ${WIDTH}x${HEIGHT} q${quality} ${(buffer.length / 1024).toFixed(1)}KB`);
 }
 await writeFile(path.join(repo, 'docs', 'review', 'learn-professor-covers-v1.json'), JSON.stringify({ selected_from: 'outputs/professor-backgrounds/v1', files: records }, null, 1) + '\n');

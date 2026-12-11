@@ -89,19 +89,19 @@
   {
    "professor": "teo",
    "subject": "linalg",
-   "source": "06-teo-linalg-cover-v4.png",
+   "source": "06-teo-linalg-cover-v7.png",
    "source_size": "1672x941",
-   "source_sha256": "31af1458b082b7f1ac52241152f982f5ba63d16909caf797a08ebd89b73e6094",
+   "source_sha256": "dbda882fc8b5755aa6851832d10835bd12d64d7662c76480f618415d8734590c",
    "crop": {
     "left": 4,
     "top": 2,
     "width": 1664,
     "height": 936
    },
-   "output": "public/learn/professors/teo/cover-v1.webp",
-   "url": "/learn/professors/teo/cover-v1.webp",
-   "quality": 92,
-   "bytes": 270118
+   "output": "public/learn/professors/teo/cover-v2.webp",
+   "url": "/learn/professors/teo/cover-v2.webp",
+   "quality": 79,
+   "bytes": 275020
   },
   {
    "professor": "nadia",

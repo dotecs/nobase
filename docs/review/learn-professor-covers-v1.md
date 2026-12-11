@@ -19,7 +19,7 @@
 | ordin | alggeo | 03-ordin-alggeo-cover-v1.png | /learn/professors/ordin/cover-v1.webp | q88 | 289.8 |
 | serin | diff | 04-serin-diff-cover-v1.png | /learn/professors/serin/cover-v1.webp | q90 | 258.7 |
 | isol | integ | 05-isol-integ-cover-v1.png | /learn/professors/isol/cover-v1.webp | q85 | 298.4 |
-| teo | linalg | 06-teo-linalg-cover-v4.png | /learn/professors/teo/cover-v1.webp | q92 | 263.8 |
+| teo | linalg | 06-teo-linalg-cover-v7.png | /learn/professors/teo/cover-v2.webp | q79 | 268.6 |
 | nadia | multi | 07-nadia-multi-cover-v2.png | /learn/professors/nadia/cover-v1.webp | q90 | 284.0 |
 | kael | engmath | 08-kael-engmath-cover-v1.png | /learn/professors/kael/cover-v1.webp | q85 | 245.5 |
 
@@ -54,3 +54,7 @@
 - 어드민 화면은 사이트 다크 테마로만 봤다. 커버 글자는 그림 위 고정 흰 글자라 사이트 테마와 무관하다.
 - 실기기 회전은 확인하지 못했다.
 - 캡처: `outputs/professor-backgrounds/v1/applied-qa/1x-*.jpg`.
+
+## 테오 커버 교체 — 2026-12-09
+
+대표가 채택한 v7을 기존 크롭·WebP 압축 규칙으로 변환했다. 테오만 cover-v2.webp로 연결해 캐시를 갱신하고 기존 cover-v1.webp는 보존했다. 다른 교수 이미지와 강의 배경은 변경하지 않았다.
