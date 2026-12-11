@@ -1,3 +1,6 @@
+import abilityIcons from '@/content/curricula/ability-icons.json'
+const PUBLIC_ABILITY_ICONS = new Set(abilityIcons.icons.map(id => '/learn/abilities/' + id + '.webp'))
+import { PUBLIC_SUBJECT_INTRO_AUDIO } from '@/lib/learn/professors/subject-intros'
 import { safeReturnTo } from '@/lib/safe-return-to'
 import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
@@ -96,7 +99,7 @@ export async function updateSession(request: NextRequest) {
   // 무료 공개 앞 5강은 비로그인 재생(lib/learn/lessons/free-access.ts FREE_GUEST_LESSON_IDS와 같아야 함)
   const publicPaths = ['/learn/lesson/rm-01', '/learn/lesson/rm-02', '/learn/lesson/rm-03', '/learn/lesson/rm-04', '/learn/lesson/rm-05']
   const isProtectedPath =
-    (protectedPrefixes.some(path => pathname.startsWith(path)) && !publicPaths.includes(pathname)) ||
+    (protectedPrefixes.some(path => pathname.startsWith(path)) && !publicPaths.includes(pathname) && !PUBLIC_SUBJECT_INTRO_AUDIO.includes(pathname) && !PUBLIC_ABILITY_ICONS.has(pathname)) ||
     protectedCoursePattern.test(pathname)
 
   if (isProtectedPath && !user) {
@@ -119,3 +122,4 @@ export async function updateSession(request: NextRequest) {
 
   return response
 }
+

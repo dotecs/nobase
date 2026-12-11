@@ -22,6 +22,7 @@ interface HeaderProps {
 }
 const defaultNavigation = [
   { label: '학습 프로그램', href: '/courses' },
+  { label: '전체 과목', href: '/subjects' },
   { label: '학습 방식', href: '/#how' },
   { label: '브랜드 소개', href: '/#about' },
 ];

@@ -19,7 +19,7 @@ it('ships assets for exactly the seeded professors',()=>{
 });
 
 it('maps the eight chosen cover sources to one 16:9 webp each, under 300KB',async()=>{
- expect(covers.files.map(file=>file.source)).toEqual(['01-maren-basic-cover-v7.png','02-rio-func-cover-v3.png','03-ordin-alggeo-cover-v1.png','04-serin-diff-cover-v1.png','05-isol-integ-cover-v1.png','06-teo-linalg-cover-v4.png','07-nadia-multi-cover-v2.png','08-kael-engmath-cover-v1.png']);
+ expect(covers.files.map(file=>file.source)).toEqual(['01-maren-basic-cover-v7.png','02-rio-func-cover-v3.png','03-ordin-alggeo-cover-v1.png','04-serin-diff-cover-v1.png','05-isol-integ-cover-v1.png','06-teo-linalg-cover-v7.png','07-nadia-multi-cover-v2.png','08-kael-engmath-cover-v1.png']);
  for(const {id,subject} of seed){
   const cover=professorCover(id)!,record=covers.files.find(file=>file.professor===id)!;
   expect(record.subject,id).toBe(subject);
