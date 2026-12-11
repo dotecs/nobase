@@ -45,7 +45,7 @@ describe('transferdesk discovery and indexing', () => {
   it('matches JSON-LD to visible article answers, author and glossary definitions', () => {
     const guide = data.guides[0];
     const graph = guideStructuredData(guide)['@graph'];
-    expect(graph[0]).toMatchObject({ headline: guide.title, datePublished: guide.published, dateModified: guide.updated, author: { name: '한철민' } });
+    expect(graph[0]).toMatchObject({ headline: guide.title, datePublished: guide.published, dateModified: guide.updated, author: { '@id': expect.stringContaining('#organization') } });
     expect(graph[2]).toMatchObject({ mainEntity: [{ name: guide.title, acceptedAnswer: { text: guide.answer } }] });
     const terms = glossaryStructuredData(data.glossary).hasDefinedTerm;
     expect(terms).toHaveLength(data.glossary.entries.length);

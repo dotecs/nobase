@@ -18,7 +18,7 @@ export function pageMetadata(path: string, title: string, description: string, a
     alternates: { canonical: canonical(path) },
     robots: { index: !isPreview(), follow: true },
     openGraph: { title: fullTitle, description, url: canonical(path), siteName, locale: 'ko_KR', images,
-      ...(article ? { type: 'article' as const, publishedTime: article.published, modifiedTime: article.updated, authors: ['한철민'] } : { type: 'website' as const }) },
+      ...(article ? { type: 'article' as const, publishedTime: article.published, modifiedTime: article.updated } : { type: 'website' as const }) },
     twitter: { card: 'summary_large_image', title: fullTitle, description, images: images.map(i => i.url) },
   };
 }
@@ -31,7 +31,7 @@ export function guideStructuredData(guide: Guide) {
   const description = guide.description || guide.answer;
   return { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', headline: guide.title, description, datePublished: guide.published, dateModified: guide.updated,
-      author: { '@type': 'Person', name: '한철민' }, publisher: organization, mainEntityOfPage: url, image: canonical('/transferdesk/share.png'), inLanguage: 'ko-KR' },
+      author: { '@id': organization['@id'] }, publisher: organization, mainEntityOfPage: url, image: canonical('/transferdesk/share.png'), inLanguage: 'ko-KR' },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: siteName, item: canonical('/') },
       { '@type': 'ListItem', position: 2, name: lineById(guide.line).name, item: canonical(`/#line-${guide.line}`) },
