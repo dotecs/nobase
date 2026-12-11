@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: { absolute: '환승안내소 | 편입 가이드', template: '%s | 환승안내소' },
   description: '편입을 준비하며 묻게 되는 질문에 하나씩 답합니다.',
   icons: { icon: '/transferdesk/icon.svg', apple: [] },
-  robots: { index: false, follow: false },
+  robots: { index: !isPreview(), follow: true },
 };
 
 export default function TransferdeskLayout({ children }: { children: React.ReactNode }) {
