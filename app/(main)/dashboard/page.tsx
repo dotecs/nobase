@@ -1,17 +1,16 @@
 import { redirect } from 'next/navigation';
-import Link from 'next/link';
 import { createServerSupabaseClient, getUser, getProfile } from '@/lib/supabase-server';
-import { Header, CourseCard } from '@/components';
+import { Header } from '@/components';
+import { getCourseProgress } from '@/components/CourseCard/CourseCard';
 import { Profile } from '@/lib/database.types';
-import { bookingContent } from '@/content/booking';
 import { isBookingEligible } from '@/lib/pricing';
-import { FaBook, FaInbox } from 'react-icons/fa';
-import { HiHand } from 'react-icons/hi';
+import { type DashboardCourse } from './DashboardCourses';
+import DashboardView from './DashboardView';
 import styles from './dashboard.module.css';
 
 export default async function DashboardPage() {
   const user = await getUser();
-  
+
   if (!user) {
     redirect('/login');
   }
@@ -78,67 +77,53 @@ export default async function DashboardPage() {
     };
   });
 
+  const courses: DashboardCourse[] = enrollmentsWithProgress.map(item => ({
+    enrollmentId: item.id,
+    courseId: item.course.id,
+    cohortId: item.cohort.id,
+    courseTitle: item.course.title,
+    cohortTitle: item.cohort.title ?? null,
+    description: item.course.description ?? null,
+    thumbnailUrl: item.course.thumbnail_url ?? null,
+    totalLessons: item.totalLessons,
+    completedLessons: item.completedLessons,
+  }));
+
+  // 이어서 학습할 강좌: 가장 최근에 본 강의가 속한 강좌 → 학습 중 → 시작 전 순.
+  let recentCourseId: string | null = null;
+  let recentStudiedAt: string | null = null;
+  if (courses.length > 0) {
+    const { data: recentRows } = await supabase.from('lesson_progress')
+      .select('lesson_id, updated_at').eq('user_id', user.id)
+      .order('updated_at', { ascending: false }).limit(20);
+    const courseByLesson = new Map(lessons.map(l => [l.id, l.course_id]));
+    for (const row of (recentRows || []) as { lesson_id: string; updated_at: string }[]) {
+      const courseId = courseByLesson.get(row.lesson_id);
+      if (courseId) { recentCourseId = courseId; recentStudiedAt = row.updated_at; break; }
+    }
+  }
+  const statusOf = (course: DashboardCourse) => getCourseProgress(course.completedLessons, course.totalLessons).status;
+  const unfinished = courses.filter(course => statusOf(course) !== 'completed');
+  const continueCourse = unfinished.find(course => course.courseId === recentCourseId)
+    ?? unfinished.find(course => statusOf(course) === 'in_progress')
+    ?? unfinished[0]
+    ?? null;
+
   return (
     <div className={styles.page}>
-      <Header 
-        userName={profile?.name || user.email} 
+      <Header
+        userName={profile?.name || user.email}
         isLoggedIn={true}
         userRole={profile?.role}
       />
-      
-      <main className={styles.main}>
-        <div className={styles.welcomeSection}>
-          <h1 className={styles.welcomeTitle}>
-            안녕하세요, {profile?.name || '학습자'}님! <HiHand className={styles.waveIcon} />
-          </h1>
-          <p className={styles.welcomeSubtitle}>
-            오늘도 함께 성장해볼까요?
-          </p>
-        </div>
 
-        <div className={styles.grid}>
-          <div className={styles.mainContent}>
-            <section className={styles.section}>
-              {canBook && <Link href={bookingContent.path} className={styles.browseCoursesLink}>{bookingContent.button}</Link>}
-              <div className={styles.sectionHeader}>
-                <h2 className={styles.sectionTitle}>
-                  <span className={styles.sectionIcon}><FaBook /></span>
-                  내 강좌
-                </h2>
-              </div>
-
-              {enrollmentsWithProgress.length > 0 ? (
-                <div className={styles.coursesGrid}>
-                  {enrollmentsWithProgress.map((item) => (
-                    <CourseCard
-                      key={item.id}
-                      courseId={item.course.id}
-                      cohortId={item.cohort.id}
-                      courseTitle={item.course.title}
-                      cohortTitle={item.cohort.title}
-                      description={item.course.description}
-                      thumbnailUrl={item.course.thumbnail_url}
-                      totalLessons={item.totalLessons}
-                      completedLessons={item.completedLessons}
-                    />
-                  ))}
-                </div>
-              ) : (
-                <div className={styles.emptyState}>
-                  <div className={styles.emptyIcon}><FaInbox /></div>
-                  <h3 className={styles.emptyTitle}>수강 중인 강좌가 없습니다</h3>
-                  <p className={styles.emptyDescription}>
-                    새로운 강좌를 찾아보세요!
-                  </p>
-                  <Link href="/courses" className={styles.browseCoursesLink}>
-                    강좌 둘러보기
-                  </Link>
-                </div>
-              )}
-            </section>
-          </div>
-        </div>
-      </main>
+      <DashboardView
+        displayName={profile?.name || '학습자'}
+        canBook={canBook}
+        courses={courses}
+        continueCourse={continueCourse}
+        lastStudiedAt={continueCourse && continueCourse.courseId === recentCourseId ? recentStudiedAt : null}
+      />
     </div>
   );
 }

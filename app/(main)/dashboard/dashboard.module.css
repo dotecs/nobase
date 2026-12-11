@@ -1,89 +1,515 @@
+/* 학습 대시보드.
+   우선순위: 이어서 학습하기 → 내 강좌 → 상담 예약.
+   간격·모서리·면 색은 아래 토큰으로만 조절한다. */
 .page {
+  --dash-max: 1200px;
+  --dash-gutter: var(--space-6);
+  --dash-gap: var(--space-6);
+  --dash-radius: var(--radius-2xl);
+  --dash-pad: var(--space-6);
+  --dash-aside: 22rem;
+  --dash-navy: #0b2447;
+  --dash-navy-deep: #071a36;
+  --dash-control-height: 3rem; /* 48px */
+
   min-height: 100vh;
   background-color: var(--color-bg-secondary);
 }
 
 .main {
-  max-width: var(--container-xl);
+  container: dashboard / inline-size;
+  max-width: calc(var(--dash-max) + 2 * var(--dash-gutter));
   margin: 0 auto;
-  padding: var(--space-8) var(--space-6);
+  padding: var(--space-8) var(--dash-gutter) var(--space-16);
 }
 
-.welcomeSection {
-  margin-bottom: var(--space-8);
+/* ── 인사 + 예약 버튼 ── */
+.greeting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--dash-gap);
 }
 
-.welcomeTitle {
-  font-size: var(--text-2xl);
+.greetingText {
+  min-width: 0;
+}
+
+.greetingTitle {
+  font-size: var(--text-3xl);
   font-weight: var(--font-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
   color: var(--color-text);
-  margin-bottom: var(--space-2);
+  overflow-wrap: anywhere;
 }
 
-.welcomeSubtitle {
+.greetingSubtitle {
+  margin-top: var(--space-2);
   font-size: var(--text-base);
   color: var(--color-text-secondary);
 }
 
-.grid {
-  display: flex;
+.bookingButton,
+.primaryLink,
+.heroButton {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--dash-control-height);
+  padding: var(--space-2) var(--space-6);
+  border-radius: var(--radius-xl);
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 
-.mainContent {
+.bookingButton {
+  flex: none;
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+}
+
+.bookingButton:hover {
+  background-color: var(--color-primary-500);
+  border-color: var(--color-primary-500);
+  color: #ffffff;
+}
+
+.primaryLink {
+  background-color: var(--color-primary-500);
+  color: #ffffff;
+}
+
+.primaryLink:hover {
+  background-color: var(--color-primary-600);
+}
+
+/* ── 상단: 이어서 학습하기 + 나의 학습 현황 ── */
+.topRow,
+.contentRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--dash-aside);
+  gap: var(--dash-gap);
+  align-items: stretch;
+}
+
+.topRow {
+  margin-bottom: var(--space-10);
+}
+
+.contentRow {
+  align-items: start;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  padding: var(--space-8);
+  border-radius: var(--dash-radius);
+  background: linear-gradient(120deg, var(--dash-navy-deep) 0%, var(--dash-navy) 55%, #123a73 100%);
+  color: #ffffff;
+}
+
+.heroArt {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: auto;
+  max-width: 55%;
+  fill: none;
+  stroke: rgba(153, 207, 239, 0.35);
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.heroArtDot {
+  fill: rgba(102, 183, 231, 0.55);
+  stroke: none;
+}
+
+.heroBody {
+  position: relative;
+  max-width: 30rem;
+}
+
+.heroReason {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.14);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+.heroEyebrow {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-primary-200);
+}
+
+.heroTitle {
+  margin-top: var(--space-2);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  overflow-wrap: anywhere;
+}
+
+.heroCohort {
+  margin-top: var(--space-2);
+  font-size: var(--text-base);
+  color: rgba(255, 255, 255, 0.82);
+  overflow-wrap: anywhere;
+}
+
+.heroProgress {
+  margin-top: var(--space-6);
+}
+
+.heroProgressRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.heroBar {
+  margin-top: var(--space-2);
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+.heroBarFill {
+  height: 100%;
+  min-width: 0.5rem;
+  border-radius: var(--radius-full);
+  background-color: #5cc8ff;
+}
+
+.heroBarFill[data-empty='true'] {
+  min-width: 0;
+}
+
+.heroButton {
+  margin-top: var(--space-6);
+  background-color: #ffffff;
+  color: var(--color-primary-600);
+}
+
+.heroButton:hover {
+  background-color: var(--color-primary-50);
+}
+
+.heroButton:focus-visible,
+.hero a:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* 흰 카드 공통 */
+.stats,
+.bookingCard,
+.linkList,
+.emptyState {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--dash-radius);
+  box-shadow: var(--shadow-xs);
+}
+
+.stats,
+.bookingCard {
+  padding: var(--dash-pad);
+}
+
+.panelTitle {
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-snug);
+  color: var(--color-text);
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.statsBody {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  flex: 1;
+  margin-top: var(--space-4);
+}
+
+.statsList {
+  flex: 1 1 11rem;
+  min-width: 0;
+}
+
+.statsItem {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+}
+
+.statsItem + .statsItem {
+  border-top: 1px solid var(--color-border);
+}
+
+.statsItem dt {
+  white-space: nowrap;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.statsItem dd {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: var(--color-text);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.statsTotal {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--color-text-tertiary);
+}
+
+.ring {
+  position: relative;
+  flex: none;
+  width: 6.5rem;
+  height: 6.5rem;
+  margin: 0 auto;
+}
+
+.ring svg {
   width: 100%;
+  height: 100%;
 }
 
-.section {
-  margin-bottom: var(--space-8);
+.ringTrack,
+.ringValue {
+  fill: none;
+  stroke-width: 10;
+}
+
+.ringTrack {
+  stroke: var(--color-bg-tertiary);
+}
+
+.ringValue {
+  stroke: var(--color-primary-500);
+  stroke-linecap: round;
+}
+
+.ringLabel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+}
+
+.ringLabel strong {
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+  color: var(--color-text);
+}
+
+.ringLabel span {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+/* ── 내 강좌 ── */
+.coursesSection {
+  min-width: 0;
 }
 
 .sectionHeader {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  min-height: var(--dash-control-height);
   margin-bottom: var(--space-4);
 }
 
 .sectionTitle {
-  font-size: var(--text-lg);
-  font-weight: var(--font-semibold);
-  color: var(--color-text);
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: var(--color-text);
 }
 
-.sectionIcon {
-  font-size: var(--text-xl);
-}
-
-.sectionLink {
+.sectionCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-secondary);
   font-size: var(--text-sm);
-  color: var(--color-primary-600);
+  font-weight: var(--font-semibold);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filterButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.filterButton:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.filterButton[aria-pressed='true'] {
+  background-color: var(--color-primary-500);
+  border-color: var(--color-primary-500);
+  color: #ffffff;
+}
+
+.filterCount {
   font-weight: var(--font-medium);
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
 }
 
-.sectionLink:hover {
-  text-decoration: underline;
-}
-
+/* 2열 Grid + stretch: 같은 행의 카드 높이를 맞춘다. 카드 내부 정렬은 CourseCard가 책임진다. */
 .coursesGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: var(--space-6);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--dash-gap);
+  align-items: stretch;
 }
 
+.coursesItem {
+  display: flex;
+  min-width: 0;
+}
+
+.coursesItem > * {
+  flex: 1 1 auto;
+}
+
+/* ── 보조 패널 ── */
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  /* 내 강좌 제목 줄 높이만큼 내려 카드 윗선을 맞춘다 */
+  padding-top: calc(var(--dash-control-height) + var(--space-4));
+}
+
+.bookingCard {
+  background: linear-gradient(160deg, var(--color-bg) 40%, var(--color-primary-50) 100%);
+}
+
+.bookingText {
+  margin: var(--space-2) 0 var(--space-5);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.linkList {
+  overflow: hidden;
+}
+
+.linkItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+  transition: background-color var(--transition-fast);
+}
+
+.linkItem + .linkItem {
+  border-top: 1px solid var(--color-border);
+}
+
+.linkItem:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.linkItem:focus-visible {
+  outline-offset: -2px;
+}
+
+.linkItem span {
+  flex: 1;
+}
+
+.linkIcon {
+  color: var(--color-text-secondary);
+}
+
+.linkChevron {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+}
+
+/* ── 빈 상태 ── */
 .emptyState {
   text-align: center;
   padding: var(--space-12) var(--space-8);
-  background-color: var(--color-bg);
-  border-radius: var(--radius-xl);
-  border: 1px dashed var(--color-border);
+  border-style: dashed;
 }
 
 .emptyIcon {
   font-size: 3rem;
+  color: var(--color-text-muted);
   margin-bottom: var(--space-4);
 }
 
@@ -101,82 +527,62 @@
   line-height: 1.5;
 }
 
-.sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
+/* 다크 모드: 밝은 면 전용 그라데이션 제거 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .bookingCard { background: var(--color-bg); }
 }
 
-.announcementsCard {
-  background-color: var(--color-bg);
-  border-radius: var(--radius-xl);
-  padding: var(--space-5);
-  border: 1px solid var(--color-border);
+[data-theme='dark'] .bookingCard {
+  background: var(--color-bg);
 }
 
-.announcementItem {
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--color-border);
+/* ── 반응형 ──
+   기준은 화면 폭(px)이 아니라 본문 컨테이너 폭(rem)이다.
+   글자만 확대해도 같은 규칙으로 1열 배치로 넘어간다. */
+@container dashboard (max-width: 64rem) {
+  /* 보조 패널을 본문 아래로 */
+  .topRow,
+  .contentRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aside {
+    padding-top: 0;
+  }
 }
 
-.announcementItem:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+@container dashboard (max-width: 40rem) {
+  .greetingTitle,
+  .heroTitle {
+    font-size: var(--text-2xl);
+  }
+
+  .hero {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .heroArt {
+    opacity: 0.5;
+  }
+
+  .heroButton,
+  .bookingButton {
+    width: 100%;
+  }
+
+  .coursesGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-.announcementItem:first-child {
-  padding-top: 0;
-}
+@media (max-width: 700px) {
+  .page {
+    --dash-gutter: var(--space-4);
+    --dash-gap: var(--space-4);
+    --dash-pad: var(--space-5);
+  }
 
-.announcementBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-1);
-}
-
-.announcementPinned {
-  color: var(--color-warning);
-}
-
-.announcementTitle {
-  font-size: var(--text-sm);
-  font-weight: var(--font-medium);
-  color: var(--color-text);
-  line-height: 1.4;
-  display: -webkit-box;
-  line-clamp: 2;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.announcementTitle:hover {
-  color: var(--color-primary-600);
-}
-
-.emptyAnnouncements {
-  padding: var(--space-6);
-  text-align: center;
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-.browseCoursesLink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-3) var(--space-6);
-  background-color: var(--color-primary);
-  color: white;
-  font-weight: var(--font-medium);
-  border-radius: var(--radius-lg);
-  text-decoration: none;
-  transition: background-color var(--transition-fast);
-}
-
-.browseCoursesLink:hover {
-  background-color: var(--color-primary-600);
+  .main {
+    padding-top: var(--space-6);
+  }
 }
