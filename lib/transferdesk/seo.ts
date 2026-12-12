@@ -4,6 +4,7 @@ import { loadContent } from './content';
 import { isPreview } from './settings';
 import { TRANSFERDESK_ORIGIN } from './routing';
 import { lineById } from '@/content/transferdesk/lines';
+import { crosstab, schools } from '@/content/transferdesk/crosstab/meta';
 
 export const siteName = '환승안내소';
 export const siteDescription = '편입을 준비하며 묻게 되는 질문에 하나씩 답합니다.';
@@ -17,7 +18,7 @@ export function pageMetadata(path: string, title: string, description: string, a
     alternates: { canonical: canonical(path) },
     robots: { index: !isPreview(), follow: true },
     openGraph: { title: fullTitle, description, url: canonical(path), siteName, locale: 'ko_KR', images,
-      ...(article ? { type: 'article' as const, publishedTime: article.published, modifiedTime: article.updated, authors: ['한철민'] } : { type: 'website' as const }) },
+      ...(article ? { type: 'article' as const, publishedTime: article.published, modifiedTime: article.updated } : { type: 'website' as const }) },
     twitter: { card: 'summary_large_image', title: fullTitle, description, images: images.map(i => i.url) },
   };
 }
@@ -30,7 +31,7 @@ export function guideStructuredData(guide: Guide) {
   const description = guide.description || guide.answer;
   return { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', headline: guide.title, description, datePublished: guide.published, dateModified: guide.updated,
-      author: { '@type': 'Person', name: '한철민' }, publisher: organization, mainEntityOfPage: url, image: canonical('/transferdesk/share.png'), inLanguage: 'ko-KR' },
+      author: { '@id': organization['@id'] }, publisher: organization, mainEntityOfPage: url, image: canonical('/transferdesk/share.png'), inLanguage: 'ko-KR' },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: siteName, item: canonical('/') },
       { '@type': 'ListItem', position: 2, name: lineById(guide.line).name, item: canonical(`/#line-${guide.line}`) },
@@ -52,6 +53,13 @@ export function publishedPages(data = loadContent()) {
   // The glossary has no editorial updated date yet; do not invent a lastmod.
   if (data.glossary.status === 'published') pages.push({ path: '/glossary' });
   for (const guide of data.guides) if (guide.status === 'published') pages.push({ path: `/guide/${guide.slug}`, updated: guide.updated });
+  if (crosstab.status === 'published') {
+    for (const path of ['/univ', ...schools.map(school => `/univ/${school.slug}`), '/exam-subjects']) pages.push({ path, updated: crosstab.reviewed });
+  }
   return pages;
+}
+export function breadcrumbStructuredData(items: { name: string; path: string }[]) {
+  return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: siteName, path: '/' }, ...items]
+    .map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: canonical(item.path) })) };
 }
 export function serializeJsonLd(data: unknown) { return JSON.stringify(data).replace(/</g, '\\u003c'); }
