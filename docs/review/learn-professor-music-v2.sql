@@ -12,7 +12,7 @@
 --   '{순번}-{id}-intro-v1__{Suno 원제목}.wav' 이름으로 둔다.
 --   인트로로 쓸 때는 8~12초로 잘라야 한다. 지금 파일은 자르지 않은 전체 곡이다.
 -- 순서: 파일이 운영에 배포된 뒤에 실행한다(배포 전에 경로를 먼저 넣지 않는다).
--- 적용 여부: 아직 적용하지 않음.
+-- 적용 여부: 2026-12-12 운영(nobase911)에 적용. 7행 갱신.
 update public.learn_professors set music='{"main":"/learn/professors/rio/intro-v1.mp3"}'::jsonb, updated_at=now() where id='rio' and music is null;
 update public.learn_professors set music='{"main":"/learn/professors/ordin/intro-v1.mp3"}'::jsonb, updated_at=now() where id='ordin' and music is null;
 update public.learn_professors set music='{"main":"/learn/professors/serin/intro-v1.mp3"}'::jsonb, updated_at=now() where id='serin' and music is null;
