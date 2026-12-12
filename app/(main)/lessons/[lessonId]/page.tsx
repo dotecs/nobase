@@ -10,6 +10,8 @@ import ContentTabs from './ContentTabs';
 import VideoPlayer from './VideoPlayer';
 import QuestionSection from './QuestionSection';
 import { STORAGE_BUCKETS } from '@/lib/storage';
+import { courseEnrollmentAccess } from '@/lib/cohort-closure';
+import CohortClosedNotice from '@/components/CohortClosedNotice/CohortClosedNotice';
 import styles from './lesson.module.css';
 import { Resource, Profile, Lesson, LessonProgress, LessonVideo } from '@/lib/database.types';
 
@@ -96,18 +98,21 @@ export default async function LessonPage({ params }: LessonPageProps) {
   }
 
   // 등록 확인
-  const { data: enrollment } = await supabase
-    .from('enrollments')
-    .select('*, cohorts!inner(id, course_id)')
-    .eq('user_id', user.id)
-    .eq('status', 'active')
-    .eq('cohorts.course_id', course.id)
-    .limit(1)
-    .maybeSingle();
+  // 종료된 기수의 수강 등록은 근거가 되지 않는다. 같은 강좌의 열린 기수에 수강 중이면 그 기수로 본다.
+  const access = await courseEnrollmentAccess(supabase, user.id, course.id);
 
-  const cohort = (enrollment as any)?.cohorts as { id: string; course_id: string } | null;
+  if (access.reason === 'cohort_closed') {
+    return (
+      <div className={styles.page}>
+        <Header userName={profile?.name || user.email} isLoggedIn={true} userRole={profile?.role} />
+        <CohortClosedNotice />
+      </div>
+    );
+  }
 
-  if (!enrollment || !cohort) {
+  const cohort = access.granted && access.cohortId ? { id: access.cohortId, course_id: course.id as string } : null;
+
+  if (!cohort) {
     return (
       <div className={styles.page}>
         <Header userName={profile?.name || user.email} isLoggedIn={true} userRole={profile?.role} />

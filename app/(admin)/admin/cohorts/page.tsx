@@ -76,6 +76,11 @@ export default async function CohortsPage() {
                     <span className={`${styles.badge} ${cohort.is_active ? styles.published : styles.draft}`}>
                       {cohort.is_active ? '활성' : '비활성'}
                     </span>
+                    {cohort.closed_at && (
+                      <span className={`${styles.badge} ${styles.draft}`} title={`${new Date(cohort.closed_at).toLocaleString('ko-KR')} 종료`}>
+                        종료됨
+                      </span>
+                    )}
                   </td>
                   <td>
                     <div className={styles.actions}>

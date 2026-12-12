@@ -1,4 +1,4 @@
 import { transferdeskNotFound } from '@/lib/transferdesk/responses';
+import { isPreview } from '@/lib/transferdesk/settings';
 
-// Until the page release, recognized but unimplemented information URLs are 404.
-export function GET() { return transferdeskNotFound(); }
+export function GET() { return transferdeskNotFound(isPreview()); }

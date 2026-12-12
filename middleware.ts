@@ -20,15 +20,20 @@ export async function middleware(request: NextRequest) {
     const url = request.nextUrl.clone()
     url.pathname = INTERNAL_PREFIX + (decision.pathname === '/' ? '' : decision.pathname)
     const response = decision.rewrite ? NextResponse.rewrite(url) : NextResponse.next()
-    // The routing-only release is not ready for indexing, including production.
-    response.headers.set('X-Robots-Tag', 'noindex')
+    // Only the canonical domain in a production deployment may be indexed.
+    if (!decision.rewrite || process.env.VERCEL_ENV !== 'production') {
+      response.headers.set('X-Robots-Tag', 'noindex')
+    }
     return response
   }
   return await updateSession(request)
 }
 
 export const config = {
-  // Host isolation must also run on image-suffixed API paths. Existing nobase
-  // exclusions are retained in skippedByOriginalMatcher after the host branch.
-  matcher: ['/:path*'],
+  matcher: [
+    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    // Keep nobase assets outside middleware; catch all transferdesk paths.
+    { source: '/:path*', has: [{ type: 'host', value: '(www\\.)?transferdesk\\.net' }] },
+    '/td/:path*',
+  ],
 }

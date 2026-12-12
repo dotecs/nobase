@@ -768,6 +768,9 @@ export interface Database {
           max_students: number | null
           price: number
           original_price: number | null
+          closed_at: string | null
+          closed_by: string | null
+          closed_reason: string | null
           created_at: string
           updated_at: string
         }
@@ -782,6 +785,9 @@ export interface Database {
           max_students?: number | null
           price?: number
           original_price?: number | null
+          closed_at?: string | null
+          closed_by?: string | null
+          closed_reason?: string | null
           created_at?: string
           updated_at?: string
         }
@@ -796,6 +802,9 @@ export interface Database {
           max_students?: number | null
           price?: number
           original_price?: number | null
+          closed_at?: string | null
+          closed_by?: string | null
+          closed_reason?: string | null
           created_at?: string
           updated_at?: string
         }

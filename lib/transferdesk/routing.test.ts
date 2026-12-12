@@ -122,15 +122,18 @@ describe('nobase regressions and discovery isolation', () => {
       expect(updateSession).not.toHaveBeenCalled();
     },
   );
-  it('has an empty routing-stage sitemap and closed robots with no nobase links', async () => {
+  it('lists published pages only and keeps local robots closed with no nobase links', async () => {
     const xml = await sitemap().text();
     expect(xml).toContain('<urlset');
-    expect(xml).not.toContain('<loc>');
+    expect(xml).toContain('<loc>https://transferdesk.net</loc>');
+    expect(xml).not.toContain('/guide/');
+    expect(xml).not.toContain('/glossary');
     expect(xml).not.toContain('nobase911.com');
-    expect(await robots().text()).toBe('User-agent: *\nDisallow: /\n');
+    expect(await robots(request('localhost:3000', '/td/robots.txt')).text()).toBe('User-agent: *\nDisallow: /\n');
   });
   it('returns 404 for unimplemented information pages without streaming a 200 shell', async () => {
     expect(missing().status).toBe(404);
-    expect(await missing().text()).not.toContain('노베이스구조대');
+    // B adds the required operator disclosure in the footer, not nobase's shell.
+    expect(await missing().text()).toContain('<title>페이지를 찾을 수 없습니다 | 환승안내소</title>');
   });
 });

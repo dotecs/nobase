@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { createServerSupabaseClient, getUser, getProfile } from '@/lib/supabase-server';
 import { Header, ErrorPage } from '@/components';
 import { Profile, Announcement } from '@/lib/database.types';
+import { cohortEnrollmentAccess } from '@/lib/cohort-closure';
+import CohortClosedNotice from '@/components/CohortClosedNotice/CohortClosedNotice';
 import { FaThumbtack } from 'react-icons/fa';
 import styles from '../announcements.module.css';
 
@@ -57,15 +59,18 @@ export default async function AnnouncementDetailPage({ params }: AnnouncementDet
   }
 
   // 접근 권한 확인 (해당 cohort에 등록되어 있는지)
-  const { data: enrollment } = await supabase
-    .from('enrollments')
-    .select('id')
-    .eq('user_id', user.id)
-    .eq('cohort_id', announcement.cohort_id)
-    .eq('status', 'active')
-    .single();
+  const access = await cohortEnrollmentAccess(supabase, user.id, announcement.cohort_id);
 
-  if (!enrollment) {
+  if (access.reason === 'cohort_closed') {
+    return (
+      <div className={styles.detailPage}>
+        <Header userName={profile?.name || user.email} isLoggedIn={true} userRole={profile?.role} />
+        <CohortClosedNotice />
+      </div>
+    );
+  }
+
+  if (!access.granted) {
     return (
       <div className={styles.detailPage}>
         <Header userName={profile?.name || user.email} isLoggedIn={true} userRole={profile?.role} />

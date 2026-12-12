@@ -7,6 +7,8 @@ import { Header, ErrorPage } from '@/components';
 import { Profile, Course, Cohort, Announcement, Subject, Enrollment } from '@/lib/database.types';
 import { FaBook, FaCalendarAlt, FaBullhorn, FaThumbtack, FaChevronRight, FaGraduationCap, FaPlayCircle, FaUserTie, FaLock } from 'react-icons/fa';
 import { INTERVIEW_WORKBOOK_PATH } from '@/lib/interview-workbook';
+import { isCohortClosed } from '@/lib/cohort-closure';
+import CohortClosedNotice from '@/components/CohortClosedNotice/CohortClosedNotice';
 import styles from './course.module.css';
 
 interface CoursePageProps {
@@ -72,6 +74,16 @@ export default async function CoursePage({ params }: CoursePageProps) {
 
   if (!course || !cohort) {
     notFound();
+  }
+
+  // 종료된 기수: 수강 상태가 그대로여도 강의 자료에 접근할 수 없다
+  if (isCohortClosed(cohort)) {
+    return (
+      <div className={styles.page}>
+        <Header userName={profile?.name || user.email} isLoggedIn={true} userRole={profile?.role} />
+        <CohortClosedNotice />
+      </div>
+    );
   }
 
   const courseId = course.id;

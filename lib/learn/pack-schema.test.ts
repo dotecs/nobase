@@ -82,8 +82,9 @@ describe('learn access with mocked enrollment data', () => {
   it.each([
     ['admin', [], true, 'admin'],
     ['student', [], false, 'not_enrolled'],
-    ['student', [{ cohort: { course: { slug: 'root-math' } } }], true, 'enrolled'],
-    ['student', [{ cohort: { course: { slug: 'other' } } }], false, 'not_enrolled'],
+    ['student', [{ status: 'active', cohort: { closed_at: null, course: { slug: 'root-math' } } }], true, 'enrolled'],
+    ['student', [{ status: 'active', cohort: { closed_at: '2026-12-01T00:00:00Z', course: { slug: 'root-math' } } }], false, 'cohort_closed'],
+    ['student', [{ status: 'active', cohort: { closed_at: null, course: { slug: 'other' } } }], false, 'not_enrolled'],
   ] as const)('%s 접근 결과 %s', async (role, rows, granted, reason) => {
     const filters: [string, unknown][] = [];
     const query = {

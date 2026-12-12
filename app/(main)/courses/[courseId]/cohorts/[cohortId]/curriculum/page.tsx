@@ -5,6 +5,8 @@ import { createServerSupabaseClient, getUser, getProfile } from '@/lib/supabase-
 import { Header, ErrorPage } from '@/components';
 import { Profile, Course, Cohort, Lesson, Subject } from '@/lib/database.types';
 import { FaCheck, FaClock, FaLock, FaArrowLeft } from 'react-icons/fa';
+import { isCohortClosed } from '@/lib/cohort-closure';
+import CohortClosedNotice from '@/components/CohortClosedNotice/CohortClosedNotice';
 import styles from './curriculum.module.css';
 
 interface CurriculumPageProps {
@@ -74,6 +76,16 @@ export default async function CurriculumPage({ params, searchParams }: Curriculu
 
   if (!course || !cohort) {
     notFound();
+  }
+
+  // 종료된 기수: 수강 상태가 그대로여도 강의 자료에 접근할 수 없다
+  if (isCohortClosed(cohort)) {
+    return (
+      <div className={styles.page}>
+        <Header userName={profile?.name || user.email} isLoggedIn={true} userRole={profile?.role} />
+        <CohortClosedNotice />
+      </div>
+    );
   }
 
   const courseId = course.id;

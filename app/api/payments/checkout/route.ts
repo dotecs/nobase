@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getUser, createServerSupabaseClient } from '@/lib/supabase-server'
 import { createAdminSupabaseClient } from '@/lib/supabase-admin'
 import { Cohort, Course } from '@/lib/database.types'
+import { isCohortClosed } from '@/lib/cohort-closure'
 
 /**
  * 카드결제 주문 생성 (토스페이먼츠 결제 전 단계)
@@ -30,7 +31,7 @@ export async function POST(request: NextRequest) {
     .single()
 
   const cohort = cohortData as (Cohort & { courses: Course }) | null
-  if (!cohort || !cohort.courses) {
+  if (!cohort || !cohort.courses || isCohortClosed(cohort)) {
     return NextResponse.json({ error: '모집 중인 기수가 아닙니다.' }, { status: 404 })
   }
   if (!cohort.price || cohort.price <= 0) {

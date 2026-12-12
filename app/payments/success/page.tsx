@@ -88,6 +88,7 @@ export default async function PaymentSuccessPage({ searchParams }: SuccessPagePr
           } as never)
           .eq('id', payment.id)
 
+        // 결제 도중 기수가 종료됐어도 결제는 이미 승인됐으므로 등록은 남긴다. 접근은 기수 종료 판정이 막는다.
         const { error: enrollError } = await admin.from('enrollments').insert({
           user_id: payment.user_id,
           cohort_id: payment.cohort_id,
