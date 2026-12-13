@@ -44,7 +44,7 @@ export function ArticleBody({ body }: { body: string }) {
         groups[groups.length - 1].push(block);
       }
       return <section key={i} data-kind={section.kind} className={section.kind === 'opinion' ? styles.opinion : undefined}>
-        <h2>{section.title}{section.kind === 'opinion' && <span> · 한철민</span>}</h2>
+        <h2>{section.title}</h2>
         {groups.length > 0 ? <div className={styles.debate}>{groups.map((blocks, j) => <div key={j}><Blocks blocks={blocks}/></div>)}</div> : <Blocks blocks={section.blocks}/>}
       </section>;
     })}
