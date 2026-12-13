@@ -122,11 +122,12 @@ describe('crosstab draft boundary', () => {
     for (const path of ['/univ', '/univ/yonsei', '/exam-subjects']) expect(isInformationPath(path)).toBe(true);
     for (const path of ['/univ/', '/univ/Yonsei', '/univ/a/b', '/univ/yonsei.json', '/major/math']) expect(isInformationPath(path)).toBe(false);
   });
-  it('stays out of the menu and sitemap in production while it is a draft', () => {
-    expect(crosstab.status).toBe('draft');
+  it('is in the production menu and sitemap only when published', () => {
+    const published = crosstab.status === 'published';
     vi.stubEnv('VERCEL_ENV', 'production');
-    expect(renderToStaticMarkup(<Header/>)).not.toContain('/univ');
-    expect(publishedPages().some(page => page.path.startsWith('/univ') || page.path === '/exam-subjects')).toBe(false);
+    expect(renderToStaticMarkup(<Header/>).includes('href="/univ"')).toBe(published);
+    const paths = publishedPages().map(page => page.path).filter(path => path.startsWith('/univ') || path === '/exam-subjects');
+    expect(paths).toEqual(published ? ['/univ', ...schools.map(school => `/univ/${school.slug}`), '/exam-subjects'] : []);
     vi.stubEnv('VERCEL_ENV', 'preview');
     expect(renderToStaticMarkup(<Header/>)).toContain('href="/td/univ"');
   });
