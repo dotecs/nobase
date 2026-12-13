@@ -25,10 +25,11 @@ function LessonRow({ lesson, multiPack }: { lesson: CatalogLesson; multiPack: bo
   </li>;
 }
 
-export function CurriculumTree({ catalog, packs }: { catalog: Catalog; packs: PackSummary[] }) {
+/** embedded: 과목 상세의 강의 탭처럼 다른 화면 안에 넣을 때. 제목과 전체 요약을 빼고 과목을 펼친 채로 보여 준다. */
+export function CurriculumTree({ catalog, packs, embedded = false }: { catalog: Catalog; packs: PackSummary[]; embedded?: boolean }) {
   const [filter, setFilter] = useState<Filter>('all'), [query, setQuery] = useState('');
   // 강의가 있는 과목·대단원만 처음에 펼친다.
-  const [open, setOpen] = useState<Record<string, boolean>>(() => Object.fromEntries(catalog.subjects.flatMap(subject => [[subject.id, subject.covered > 0], ...subject.units.map(unit => [unit.id, unit.topics.some(topic => topic.lessons.length > 0)] as [string, boolean])])));
+  const [open, setOpen] = useState<Record<string, boolean>>(() => Object.fromEntries(catalog.subjects.flatMap(subject => [[subject.id, embedded || subject.covered > 0], ...subject.units.map(unit => [unit.id, unit.topics.some(topic => topic.lessons.length > 0)] as [string, boolean])])));
   const narrowed = filter !== 'all' || query.trim() !== '', multiPack = packs.length > 1;
 
   const tree = useMemo(() => {
@@ -46,11 +47,11 @@ export function CurriculumTree({ catalog, packs }: { catalog: Catalog; packs: Pa
   const setAll = (value: boolean) => setOpen(Object.fromEntries(catalog.subjects.flatMap(subject => [[subject.id, value], ...subject.units.map(unit => [unit.id, value] as [string, boolean])])));
   const shown = tree.reduce((n, subject) => n + subject.units.reduce((m, unit) => m + unit.topics.length, 0), 0), t = catalog.totals;
 
-  return <section className={styles.page}>
-    <header className={styles.header}>
+  return <section className={embedded ? styles.embedded : styles.page}>
+    {!embedded && <header className={styles.header}>
       <h1>전체 커리큘럼</h1>
       <p className={styles.summary}>소단원 {t.covered}/{t.topics}에 강의 {t.lessons}개 · {packs.map(pack => `${pack.title}(${pack.access} ${pack.count}강)`).join(' · ')}</p>
-    </header>
+    </header>}
 
     <div className={styles.toolbar}>
       <div className={styles.filters} role="group" aria-label="보기">{FILTERS.map(item => <button key={item.id} type="button" aria-pressed={filter === item.id} onClick={() => setFilter(item.id)}>{item.label}</button>)}</div>
