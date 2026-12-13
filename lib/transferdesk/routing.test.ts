@@ -20,7 +20,7 @@ function request(host: string, path: string, init?: ConstructorParameters<typeof
 beforeEach(() => { updateSession.mockReset(); updateSession.mockResolvedValue(NextResponse.next()); });
 
 describe('transferdesk host boundary', () => {
-  it.each(['/', '/guide/what-is-transfer-math', '/glossary', '/notices', '/about', '/sitemap.xml', '/robots.txt'])(
+  it.each(['/', '/guide/what-is-transfer-math', '/glossary', '/notices', '/about', '/univ', '/univ/yonsei', '/exam-subjects', '/sitemap.xml', '/robots.txt'])(
     '%s rewrites without session calls', async path => {
       const response = await middleware(request('transferdesk.net', `${path}?utm_source=test`));
       const target = new URL(response.headers.get('x-middleware-rewrite')!);
@@ -32,7 +32,7 @@ describe('transferdesk host boundary', () => {
   );
   it.each(['/login', '/courses', '/dashboard', '/api/test', '/api/test.png', '/community', '/me',
     '/payments/success', '/auth/callback', '/learn', '/td', '/td/guide/test', '/logo_sim_b.png',
-    '/favicon.ico', '/_next/image', '/guide/a/b', '/guide/INVALID', '/glossary.json'])(
+    '/favicon.ico', '/_next/image', '/guide/a/b', '/guide/INVALID', '/glossary.json', '/univ/a/b', '/univ/Yonsei', '/major/math'])(
     '%s is a real 404 rather than a nobase page', async path => {
       const response = await middleware(request('transferdesk.net', path));
       expect(response.status).toBe(404);
