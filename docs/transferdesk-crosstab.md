@@ -17,10 +17,10 @@
 - CSV의 `note`, `page`, `confidence` 칸은 화면에 내지 않는다. `note`에는 자료를 옮긴 사람의 작업 메모가 섞여 있다.
 - 숫자만 적힌 칸에는 단위를 붙여 보여 준다(7 → 7배수, 25 → 25문항, 2 → 2명). 값은 바꾸지 않는다.
 
-## 공개 상태
+## 공개 상태 (2026-12-13 공개)
 
-- `content/transferdesk/crosstab/meta.ts`의 `status`가 `draft`다. 운영 빌드에서는 세 주소가 404이고 메뉴와 sitemap에 없다. 로컬과 preview에서는 보인다.
-- 공개하려면 `status`를 `published`로 바꾼다. 그러면 메뉴에 "학교별 전형"이 생기고 sitemap에 12개 주소가 들어간다.
+- `content/transferdesk/crosstab/meta.ts`의 `status`가 `published`다. 메뉴에 "학교별 전형"이 있고 sitemap에 12개 주소가 들어간다.
+- 내리려면 `status`를 `draft`로 바꾼다. 그러면 운영에서 세 주소가 404가 되고 메뉴와 sitemap에서 빠진다.
 
 ## 기존 파일 변경
 

@@ -4,7 +4,7 @@
  * CSV는 요강과 경쟁률 표의 표기를 그대로 둔다. 고칠 때는 근거 그림과 대조한 뒤 고친다.
  */
 export const crosstab = {
-  status: 'draft' as 'draft' | 'published',
+  status: 'published' as 'draft' | 'published',
   /** 요건 표의 기준 학년도 */
   year: 2027,
   /** 자료를 마지막으로 그림과 대조한 날 */
