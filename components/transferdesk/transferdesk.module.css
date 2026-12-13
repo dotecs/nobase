@@ -144,6 +144,18 @@
 .fold summary { cursor: pointer; font-weight: 600; }
 .fold ul { list-style: disc; padding-left: 20px; margin-top: 10px; }
 .fold p { margin-top: 10px; }
+.cross { border-collapse: collapse; font-size: 13px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.cross caption { text-align: left; color: var(--td-muted); padding: 12px 12px 8px; }
+.cross th, .cross td { padding: 8px 10px; border-top: 1px solid var(--td-border); border-left: 1px solid var(--td-border); text-align: left; vertical-align: top; min-width: 132px; }
+.cross thead th { background: var(--td-soft); white-space: nowrap; }
+.cross th:first-child { position: sticky; left: 0; z-index: 1; min-width: 104px; max-width: 128px; border-left: 0; background: var(--td-panel); }
+.cross thead th:first-child { background: var(--td-soft); }
+.cross .crossArea th { position: static; max-width: none; background: var(--td-soft); font-size: 14px; }
+.cross .crossArea span { position: sticky; left: 10px; }
+.crossUnit + .crossUnit { margin-top: 8px; }
+.crossUnit strong { font-weight: 600; }
+.crossUnit small { color: var(--td-muted); }
+.tags a[aria-current="page"] { font-weight: 700; border-color: currentColor; }
 .scroll { overflow-x: auto; margin: 20px 0; border: 1px solid var(--td-border); border-radius: 12px; background: var(--td-panel); }
 .pivot { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }
 .pivot caption { text-align: left; color: var(--td-muted); padding: 12px 12px 8px; }

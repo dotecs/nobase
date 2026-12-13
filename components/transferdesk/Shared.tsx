@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 import { contentVisible, href, freeHref, settings } from '@/lib/transferdesk/settings';
-import { crosstab } from '@/content/transferdesk/crosstab/meta';
+import { crosstab, majorTable } from '@/content/transferdesk/crosstab/meta';
 import type { LineId } from '@/content/transferdesk/lines';
 import { lineById } from '@/content/transferdesk/lines';
 import styles from './transferdesk.module.css';
 
-const navigation = [['노선도', '/#route-map'], ['입학처 소식', '/notices'], ['학교별 전형', '/univ'], ['용어 사전', '/glossary'], ['운영 원칙', '/about']];
-export function Navigation() { return <>{navigation.filter(([, path]) => path !== '/univ' || contentVisible(crosstab.status)).map(([label, path]) => <a href={href(path)} key={path}>{label}</a>)}</>; }
+const navigation = [['노선도', '/#route-map'], ['입학처 소식', '/notices'], ['학교별 전형', '/univ'], ['교차표', '/table'], ['용어 사전', '/glossary'], ['운영 원칙', '/about']];
+export function Navigation() { return <>{navigation.filter(([, path]) => (path !== '/univ' || contentVisible(crosstab.status)) && (path !== '/table' || contentVisible(majorTable.status))).map(([label, path]) => <a href={href(path)} key={path}>{label}</a>)}</>; }
 export function Header() { return <header className={styles.header}><div className={styles.headerInner}>
   <a className={styles.wordmark} href={href('/')}>환승안내소</a>
   <nav className={styles.desktopNav} aria-label="주 메뉴"><Navigation/></nav>

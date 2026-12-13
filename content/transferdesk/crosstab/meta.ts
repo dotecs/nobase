@@ -11,6 +11,9 @@ export const crosstab = {
   reviewed: '2026-12-11',
 };
 
+/** 대학×학과 교차표(/table)의 공개 상태. 학과 묶음 기준은 lib/transferdesk/majors.ts에 있다. */
+export const majorTable = { status: 'draft' as 'draft' | 'published' };
+
 export type School = { slug: string; name: string; full: string };
 /** 가나다순. slug는 주소(/univ/<slug>)에 쓴다. */
 export const schools: School[] = [

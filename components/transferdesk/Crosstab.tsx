@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { crosstab, schools } from '@/content/transferdesk/crosstab/meta';
+import { crosstab, majorTable, schools } from '@/content/transferdesk/crosstab/meta';
 import type { Admission, Competition, PivotRow, Requirement, SchoolData, SubjectGroup } from '@/lib/transferdesk/crosstab';
 import { ADMISSIONS, TOTAL_UNIT, withUnit } from '@/lib/transferdesk/crosstab';
-import { href, settings } from '@/lib/transferdesk/settings';
+import { contentVisible, href, settings } from '@/lib/transferdesk/settings';
 import { Breadcrumb, FreeLessons } from './Shared';
 import styles from './transferdesk.module.css';
 
@@ -83,7 +83,7 @@ export function UnivIndexPage({ list }: { list: SchoolData[] }) {
       </tr>)}</tbody>
     </table></div>
     <p className={styles.muted}>한 줄은 모집단위 하나의 전형 하나(일반편입 또는 학사편입)입니다. 자료가 없는 학년도는 대학의 공개 자료를 확인하지 못한 해입니다.</p></section>
-    <section className={styles.noticeSection}><h2>다르게 찾기</h2><p><a href={href('/exam-subjects')}>필기 과목 조합으로 찾기 →</a></p></section>
+    <section className={styles.noticeSection}><h2>다르게 찾기</h2><p><a href={href('/exam-subjects')}>필기 과목 조합으로 찾기 →</a></p>{contentVisible(majorTable.status) && <p><a href={href('/table')}>대학 × 학과 교차표로 보기 →</a></p>}</section>
     <section className={styles.noticeSection}><h2>읽는 법</h2>
       <p>대학과 공공기관이 공개한 자료만 옮깁니다. 요강에 없는 내용은 “요강에 없음”이라고 적습니다.</p>
       <p>모집인원과 경쟁률은 대학이 적은 숫자만 싣습니다. 환승안내소가 계산해 넣거나 숫자에 해석을 붙이지 않습니다.</p>
