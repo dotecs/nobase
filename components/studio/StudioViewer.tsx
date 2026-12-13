@@ -1,5 +1,11 @@
 'use client';
-import {useEffect,useMemo,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
+import {StudioIntro,introMeta} from './StudioIntro';
+import {StudioSoundtrack} from './sound/StudioSoundtrack';
+import {useStudioSound} from './sound/useStudioSound';
+import {MemoConceptContext} from './chalk/MemoContext';
+import {routeNext,type LessonRoute} from '@/lib/learn/lessons/route';
+import {INTRO_SECONDS,type LessonHost} from '@/lib/learn/professors/host';
 import {usePortrait} from './StageLayout';
 import {PortraitSurface} from './PortraitSurface';
 import {useLessonCompletion} from './useLessonCompletion';
@@ -29,17 +35,23 @@ import {StudioStage} from './stages/StudioStage';
 import {StageControls} from './stages/StageControls';
 import {TraceDrawer} from './TraceDrawer';
 const EMPTY_AUDIO:Record<string,string>={},EMPTY_DURATIONS:Record<string,number|null>={},EMPTY_GRAPH={nodes:[] as ConceptNode[],edges:[] as ConceptEdge[]};
-export type StudioViewerProps={initialTheme?:'dark'|'light';saveTheme?:(theme:'dark'|'light')=>Promise<unknown>;autoplayFirst?:boolean;admin?:boolean;referenceLessonId?:string;course?:CurriculumView;alignments?:Record<string,Alignment|null>;frame?:boolean;chrome?:boolean;lesson:Lesson;graph?:typeof EMPTY_GRAPH;audio?:Record<string,string>;durations?:Record<string,number|null>;record?:(events:LessonEvent[])=>Promise<{error?:string}>;loadConcept?:ConceptLoader;recordDuration?:(id:string,ms:number)=>Promise<unknown>;refreshAudio?:()=>Promise<Record<string,string>>;startPractice?:()=>Promise<{id?:string;error?:string;empty_reason?:string|null}>;/** 무료 시청자에게 '연습 문제로' 대신 보여 줄 상담 버튼 */cta?:{label:string;href:string};/** 비로그인 시청자 — 다음 강의는 카카오 로그인 후 */guest?:boolean;/** 같은 강의의 원본 동영상(embed URL) */video?:{title:string;src:string;open?:boolean};/** 강의를 맡은 교수의 스튜디오 배경 */background?:ProfessorBackground};
+export type StudioViewerProps={initialTheme?:'dark'|'light';saveTheme?:(theme:'dark'|'light')=>Promise<unknown>;autoplayFirst?:boolean;admin?:boolean;referenceLessonId?:string;course?:CurriculumView;alignments?:Record<string,Alignment|null>;frame?:boolean;chrome?:boolean;lesson:Lesson;graph?:typeof EMPTY_GRAPH;audio?:Record<string,string>;durations?:Record<string,number|null>;record?:(events:LessonEvent[])=>Promise<{error?:string}>;loadConcept?:ConceptLoader;recordDuration?:(id:string,ms:number)=>Promise<unknown>;refreshAudio?:()=>Promise<Record<string,string>>;startPractice?:()=>Promise<{id?:string;error?:string;empty_reason?:string|null}>;/** 무료 시청자에게 '연습 문제로' 대신 보여 줄 상담 버튼 */cta?:{label:string;href:string};/** 비로그인 시청자 — 다음 강의는 카카오 로그인 후 */guest?:boolean;/** 같은 강의의 원본 동영상(embed URL) */video?:{title:string;src:string;open?:boolean};/** 강의를 맡은 교수의 스튜디오 배경 */background?:ProfessorBackground;/** 강의를 맡은 교수(도입 화면·머리글·왼쪽 패널·배경음악). 없으면 교수 칸 없이 그린다 */host?:LessonHost;/** 이 학습자에게 지금 필요한 강의(왼쪽 패널·끝 화면·이어 듣기) */route?:LessonRoute;/** 진단 전 수강생에게 진단 안내를 보여 준다 */diagnosticHint?:boolean};
 
 export function StudioViewer(props:StudioViewerProps){return <LessonViewer key={props.lesson.id} {...props}/>;}
 
-function LessonViewer({lesson,course,alignments,graph=EMPTY_GRAPH,audio=EMPTY_AUDIO,durations=EMPTY_DURATIONS,record,loadConcept,recordDuration,startPractice,refreshAudio,frame=false,chrome=true,admin=false,referenceLessonId=lesson.id,autoplayFirst=false,initialTheme,saveTheme,cta,guest=false,video,background}:StudioViewerProps){
+function LessonViewer({lesson,course,alignments,graph=EMPTY_GRAPH,audio=EMPTY_AUDIO,durations=EMPTY_DURATIONS,record,loadConcept,recordDuration,startPractice,refreshAudio,frame=false,chrome=true,admin=false,referenceLessonId=lesson.id,autoplayFirst=false,initialTheme,saveTheme,cta,guest=false,video,background,host,route,diagnosticHint=false}:StudioViewerProps){
   const [videoOpen,setVideoOpen]=useState(Boolean(video?.open));
+  const sound=useStudioSound(),[lessonPlaying,setLessonPlaying]=useState(false);
+  // 도입 화면: 처음부터 볼 때만(이어 보기·장면 지정·이어 듣기로 넘어온 강은 생략). 교수가 없는 강의는 띄우지 않는다.
+  const [intro,setIntro]=useState<'pending'|'open'|'done'>('pending'),startLesson=useRef<()=>void>(()=>{});
   const [measured,setMeasured]=useState<Record<string,number>>({});
   const known=useMemo(()=>({...durations,...measured}),[durations,measured]);
   const clock=useMemo(()=>lessonClock(lesson,known),[lesson,known]);
   const nav=useLessonNavigation(lesson,clock,autoplayFirst),index=nav.cursor.index,scene=lesson.scenes[index],events=useLessonEvents(record);
   const [theme,setThemeState]=useState<'dark'|'light'>(initialTheme??'light'),[focused,setFocused]=useState(false),[captions,setCaptions]=useState(true),[manual,setManual]=useState<number|null>(null),[concept,setConcept]=useState<string|null>(null),[trace,setTrace]=useState<string|null>(null),[gaps,setGaps]=useState<string[]>([]),[notice,setNotice]=useState('');
+  useEffect(()=>{if(nav.ready&&intro==='pending')setIntro(host&&chrome&&!frame&&!autoplayFirst&&nav.time===0?'open':'done');},[nav.ready,nav.time,intro,host,chrome,frame,autoplayFirst]);
+  useEffect(()=>{try{if(localStorage.getItem('studio.captions')==='off')setCaptions(false);}catch{}},[]);
+  const toggleCaptions=()=>setCaptions(value=>{const next=!value;try{localStorage.setItem('studio.captions',next?'on':'off');}catch{}return next;});
   const changeTheme=(next:'dark'|'light')=>{setThemeState(next);void saveTheme?.(next);};
   const [waiting,setWaiting]=useState(false),[answered,setAnswered]=useState(false),[sceneBar,setSceneBar]=useState(false);
   useEffect(()=>{setTrace(null);setConcept(null);setManual(null);setWaiting(false);setAnswered(false);},[scene.id]);
@@ -49,7 +61,7 @@ function LessonViewer({lesson,course,alignments,graph=EMPTY_GRAPH,audio=EMPTY_AU
   useEffect(()=>{try{setAutoAdvance(localStorage.getItem('studio.autoNextLesson')==='on');}catch{}},[]);
   const toggleAutoAdvance=()=>{const enabled=!autoAdvance;setAutoAdvance(enabled);try{localStorage.setItem('studio.autoNextLesson',enabled?'on':'off');}catch{}};
   const completion=useLessonCompletion(()=>{nav.markComplete();emit({type:'complete',payload:{scene_id:scene.id}});void events.flush();});
-  const nextAction=nextLessonAction(course,lesson.id),next=guest&&nextAction.lessonId?{...nextAction,label:'카카오 로그인하고 다음 강의'}:nextAction;
+  const sequenceNext=nextLessonAction(course,lesson.id),recommended=guest?undefined:routeNext(route,course?.query),nextAction=recommended??sequenceNext,next=guest&&nextAction.lessonId?{...nextAction,label:'카카오 로그인하고 다음 강의'}:nextAction;
   const shownCourse=course&&completion.completed?{...course,completed:[...new Set([...(course.completed??[]),lesson.id])]}:course;
   const [adminMode,setAdminMode]=useState(true);
   useEffect(()=>{try{if(localStorage.getItem('studio.adminMode')==='off')setAdminMode(false);}catch{}},[]);
@@ -62,26 +74,27 @@ function LessonViewer({lesson,course,alignments,graph=EMPTY_GRAPH,audio=EMPTY_AU
   const proceed=async()=>{nav.save();await events.flush();window.location.assign(next.href);};
   const practice=async()=>{if(!startPractice)return;setNotice('학습을 준비하고 있어요.');try{await events.flush();const result=await startPractice();if(result.id)window.location.assign('/learn/session/'+encodeURIComponent(result.id));else setNotice(result.error??'학습 홈에서 다음 학습을 확인해 주세요.');}catch{setNotice('학습을 시작하지 못했습니다. 다시 시도해 주세요.');}};
   return <StudioFrame enabled={frame}><StudioPlayer key={scene.id+':'+nav.ready} scene={scene} initialTime={nav.cursor.local} seekRequest={nav.cursor} autoplay={nav.ready&&nav.cursor.autoplay} autoplayDelay={nav.phase==='in'?120:0}
-    onSceneEnd={sceneEnded} onProgress={(local)=>{if(nav.ready)nav.progress(index,local);}} onKnownDuration={(id,ms)=>setMeasured(old=>({...old,[id]:ms}))}
+    onSceneEnd={sceneEnded} onProgress={(local,playing)=>{setLessonPlaying(playing);if(nav.ready)nav.progress(index,local);}} onKnownDuration={(id,ms)=>setMeasured(old=>({...old,[id]:ms}))}
     transport={adminOn&&sceneBar?undefined:{time:nav.time,total:clock.total,chapters:lesson.scenes.map((s,i)=>({title:sceneTitle(s),time:clock.sceneStarts[i]})),onSeek:seekLesson}}
-    referenceLessonId={adminOn&&chrome?referenceLessonId:undefined} showCaptions={captions} onToggleCaptions={()=>setCaptions(value=>!value)} audioUrls={audio} alignments={alignments} durations={known} worked={lesson.kind==='worked'} onEvent={nav.ready?emit:undefined} onDuration={recordDuration} refreshAudio={refreshAudio}
+    referenceLessonId={adminOn&&chrome?referenceLessonId:undefined} showCaptions={captions} onToggleCaptions={toggleCaptions} music={host?.music?{on:sound.on,volume:sound.volume,onToggle:sound.toggle,onVolume:sound.setVolume}:undefined} audioUrls={audio} alignments={alignments} durations={known} worked={lesson.kind==='worked'} onEvent={nav.ready?emit:undefined} onDuration={recordDuration} refreshAudio={refreshAudio}
     onPrevious={()=>adminOn?move(index-1):seekLesson(nav.time-5000,true)} onNext={()=>adminOn?(index===lesson.scenes.length-1?completion.show():move(index+1)):seekLesson(nav.time+5000,true)} onResume={()=>{setManual(null);if(nav.time>=clock.total)seekLesson(0,true);}} onSeek={()=>setManual(null)}>
-    {({state,sentenceStart,bar,caption,pause,seek,ended})=>{
+    {({state,sentenceStart,bar,caption,pause,play,seek,ended})=>{
+      startLesson.current=play;
       const explored=exploredState(scene,state,manual),display=nav.phase?{...explored,suppressMoves:true,chalk:[],callouts:[],regions:[],tints:{},tintOpacity:{},highlight:null,highlightOpacity:0,dimOthers:false,pulses:{}}:explored;
       const value=scene.stage.type==='slider'?display.params[scene.stage.param.name]:0;
       const explore=(value:number)=>{pause();seek(sentenceStart);setManual(value);};
       const player=<>{bar}{events.notice&&<p role="status">{events.notice}</p>}</>;
-      return <StudioShell onOpenVideo={video?()=>{pause();setVideoOpen(true);}:undefined} lessonTitle={lesson.title} contents={<LessonContents scenes={lesson.scenes} index={index} completed={nav.completed} onSelect={target=>{pause();move(target);}}/>} transition={nav.phase}
+      return <StudioShell onOpenVideo={video?()=>{pause();setVideoOpen(true);}:undefined} lessonTitle={lesson.title} captionsOn={captions} eyebrow={host?[host.subject,host.name].filter(Boolean).join(' · '):undefined} contents={<LessonContents scenes={lesson.scenes} index={index} completed={nav.completed} onSelect={target=>{pause();move(target);}}/>} transition={nav.phase}
         adminMode={adminMode} onAdminModeChange={admin&&chrome?toggleAdminMode:undefined} frame={frame} chrome={chrome} focusMode={focused} onFocusChange={setFocused} theme={theme} onThemeChange={changeTheme} scene={scene} background={background}
         reference={adminOn&&chrome?<ReferenceChip key={referenceLessonId+'#'+scene.id} lessonId={referenceLessonId} id={scene.id}/>:undefined}
-        sidebar={<CourseSidebar lesson={lesson} course={shownCourse} time={nav.time} total={clock.total}/>}
+        sidebar={<CourseSidebar lesson={lesson} course={shownCourse} time={nav.time} total={clock.total} host={host} route={route} diagnosticHint={diagnosticHint}/>}
         controls={['graph','slider'].includes(scene.stage.type)?<StageControls scene={scene} value={value} onGrab={()=>explore(value)} onExplore={explore}/>:undefined}
-        stage={<ChalkStage scene={scene} state={display}><StudioStage scene={scene} state={display} conceptNames={names} openConcept={loadConcept?id=>{pause();setConcept(id);}:undefined}
+        stage={<MemoConceptContext.Provider value={loadConcept?id=>{pause();setConcept(id);}:undefined}><ChalkStage scene={scene} state={display}><StudioStage scene={scene} state={display} conceptNames={names} openConcept={loadConcept?id=>{pause();setConcept(id);}:undefined}
           onWhy={id=>emit({type:'why_click',payload:{scene_id:scene.id,concept_id:id}})} onTrace={id=>{pause();setTrace(id);emit({type:'dontknow',payload:{scene_id:scene.id,concept_id:id}});}}
-          onQuiz={(option_id,correct)=>{emit({type:'quiz',payload:{scene_id:scene.id,option_id,correct}});if(correct){setAnswered(true);if(waiting||ended)continueLesson();}}}/></ChalkStage>}
+          onQuiz={(option_id,correct)=>{emit({type:'quiz',payload:{scene_id:scene.id,option_id,correct}});if(correct){setAnswered(true);if(waiting||ended)continueLesson();}}}/></ChalkStage></MemoConceptContext.Provider>}
         caption={caption} player={player}
-        navigation={<LessonNavigation admin={adminOn} sceneBar={sceneBar} onScope={()=>setSceneBar(value=>!value)} autoAdvance={autoAdvance} onToggleAutoAdvance={toggleAutoAdvance} completionLabel={next.label} player={player} scenes={lesson.scenes} index={index} ended={ended} waiting={waiting||(ended&&sceneNeedsContinue(scene))} waitingHint={scene.stage.type==='slider'?'직접 움직여 본 뒤 계속을 누르세요':undefined} onContinue={continueLesson} onMove={target=>{pause();move(target);}} onComplete={()=>{pause();completion.show();}}/>}
-        overlay={<><StudioComplete lessonProgress={adminOn?undefined:nav.time/clock.total} autoNext={autoAdvance} open={completion.open} seen={nav.completed.length} total={lesson.scenes.length} elapsed={nav.elapsed} gaps={gaps.map(id=>({id,name:names[id]??id}))} next={next} onClose={completion.close} onProceed={proceed} onPractice={startPractice?()=>void practice():undefined} cta={cta} notice={notice||events.notice}/>{concept&&loadConcept&&<ConceptDialog key={concept} id={concept} load={loadConcept} onClose={()=>setConcept(null)}/>}{videoOpen&&video&&<StudioVideoDialog title={video.title} src={video.src} onClose={()=>setVideoOpen(false)}/>}{trace&&<TraceDrawer onClose={()=>setTrace(null)}><ConceptTrace key={trace} start={trace} nodes={graph.nodes} edges={graph.edges} onEvent={emit} onClose={()=>setTrace(null)}/></TraceDrawer>}</>}/>;
+        navigation={<LessonNavigation admin={adminOn} sceneBar={sceneBar} onScope={()=>setSceneBar(value=>!value)} autoAdvance={autoAdvance} onToggleAutoAdvance={toggleAutoAdvance} autoLabel={recommended?'추천 강의 이어 듣기':undefined} completionLabel={next.label} player={player} scenes={lesson.scenes} index={index} ended={ended} waiting={waiting||(ended&&sceneNeedsContinue(scene))} waitingHint={scene.stage.type==='slider'?'직접 움직여 본 뒤 계속을 누르세요':undefined} onContinue={continueLesson} onMove={target=>{pause();move(target);}} onComplete={()=>{pause();completion.show();}}/>}
+        overlay={<>{intro==='open'&&host&&<StudioIntro host={host} title={lesson.title} goal={lesson.goal??lesson.intro} meta={introMeta(clock.total,lesson.scenes.length)} seconds={INTRO_SECONDS} music={sound.on} onDone={()=>{setIntro('done');startLesson.current();}}/>}{host?.music&&sound.on&&intro==='done'&&<StudioSoundtrack src={host.music} playing={lessonPlaying} volume={sound.volume}/>}<StudioComplete recommend={recommended?{title:recommended.title,reason:recommended.reason}:undefined} lessonProgress={adminOn?undefined:nav.time/clock.total} autoNext={autoAdvance} open={completion.open} seen={nav.completed.length} total={lesson.scenes.length} elapsed={nav.elapsed} gaps={gaps.map(id=>({id,name:names[id]??id}))} next={next} onClose={completion.close} onProceed={proceed} onPractice={startPractice?()=>void practice():undefined} cta={cta} notice={notice||events.notice}/>{concept&&loadConcept&&<ConceptDialog key={concept} id={concept} load={loadConcept} onClose={()=>setConcept(null)}/>}{videoOpen&&video&&<StudioVideoDialog title={video.title} src={video.src} onClose={()=>setVideoOpen(false)}/>}{trace&&<TraceDrawer onClose={()=>setTrace(null)}><ConceptTrace key={trace} start={trace} nodes={graph.nodes} edges={graph.edges} onEvent={emit} onClose={()=>setTrace(null)}/></TraceDrawer>}</>}/>;
     }}
   </StudioPlayer></StudioFrame>;
 }

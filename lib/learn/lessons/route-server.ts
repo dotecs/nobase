@@ -1,0 +1,26 @@
+import 'next/headers';
+import {createAdminSupabaseClient} from '@/lib/supabase-admin';
+import type {AbilityState} from '../types';
+import {legacyAbilityIds} from './abilities';
+import type {CurriculumView} from './curriculum';
+import {planLessonRoute,routeLessons,standardStates,type LessonRoute} from './route';
+
+/** 옛 능력 번호의 출처 이름(ability-links.json의 legacy 키). 학습자 상태 표는 이 번호로 적혀 있다. */
+const LEGACY_SOURCE='root-math';
+
+/**
+ * 이 학습자에게 지금 필요한 강의(왼쪽 패널, 끝 화면, 이어 듣기). 읽기만 한다.
+ * 로그인하지 않았거나 상태를 읽지 못하면 본 강의만으로 짠다 — 실패해도 강의는 열려야 한다.
+ */
+export async function loadLessonRoute(lessonId:string,course:CurriculumView|undefined,userId:string|null):Promise<LessonRoute|undefined>{
+ if(!course)return undefined;
+ let states:Record<string,AbilityState>={};
+ if(userId){
+  try{
+   const result=await createAdminSupabaseClient().from('learn_ability_states').select('ability_id,state').eq('user_id',userId).limit(2000);
+   if(!result.error)states=standardStates((result.data??[]) as unknown as {ability_id:string;state:AbilityState}[],id=>legacyAbilityIds(LEGACY_SOURCE,id));
+  }catch{ /* 상태 없이 짠다. */ }
+ }
+ const route=planLessonRoute({lessonId,lessons:routeLessons(course),completed:course.completed,states});
+ return route.gains.length||route.cards.length?route:undefined;
+}

@@ -64,3 +64,51 @@
 
 .resume { display:flex; align-items:center; gap:10px; margin:8px 0 16px; color:var(--studio-accent); padding:10px; border-radius:10px; background:var(--studio-panel); text-decoration:none; }
 .resume small { display:block; color:var(--studio-muted); margin-top:4px; }
+
+/* 추천 패널(spec-learning-studio-hud 2-2): 교수 한 줄, 이 강의로 얻는 능력, 지금 필요한 강의, 건너뛴 강의, 접힌 전체 과정. */
+.current h2 { margin-bottom:12px; }
+.current .host { display:flex; align-items:center; gap:10px; margin:0 0 4px; line-height:1.35; color:var(--studio-muted); }
+.host img { width:40px; height:40px; flex:none; border-radius:50%; object-fit:cover; object-position:center top; border:1px solid var(--studio-card-border); }
+.host b { display:block; color:var(--studio-text); font-size:13px; font-weight:600; }
+.sidebar .host small { font-size:12px; }
+.current .progress { margin-top:14px; color:var(--studio-muted); line-height:1.4; }
+.gains,.route { padding:0 4px 18px; margin-bottom:18px; border-bottom:1px solid var(--studio-card-border); }
+.gains h3,.route h3 { margin:0 0 8px; font-size:14px; font-weight:600; color:var(--studio-text); }
+.gains .goal { margin-bottom:10px; font-size:12px; line-height:1.6; color:var(--studio-muted); }
+.sidebar .gains ul { padding:0; margin:0; }
+.sidebar .gains li { display:flex; align-items:center; gap:10px; padding:5px 0; font-size:13px; line-height:1.45; color:var(--studio-text); }
+.sidebar .gains li::before { display:none; }
+.sidebar .gains li i { width:10px; height:10px; flex:none; border-radius:50%; border:1px solid var(--studio-muted); background:transparent; }
+.sidebar .gains li[data-state="done"] i { background:var(--studio-text); border-color:var(--studio-text); }
+.sidebar .gains li[data-state="repair"] i { background:var(--studio-accent); border-color:var(--studio-accent); }
+.sidebar .gains li>span { display:block; min-width:0; flex:1; padding:0; border:0; border-radius:0; }
+.gains li p { margin:0; }
+.sidebar .gains li small { flex:none; font-size:10px; color:var(--studio-muted); }
+.sidebar .gains li[data-state="repair"] small { color:var(--studio-accent); }
+.routeGoal { margin:0 0 10px; font-size:12px; line-height:1.5; color:var(--studio-muted); }
+.routeGoal p { display:inline; margin:0; }
+.route ol { list-style:none; padding:0; margin:0; display:grid; gap:8px; }
+.sidebar .route ol li::before { display:none; }
+.sidebar .route ol li a,.sidebar .route ol li>span { display:grid; gap:3px; align-items:start; padding:10px 12px; border:1px solid var(--studio-card-border); border-radius:10px; background:var(--studio-card); color:var(--studio-text); text-decoration:none; }
+.sidebar .route ol li a:hover { border-color:var(--studio-accent); }
+.sidebar .route ol li[data-first="true"] a,.sidebar .route ol li[data-first="true"]>span { border-color:var(--studio-accent); background:var(--studio-panel); padding:12px; }
+.route em { width:fit-content; margin-bottom:4px; padding:2px 8px; border-radius:999px; background:var(--studio-accent); color:var(--studio-bg); font-size:10px; font-style:normal; font-weight:600; line-height:16px; }
+.route strong { font-size:13px; font-weight:600; line-height:1.4; }
+.route li[data-first="true"] strong { font-size:15px; }
+.cardAbility,.cardReason { font-size:11px; line-height:1.5; color:var(--studio-muted); }
+.cardAbility p { margin:0; }
+.cardReason { color:var(--studio-text); opacity:.82; }
+.route li[data-reason="repair"] .cardReason { color:var(--studio-accent); opacity:1; }
+.hint { display:block; margin-top:10px; font-size:12px; color:var(--studio-accent); text-decoration:underline; text-underline-offset:3px; }
+.sidebar details.skipped { margin-top:10px; border-top:0; }
+.sidebar details.skipped summary { padding:8px 0; font-size:12px; color:var(--studio-muted); }
+.sidebar details.skipped[open] summary { color:var(--studio-muted); }
+.skipped p { margin:0 0 6px; font-size:11px; line-height:1.5; color:var(--studio-muted); }
+.sidebar .skipped ul { padding:0; }
+.sidebar .skipped li a { padding:8px 4px; gap:10px; font-size:12px; }
+.sidebar .skipped li::before { display:none; }
+.sidebar .skipped li i { display:grid; place-items:center; width:14px; height:14px; border-color:var(--studio-muted); color:var(--studio-muted); }
+.skipped li i svg { width:10px; height:10px; stroke-width:3; }
+.sidebar details.all { border-top:0; }
+.sidebar details.all>summary { padding:6px 4px 14px; font-size:14px; font-weight:600; color:var(--studio-text); }
+.sidebar details.all[open]>summary { color:var(--studio-text); }

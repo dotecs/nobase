@@ -1,0 +1,28 @@
+/* 도입 화면(spec-learning-studio-hud 2-5). 스튜디오 전체를 덮고, 뒤의 교수 배경이 은은하게 비친다. */
+.intro { position:absolute; inset:0; z-index:40; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); align-items:center; gap:clamp(24px,5vw,96px); padding:clamp(24px,6vw,120px); color:var(--studio-text); background:color-mix(in srgb,var(--studio-bg) 94%,transparent); backdrop-filter:blur(8px); transition:opacity 400ms ease; }
+.intro[data-leaving="true"] { opacity:0; pointer-events:none; }
+.portrait { justify-self:end; height:min(60dvh,560px); aspect-ratio:3/4; max-width:100%; border-radius:20px; overflow:hidden; border:1px solid var(--studio-card-border); background:var(--studio-panel); }
+.portrait img { display:block; width:100%; height:100%; object-fit:cover; object-position:center top; }
+.text { min-width:0; max-width:560px; grid-column:2; }
+.intro:not(:has(.portrait)) .text { grid-column:1/-1; justify-self:center; text-align:center; }
+.intro:not(:has(.portrait)) .start { margin-inline:auto; }
+.eyebrow { margin:0 0 12px; font-size:15px; color:var(--studio-muted); }
+.text h2 { margin:0 0 12px; font-size:clamp(24px,3vw,36px); font-weight:700; line-height:1.3; }
+.goal { margin:0 0 28px; font-size:17px; line-height:1.6; }
+.goal p { margin:0; }
+.start { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-width:200px; min-height:52px; padding:0 28px; border:0; border-radius:var(--radius-button); background:var(--color-primary-500); color:var(--color-gray-50); font-size:17px !important; font-weight:600; cursor:pointer; }
+.start:hover:not(:disabled) { background:var(--color-primary-600); }
+.start:disabled { opacity:.7 !important; }
+.start svg { width:18px; height:18px; fill:currentColor; }
+.meta { margin:16px 0 0; font-size:14px; color:var(--studio-muted); }
+.skip { position:absolute; right:32px; bottom:28px; min-height:44px; padding:0 14px; border:0; border-radius:10px; background:transparent; color:var(--studio-muted); font-size:13px !important; }
+.skip:hover { color:var(--studio-text); background:var(--studio-panel); }
+/* 세로·좁은 화면: 초상은 위 가운데, 버튼은 엄지가 닿는 아래쪽. */
+@media(max-width:767px),(orientation:portrait) and (max-width:1023px) {
+ .intro { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; align-items:end; justify-items:center; gap:20px; padding:24px 20px calc(88px + env(safe-area-inset-bottom)); text-align:center; }
+ .portrait { justify-self:center; align-self:end; height:min(38dvh,320px); }
+ .text { grid-column:1; }
+ .start { width:100%; }
+ .skip { right:12px; bottom:calc(16px + env(safe-area-inset-bottom)); }
+}
+@media(prefers-reduced-motion:reduce) { .intro { transition:none; } }

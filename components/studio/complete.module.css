@@ -12,3 +12,10 @@
 .actions a,.actions button { display:flex; align-items:center; justify-content:center; min-height:44px; padding:10px 12px; border:1px solid var(--studio-card-border); border-radius:12px; color:var(--studio-text); background:var(--studio-panel); font-size:14px; }
 .actions .primary { grid-column:1/-1; background:var(--studio-accent); color:var(--color-gray-950); font-weight:700; }
 @media(max-width:1023px) { .dialog { inset:auto 0 0; margin:0; width:100%; max-width:100%; border-radius:24px 24px 0 0; padding:24px 24px calc(24px + env(safe-area-inset-bottom)); } }
+
+/* 끝 화면의 추천: 왼쪽 패널의 첫 추천과 같은 강의·같은 이유를 보여 준다. */
+.recommend { display:grid; gap:4px; margin-top:20px; padding:14px 16px; border:1px solid var(--studio-accent); border-radius:12px; background:var(--studio-panel); }
+.recommend small { color:var(--studio-accent); font-size:11px; font-weight:600; }
+.recommend strong { font-size:16px; line-height:1.4; }
+.recommend span { color:var(--studio-muted); font-size:13px; line-height:1.5; }
+.recommend+.actions { margin-top:12px; }

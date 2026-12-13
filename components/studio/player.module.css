@@ -29,3 +29,16 @@
 .track .scrub { width:100%; margin:0; }
 .chapter { position:absolute; width:2px; height:10px; top:7px; background:var(--studio-text); transform:translateX(-1px); opacity:.75; pointer-events:auto; }
 @media(max-width:767px) { .player { flex-wrap:wrap; height:auto; min-height:72px; padding:4px 8px; column-gap:8px; } .track { order:5; flex-basis:100%; height:24px; } .time { margin-right:auto; font-size:12px; } }
+
+/* 장면 표시("03 / 08")와 막대 위 장면 제목, 배경음악 버튼(spec-learning-studio-hud 2-4). */
+.scene { flex:none; min-height:44px; padding:0 6px; border:0; border-radius:10px; background:transparent; color:var(--studio-muted); font-size:12px !important; white-space:nowrap; font-variant-numeric:tabular-nums; display:inline-flex; align-items:center; }
+button.scene:hover { background:var(--studio-panel); color:var(--studio-text); }
+.peek { position:absolute; bottom:calc(100% + 10px); transform:translateX(-50%); max-width:min(280px,70vw); padding:4px 10px; border:1px solid var(--studio-card-border); border-radius:8px; background:var(--studio-card); color:var(--studio-text); font-size:12px; line-height:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; pointer-events:none; z-index:2; }
+.music { position:relative; display:inline-flex; flex:none; }
+.volume { position:absolute; bottom:calc(100% + 6px); right:0; display:flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--studio-card-border); border-radius:12px; background:var(--studio-card); color:var(--studio-muted); z-index:3; }
+.volume::after { content:''; position:absolute; top:100%; left:0; right:0; height:8px; }
+.volume input { width:120px; height:24px; accent-color:var(--studio-accent); cursor:pointer; }
+.volume small { min-width:32px; text-align:right; font-size:11px; font-variant-numeric:tabular-nums; }
+@media(max-width:767px) { .player { column-gap:2px; } .time { font-size:11px; } .scene { font-size:11px !important; padding:0; min-width:0; } .speed { min-width:44px; padding:0; } .volume { right:-4px; } }
+/* 아주 좁은 화면에서는 장면 표시를 빼서 버튼이 두 줄로 넘치지 않게 한다. */
+@media(max-width:379px) { .scene { display:none; } }
