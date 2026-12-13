@@ -29,4 +29,17 @@
 .memo :global(.katex) { font-size:1em; }
 .layer[data-portrait="true"] { stroke-width:2px; }
 .layer[data-portrait="true"] path,.layer[data-portrait="true"] circle,.layer[data-portrait="true"] line,.layer[data-portrait="true"] rect { vector-effect:non-scaling-stroke; }
-.layer[data-portrait="true"] .memo { overflow-wrap:anywhere; white-space:pre-line; }
+.layer[data-portrait="true"] .memo { white-space:normal; }
+
+/* 손글씨 줄(chalk/MemoLines): 원고의 한 줄(22자 이내, data-keep)은 꺾지 않는다. 더 긴 옛 줄만 낱말 사이에서 꺾인다. */
+.memoLine { display:block; white-space:nowrap; }
+.memoLine[data-keep="false"] { white-space:normal; word-break:keep-all; overflow-wrap:break-word; max-width:15.72em; }
+.memoReference { display:block; white-space:nowrap; }
+.memoReferenceLead { display:block; font-size:.7em; line-height:1.2; opacity:.72; }
+.memoReferenceTitle { display:block; white-space:nowrap; }
+/* 세로 화면은 폭이 좁아 꺾을 수밖에 없다. 낱말 사이에서만 꺾고, 강의 참조 제목 줄은 꺾지 않는다(넘치면 덩이를 줄인다). */
+.layer[data-portrait="true"] .memoLine { white-space:normal; word-break:keep-all; overflow-wrap:break-word; max-width:none; }
+.layer[data-portrait="true"] .memoLine :global(.katex) { white-space:nowrap; }
+/* 개념 카드가 연결된 손글씨만 눌린다(필기 층 전체는 눌리지 않는다). */
+.memoText[data-memo-concept] { pointer-events:auto; cursor:pointer; border-bottom:2px dotted currentColor; border-radius:2px; }
+.memoText[data-memo-concept]:focus-visible { outline:2px solid var(--studio-accent); outline-offset:4px; }

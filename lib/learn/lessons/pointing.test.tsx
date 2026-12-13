@@ -102,7 +102,7 @@ it('defines the typography ladder once and keeps fraction text at one em', () =>
   expect(css).toContain('.katex .mfrac) { font-size:1em; }');
   expect(readFileSync('components/studio/graph.module.css', 'utf8')).toContain('var(--studio-type-label)');
   expect(readFileSync('components/studio/items.module.css', 'utf8')).toContain('var(--studio-type-item)');
-  expect(readFileSync('components/studio/HandwrittenMark.tsx', 'utf8')).toContain('var(--studio-type-hand)');
+  expect(readFileSync('components/studio/chalk/Memo.tsx', 'utf8')).toContain('var(--studio-type-hand)');
 });
 
 const course: CurriculumView = { curriculum: { id: 'p', title: '과정', chapters: [{ no: 1, title: '단원', items: [
