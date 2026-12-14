@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {Transport} from '@/components/studio/Transport';
 import {LessonNavigation} from '@/components/studio/LessonNavigation';
+import {parseVoice,voiceLevel} from '@/components/studio/sound/useStudioSound';
 import {shouldAutoHideTransport} from '@/components/studio/StudioShell';
 import {LessonTopBar,topBarLessons,searchLessons} from '@/components/studio/LessonTopBar';
 
@@ -21,6 +22,20 @@ describe('재생 바 배치(영상 플레이어의 익숙한 배치)',()=>{
  it('배경음악 버튼은 재생 버튼 바로 옆이다',()=>{
   const html=renderToStaticMarkup(bar({music:{on:true,volume:.12,onToggle:noop,onVolume:noop}}));
   expect(html.indexOf('일시정지')).toBeLessThan(html.indexOf('배경음악 켜기/끄기'));expect(html.indexOf('배경음악 켜기/끄기')).toBeLessThan(html.indexOf('00:25 / 01:00'));
+ });
+ it('설명 음성 버튼은 재생과 배경음악 사이에 있고, 크기에 따라 음소거 상태를 알린다',()=>{
+  const voice=(level:number)=>({muted:level===0,level,onToggle:noop,onVolume:noop});
+  const html=renderToStaticMarkup(bar({voice:voice(.8),music:{on:true,volume:.12,onToggle:noop,onVolume:noop}}));
+  const order=['일시정지','설명 음성 켜기/끄기','배경음악 켜기/끄기','00:25 / 01:00'].map(text=>html.indexOf(text));
+  expect(order.every(at=>at>=0)).toBe(true);expect([...order].sort((a,b)=>a-b)).toEqual(order);
+  expect(html).toContain('aria-label="설명 음성 켜기/끄기" aria-pressed="true"');
+  expect(renderToStaticMarkup(bar({voice:voice(0)}))).toContain('aria-label="설명 음성 켜기/끄기" aria-pressed="false"');
+  expect(renderToStaticMarkup(bar())).not.toContain('설명 음성');
+ });
+ it('설명 음성 설정: 기본 100%, 음소거해도 음량을 기억하고, 깨진 값은 기본값',()=>{
+  expect(parseVoice(null)).toEqual({muted:false,volume:1});expect(parseVoice('{"muted":true,"volume":0.4}')).toEqual({muted:true,volume:.4});
+  expect(parseVoice('{"volume":7}')).toEqual({muted:false,volume:1});expect(parseVoice('{"volume":0}')).toEqual({muted:false,volume:1});expect(parseVoice('x')).toEqual({muted:false,volume:1});
+  expect(voiceLevel({muted:true,volume:.4})).toBe(0);expect(voiceLevel({muted:false,volume:.4})).toBe(.4);
  });
  it('장면 표시를 누르면 목차가 열린다는 것을 알린다',()=>{
   const html=renderToStaticMarkup(bar({onScenes:noop}));
@@ -47,6 +62,9 @@ describe('강의 화면 배치',()=>{
   expect(revamp).toMatch(/\.navigation \{ position:relative; grid-column:1; grid-row:2; align-self:end;/);
   expect(revamp).toMatch(/\.navigation \{[^}]*background:linear-gradient\(to top,color-mix\(in srgb,var\(--studio-bg\) 72%,transparent\),transparent\)/);
   expect(revamp).toMatch(/@media\(hover:hover\) and \(pointer:fine\) \{\s*\.studio\[data-transport-visible="false"\] \.navigation \{ opacity:0; pointer-events:none; \}/);
+  // 도구가 없을 때는 자막이 그 자리로 내려온다.
+  expect(revamp).toContain('.captionSlot { bottom:calc(var(--studio-caption-dock,var(--studio-dock-space)) + 12px);');
+  expect(revamp).toContain('.studio[data-transport-visible="false"]:not(:has(.navigation :focus-visible)) { --studio-caption-dock:0px; }');
   expect(shouldAutoHideTransport(false,false)).toBe(true);expect(shouldAutoHideTransport(false,true)).toBe(false);
  });
  it('교수 배경은 재생 영역 안에만 깔린다',()=>{

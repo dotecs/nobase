@@ -2,7 +2,7 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {StudioIntro,introMeta} from './StudioIntro';
 import {StudioSoundtrack} from './sound/StudioSoundtrack';
-import {useStudioSound} from './sound/useStudioSound';
+import {useStudioSound,useStudioVoice} from './sound/useStudioSound';
 import {MemoConceptContext} from './chalk/MemoContext';
 import {routeNext,type LessonRoute} from '@/lib/learn/lessons/route';
 import {INTRO_SECONDS,type LessonHost} from '@/lib/learn/professors/host';
@@ -42,7 +42,7 @@ export function StudioViewer(props:StudioViewerProps){return <LessonViewer key={
 
 function LessonViewer({lesson,course,alignments,graph=EMPTY_GRAPH,audio=EMPTY_AUDIO,durations=EMPTY_DURATIONS,record,loadConcept,recordDuration,startPractice,refreshAudio,frame=false,chrome=true,admin=false,referenceLessonId=lesson.id,autoplayFirst=false,initialTheme,saveTheme,cta,guest=false,video,background,host,route,diagnosticHint=false}:StudioViewerProps){
   const [videoOpen,setVideoOpen]=useState(Boolean(video?.open));
-  const sound=useStudioSound(),[lessonPlaying,setLessonPlaying]=useState(false);
+  const sound=useStudioSound(),voice=useStudioVoice(),[lessonPlaying,setLessonPlaying]=useState(false);
   // 도입 화면: 처음부터 볼 때만(이어 보기·장면 지정·이어 듣기로 넘어온 강은 생략). 교수가 없는 강의는 띄우지 않는다.
   const [intro,setIntro]=useState<'pending'|'open'|'done'>('pending'),startLesson=useRef<()=>void>(()=>{});
   const [measured,setMeasured]=useState<Record<string,number>>({});
@@ -77,7 +77,7 @@ function LessonViewer({lesson,course,alignments,graph=EMPTY_GRAPH,audio=EMPTY_AU
   return <StudioFrame enabled={frame}><StudioPlayer key={scene.id+':'+nav.ready} scene={scene} initialTime={nav.cursor.local} seekRequest={nav.cursor} autoplay={nav.ready&&nav.cursor.autoplay} autoplayDelay={nav.phase==='in'?120:0}
     onSceneEnd={sceneEnded} onProgress={(local,playing)=>{setLessonPlaying(playing);if(nav.ready)nav.progress(index,local);}} onKnownDuration={(id,ms)=>setMeasured(old=>({...old,[id]:ms}))}
     transport={adminOn&&sceneBar?undefined:{time:nav.time,total:clock.total,chapters:lesson.scenes.map((s,i)=>({title:sceneTitle(s),time:clock.sceneStarts[i]})),onSeek:seekLesson}}
-    referenceLessonId={adminOn&&chrome?referenceLessonId:undefined} showCaptions={captions} onToggleCaptions={toggleCaptions} music={host?.music?{on:sound.on,volume:sound.volume,onToggle:sound.toggle,onVolume:sound.setVolume}:undefined} audioUrls={audio} alignments={alignments} durations={known} worked={lesson.kind==='worked'} onEvent={nav.ready?emit:undefined} onDuration={recordDuration} refreshAudio={refreshAudio}
+    referenceLessonId={adminOn&&chrome?referenceLessonId:undefined} showCaptions={captions} onToggleCaptions={toggleCaptions} music={host?.music?{on:sound.on,volume:sound.volume,onToggle:sound.toggle,onVolume:sound.setVolume}:undefined} voice={{muted:voice.muted,level:voice.level,onToggle:voice.toggle,onVolume:voice.setVolume}} audioUrls={audio} alignments={alignments} durations={known} worked={lesson.kind==='worked'} onEvent={nav.ready?emit:undefined} onDuration={recordDuration} refreshAudio={refreshAudio}
     onPrevious={()=>adminOn?move(index-1):seekLesson(nav.time-5000,true)} onNext={()=>adminOn?(index===lesson.scenes.length-1?completion.show():move(index+1)):seekLesson(nav.time+5000,true)} onResume={()=>{setManual(null);if(nav.time>=clock.total)seekLesson(0,true);}} onSeek={()=>setManual(null)}>
     {({state,sentenceStart,bar,caption,pause,play,seek,ended})=>{
       startLesson.current=play;
