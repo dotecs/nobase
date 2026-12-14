@@ -65,6 +65,8 @@ describe('강의 화면 배치',()=>{
   // 도구가 없을 때는 자막이 그 자리로 내려온다.
   expect(revamp).toContain('.captionSlot { bottom:calc(var(--studio-caption-dock,calc(var(--studio-dock-space) - 28px)) + 12px);');
   expect(revamp).toContain('.studio[data-transport-visible="false"]:not(:has(.navigation :focus-visible)) { --studio-caption-dock:0px; }');
+  // 도구가 다 사라진 뒤에 자막이 내려온다.
+  expect(revamp).toContain('.captionSlot { transition-delay:200ms; }');expect(studio).toMatch(/\.navigation \{[^}]*transition:opacity 180ms ease/);
   expect(shouldAutoHideTransport(false,false)).toBe(true);expect(shouldAutoHideTransport(false,true)).toBe(false);
  });
  it('교수 배경은 재생 영역 안에만 깔린다',()=>{
