@@ -39,13 +39,13 @@ describe('packs', () => {
 
 describe('lesson number references', () => {
   const token = '앞에서 본 {{강:rm-15|함수의 관계식과 그래프}}';
-  it('shows the number of the pack being viewed, or only the name outside it', () => {
-    expect(resolveRefText(token, free, 'rm-16')).toBe('앞에서 본 15강 함수의 관계식과 그래프');
-    expect(resolveRefText(token, other, 'rm-16')).toBe('앞에서 본 42강 함수의 관계식과 그래프');
+  it('names another lesson without its number, in any pack', () => {
+    expect(resolveRefText(token, free, 'rm-16')).toBe('앞에서 본 함수의 관계식과 그래프');
+    expect(resolveRefText(token, other, 'rm-16')).toBe('앞에서 본 함수의 관계식과 그래프');
     expect(resolveRefText(token, undefined, 'rm-16')).toBe('앞에서 본 함수의 관계식과 그래프');
-    expect(resolveRefText('{{강:rm-15|함수의 관계식과 그래프|번호}}', free, 'rm-16')).toBe('15강');
+    expect(resolveRefText('{{강:rm-15|함수의 관계식과 그래프|번호}}', free, 'rm-16')).toBe('함수의 관계식과 그래프');
     expect(resolveRefText('{{강:rm-15|함수의 관계식과 그래프|번호}}', undefined, 'rm-16')).toBe('함수의 관계식과 그래프');
-    expect(resolveRefText('{{강:self|상수함수}}', free, 'rm-20')).toBe('20강 상수함수');
+    expect(resolveRefText('{{강:self|상수함수}}', free, 'rm-20')).toBe('상수함수');
   });
   it('renumbers the headline eyebrow and leaves scene labels alone', () => {
     expect(resolveEyebrow('15강 · 함수의 관계식과 그래프', other, 'rm-15')).toBe('42강 · 함수의 관계식과 그래프');
@@ -56,7 +56,7 @@ describe('lesson number references', () => {
     const raw = JSON.parse(readFileSync('content/lessons/rm-16.json', 'utf8'));
     raw.scenes[0].narration[0].cue = { ...(raw.scenes[0].narration[0].cue ?? {}), highlight: '{{강:rm-15|함수의 관계식과 그래프}}' };
     const lesson = lessonSchema.parse(raw) as Lesson, shown = resolveLessonRefs(lesson, other);
-    expect(shown.scenes[0].narration[0].cue?.highlight).toBe('42강 함수의 관계식과 그래프');
+    expect(shown.scenes[0].narration[0].cue?.highlight).toBe('함수의 관계식과 그래프');
     expect(shown.scenes[0].headline?.eyebrow).toBe('방정식과 부등식의 의미');
     expect(shown.scenes.map(scene => scene.id)).toEqual(lesson.scenes.map(scene => scene.id));
     expect(shown.scenes.flatMap(scene => scene.narration.map(s => [s.id, s.text, s.tts]))).toEqual(lesson.scenes.flatMap(scene => scene.narration.map(s => [s.id, s.text, s.tts])));
