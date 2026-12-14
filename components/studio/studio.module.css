@@ -197,6 +197,7 @@
  .studio:not([data-focus="true"]):not([data-chrome="false"]) .hostAvatar { display:block; grid-column:1; grid-row:1/3; width:44px; height:44px; border-radius:50%; object-fit:cover; object-position:center top; border:1px solid var(--studio-card-border); }
  .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle h1 { grid-column:2; grid-row:1; font-size:19px; font-weight:700; line-height:26px; }
  .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle .eyebrow { grid-column:2; grid-row:2; padding-right:0; border-right:0; font-size:13px; line-height:20px; }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle[data-accent-bar="true"] h1 { border-left:0; padding-left:0; }
  /* 목차는 재생 바의 장면 표시가 연다. 제목 줄의 목차 버튼은 감추고, 목록은 재생 바 위로 띄운다. */
  .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle [data-studio-contents] { position:static; grid-column:1/-1; height:0; }
  .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle [data-contents-trigger] { display:none; }
