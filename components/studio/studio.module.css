@@ -176,3 +176,29 @@
 }
 /* 2-7 집중 모드: 큰 화면에서는 자막을 키운다. */
 @media(min-width:1600px) { .studio[data-focus="true"] .captionSlot>* { font-size:24px; } }
+
+/* ── 강의 화면 배치 개편(영상 플레이어의 익숙한 배치, docs/spec-learning-studio-hud.md "화면 배치 개편") ──
+   재생 바는 떠 있는 알약이 아니라 무대 아래에 붙은 전체 폭 띠다. 어느 크기에서나 같다. */
+.studio { --studio-dock-space:var(--studio-player-height,64px); }
+.navigation { left:0; right:0; bottom:0; transform:none; width:100%; padding:0 16px 4px; border:0; border-radius:0; box-shadow:none; background:var(--studio-bg); }
+.studio[data-focus="true"] .navigation { width:100%; left:0; padding-left:16px; background:linear-gradient(0deg,var(--studio-bg),color-mix(in srgb,var(--studio-bg) 70%,transparent)); }
+.hostAvatar { display:none; }
+@media(max-width:1023px) { .studio[data-focus="true"] .navigation { padding-left:60px; } }
+@media(max-width:767px) { .navigation { padding:0 8px calc(2px + env(safe-area-inset-bottom)); } }
+
+/* 넓은 화면: 왼쪽에 무대 → 재생 바 → 제목 줄, 오른쪽에 강의 목록. 위쪽 바는 제목 줄이 되어 무대 아래로 내려간다. */
+@media(min-width:1280px) {
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) { --studio-sidebar-width:0px; --studio-dock-space:0px; grid-template-columns:minmax(0,1fr) 380px; grid-template-rows:minmax(0,1fr) auto auto; }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .stageColumn { grid-column:1; grid-row:1; }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .navigation { position:static; grid-column:1; grid-row:2; z-index:auto; }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .topbar { grid-column:1; grid-row:3; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:16px; padding:6px 20px 14px; }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .panel { grid-column:2; grid-row:1/4; border-right:0; border-left:1px solid var(--studio-card-border); }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto; column-gap:12px; row-gap:2px; align-items:center; }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .hostAvatar { display:block; grid-column:1; grid-row:1/3; width:44px; height:44px; border-radius:50%; object-fit:cover; object-position:center top; border:1px solid var(--studio-card-border); }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle h1 { grid-column:2; grid-row:1; font-size:19px; font-weight:700; line-height:26px; }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle .eyebrow { grid-column:2; grid-row:2; padding-right:0; border-right:0; font-size:13px; line-height:20px; }
+ /* 목차는 재생 바의 장면 표시가 연다. 제목 줄의 목차 버튼은 감추고, 목록은 재생 바 위로 띄운다. */
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle [data-studio-contents] { position:static; grid-column:1/-1; height:0; }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle [data-contents-trigger] { display:none; }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle [data-contents-panel] { position:fixed; top:auto; left:16px; bottom:136px; max-height:min(60dvh,calc(100dvh - 160px)); }
+}

@@ -8,6 +8,7 @@ import { stageStateAt } from '@/lib/learn/lessons/stage-state-at';
 import { buildTimeline,PLAYBACK_RATES,timelinePosition } from '@/lib/learn/lessons/timeline';
 import {Caption} from './Caption';
 import {shouldReplaceAudioSource} from '@/lib/learn/lessons/audio-source';
+import {openLessonContents} from './LessonContents';
 import {Transport,type TransportMusic} from './Transport';
 const EMPTY_URLS:Record<string,string>={},EMPTY_DURATIONS:Record<string,number|null>={};
 export type Playback={state:StageState;time:number;sentenceStart:number;playing:boolean;ended:boolean;bar:ReactNode;caption:ReactNode;pause:()=>void;play:()=>void;seek:(time:number)=>void};
@@ -55,7 +56,7 @@ export default function StudioPlayer({initialTime=0,seekRequest,autoplayDelay=0,
  /** 사용자가 장면을 넘겼을 때(다음·이전 내용) 새 장면을 바로 재생한다. 첫 진입은 자동 재생하지 않는다. */
  const autoplayPending=useRef(autoplay);useEffect(()=>{if(!autoplayPending.current)return;const timer=setTimeout(()=>{autoplayPending.current=false;play();},autoplayDelay);return()=>clearTimeout(timer);},[play,autoplayDelay]);
  const requestSeen=useRef(seekRequest?.serial);useEffect(()=>{if(!seekRequest||requestSeen.current===seekRequest.serial)return;requestSeen.current=seekRequest.serial;complete.current=false;seek(seekRequest.local);if(seekRequest.autoplay)play();else pause();},[seekRequest,seek,play,pause]);
- const visible=showCaptions??localCaptions;const bar=<Transport chapters={transport?.chapters} time={transport?.time??snapshot.time} total={transport?.total??timeline.totalMs} playing={playing} rate={rate} captions={visible} onPlay={play} onPause={pause} onSeek={transport?(time)=>{const wasPlaying=clock.current.playing;pause();transport.onSeek(time,wasPlaying);}:seek} onRate={changeRate} onCaptions={()=>{setLocalCaptions(!visible);onToggleCaptions?.();}} audio={!!src} music={music}/>;
+ const visible=showCaptions??localCaptions;const bar=<Transport onScenes={transport?.chapters&&transport.chapters.length>1?openLessonContents:undefined} chapters={transport?.chapters} time={transport?.time??snapshot.time} total={transport?.total??timeline.totalMs} playing={playing} rate={rate} captions={visible} onPlay={play} onPause={pause} onSeek={transport?(time)=>{const wasPlaying=clock.current.playing;pause();transport.onSeek(time,wasPlaying);}:seek} onRate={changeRate} onCaptions={()=>{setLocalCaptions(!visible);onToggleCaptions?.();}} audio={!!src} music={music}/>;
  const caption=visible||referenceLessonId?<Caption referenceLessonId={referenceLessonId} showText={visible} sentence={entry.sentence} alignment={alignments?.[entry.sentence.id]} time={position.localMs} duration={entry.durationMs} worked={worked}/>:null;
  return <>{children({state:snapshot.state,time:snapshot.time,sentenceStart:entry.startMs,playing,ended:position.ended,bar,caption,pause,play,seek})}<audio hidden ref={audio} preload="metadata" onLoadedMetadata={metadata} onError={audioError} onEnded={()=>{const id=audio.current?.dataset.sentence,finished=timeline.entries.find(e=>e.sentence.id===id);if(finished)commit(finished.endMs,true);}}/></>;
 }

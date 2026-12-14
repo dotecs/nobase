@@ -40,3 +40,28 @@
 @media (prefers-reduced-motion: reduce) { .continue[data-waiting="true"] { animation:none; } }
 .continue { min-height:44px; padding:0 20px; border:0; border-radius:var(--radius-button); background:var(--studio-accent); color:var(--studio-bg); font-weight:600; }
 @media(max-width:640px) { .options { flex-wrap:wrap; } .waitingHint { flex-basis:100%; text-align:right; font-size:.82rem; } }
+
+/* 재생 바 한 줄 배치: 진행 막대(위 전체 폭) / 왼쪽 묶음 · 장면 넘김(관리자) · 강의 버튼(계속, 이어 듣기) · 오른쪽 묶음.
+   재생 바(Transport)의 상자를 풀어 그 안의 묶음들을 이 격자의 칸으로 쓴다. */
+.lessonNav { position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto auto auto; grid-template-rows:auto auto; column-gap:8px; row-gap:0; align-items:center; }
+.lessonNav .nav,.lessonNav .transport,.lessonNav .transport>* { display:contents; }
+.lessonNav .actions { grid-column:2; grid-row:2; }
+.options { grid-column:3; grid-row:2; gap:4px; min-width:0; }
+.lessonNav .transport [role="status"] { bottom:calc(100% + 8px); }
+.lessonNav .progress { gap:2px; }
+.lessonNav .progress button { width:40px; height:40px; border-radius:50%; }
+.lessonNav .progress>span { font-size:13px; }
+.waitingHint { font-size:13px; white-space:nowrap; }
+.continue { min-height:36px; padding:0 18px; border-radius:999px; font-size:13px !important; }
+/* 이어 듣기: 글자 대신 스위치로 보인다(이름은 화면 낭독기와 풍선말에 남는다). */
+.autoAdvance[data-switch] { min-height:40px; padding:0 6px; border-radius:999px; background:transparent; }
+.autoAdvance[data-switch]>span,.autoAdvance[data-switch]>small { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.switch { position:relative; display:block; width:36px; height:16px; border-radius:999px; background:color-mix(in srgb,var(--studio-text) 28%,transparent); transition:background 160ms; }
+.switch svg { position:absolute; top:-3px; left:-2px; width:22px; height:22px; padding:4px; border-radius:50%; background:var(--studio-muted); color:var(--studio-bg); transition:transform 160ms,background 160ms; }
+.autoAdvance[data-switch][aria-pressed="true"] { background:transparent; }
+.autoAdvance[data-switch][aria-pressed="true"] .switch { background:color-mix(in srgb,var(--studio-accent) 45%,transparent); }
+.autoAdvance[data-switch][aria-pressed="true"] .switch svg { transform:translateX(18px); background:var(--studio-accent); }
+.autoAdvance[data-switch]:hover { background:color-mix(in srgb,var(--studio-text) 12%,transparent); }
+.autoAdvance:not([data-switch]) { min-height:32px; border-radius:999px; }
+@media(max-width:1023px) { .lessonNav { grid-template-columns:minmax(0,1fr) auto auto auto; column-gap:0; } .lessonNav .progress>span { display:none; } .waitingHint { position:absolute; right:0; bottom:calc(100% + 8px); padding:6px 10px; border-radius:8px; background:var(--studio-card); border:1px solid var(--studio-card-border); } .autoAdvance:not([data-switch]) { display:none; } }
+@media(prefers-reduced-motion:reduce) { .switch,.switch svg { transition:none; } }
