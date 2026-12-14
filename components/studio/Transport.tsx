@@ -1,6 +1,6 @@
 'use client';
 import {useRef,useState} from 'react';
-import {FiPlay,FiPause,FiMusic,FiVolume1,FiVolume2,FiVolumeX,FiChevronRight} from 'react-icons/fi';
+import {FiPlay,FiPause,FiMaximize,FiMinimize,FiMusic,FiVolume1,FiVolume2,FiVolumeX,FiChevronRight} from 'react-icons/fi';
 import {MdClosedCaption,MdClosedCaptionDisabled} from 'react-icons/md';
 import {formatTimelineTime,PLAYBACK_RATES} from '@/lib/learn/lessons/timeline';
 import {STUDIO_MUSIC_MAX} from './sound/useStudioSound';
@@ -23,10 +23,10 @@ const pad=(n:number)=>String(n).padStart(2,'0');
  * 재생 바(영상 플레이어의 익숙한 배치).
  *   위: 전체 폭 진행 막대 — 장면마다 끊어 보이고, 손을 올리거나 끄는 동안 그 자리의 장면 제목이 뜬다.
  *   아래 왼쪽: 재생 · 설명 음성 · 배경음악(둘 다 올리면 음량 막대가 옆으로 펴진다) · 시간 · 지금 장면("03 / 08 장면 제목 ›")
- *   아래 오른쪽: 속도 · 자막
+ *   아래 오른쪽: 속도 · 자막 · 전체 화면
  * 왼쪽·오른쪽 묶음 사이에는 강의 화면이 이어 듣기 같은 버튼을 끼워 넣는다(LessonNavigation).
  */
-export function Transport({time,total,playing,rate,captions,onPlay,onPause,onSeek,onRate,onCaptions,audio,chapters,music,voice,onScenes}:{time:number;total:number;playing:boolean;rate:number;captions:boolean;onPlay:()=>void;onPause:()=>void;onSeek:(time:number)=>void;onRate:(rate:number)=>void;onCaptions:()=>void;audio:boolean;chapters?:{time:number;title:string}[];music?:TransportMusic;voice?:TransportVoice;onScenes?:()=>void}){
+export function Transport({time,total,playing,rate,captions,onPlay,onPause,onSeek,onRate,onCaptions,audio,chapters,music,voice,fullscreen,onScenes}:{time:number;total:number;playing:boolean;rate:number;captions:boolean;onPlay:()=>void;onPause:()=>void;onSeek:(time:number)=>void;onRate:(rate:number)=>void;onCaptions:()=>void;audio:boolean;chapters?:{time:number;title:string}[];music?:TransportMusic;voice?:TransportVoice;/** 전체 화면(집중 모드) 여닫기 */fullscreen?:{on:boolean;onToggle:()=>void};onScenes?:()=>void}){
  const track=useRef<HTMLDivElement>(null),[peek,setPeek]=useState<{left:number;title:string}|null>(null);
  const current=chapters?.length?chapterAt(chapters,time):0;
  const point=(clientX:number)=>{const box=track.current?.getBoundingClientRect();if(!box||!box.width||!chapters?.length||total<=0)return;const ratio=Math.max(0,Math.min(1,(clientX-box.left)/box.width)),index=chapterAt(chapters,ratio*total);setPeek({left:ratio*100,title:pad(index+1)+'　'+chapters[index].title});};
@@ -43,5 +43,6 @@ export function Transport({time,total,playing,rate,captions,onPlay,onPause,onSee
  <div className={styles.right}>
   <select className={styles.speed} aria-label="재생 속도" title="재생 속도" value={rate} onChange={e=>onRate(Number(e.target.value))}>{PLAYBACK_RATES.map(v=><option key={v} value={v}>{v}×</option>)}</select>
   <button type="button" className={styles.icon} data-cc title={captions?'자막 숨기기':'자막 표시'} aria-label="자막 켜기/끄기" aria-pressed={captions} onClick={onCaptions}>{captions?<MdClosedCaption aria-hidden="true"/>:<MdClosedCaptionDisabled aria-hidden="true"/>}</button>
+  {fullscreen&&<button type="button" className={styles.icon} data-fullscreen title={fullscreen.on?'전체 화면 끝내기':'전체 화면'} aria-label="전체 화면" aria-pressed={fullscreen.on} onClick={fullscreen.onToggle}>{fullscreen.on?<FiMinimize aria-hidden="true"/>:<FiMaximize aria-hidden="true"/>}</button>}
  </div>
  </div>;}

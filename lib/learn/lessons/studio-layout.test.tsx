@@ -38,6 +38,12 @@ describe('재생 바 배치(영상 플레이어의 익숙한 배치)',()=>{
   expect(parseVoice('{"volume":7}')).toEqual({muted:false,volume:1});expect(parseVoice('{"volume":0}')).toEqual({muted:false,volume:1});expect(parseVoice('x')).toEqual({muted:false,volume:1});
   expect(voiceLevel({muted:true,volume:.4})).toBe(0);expect(voiceLevel({muted:false,volume:.4})).toBe(.4);
  });
+ it('전체 화면 버튼은 재생 도구의 맨 오른쪽에 있다(제목 줄에는 없다)',()=>{
+  const html=renderToStaticMarkup(bar({fullscreen:{on:false,onToggle:noop}}));
+  expect(html.indexOf('자막 켜기/끄기')).toBeLessThan(html.indexOf('aria-label="전체 화면"'));expect(html).toContain('aria-label="전체 화면" aria-pressed="false"');
+  expect(renderToStaticMarkup(bar({fullscreen:{on:true,onToggle:noop}}))).toContain('title="전체 화면 끝내기"');
+  expect(readFileSync('components/studio/StudioShell.tsx','utf8')).not.toContain('aria-label="집중 모드"');
+ });
  it('장면 표시를 누르면 목차가 열린다는 것을 알린다',()=>{
   const html=renderToStaticMarkup(bar({onScenes:noop}));
   expect(html).toContain('data-contents-toggle');expect(html).toContain('목차 열기');
