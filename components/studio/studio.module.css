@@ -191,7 +191,8 @@
  .studio[data-transport-visible="false"] .navigation { opacity:0; pointer-events:none; }
  .studio .navigation:has(:focus-visible) { opacity:1; pointer-events:auto; }
  /* 재생 도구가 없을 때는 자막이 그 자리로 내려온다. 판서 자리는 그대로다(무대는 도구 자리를 늘 비워 둔다). */
- .captionSlot { bottom:calc(var(--studio-caption-dock,var(--studio-dock-space)) + 12px); transition:bottom 180ms ease; }
+ /* 도구가 떠 있을 때는 진행 막대 바로 위까지만 올라간다(도구 위쪽의 빈 그늘 높이만큼은 올리지 않는다). */
+ .captionSlot { bottom:calc(var(--studio-caption-dock,calc(var(--studio-dock-space) - 28px)) + 12px); transition:bottom 180ms ease; }
  .studio[data-transport-visible="false"]:not(:has(.navigation :focus-visible)) { --studio-caption-dock:0px; }
 }
 @media(prefers-reduced-motion:reduce) { .captionSlot { transition:none; } }
