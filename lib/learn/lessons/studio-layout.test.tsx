@@ -3,6 +3,8 @@ import {readFileSync} from 'node:fs';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {Transport} from '@/components/studio/Transport';
 import {LessonNavigation} from '@/components/studio/LessonNavigation';
+import {shouldAutoHideTransport} from '@/components/studio/StudioShell';
+import {LessonTopBar,topBarLessons,searchLessons} from '@/components/studio/LessonTopBar';
 
 const noop=()=>{};
 const chapters=[{time:0,title:'첫 장면'},{time:20000,title:'둘째 장면'},{time:40000,title:'셋째 장면'}];
@@ -34,13 +36,44 @@ describe('재생 바 배치(영상 플레이어의 익숙한 배치)',()=>{
 
 describe('강의 화면 배치',()=>{
  const studio=css('studio.module.css'),revamp=studio.split('강의 화면 배치 개편').pop()!;
- it('넓은 화면은 왼쪽에 무대·재생 바·제목 줄, 오른쪽에 강의 목록을 둔다',()=>{
-  expect(revamp).toContain('grid-template-columns:minmax(0,1fr) 380px');
-  expect(revamp).toMatch(/\.panel \{ grid-column:2; grid-row:1\/4;/);
-  expect(revamp).toMatch(/\.navigation \{ position:static; grid-column:1; grid-row:2;/);
+ it('넓은 화면은 맨 위 바, 왼쪽에 재생 영역과 제목 줄, 오른쪽에 강의 목록을 둔다',()=>{
+  expect(revamp).toContain('grid-template-columns:minmax(0,1fr) 402px');
+  expect(revamp).toMatch(/\.siteBar \{ display:flex; align-items:center; grid-column:1\/-1; grid-row:1;/);
+  expect(revamp).toMatch(/\.stageColumn \{ grid-column:1; grid-row:2; border-radius:12px;/);
   expect(revamp).toMatch(/\.topbar \{ grid-column:1; grid-row:3;/);
+  expect(revamp).toMatch(/\.panel \{ grid-column:2; grid-row:2\/4;/);
  });
- it('재생 바는 떠 있는 상자가 아니라 전체 폭 띠다',()=>{expect(revamp).toMatch(/\.navigation \{ left:0; right:0; bottom:0; transform:none; width:100%;/);});
- it('개편 부분은 색을 직접 적지 않는다',()=>{expect(revamp).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i);});
- it('넓은 화면의 오른쪽 목록은 추천 강의가 맨 위다',()=>{expect(css('sidebar.module.css')).toMatch(/\.sidebar \.route \{ order:1; \}[\s\S]*\.sidebar \.gains \{ order:2; \}/);});
+ it('재생 도구는 재생 영역 안에 투명하게 겹쳐 뜨고, 마우스가 멈추면 사라진다',()=>{
+  expect(revamp).toMatch(/\.navigation \{ position:relative; grid-column:1; grid-row:2; align-self:end;/);
+  expect(revamp).toMatch(/\.navigation \{[^}]*background:linear-gradient\(to top,color-mix\(in srgb,var\(--studio-bg\) 72%,transparent\),transparent\)/);
+  expect(revamp).toMatch(/@media\(hover:hover\) and \(pointer:fine\) \{\s*\.studio\[data-transport-visible="false"\] \.navigation \{ opacity:0; pointer-events:none; \}/);
+  expect(shouldAutoHideTransport(false,false)).toBe(true);expect(shouldAutoHideTransport(false,true)).toBe(false);
+ });
+ it('교수 배경은 재생 영역 안에만 깔린다',()=>{
+  const shell=readFileSync('components/studio/StudioShell.tsx','utf8');
+  expect(shell).toMatch(/className=\{styles\.stageColumn\} data-player-area[^>]*>\{background&&<StudioBackdrop/);
+  expect(revamp).toContain('.stageColumn { isolation:isolate; }');
+ });
+ it('개편 부분은 색을 직접 적지 않는다',()=>{expect(revamp).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i);expect(css('topbar.module.css')).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i);});
+ it('넓은 화면의 오른쪽 목록은 추천 강의가 맨 위다',()=>{expect(css('sidebar.module.css')).toMatch(/\.sidebar \.route \{ order:1;[\s\S]*\.sidebar \.gains \{ order:2; \}/);});
+});
+
+describe('맨 위 바: 다른 강의로 이동',()=>{
+ const course={curriculum:{id:'p',title:'팩',chapters:[{no:1,title:'수와 식',items:[{no:1,title:'수 체계',lesson_id:'a-1'},{no:2,title:'문자와 식',lesson_id:'a-2',worked:[{title:'문제풀이: 식 정리',lesson_id:'a-2w'}]}]},{no:2,title:'함수',items:[{no:3,title:'일차함수',lesson_id:'b-1'},{no:4,title:'이차함수',lesson_id:'b-2'}]}]},available:['a-1','a-2','b-2'],completed:['a-1']};
+ const lessons=topBarLessons(course,'b-1');
+ it('과정의 강의를 한 줄 목록으로 편다',()=>{
+  expect(lessons.map(l=>l.id)).toEqual(['a-1','a-2','a-2w','b-1','b-2']);
+  expect(lessons.find(l=>l.id==='b-1')).toMatchObject({label:'3강 일차함수',chapter:'함수',current:true,available:true});
+  expect(lessons.find(l=>l.id==='a-2w')).toMatchObject({available:false});expect(lessons[0].completed).toBe(true);
+ });
+ it('검색어가 없으면 지금 단원을, 있으면 과정 전체에서 찾는다(띄어쓰기 무시, 볼 수 있는 강의 먼저)',()=>{
+  expect(searchLessons(lessons,'','함수').map(l=>l.id)).toEqual(['b-1','b-2']);
+  expect(searchLessons(lessons,'문자와식').map(l=>l.id)).toEqual(['a-2']);
+  expect(searchLessons(lessons,'식').map(l=>l.id)).toEqual(['a-1','a-2','a-2w']);
+  expect(searchLessons(lessons,'없는말')).toEqual([]);
+ });
+ it('학습 홈과 강의 검색 칸을 그린다',()=>{
+  const html=renderToStaticMarkup(<LessonTopBar course={course} lessonId="b-1"/>);
+  for(const text of ['aria-label="강의 이동"','href="/learn"','aria-label="강의 검색"','role="combobox"'])expect(html).toContain(text);
+ });
 });

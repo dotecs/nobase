@@ -178,28 +178,36 @@
 @media(min-width:1600px) { .studio[data-focus="true"] .captionSlot>* { font-size:24px; } }
 
 /* ── 강의 화면 배치 개편(영상 플레이어의 익숙한 배치, docs/spec-learning-studio-hud.md "화면 배치 개편") ──
-   재생 바는 떠 있는 알약이 아니라 무대 아래에 붙은 전체 폭 띠다. 어느 크기에서나 같다. */
+   재생 영역(무대)은 하나의 상자다. 교수 배경은 그 안에만 깔리고, 재생 도구는 그 아래쪽에 투명하게 겹쳐 뜬다. */
 .studio { --studio-dock-space:var(--studio-player-height,64px); }
-.navigation { left:0; right:0; bottom:0; transform:none; width:100%; padding:0 16px 4px; border:0; border-radius:0; box-shadow:none; background:var(--studio-bg); }
-.studio[data-focus="true"] .navigation { width:100%; left:0; padding-left:16px; background:linear-gradient(0deg,var(--studio-bg),color-mix(in srgb,var(--studio-bg) 70%,transparent)); }
-.hostAvatar { display:none; }
+.siteBar,.hostAvatar { display:none; }
+.stageColumn { isolation:isolate; }
+.navigation { left:0; right:0; bottom:0; transform:none; width:100%; padding:20px 16px 4px; border:0; border-radius:0; box-shadow:none; background:linear-gradient(to top,color-mix(in srgb,var(--studio-bg) 72%,transparent),transparent); }
+.studio[data-focus="true"] .navigation { width:100%; left:0; padding-left:16px; }
 @media(max-width:1023px) { .studio[data-focus="true"] .navigation { padding-left:60px; } }
-@media(max-width:767px) { .navigation { padding:0 8px calc(2px + env(safe-area-inset-bottom)); } }
+@media(max-width:767px) { .navigation { padding:12px 8px calc(2px + env(safe-area-inset-bottom)); } }
+/* 마우스를 쓰는 화면: 재생 영역 안에서 마우스가 움직일 때만 재생 도구가 나타난다(StudioShell의 data-transport-visible). 손가락 화면에서는 늘 보인다. */
+@media(hover:hover) and (pointer:fine) {
+ .studio[data-transport-visible="false"] .navigation { opacity:0; pointer-events:none; }
+ .studio .navigation:has(:focus-visible) { opacity:1; pointer-events:auto; }
+}
 
-/* 넓은 화면: 왼쪽에 무대 → 재생 바 → 제목 줄, 오른쪽에 강의 목록. 위쪽 바는 제목 줄이 되어 무대 아래로 내려간다. */
+/* 넓은 화면: 맨 위 바 / 왼쪽에 재생 영역과 그 아래 제목 줄 / 오른쪽에 강의 목록. */
 @media(min-width:1280px) {
- .studio:not([data-focus="true"]):not([data-chrome="false"]) { --studio-sidebar-width:0px; --studio-dock-space:0px; grid-template-columns:minmax(0,1fr) 380px; grid-template-rows:minmax(0,1fr) auto auto; }
- .studio:not([data-focus="true"]):not([data-chrome="false"]) .stageColumn { grid-column:1; grid-row:1; }
- .studio:not([data-focus="true"]):not([data-chrome="false"]) .navigation { position:static; grid-column:1; grid-row:2; z-index:auto; }
- .studio:not([data-focus="true"]):not([data-chrome="false"]) .topbar { grid-column:1; grid-row:3; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:16px; padding:6px 20px 14px; }
- .studio:not([data-focus="true"]):not([data-chrome="false"]) .panel { grid-column:2; grid-row:1/4; border-right:0; border-left:1px solid var(--studio-card-border); }
- .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto; column-gap:12px; row-gap:2px; align-items:center; }
- .studio:not([data-focus="true"]):not([data-chrome="false"]) .hostAvatar { display:block; grid-column:1; grid-row:1/3; width:44px; height:44px; border-radius:50%; object-fit:cover; object-position:center top; border:1px solid var(--studio-card-border); }
- .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle h1 { grid-column:2; grid-row:1; font-size:19px; font-weight:700; line-height:26px; }
- .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle .eyebrow { grid-column:2; grid-row:2; padding-right:0; border-right:0; font-size:13px; line-height:20px; }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) { --studio-sidebar-width:0px; grid-template-columns:minmax(0,1fr) 402px; grid-template-rows:56px minmax(0,1fr) auto; column-gap:24px; padding:0 24px; background-image:none; }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .siteBar { display:flex; align-items:center; grid-column:1/-1; grid-row:1; min-width:0; }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .stageColumn { grid-column:1; grid-row:2; border-radius:12px; background-color:var(--studio-bg); background-image:linear-gradient(var(--studio-grid-soft) 1px,transparent 1px),linear-gradient(90deg,var(--studio-grid-soft) 1px,transparent 1px); background-size:40px 40px; box-shadow:0 0 0 1px var(--studio-card-border); }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .navigation { position:relative; grid-column:1; grid-row:2; align-self:end; z-index:4; border-radius:0 0 12px 12px; }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .topbar { grid-column:1; grid-row:3; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:16px; padding:12px 0 16px; }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .panel { grid-column:2; grid-row:2/4; border:0; background:transparent; }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto; column-gap:12px; row-gap:8px; align-items:center; }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle h1 { grid-column:1/-1; grid-row:1; font-size:20px; font-weight:700; line-height:28px; }
  .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle[data-accent-bar="true"] h1 { border-left:0; padding-left:0; }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .hostAvatar { display:block; grid-column:1; grid-row:2; width:40px; height:40px; border-radius:50%; object-fit:cover; object-position:center top; }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle .eyebrow { grid-column:2; grid-row:2; padding-right:0; border-right:0; font-size:14px; font-weight:500; line-height:20px; color:var(--studio-text); }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .topActions { align-self:end; }
  /* 목차는 재생 바의 장면 표시가 연다. 제목 줄의 목차 버튼은 감추고, 목록은 재생 바 위로 띄운다. */
  .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle [data-studio-contents] { position:static; grid-column:1/-1; height:0; }
  .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle [data-contents-trigger] { display:none; }
- .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle [data-contents-panel] { position:fixed; top:auto; left:16px; bottom:136px; max-height:min(60dvh,calc(100dvh - 160px)); }
+ .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle [data-contents-panel] { position:fixed; top:auto; left:36px; bottom:176px; max-height:min(60dvh,calc(100dvh - 260px)); }
 }

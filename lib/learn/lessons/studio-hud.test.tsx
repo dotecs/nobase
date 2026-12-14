@@ -42,7 +42,9 @@ describe('배경음악 설정',()=>{
 describe('왼쪽 패널 — 지금 필요한 강의',()=>{
  const html=renderToStaticMarkup(<CourseSidebar lesson={studioDemo} time={25} total={100} host={host} route={route} diagnosticHint/>);
  it('교수, 얻는 능력과 내 상태, 이유가 달린 추천 카드를 보여 준다',()=>{
-  for(const text of ['마렌 토브','이 강의로 얻는 능력','할 수 있어요','보강 필요','지금 필요한 강의','다음은 이 강의','부등식의 기초','이것부터 다시 잡아요','남은 능력 7개','1개 강의는 건너뛰었어요'])expect(html).toContain(text);
+  for(const text of ['마렌 토브','이 강의로 얻는 능력','할 수 있어요','보강 필요','지금 필요한 강의','다음은 이 강의','부등식의 기초','이것부터 다시 잡아요','1개 강의는 건너뛰었어요'])expect(html).toContain(text);
+  // 목록 위의 제목과 목표 줄은 덜어 냈다(2026-12-14 대표 지시). 구역 이름은 낭독기용으로만 남는다.
+  expect(html).not.toContain('<h3>지금 필요한 강의</h3>');expect(html).not.toContain('남은 능력 7개');
   expect(html).toContain('href="/learn/lesson/rm-02"');expect((html.match(/다음은 이 강의/g)??[])).toHaveLength(1);
  });
  it('카드에 강 번호를 붙이지 않고, 준비 중인 강의는 누를 수 없다',()=>{

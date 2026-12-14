@@ -1,0 +1,22 @@
+/* 강의 화면 맨 위 바: 학습 홈 · 강의 검색. 색은 스튜디오 토큰만 쓴다. */
+.bar { width:100%; display:grid; grid-template-columns:minmax(max-content,1fr) minmax(0,560px) minmax(max-content,1fr); align-items:center; gap:24px; color:var(--studio-text); }
+.brand { display:inline-flex; align-items:center; gap:10px; width:fit-content; color:var(--studio-text); text-decoration:none; font-size:15px; font-weight:700; }
+.brand img { width:22px; height:29px; }
+.home { justify-self:end; display:inline-flex; align-items:center; gap:8px; height:36px; padding:0 14px; border-radius:999px; background:color-mix(in srgb,var(--studio-text) 8%,transparent); color:var(--studio-text); text-decoration:none; font-size:13px; font-weight:500; }
+.home:hover { background:color-mix(in srgb,var(--studio-text) 14%,transparent); }
+.home svg { width:16px; height:16px; }
+.search { position:relative; display:flex; align-items:center; height:40px; border:1px solid var(--studio-card-border); border-radius:999px; background:color-mix(in srgb,var(--studio-bg) 92%,var(--studio-muted)); }
+.search[data-open="true"],.search:focus-within { border-color:var(--studio-accent); }
+.search>svg { flex:none; width:18px; height:18px; margin-left:16px; color:var(--studio-muted); }
+.search input { flex:1; min-width:0; height:100%; padding:0 16px 0 10px; border:0; outline:0; background:transparent; color:var(--studio-text); font:inherit; font-size:14px; }
+.search input::placeholder { color:var(--studio-muted); }
+.search input::-webkit-search-cancel-button { appearance:none; }
+.results { position:absolute; top:calc(100% + 8px); left:0; right:0; z-index:50; display:flex; flex-direction:column; max-height:min(480px,70dvh); overflow:auto; padding:8px; border:1px solid var(--studio-card-border); border-radius:16px; background:var(--studio-bg); box-shadow:0 12px 40px var(--studio-shadow); }
+.results p { margin:0; padding:6px 10px 8px; font-size:12px; color:var(--studio-muted); }
+.results a,.results>span[role="option"] { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:10px; border-radius:10px; color:var(--studio-text); text-decoration:none; font-size:14px; }
+.results b { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:500; }
+.results small { flex:none; font-size:12px; color:var(--studio-muted); }
+.results a[data-active="true"],.results a:hover { background:var(--studio-panel); }
+.results>span[aria-disabled="true"] { color:var(--studio-muted); }
+.results>span[data-current="true"] small { color:var(--studio-accent); }
+.empty { padding:10px; font-size:14px; color:var(--studio-muted); }

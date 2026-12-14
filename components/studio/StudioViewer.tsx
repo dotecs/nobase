@@ -10,6 +10,7 @@ import {usePortrait} from './StageLayout';
 import {PortraitSurface} from './PortraitSurface';
 import {useLessonCompletion} from './useLessonCompletion';
 import {ReferenceChip} from './ReferenceChip';
+import {LessonTopBar} from './LessonTopBar';
 import {CourseSidebar} from './CourseSidebar';
 import {nextLessonAction,type CurriculumView} from '@/lib/learn/lessons/curriculum';
 import {lessonClock,sceneNeedsContinue,sceneTitle} from '@/lib/learn/lessons/lesson-clock';
@@ -84,7 +85,7 @@ function LessonViewer({lesson,course,alignments,graph=EMPTY_GRAPH,audio=EMPTY_AU
       const value=scene.stage.type==='slider'?display.params[scene.stage.param.name]:0;
       const explore=(value:number)=>{pause();seek(sentenceStart);setManual(value);};
       const player=<>{bar}{events.notice&&<p role="status">{events.notice}</p>}</>;
-      return <StudioShell onOpenVideo={video?()=>{pause();setVideoOpen(true);}:undefined} lessonTitle={lesson.title} avatar={host?.portrait?.src} captionsOn={captions} eyebrow={host?[host.subject,host.name].filter(Boolean).join(' · '):undefined} contents={<LessonContents scenes={lesson.scenes} index={index} completed={nav.completed} onSelect={target=>{pause();move(target);}}/>} transition={nav.phase}
+      return <StudioShell onOpenVideo={video?()=>{pause();setVideoOpen(true);}:undefined} lessonTitle={lesson.title} topNav={<LessonTopBar course={shownCourse} lessonId={lesson.id}/>} avatar={host?.portrait?.src} captionsOn={captions} eyebrow={host?[host.subject,host.name].filter(Boolean).join(' · '):undefined} contents={<LessonContents scenes={lesson.scenes} index={index} completed={nav.completed} onSelect={target=>{pause();move(target);}}/>} transition={nav.phase}
         adminMode={adminMode} onAdminModeChange={admin&&chrome?toggleAdminMode:undefined} frame={frame} chrome={chrome} focusMode={focused} onFocusChange={setFocused} theme={theme} onThemeChange={changeTheme} scene={scene} background={background}
         reference={adminOn&&chrome?<ReferenceChip key={referenceLessonId+'#'+scene.id} lessonId={referenceLessonId} id={scene.id}/>:undefined}
         sidebar={<CourseSidebar lesson={lesson} course={shownCourse} time={nav.time} total={clock.total} host={host} route={route} diagnosticHint={diagnosticHint}/>}
