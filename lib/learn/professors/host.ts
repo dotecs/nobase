@@ -38,3 +38,12 @@ export async function lessonThumbs(lessonIds:readonly string[],client:Professors
   return out;
  }catch{return {};}
 }
+
+/** 과목별 교수 이름과 커버(맨 위 바의 과목 목록). 표를 못 읽으면 빈 목록이다. */
+export async function subjectHosts(client:ProfessorsClient=createAdminSupabaseClient() as unknown as ProfessorsClient):Promise<Record<string,{professor?:string;cover?:string}>>{
+ try{
+  const out:Record<string,{professor?:string;cover?:string}>={};
+  for(const professor of (await professorRows(client)).filter(row=>row.registered).map(rowToProfessor))for(const subject of professor.subject_ids)out[subject]??={professor:professor.name,...(professorCover(professor.id)?{cover:professorCover(professor.id)!.src}:{})};
+  return out;
+ }catch{return {};}
+}

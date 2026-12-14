@@ -1,3 +1,5 @@
+import {buildStudyMap} from './study-map';
+import {StudyMapMenu} from '@/components/studio/LessonTopBar';
 import {describe,it,expect} from 'vitest';
 import {readFileSync,existsSync} from 'node:fs';
 import {LESSON_BGM_IDS,professorLessonMusic} from '@/lib/learn/professors/assets';
@@ -116,5 +118,32 @@ describe('강의 중 배경음악',()=>{
   expect(viewer).toContain('const lessonMusic=host?.lessonMusic??host?.music;');
   for(const id of LESSON_BGM_IDS){expect(professorLessonMusic(id)).toBe(`/learn/professors/${id}/bgm-v1.mp3`);expect(existsSync('public'+professorLessonMusic(id))).toBe(true);}
   expect(professorLessonMusic('nobody')).toBeUndefined();
+ });
+});
+
+describe('맨 위 바의 수강 지도',()=>{
+ const course={curriculum:{id:'p',title:'뿌리깊은수학',chapters:[{no:1,title:'함수',items:[{no:1,title:'일차함수',lesson_id:'rm-21'},{no:2,title:'이차함수',lesson_id:'rm-22-1',worked:[{title:'문제풀이: 응용',lesson_id:'func-02-06'}]},{no:3,title:'수의 체계',lesson_id:'rm-01'}]}]},available:['rm-21','rm-22-1','rm-01'],completed:['rm-01'],query:'pack=p'} as never;
+ const map=buildStudyMap({course,lessonId:'rm-21',hosts:{func:{professor:'리오 벨렌'}}});
+ it('수강 상품과 전 과목을 담고, 지금 듣는 과목을 표시한다',()=>{
+  expect(map.product).toEqual({title:'뿌리깊은수학',lessons:3,done:1});
+  expect(map.subjects.map(s=>s.id)).toEqual(['basic','func','alggeo','diff','integ','linalg','multi','engmath','prob']);
+  const func=map.subjects.find(s=>s.id==='func')!,basic=map.subjects.find(s=>s.id==='basic')!;
+  expect(func.current).toBe(true);expect(func.professor).toBe('리오 벨렌');expect(func.lessons).toBe(2);expect(func.next).toBe('rm-22-1');
+  expect(basic.current).toBe(false);expect(basic).toMatchObject({lessons:1,done:1,next:'rm-01'});
+  expect(map.subjects.find(s=>s.id==='integ')).toMatchObject({lessons:0,next:undefined});
+ });
+ it('강의는 대단원 아래에 능력과 함께 놓이고, 열리지 않은 강의는 준비 중이다',()=>{
+  const lessons=map.subjects.find(s=>s.id==='func')!.units.flatMap(u=>u.topics.flatMap(t=>t.lessons));
+  expect(lessons.map(l=>l.id).sort()).toEqual(['func-02-06','rm-21','rm-22-1']);
+  expect(lessons.find(l=>l.id==='rm-21')).toMatchObject({current:true,available:true});expect(lessons.find(l=>l.id==='func-02-06')!.available).toBe(false);
+  expect(lessons.find(l=>l.id==='rm-21')!.abilities.length).toBeGreaterThan(0);
+ });
+ it('버튼은 상품 이름과 진도를 보여 주고, 펼치면 과목 탭과 과정이 나온다',()=>{
+  const closed=renderToStaticMarkup(<StudyMapMenu map={map}/>);
+  expect(closed).toContain('<b>뿌리깊은수학</b>');expect(closed).toContain('3강 중 1강 완료');expect(closed).toContain('aria-expanded="false"');expect(closed).not.toContain('role="dialog"');
+  const html=renderToStaticMarkup(<StudyMapMenu map={map} query="pack=p" defaultOpen/>);
+  expect(html).toContain('role="dialog" aria-label="수강 과정"');expect((html.match(/role="tab"/g)??[]).length).toBe(9);
+  expect(html).toContain('수강 중');expect(html).toContain('href="/learn/lesson/rm-22-1?pack=p"');expect(html).toContain('다음 강의 듣기');expect(html).toContain('aria-current="page"');
+  expect(html).not.toContain('href="/learn/lesson/func-02-06');
  });
 });

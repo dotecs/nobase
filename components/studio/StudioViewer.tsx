@@ -11,6 +11,7 @@ import {PortraitSurface} from './PortraitSurface';
 import {useLessonCompletion} from './useLessonCompletion';
 import {ReferenceChip} from './ReferenceChip';
 import {LessonTopBar} from './LessonTopBar';
+import type {StudyMap} from '@/lib/learn/lessons/study-map';
 import {CourseSidebar} from './CourseSidebar';
 import {nextLessonAction,type CurriculumView} from '@/lib/learn/lessons/curriculum';
 import {lessonClock,sceneNeedsContinue,sceneTitle} from '@/lib/learn/lessons/lesson-clock';
@@ -36,11 +37,11 @@ import {StudioStage} from './stages/StudioStage';
 import {StageControls} from './stages/StageControls';
 import {TraceDrawer} from './TraceDrawer';
 const EMPTY_AUDIO:Record<string,string>={},EMPTY_DURATIONS:Record<string,number|null>={},EMPTY_GRAPH={nodes:[] as ConceptNode[],edges:[] as ConceptEdge[]};
-export type StudioViewerProps={initialTheme?:'dark'|'light';saveTheme?:(theme:'dark'|'light')=>Promise<unknown>;autoplayFirst?:boolean;admin?:boolean;referenceLessonId?:string;course?:CurriculumView;alignments?:Record<string,Alignment|null>;frame?:boolean;chrome?:boolean;lesson:Lesson;graph?:typeof EMPTY_GRAPH;audio?:Record<string,string>;durations?:Record<string,number|null>;record?:(events:LessonEvent[])=>Promise<{error?:string}>;loadConcept?:ConceptLoader;recordDuration?:(id:string,ms:number)=>Promise<unknown>;refreshAudio?:()=>Promise<Record<string,string>>;startPractice?:()=>Promise<{id?:string;error?:string;empty_reason?:string|null}>;/** 무료 시청자에게 '연습 문제로' 대신 보여 줄 상담 버튼 */cta?:{label:string;href:string};/** 비로그인 시청자 — 다음 강의는 카카오 로그인 후 */guest?:boolean;/** 같은 강의의 원본 동영상(embed URL) */video?:{title:string;src:string;open?:boolean};/** 강의를 맡은 교수의 스튜디오 배경 */background?:ProfessorBackground;/** 강의를 맡은 교수(도입 화면·머리글·왼쪽 패널·배경음악). 없으면 교수 칸 없이 그린다 */host?:LessonHost;/** 이 학습자에게 지금 필요한 강의(왼쪽 패널·끝 화면·이어 듣기) */route?:LessonRoute;/** 진단 전 수강생에게 진단 안내를 보여 준다 */diagnosticHint?:boolean};
+export type StudioViewerProps={initialTheme?:'dark'|'light';saveTheme?:(theme:'dark'|'light')=>Promise<unknown>;autoplayFirst?:boolean;admin?:boolean;referenceLessonId?:string;course?:CurriculumView;alignments?:Record<string,Alignment|null>;frame?:boolean;chrome?:boolean;lesson:Lesson;graph?:typeof EMPTY_GRAPH;audio?:Record<string,string>;durations?:Record<string,number|null>;record?:(events:LessonEvent[])=>Promise<{error?:string}>;loadConcept?:ConceptLoader;recordDuration?:(id:string,ms:number)=>Promise<unknown>;refreshAudio?:()=>Promise<Record<string,string>>;startPractice?:()=>Promise<{id?:string;error?:string;empty_reason?:string|null}>;/** 무료 시청자에게 '연습 문제로' 대신 보여 줄 상담 버튼 */cta?:{label:string;href:string};/** 비로그인 시청자 — 다음 강의는 카카오 로그인 후 */guest?:boolean;/** 같은 강의의 원본 동영상(embed URL) */video?:{title:string;src:string;open?:boolean};/** 강의를 맡은 교수의 스튜디오 배경 */background?:ProfessorBackground;/** 강의를 맡은 교수(도입 화면·머리글·왼쪽 패널·배경음악). 없으면 교수 칸 없이 그린다 */host?:LessonHost;/** 이 학습자에게 지금 필요한 강의(왼쪽 패널·끝 화면·이어 듣기) *//** 맨 위 바의 수강 지도 */studyMap?:StudyMap;route?:LessonRoute;/** 진단 전 수강생에게 진단 안내를 보여 준다 */diagnosticHint?:boolean};
 
 export function StudioViewer(props:StudioViewerProps){return <LessonViewer key={props.lesson.id} {...props}/>;}
 
-function LessonViewer({lesson,course,alignments,graph=EMPTY_GRAPH,audio=EMPTY_AUDIO,durations=EMPTY_DURATIONS,record,loadConcept,recordDuration,startPractice,refreshAudio,frame=false,chrome=true,admin=false,referenceLessonId=lesson.id,autoplayFirst=false,initialTheme,saveTheme,cta,guest=false,video,background,host,route,diagnosticHint=false}:StudioViewerProps){
+function LessonViewer({studyMap,lesson,course,alignments,graph=EMPTY_GRAPH,audio=EMPTY_AUDIO,durations=EMPTY_DURATIONS,record,loadConcept,recordDuration,startPractice,refreshAudio,frame=false,chrome=true,admin=false,referenceLessonId=lesson.id,autoplayFirst=false,initialTheme,saveTheme,cta,guest=false,video,background,host,route,diagnosticHint=false}:StudioViewerProps){
   const [videoOpen,setVideoOpen]=useState(Boolean(video?.open));
   /* 전체 화면(집중 모드)은 재생 도구의 버튼으로 여닫는다. */
   const toggleFullscreen=()=>{if(focused){setFocused(false);if(document.fullscreenElement)void document.exitFullscreen().catch(()=>{});}else{setFocused(true);void document.documentElement.requestFullscreen?.().catch(()=>{});}};
@@ -90,7 +91,7 @@ function LessonViewer({lesson,course,alignments,graph=EMPTY_GRAPH,audio=EMPTY_AU
       const value=scene.stage.type==='slider'?display.params[scene.stage.param.name]:0;
       const explore=(value:number)=>{pause();seek(sentenceStart);setManual(value);};
       const player=<>{bar}{events.notice&&<p role="status">{events.notice}</p>}</>;
-      return <StudioShell onOpenVideo={video?()=>{pause();setVideoOpen(true);}:undefined} lessonTitle={lesson.title} topNav={<LessonTopBar course={shownCourse} lessonId={lesson.id}/>} avatar={host?.portrait?.src} captionsOn={captions} eyebrow={host?[host.subject,host.name].filter(Boolean).join(' · '):undefined} contents={<LessonContents scenes={lesson.scenes} index={index} completed={nav.completed} onSelect={target=>{pause();move(target);}}/>} transition={nav.phase}
+      return <StudioShell onOpenVideo={video?()=>{pause();setVideoOpen(true);}:undefined} lessonTitle={lesson.title} topNav={<LessonTopBar course={shownCourse} lessonId={lesson.id} map={studyMap}/>} avatar={host?.portrait?.src} captionsOn={captions} eyebrow={host?[host.subject,host.name].filter(Boolean).join(' · '):undefined} contents={<LessonContents scenes={lesson.scenes} index={index} completed={nav.completed} onSelect={target=>{pause();move(target);}}/>} transition={nav.phase}
         adminMode={adminMode} onAdminModeChange={admin&&chrome?toggleAdminMode:undefined} frame={frame} chrome={chrome} focusMode={focused} onFocusChange={setFocused} theme={theme} onThemeChange={changeTheme} scene={scene} background={background}
         reference={adminOn&&chrome?<ReferenceChip key={referenceLessonId+'#'+scene.id} lessonId={referenceLessonId} id={scene.id}/>:undefined}
         sidebar={<CourseSidebar lesson={lesson} course={shownCourse} time={nav.time} total={clock.total} host={host} route={route} diagnosticHint={diagnosticHint}/>}
