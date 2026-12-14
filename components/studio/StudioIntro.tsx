@@ -22,10 +22,12 @@ export function introMeta(totalMs:number,scenes:number){
 }
 
 /**
- * 도입 화면: 교수 표지와 "강의 시작". 누르면 교수 인트로 곡을 seconds초 틀고 강의로 넘어간다(onDone).
+ * 도입 화면: 교수의 강의 커버를 배경으로 깔고 그 위에 초상과 "강의 시작"을 둔다(커버가 없으면 스튜디오 바탕).
+ * 커버 위에서는 테마와 상관없이 어두운 막 + 밝은 글자다 — 그림 위 글자가 늘 읽혀야 한다.
+ * 누르면 교수 인트로 곡을 seconds초 틀고 강의로 넘어간다(onDone).
  * 표지를 다시 누르거나 스페이스·"건너뛰기"를 누르면 바로 넘어간다.
  */
-export function StudioIntro({host,title,goal,meta,seconds,music,onDone}:{host:Pick<LessonHost,'name'|'subject'|'portrait'|'music'>;title:string;goal?:string;meta:string;seconds:number;/** 배경음악을 켜 두었는지 */music:boolean;onDone:()=>void}){
+export function StudioIntro({host,title,goal,meta,seconds,music,onDone}:{host:Pick<LessonHost,'name'|'subject'|'portrait'|'cover'|'music'>;title:string;goal?:string;meta:string;seconds:number;/** 배경음악을 켜 두었는지 */music:boolean;onDone:()=>void}){
  const [started,setStarted]=useState(false),[leaving,setLeaving]=useState(false),audio=useRef<HTMLAudioElement>(null),finished=useRef(false),button=useRef<HTMLButtonElement>(null),done=useRef(onDone);done.current=onDone;
  const finish=useCallback(()=>{if(finished.current)return;finished.current=true;audio.current?.pause();setLeaving(true);done.current();},[]);
  const withMusic=music&&!!host.music;
@@ -39,7 +41,8 @@ export function StudioIntro({host,title,goal,meta,seconds,music,onDone}:{host:Pi
   return()=>cancelAnimationFrame(frame);
  },[started,withMusic,seconds,finish]);
  useEffect(()=>{const key=(event:KeyboardEvent)=>{if(event.code!=='Space'||(event.target as HTMLElement).closest?.('button'))return;event.preventDefault();event.stopPropagation();if(started)finish();else setStarted(true);};document.addEventListener('keydown',key,true);return()=>document.removeEventListener('keydown',key,true);},[started,finish]);
- return <div className={styles.intro} role="dialog" aria-modal="true" aria-label="강의 도입" data-started={started} data-leaving={leaving} onClick={()=>{if(started)finish();}}>
+ return <div className={styles.intro} role="dialog" aria-modal="true" aria-label="강의 도입" data-started={started} data-leaving={leaving} data-cover={!!host.cover} onClick={()=>{if(started)finish();}}>
+  {host.cover&&<Image className={styles.cover} src={host.cover.src} alt="" fill sizes="100vw" priority/>}
   {host.portrait&&<div className={styles.portrait}><Image src={host.portrait.src} alt={host.name+' 교수'} width={host.portrait.width} height={host.portrait.height} priority/></div>}
   <div className={styles.text}>
    <p className={styles.eyebrow}>{[host.subject,host.name].filter(Boolean).join(' · ')}</p>

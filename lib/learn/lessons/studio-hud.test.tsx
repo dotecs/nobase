@@ -65,6 +65,13 @@ describe('도입 화면',()=>{
   for(const text of ['수학 기초 · 마렌 토브','절댓값과 거리','강의 시작','건너뛰기','11분 40초 · 8장면','data-studio-intro-music','portrait-v1.webp'])expect(html).toContain(text);
   expect(html).not.toMatch(/autoPlay|autoplay/);
  });
+ it('강의 커버가 있으면 배경으로 깔고, 없으면 스튜디오 바탕을 쓴다',()=>{
+  const props={title:'t',meta:'m',seconds:10,music:true,onDone:noop};
+  const withCover=renderToStaticMarkup(<StudioIntro {...props} host={{...host,cover:{src:'/learn/professors/p/cover-v1.webp',width:1664,height:936}}}/>);
+  expect(withCover).toContain('data-cover="true"');expect(withCover).toContain('cover-v1.webp');
+  const plain=renderToStaticMarkup(<StudioIntro {...props} host={host}/>);
+  expect(plain).toContain('data-cover="false"');expect(plain).not.toContain('cover-v1.webp');
+ });
  it('곡은 0.4초에 올리고 마지막 1.5초에 내린다',()=>{
   expect(introVolume(0,10)).toBe(0);expect(introVolume(.2,10)).toBeCloseTo(INTRO_VOLUME/2);expect(introVolume(5,10)).toBe(INTRO_VOLUME);expect(introVolume(9.25,10)).toBeCloseTo(INTRO_VOLUME/2);expect(introVolume(10,10)).toBe(0);
  });

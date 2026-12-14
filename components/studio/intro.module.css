@@ -26,3 +26,14 @@
  .skip { right:12px; bottom:calc(16px + env(safe-area-inset-bottom)); }
 }
 @media(prefers-reduced-motion:reduce) { .intro { transition:none; } }
+
+/* 강의 커버를 배경으로 쓸 때: 그림을 화면 가득 깔고, 어두운 막으로 글자 자리를 만든다. 테마와 상관없이 밝은 글자다. */
+.cover { object-fit:cover; object-position:center; z-index:-2; }
+.intro[data-cover="true"] { isolation:isolate; background:var(--color-gray-950); backdrop-filter:none; color:var(--color-gray-50); }
+.intro[data-cover="true"]::before { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,color-mix(in srgb,var(--color-gray-950) 30%,transparent),color-mix(in srgb,var(--color-gray-950) 72%,transparent) 55%,color-mix(in srgb,var(--color-gray-950) 80%,transparent)),linear-gradient(0deg,color-mix(in srgb,var(--color-gray-950) 55%,transparent),transparent 45%); }
+.intro[data-cover="true"] .eyebrow,.intro[data-cover="true"] .meta,.intro[data-cover="true"] .skip { color:color-mix(in srgb,var(--color-gray-50) 78%,transparent); }
+.intro[data-cover="true"] .skip:hover { color:var(--color-gray-50); background:color-mix(in srgb,var(--color-gray-50) 14%,transparent); }
+.intro[data-cover="true"] .portrait { border-color:color-mix(in srgb,var(--color-gray-50) 35%,transparent); box-shadow:0 24px 60px color-mix(in srgb,var(--color-gray-950) 55%,transparent); }
+@media(max-width:767px),(orientation:portrait) and (max-width:1023px) {
+ .intro[data-cover="true"]::before { background:linear-gradient(0deg,color-mix(in srgb,var(--color-gray-950) 88%,transparent),color-mix(in srgb,var(--color-gray-950) 62%,transparent) 55%,color-mix(in srgb,var(--color-gray-950) 30%,transparent)); }
+}
