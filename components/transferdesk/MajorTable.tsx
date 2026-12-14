@@ -1,56 +1,71 @@
-import { crosstab } from '@/content/transferdesk/crosstab/meta';
-import { ADMISSIONS } from '@/lib/transferdesk/crosstab';
+import type { CSSProperties } from 'react';
+import { ADMISSIONS, NO_RATIO, campusLabel, ratioText } from '@/lib/transferdesk/crosstab';
+import type { School } from '@/content/transferdesk/crosstab/meta';
 import { AREAS, type CrossTable, type CrossUnit } from '@/lib/transferdesk/majors';
 import { href, settings } from '@/lib/transferdesk/settings';
 import { peopleText } from './Crosstab';
-import { Breadcrumb, FreeLessons } from './Shared';
+import { Breadcrumb, FreeLessons, SchoolLogo } from './Shared';
 import styles from './transferdesk.module.css';
 
-const short = (type: string) => type.slice(0, 2);
 export const yearPath = (year: string, latest: string) => year === latest ? '/table' : `/table/${year}`;
 
-function Unit({ unit, multi }: { unit: CrossUnit; multi: boolean }) {
-  const quota = ADMISSIONS.filter(type => unit.quota[type]).map(type => `${short(type)} ${peopleText(unit.quota[type]!)}`);
-  const ratio = ADMISSIONS.filter(type => unit.competition[type]).map(type => {
-    const row = unit.competition[type]!;
-    return /^\d/.test(row.ratio) ? `${short(type)} ${row.ratio}` : `${short(type)} 지원 ${row.applicants}`;
-  });
-  return <div className={styles.crossUnit}>
-    <strong>{unit.unit}</strong>{multi && <small> {unit.campus}</small>}
-    {quota.length > 0 && <span className={styles.line}>{quota.join(' · ')}</span>}
-    {ratio.length > 0 && <span className={`${styles.line} ${styles.muted}`}>경쟁률 {ratio.join(' · ')}</span>}
-  </div>;
+/** 칸에 적는 짧은 표기. "12" → 12, "1명 이내" → ≤1, 그 밖(유형별·단과대 공동 등)은 ＊로 두고 풀이 상자에 원문을 적는다. */
+export function quotaShort(quota?: string): string {
+  if (!quota) return '–';
+  if (/^\d+$/.test(quota)) return quota;
+  const within = quota.match(/^(\d+)명 이내$/);
+  return within ? `≤${within[1]}` : '＊';
+}
+function Unit({ unit, multi, school }: { unit: CrossUnit; multi: boolean; school: School }) {
+  const where = [multi ? campusLabel(unit.campus) : '', /^(요강|원문)에 없음$/.test(unit.college) ? '' : unit.college].filter(Boolean).join(' · ');
+  const label = `${unit.unit}: ${ADMISSIONS.filter(type => unit.quota[type]).map(type => `${type} ${peopleText(unit.quota[type]!)}`).join(', ')}`;
+  return <span className={styles.crossUnit} tabIndex={0} role="button" aria-label={label}>
+    <span className={styles.crossChip} aria-hidden="true"><b data-type="general">{quotaShort(unit.quota['일반편입'])}</b><b data-type="bachelor">{quotaShort(unit.quota['학사편입'])}</b></span>
+    <span className={styles.crossPop} role="tooltip">
+      <strong>{unit.unit}</strong>
+      <small>{[school.name, where].filter(Boolean).join(' · ')}</small>
+      <span className={styles.crossPopRows}>{ADMISSIONS.map(type => {
+        const quota = unit.quota[type], row = unit.competition[type];
+        if (!quota && !row) return null;
+        return <span key={type} data-type={type === '일반편입' ? 'general' : 'bachelor'}>
+          <b>{type}</b>
+          <span>모집 {quota ? peopleText(quota) : '요강에 없음'}</span>
+          {row && <span>{row.ratio !== NO_RATIO ? `경쟁률 ${ratioText(row.ratio)} (지원 ${row.applicants})` : `지원 ${row.applicants} (경쟁률은 원문에 없음)`}</span>}
+        </span>;
+      })}</span>
+      <a href={href(`/univ/${school.slug}`)}>{school.name} 전형 보기 →</a>
+    </span>
+  </span>;
 }
 
 export function MajorTablePage({ table }: { table: CrossTable }) {
   const latest = table.years[0];
   const areas = AREAS.filter(area => table.rows.some(row => row.group.area === area));
-  return <main id="td-main" className={styles.wide}><Breadcrumb title="교차표"/>
+  return <main id="td-main" className={`${styles.wide} ${styles.full}`}><Breadcrumb title="교차표"/>
     <h1>{table.year}학년도 대학 × 학과 편입 모집인원</h1>
-    <p className={styles.intro}>가로는 대학, 세로는 학과입니다. 칸에는 그 대학이 그해 모집요강에 적은 모집단위와 모집인원을 그대로 옮겼습니다.</p>
-    <div className={styles.noticeIntro}>
-      <p>대학이 운영하는 페이지가 아닙니다. 옮기는 과정에서 틀릴 수 있습니다. 지원 전에는 그해 대학의 모집요강을 직접 확인하세요.</p>
-      <p className={styles.muted}>기준 {table.year}학년도 모집요강 · 마지막으로 확인한 날 {crosstab.reviewed}</p>
-    </div>
     <nav className={styles.tags} aria-label="학년도">{table.years.map(year => year === table.year
       ? <a key={year} href={href(yearPath(year, latest))} aria-current="page">{year}학년도</a>
       : <a key={year} href={href(yearPath(year, latest))}>{year}학년도</a>)}</nav>
     <nav className={styles.tags} aria-label="계열">{areas.map(area => <a key={area} href={`#area-${AREAS.indexOf(area)}`}>{area}</a>)}</nav>
     <section className={styles.noticeSection} aria-label="교차표">
-      <div className={styles.scroll}><table className={styles.cross}>
-        <caption>{table.year}학년도 · 대학 {table.schools.length}곳 · 모집단위 {table.units}곳 · 일반 = 일반편입, 학사 = 학사편입</caption>
-        <thead><tr><th scope="col">학과</th>{table.schools.map(school => <th key={school.slug} scope="col"><a href={href(`/univ/${school.slug}`)}>{school.name}</a></th>)}</tr></thead>
-        {areas.map(area => <tbody key={area}>
-          <tr className={styles.crossArea}><th id={`area-${AREAS.indexOf(area)}`} colSpan={table.schools.length + 1} scope="colgroup"><span>{area}</span></th></tr>
-          {table.rows.filter(row => row.group.area === area).map(row => <tr key={row.group.id}>
-            <th scope="row">{row.group.label}</th>
+      <p className={styles.muted}>{table.year}학년도 · 대학 {table.schools.length}곳 · 모집단위 {table.units}곳</p>
+      <p className={styles.crossLegend}>칸 하나가 모집단위 하나입니다. <span className={styles.crossChip} aria-hidden="true"><b data-type="general">일반</b><b data-type="bachelor">학사</b></span> 왼쪽은 일반편입, 오른쪽은 학사편입 모집인원(명)입니다. ≤는 “이내”, ＊는 조건이 붙은 인원입니다. 칸에 마우스를 올리거나 누르면 모집단위 이름과 경쟁률이 나옵니다.</p>
+      <div className={styles.crossWrap}><table className={styles.cross} style={{ '--cols': table.schools.length } as CSSProperties}>
+        <thead><tr><th scope="col">학과</th>{table.schools.map(school => <th key={school.slug} scope="col">
+          <a href={href(`/univ/${school.slug}`)}><SchoolLogo logo={school.logo} name={school.name} size={32}/>{school.name}</a>
+          <small>{table.rows.reduce((sum, row) => sum + (row.cells[school.slug]?.length ?? 0), 0)}곳</small>
+        </th>)}</tr></thead>
+        <tbody>{table.rows.map((row, index) => {
+          const first = table.rows[index - 1]?.group.area !== row.group.area;
+          return <tr key={row.group.id} id={first ? `area-${AREAS.indexOf(row.group.area as typeof AREAS[number])}` : undefined} data-area-start={first || undefined}>
+            <th scope="row">{row.group.label}<small>{row.group.area}</small></th>
             {table.schools.map(school => <td key={school.slug}>{row.cells[school.slug]
-              ? row.cells[school.slug].map((unit, index) => <Unit key={index} unit={unit} multi={table.multiCampus.has(school.slug)}/>)
-              : <span className={styles.muted} aria-label="해당 모집단위 없음">–</span>}</td>)}
-          </tr>)}
-        </tbody>)}
+              ? row.cells[school.slug].map((unit, i) => <Unit key={i} unit={unit} multi={table.multiCampus.has(school.slug)} school={school}/>)
+              : <span className={styles.srOnly}>해당 모집단위 없음</span>}</td>)}
+          </tr>;
+        })}</tbody>
       </table></div>
-      <p className={styles.muted}>표가 화면보다 넓으면 옆으로 밀어서 봅니다. –는 그해 그 대학의 모집요강에 그 줄에 들어갈 모집단위가 없다는 뜻입니다.</p>
+      <p className={styles.muted}>빈칸은 그해 그 대학의 모집요강에 그 줄에 들어갈 모집단위가 없다는 뜻입니다.</p>
       {table.missing.length > 0 && <p className={styles.muted}>{table.missing.map(school => school.name).join(', ')}는 {table.year}학년도 모집요강을 확인하지 못해 이 표에 없습니다.</p>}
       <p className={styles.muted}>{table.competitionSchools.length > 0
         ? `경쟁률은 대학이 원서접수를 마감하고 공개한 숫자이고, ${table.competitionSchools.map(school => school.name).join(', ')}만 실었습니다. 다른 대학은 공개 자료를 확인하지 못했습니다.`

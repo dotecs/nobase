@@ -48,3 +48,49 @@
 - 숫자는 더하지 않는다. 한 칸에 모집단위가 여럿이면 각각 적는다.
 - 공개 상태는 `content/transferdesk/crosstab/meta.ts`의 `majorTable.status`가 따로 정한다. 지금은 `draft`다.
 - 검증: 테스트 32개(묶음 예시, 모든 모집인원 줄이 표에 한 번씩 나오는지, 경쟁률 줄이 모두 모집인원 줄에 붙는지, 주소, 공개 경계). 전체 154파일 1,575테스트, 린트, preview·production 빌드 통과. 로컬에서 1280폭·375폭 확인.
+
+## 대학 로고 (2026-12-13)
+
+`public/transferdesk/logos/`에 대학마다 교표 파일을 하나씩 둔다. 파일 이름은 `content/transferdesk/crosstab/meta.ts`의 `logo` 값이다. 파일은 받은 그대로이고 고치지 않았다. 교차표 머리칸, 학교 목록, 학교 페이지 제목에 쓴다.
+
+| 대학 | 파일 | 받은 곳 | 그곳에 적힌 이용 조건 |
+| --- | --- | --- | --- |
+| 건국대 | konkuk.svg | 영문 위키백과 `File:Konkuk University logo.svg` | 비자유(공정 이용) |
+| 경희대 | khu.png | 영문 위키백과 `File:Kyung Hee University emblem.png` | 비자유(공정 이용) |
+| 고려대 | korea.svg | 영문 위키백과 `File:Korea University Global Symbol.svg` | 비자유(공정 이용) |
+| 서강대 | sogang.png | 영문 위키백과 `File:Sogang University emblem.png` | 비자유(공정 이용) |
+| 서울시립대 | uos.svg | 위키미디어 공용 `File:University of Seoul.svg` | 퍼블릭 도메인 표기 |
+| 성균관대 | skku.svg | 영문 위키백과 `File:Sungkyunkwan University seal.svg` | 비자유(공정 이용) |
+| 연세대 | yonsei.svg | 영문 위키백과 `File:YonseiUniversityEmblem.svg` | 비자유(공정 이용) |
+| 중앙대 | cau.svg | 위키미디어 공용 `File:Logo of Chung-Ang University.svg` | 퍼블릭 도메인 표기 |
+| 한양대 | hanyang.svg | 영문 위키백과 `File:Hanyang University new UI.svg` | 비자유(공정 이용) |
+| 홍익대 | hongik.svg | 위키미디어 공용 `File:Hongik emblem.svg` | 퍼블릭 도메인 표기 |
+
+교표는 모두 각 대학의 상표다. 대학에 사용 허락을 받지는 않았다. 각 대학 공식 UI 규정과 대조하지 않았다.
+
+## 2차 자료 (2026-12-14)
+
+학교 15곳을 더해 25곳이 됐다. 공개 상태는 바꾸지 않았다(`crosstab` published, `majorTable` draft).
+
+**자료**
+- 1차 CSV(`content/transferdesk/crosstab/*.csv`)는 그대로다. 2차는 `content/transferdesk/crosstab/batch2/`에 있고 `lib/transferdesk/crosstab.ts`가 두 벌을 이어 읽는다.
+- 2차는 `node scripts/transferdesk/build-crosstab-batch2.mjs [자료 폴더]`가 만든다. 자료 폴더(기본 `../nobase/docs/marketing/content/transferdesk-data`)의 `batch2/`와 `batch2-supplement/<학교>/`를 읽고, `review/corrections.json`(고친 칸: 이전 값·새 값·출처·쪽·까닭)과 `review/holds.json`(공개를 미룬 줄)을 덧입힌다. 원본은 고치지 않고, 고침 기록의 이전 값이 원본과 다르면 멈춘다.
+- `batch2/pending.csv`는 공개를 미룬 줄의 열쇠와 까닭만 담는다(값 없음). 근거 그림과 대조하지 못한 줄(confidence가 '그림 대조함'이 아닌 줄)도 자동으로 여기로 간다.
+- `review/notes.json`은 화면의 "알아 둘 점"이다. CSV의 note 칸은 화면에 내지 않는다.
+- 학교 목록과 자료가 없는 학교(`pendingSchools`)는 `content/transferdesk/crosstab/meta.ts`에 있다.
+
+**처리 규칙**
+- 모집인원·지원 인원·경쟁률은 문자열 그대로 둔다. "공동", "최대", "이내", 세부 전형별 값("일반전형 5; 자동차특성화전형 2")을 더하거나 나누지 않는다.
+- 경쟁률은 원문의 ": 1"만 떼어 보인다. 원문에 없으면 "경쟁률 원문에 없음"이라고 적고 지원 인원만 싣는다. 지원 인원이 빈칸·–인 줄은 0으로 바꾸지 않는다.
+- 총계 줄(`(전형 전체)`)은 표 맨 아래에 따로 두고 교차표에는 넣지 않는다.
+- 캠퍼스가 여럿이면 모집인원·경쟁률 표를 캠퍼스별로 나눈다. 줄이 40개를 넘는 표는 접어 둔다.
+- 요건이 없는 학교는 숫자만 싣는다. 과목 조합에는 요건이 있는 줄만 들어가므로 '필기시험 없음'에도 들어가지 않는다. 필기 칸에 과목이 적혀 있는데 정해 둔 과목 이름이 없으면 '전공·그 밖'이다.
+- 공인어학 쓰임에 '필수 제출'을 더했다(최저 점수와 배점 없이 내기만 하는 경우).
+- `unitKey`는 가운뎃점(·ㆍ‧)과 마침표, 공백을 지운다. 그 밖의 차이(괄호, 하이픈)는 다른 이름으로 본다. 교차표에서 모집인원 줄과 이어지지 않는 경쟁률 줄은 붙이지 않고 `unmatched`로 센다.
+- 학과 묶음 규칙을 넓혔고 '소방·방재·안전' 줄을 더했다. 모집단위 이름 1,428개 가운데 '그 밖'은 28개다.
+- 주소 `/univ/<slug>`는 하이픈을 받는다(`hanyang-erica`).
+
+**교표**: 2차 학교 15곳은 교표 파일이 없어 이름 첫 글자를 둥근 칸에 적는다.
+
+**검수 기록**: `C:\microSaas\nobase\docs\marketing\content\transferdesk-crosstab-review-2.md`.
+

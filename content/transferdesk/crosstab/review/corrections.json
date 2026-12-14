@@ -1,0 +1,5204 @@
+[
+ {
+  "file": "requirements",
+  "match": {
+   "school": "충북대",
+   "campus": "개신캠퍼스",
+   "year": "2027",
+   "admission_type": "일반편입",
+   "college": "사회과학대학",
+   "unit": "심리학과"
+  },
+  "column": "cert_kind_min",
+  "old": "TOEIC 600점 이상; TEPS 227점 이상",
+  "new": "TOEIC 600점 이상; TEPS 227점 이상; TOEFL(iBT) 58점 이상",
+  "source_id": "chungbuk-2027-guide",
+  "page": "5",
+  "reason": "그림(요강 3쪽 표)의 심리학과 줄에 TOEFL 58점 이상이 함께 적혀 있는데 CSV에서 빠짐. 같은 600점 기준인 다른 33줄에는 들어 있음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "requirements",
+  "match": {
+   "school": "충북대",
+   "campus": "개신캠퍼스",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "심리학과"
+  },
+  "column": "cert_kind_min",
+  "old": "TOEIC 600점 이상; TEPS 227점 이상",
+  "new": "TOEIC 600점 이상; TEPS 227점 이상; TOEFL(iBT) 58점 이상",
+  "source_id": "chungbuk-2027-guide",
+  "page": "5",
+  "reason": "그림(요강 3쪽 표)의 심리학과 줄에 TOEFL 58점 이상이 함께 적혀 있는데 CSV에서 빠짐. 같은 600점 기준인 다른 33줄에는 들어 있음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "삼척",
+   "year": "2023",
+   "admission_type": "일반편입",
+   "college": "공학대학",
+   "unit": "건설융합학부(토목공학전공)"
+  },
+  "column": "ratio",
+  "old": "3",
+  "new": "1.8",
+  "source_id": "kangwon-2023-samcheok-result",
+  "page": "1",
+  "reason": "ratio 칸에 결과표의 최종등록인원이 들어가 있음. 그림의 경쟁률 열 값은 1.8 (모집 5, 지원 9).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "삼척",
+   "year": "2023",
+   "admission_type": "일반편입",
+   "college": "공학대학",
+   "unit": "전기제어계측공학부(전기공학전공)"
+  },
+  "column": "ratio",
+  "old": "4",
+  "new": "1.4",
+  "source_id": "kangwon-2023-samcheok-result",
+  "page": "1",
+  "reason": "ratio 칸에 결과표의 최종등록인원이 들어가 있음. 그림의 경쟁률 열 값은 1.4 (모집 9, 지원 13).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "삼척",
+   "year": "2023",
+   "admission_type": "일반편입",
+   "college": "공학대학",
+   "unit": "전자정보통신공학부(전자공학전공)"
+  },
+  "column": "ratio",
+  "old": "0",
+  "new": "1.2",
+  "source_id": "kangwon-2023-samcheok-result",
+  "page": "1",
+  "reason": "ratio 칸에 결과표의 최종등록인원이 들어가 있음. 그림의 경쟁률 열 값은 1.2 (모집 5, 지원 6).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "삼척",
+   "year": "2023",
+   "admission_type": "일반편입",
+   "college": "공학대학",
+   "unit": "지구환경시스템공학과"
+  },
+  "column": "ratio",
+  "old": "1",
+  "new": "1.2",
+  "source_id": "kangwon-2023-samcheok-result",
+  "page": "1",
+  "reason": "ratio 칸에 결과표의 최종등록인원이 들어가 있음. 그림의 경쟁률 열 값은 1.2 (모집 6, 지원 7).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "삼척",
+   "year": "2023",
+   "admission_type": "일반편입",
+   "college": "공학대학",
+   "unit": "소방방재학부(소방방재공학전공)"
+  },
+  "column": "ratio",
+  "old": "11",
+  "new": "2.3",
+  "source_id": "kangwon-2023-samcheok-result",
+  "page": "1",
+  "reason": "ratio 칸에 결과표의 최종등록인원이 들어가 있음. 그림의 경쟁률 열 값은 2.3 (모집 11, 지원 25).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "삼척",
+   "year": "2023",
+   "admission_type": "일반편입",
+   "college": "공학대학",
+   "unit": "소방방재학부(재난관리공학전공)"
+  },
+  "column": "ratio",
+  "old": "3",
+  "new": "1.5",
+  "source_id": "kangwon-2023-samcheok-result",
+  "page": "1",
+  "reason": "ratio 칸에 결과표의 최종등록인원이 들어가 있음. 그림의 경쟁률 열 값은 1.5 (모집 4, 지원 6).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "삼척",
+   "year": "2023",
+   "admission_type": "일반편입",
+   "college": "인문사회.디자인스포츠대학",
+   "unit": "글로벌인재학부(공공행정전공)"
+  },
+  "column": "ratio",
+  "old": "3",
+  "new": "2.0",
+  "source_id": "kangwon-2023-samcheok-result",
+  "page": "1",
+  "reason": "ratio 칸에 결과표의 최종등록인원이 들어가 있음. 그림의 경쟁률 열 값은 2.0 (모집 4, 지원 8).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "삼척",
+   "year": "2023",
+   "admission_type": "일반편입",
+   "college": "인문사회.디자인스포츠대학",
+   "unit": "사회복지학과"
+  },
+  "column": "ratio",
+  "old": "7",
+  "new": "3.1",
+  "source_id": "kangwon-2023-samcheok-result",
+  "page": "1",
+  "reason": "ratio 칸에 결과표의 최종등록인원이 들어가 있음. 그림의 경쟁률 열 값은 3.1 (모집 8, 지원 25).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "삼척",
+   "year": "2023",
+   "admission_type": "일반편입",
+   "college": "인문사회.디자인스포츠대학",
+   "unit": "유아교육과"
+  },
+  "column": "ratio",
+  "old": "1",
+  "new": "2.0",
+  "source_id": "kangwon-2023-samcheok-result",
+  "page": "1",
+  "reason": "ratio 칸에 결과표의 최종등록인원이 들어가 있음. 그림의 경쟁률 열 값은 2.0 (모집 3, 지원 6).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "삼척",
+   "year": "2023",
+   "admission_type": "일반편입",
+   "college": "인문사회.디자인스포츠대학",
+   "unit": "레저스포츠학과"
+  },
+  "column": "ratio",
+  "old": "8",
+  "new": "1.8",
+  "source_id": "kangwon-2023-samcheok-result",
+  "page": "1",
+  "reason": "ratio 칸에 결과표의 최종등록인원이 들어가 있음. 그림의 경쟁률 열 값은 1.8 (모집 11, 지원 20).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "삼척",
+   "year": "2023",
+   "admission_type": "일반편입",
+   "college": "인문사회.디자인스포츠대학",
+   "unit": "멀티디자인학과"
+  },
+  "column": "ratio",
+  "old": "2",
+  "new": "1.4",
+  "source_id": "kangwon-2023-samcheok-result",
+  "page": "1",
+  "reason": "ratio 칸에 결과표의 최종등록인원이 들어가 있음. 그림의 경쟁률 열 값은 1.4 (모집 5, 지원 7).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "삼척",
+   "year": "2023",
+   "admission_type": "일반편입",
+   "college": "보건과학대학",
+   "unit": "간호학과"
+  },
+  "column": "ratio",
+  "old": "3",
+  "new": "12.7",
+  "source_id": "kangwon-2023-samcheok-result",
+  "page": "1",
+  "reason": "ratio 칸에 결과표의 최종등록인원이 들어가 있음. 그림의 경쟁률 열 값은 12.7 (모집 3, 지원 38).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "삼척",
+   "year": "2023",
+   "admission_type": "일반편입",
+   "college": "보건과학대학",
+   "unit": "방사선학과"
+  },
+  "column": "ratio",
+  "old": "1",
+  "new": "20.0",
+  "source_id": "kangwon-2023-samcheok-result",
+  "page": "1",
+  "reason": "ratio 칸에 결과표의 최종등록인원이 들어가 있음. 그림의 경쟁률 열 값은 20.0 (모집 1, 지원 20).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "삼척",
+   "year": "2023",
+   "admission_type": "일반편입",
+   "college": "보건과학대학",
+   "unit": "응급구조학과"
+  },
+  "column": "ratio",
+  "old": "4",
+  "new": "3.5",
+  "source_id": "kangwon-2023-samcheok-result",
+  "page": "1",
+  "reason": "ratio 칸에 결과표의 최종등록인원이 들어가 있음. 그림의 경쟁률 열 값은 3.5 (모집 4, 지원 14).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "삼척",
+   "year": "2023",
+   "admission_type": "일반편입",
+   "college": "보건과학대학",
+   "unit": "작업치료학과"
+  },
+  "column": "ratio",
+  "old": "1",
+  "new": "6.0",
+  "source_id": "kangwon-2023-samcheok-result",
+  "page": "1",
+  "reason": "ratio 칸에 결과표의 최종등록인원이 들어가 있음. 그림의 경쟁률 열 값은 6.0 (모집 1, 지원 6).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "삼척",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "인문사회.디자인스포츠대학",
+   "unit": "레저스포츠학과"
+  },
+  "column": "ratio",
+  "old": "0",
+  "new": "2.0",
+  "source_id": "kangwon-2023-samcheok-result",
+  "page": "1",
+  "reason": "ratio 칸에 결과표의 최종등록인원이 들어가 있음. 그림의 경쟁률 열 값은 2.0 (모집 1, 지원 2).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "삼척",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "보건과학대학",
+   "unit": "간호학과"
+  },
+  "column": "ratio",
+  "old": "1",
+  "new": "14.0",
+  "source_id": "kangwon-2023-samcheok-result",
+  "page": "1",
+  "reason": "ratio 칸에 결과표의 최종등록인원이 들어가 있음. 그림의 경쟁률 열 값은 14.0 (모집 2, 지원 28).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "삼척",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "보건과학대학",
+   "unit": "물리치료학과"
+  },
+  "column": "ratio",
+  "old": "1",
+  "new": "24.0",
+  "source_id": "kangwon-2023-samcheok-result",
+  "page": "1",
+  "reason": "ratio 칸에 결과표의 최종등록인원이 들어가 있음. 그림의 경쟁률 열 값은 24.0 (모집 1, 지원 24).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "삼척",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "보건과학대학",
+   "unit": "방사선학과"
+  },
+  "column": "ratio",
+  "old": "1",
+  "new": "14.0",
+  "source_id": "kangwon-2023-samcheok-result",
+  "page": "1",
+  "reason": "ratio 칸에 결과표의 최종등록인원이 들어가 있음. 그림의 경쟁률 열 값은 14.0 (모집 1, 지원 14).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2023",
+   "admission_type": "일반편입",
+   "college": "요강에 없음",
+   "unit": "ICT융합학부경영정보전공"
+  },
+  "column": "unit",
+  "old": "ICT융합학부경영정보전공",
+  "new": "ICT융합학부 경영정보전공",
+  "source_id": "kyonggi-2023-guide",
+  "page": "7",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "요강에 없음",
+   "unit": "ICT융합학부경영정보전공"
+  },
+  "column": "unit",
+  "old": "ICT융합학부경영정보전공",
+  "new": "ICT융합학부 경영정보전공",
+  "source_id": "kyonggi-2023-guide",
+  "page": "7",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2023",
+   "admission_type": "일반편입",
+   "college": "요강에 없음",
+   "unit": "ICT융합학부산업경영공학전공"
+  },
+  "column": "unit",
+  "old": "ICT융합학부산업경영공학전공",
+  "new": "ICT융합학부 산업경영공학전공",
+  "source_id": "kyonggi-2023-guide",
+  "page": "7",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "요강에 없음",
+   "unit": "ICT융합학부산업경영공학전공"
+  },
+  "column": "unit",
+  "old": "ICT융합학부산업경영공학전공",
+  "new": "ICT융합학부 산업경영공학전공",
+  "source_id": "kyonggi-2023-guide",
+  "page": "7",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2023",
+   "admission_type": "일반편입",
+   "college": "요강에 없음",
+   "unit": "AI컴퓨터공학부컴퓨터공학전공"
+  },
+  "column": "unit",
+  "old": "AI컴퓨터공학부컴퓨터공학전공",
+  "new": "AI컴퓨터공학부 컴퓨터공학전공",
+  "source_id": "kyonggi-2023-guide",
+  "page": "7",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "요강에 없음",
+   "unit": "AI컴퓨터공학부컴퓨터공학전공"
+  },
+  "column": "unit",
+  "old": "AI컴퓨터공학부컴퓨터공학전공",
+  "new": "AI컴퓨터공학부 컴퓨터공학전공",
+  "source_id": "kyonggi-2023-guide",
+  "page": "7",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2023",
+   "admission_type": "일반편입",
+   "college": "요강에 없음",
+   "unit": "AI컴퓨터공학부인공지능전공"
+  },
+  "column": "unit",
+  "old": "AI컴퓨터공학부인공지능전공",
+  "new": "AI컴퓨터공학부 인공지능전공",
+  "source_id": "kyonggi-2023-guide",
+  "page": "7",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2024",
+   "admission_type": "일반편입",
+   "college": "요강에 없음",
+   "unit": "ICT융합학부경영정보전공"
+  },
+  "column": "unit",
+  "old": "ICT융합학부경영정보전공",
+  "new": "ICT융합학부 경영정보전공",
+  "source_id": "kyonggi-2024-guide",
+  "page": "7",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "요강에 없음",
+   "unit": "ICT융합학부경영정보전공"
+  },
+  "column": "unit",
+  "old": "ICT융합학부경영정보전공",
+  "new": "ICT융합학부 경영정보전공",
+  "source_id": "kyonggi-2024-guide",
+  "page": "7",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2024",
+   "admission_type": "일반편입",
+   "college": "요강에 없음",
+   "unit": "ICT융합학부산업시스템공학전공"
+  },
+  "column": "unit",
+  "old": "ICT융합학부산업시스템공학전공",
+  "new": "ICT융합학부 산업시스템공학전공",
+  "source_id": "kyonggi-2024-guide",
+  "page": "7",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "요강에 없음",
+   "unit": "ICT융합학부산업시스템공학전공"
+  },
+  "column": "unit",
+  "old": "ICT융합학부산업시스템공학전공",
+  "new": "ICT융합학부 산업시스템공학전공",
+  "source_id": "kyonggi-2024-guide",
+  "page": "7",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2024",
+   "admission_type": "일반편입",
+   "college": "요강에 없음",
+   "unit": "AI컴퓨터공학부컴퓨터공학전공"
+  },
+  "column": "unit",
+  "old": "AI컴퓨터공학부컴퓨터공학전공",
+  "new": "AI컴퓨터공학부 컴퓨터공학전공",
+  "source_id": "kyonggi-2024-guide",
+  "page": "7",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "요강에 없음",
+   "unit": "AI컴퓨터공학부컴퓨터공학전공"
+  },
+  "column": "unit",
+  "old": "AI컴퓨터공학부컴퓨터공학전공",
+  "new": "AI컴퓨터공학부 컴퓨터공학전공",
+  "source_id": "kyonggi-2024-guide",
+  "page": "7",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2025",
+   "admission_type": "일반편입",
+   "college": "소프트웨어경영대학",
+   "unit": "AI컴퓨터공학부컴퓨터공학전공"
+  },
+  "column": "unit",
+  "old": "AI컴퓨터공학부컴퓨터공학전공",
+  "new": "AI컴퓨터공학부 컴퓨터공학전공",
+  "source_id": "kyonggi-2025-guide",
+  "page": "12",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "소프트웨어경영대학",
+   "unit": "AI컴퓨터공학부컴퓨터공학전공"
+  },
+  "column": "unit",
+  "old": "AI컴퓨터공학부컴퓨터공학전공",
+  "new": "AI컴퓨터공학부 컴퓨터공학전공",
+  "source_id": "kyonggi-2025-guide",
+  "page": "12",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2025",
+   "admission_type": "일반편입",
+   "college": "소프트웨어경영대학",
+   "unit": "AI컴퓨터공학부인공지능전공"
+  },
+  "column": "unit",
+  "old": "AI컴퓨터공학부인공지능전공",
+  "new": "AI컴퓨터공학부 인공지능전공",
+  "source_id": "kyonggi-2025-guide",
+  "page": "12",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "소프트웨어경영대학",
+   "unit": "AI컴퓨터공학부인공지능전공"
+  },
+  "column": "unit",
+  "old": "AI컴퓨터공학부인공지능전공",
+  "new": "AI컴퓨터공학부 인공지능전공",
+  "source_id": "kyonggi-2025-guide",
+  "page": "12",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2025",
+   "admission_type": "일반편입",
+   "college": "소프트웨어경영대학",
+   "unit": "AI컴퓨터공학부SW안전보안전공"
+  },
+  "column": "unit",
+  "old": "AI컴퓨터공학부SW안전보안전공",
+  "new": "AI컴퓨터공학부 SW안전보안전공",
+  "source_id": "kyonggi-2025-guide",
+  "page": "12",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2025",
+   "admission_type": "일반편입",
+   "college": "소프트웨어경영대학",
+   "unit": "AI컴퓨터공학부컴퓨터공학전공"
+  },
+  "column": "unit",
+  "old": "AI컴퓨터공학부컴퓨터공학전공",
+  "new": "AI컴퓨터공학부 컴퓨터공학전공",
+  "source_id": "kyonggi-2026-guide",
+  "page": "37",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2025",
+   "admission_type": "일반편입",
+   "college": "소프트웨어경영대학",
+   "unit": "AI컴퓨터공학부인공지능전공"
+  },
+  "column": "unit",
+  "old": "AI컴퓨터공학부인공지능전공",
+  "new": "AI컴퓨터공학부 인공지능전공",
+  "source_id": "kyonggi-2026-guide",
+  "page": "37",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2025",
+   "admission_type": "일반편입",
+   "college": "소프트웨어경영대학",
+   "unit": "AI컴퓨터공학부SW안전보안전공"
+  },
+  "column": "unit",
+  "old": "AI컴퓨터공학부SW안전보안전공",
+  "new": "AI컴퓨터공학부 SW안전보안전공",
+  "source_id": "kyonggi-2026-guide",
+  "page": "37",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "소프트웨어경영대학",
+   "unit": "AI컴퓨터공학부컴퓨터공학전공"
+  },
+  "column": "unit",
+  "old": "AI컴퓨터공학부컴퓨터공학전공",
+  "new": "AI컴퓨터공학부 컴퓨터공학전공",
+  "source_id": "kyonggi-2026-guide",
+  "page": "38",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "경기대",
+   "campus": "수원",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "소프트웨어경영대학",
+   "unit": "AI컴퓨터공학부인공지능전공"
+  },
+  "column": "unit",
+  "old": "AI컴퓨터공학부인공지능전공",
+  "new": "AI컴퓨터공학부 인공지능전공",
+  "source_id": "kyonggi-2026-guide",
+  "page": "38",
+  "reason": "그림에는 학부 이름과 전공 이름 사이가 띄어져 있음. 같은 학교의 다른 줄(2026·2027, 2024 결과)은 띄어 적혀 있어 이름이 서로 맞지 않음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "requirements",
+  "match": {
+   "school": "부산대",
+   "campus": "부산캠퍼스",
+   "year": "2027",
+   "admission_type": "일반편입",
+   "college": "학부대학",
+   "unit": "첨단융합학부 미래에너지전공"
+  },
+  "column": "note",
+  "old": "모집인원 표의 일반편입·학사편입 열만 수록; 정원 외 특별전형·전문대학 연계·계약학과 제외. 공인영어는 성적/만점×30, 전적대학 성적은 100점 환산점수/100×배점(20 또는30), 소수점 셋째 자리 반올림. 서류평가 대상은 이수과목 적절성·학업발전가능성 평가. 전 학년 성적의 100점 만점 환산점수 필요; 전적대학 2개 이상이면 모든 전적대학 성적증명서 제출. 단, 편입 후 현 소속대학에서 한 학기도 이수하지 않았으면 각각의 성적증명서 모두 제출. 성적 반영은 최종 대학, 최종 대학 한 학기 성적이 없으면 편입 전 대학. 학점은행제 성적표 일반80·학사140학점, 접수일 기준 이하이면 진행 중 학점 증빙 추가; 타전공 48학점 성적표는 두 학위증명서 모두 제출. 전 모집단위 3학년 1학기 편입·4학기 이상 이수; 학점 인정 결과 수업연한 연장 가능. 총점 배점의 60% 이하 불합격, 서류·면접 영역 과락도 총점과 무관하게 불합격 가능. 1단계 동점자 모두 선발. 면접 전공기초 과목: 물리 / 화학 / 재료공학개론. 원문 ♣ 표시: 공학용 계산기 지참. 면접은 지원자 1인당 10~30분, 면접 전 문제 검토시간 제공; 전공기초 및 인성·사고 영역 평가.",
+  "new": "모집인원 표의 일반편입·학사편입 열만 수록; 정원 외 특별전형·전문대학 연계·계약학과 제외. 공인영어는 성적/만점×30, 전적대학 성적은 100점 환산점수/100×배점(20 또는30), 소수점 셋째 자리 반올림. 서류평가 대상은 이수과목 적절성·학업발전가능성 평가. 전 학년 성적의 100점 만점 환산점수 필요; 전적대학 2개 이상이면 모든 전적대학 성적증명서 제출. 단, 편입 후 현 소속대학에서 한 학기도 이수하지 않았으면 각각의 성적증명서 모두 제출. 성적 반영은 최종 대학, 최종 대학 한 학기 성적이 없으면 편입 전 대학. 학점은행제 성적표 일반80·학사140학점, 접수일 기준 이하이면 진행 중 학점 증빙 추가; 타전공 48학점 성적표는 두 학위증명서 모두 제출. 전 모집단위 3학년 1학기 편입·4학기 이상 이수; 학점 인정 결과 수업연한 연장 가능. 총점 배점의 60% 이하 불합격, 서류·면접 영역 과락도 총점과 무관하게 불합격 가능. 1단계 동점자 모두 선발. 면접 전공기초 과목: 물리학 / 화학 / 재료공학개론. 원문 ♣ 표시: 공학용 계산기 지참. 면접은 지원자 1인당 10~30분, 면접 전 문제 검토시간 제공; 전공기초 및 인성·사고 영역 평가.",
+  "source_id": "pusan-2027-guide",
+  "page": "42",
+  "reason": "원문 출제과목 칸은 \"물리학\"이다. note 칸 전체가 아니라 이 구절만 바꾼다(나머지 문장은 그대로).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "requirements",
+  "match": {
+   "school": "부산대",
+   "campus": "부산캠퍼스",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "학부대학",
+   "unit": "첨단융합학부 미래에너지전공"
+  },
+  "column": "note",
+  "old": "모집인원 표의 일반편입·학사편입 열만 수록; 정원 외 특별전형·전문대학 연계·계약학과 제외. 학과별 배정치이며 대학 전체 선발 상한은 85명 이내(입학정원 2%); 학과별 수치를 합산하여 실제 총정원으로 쓰지 않음. 공인영어는 성적/만점×30, 전적대학 성적은 100점 환산점수/100×배점(20 또는30), 소수점 셋째 자리 반올림. 서류평가 대상은 이수과목 적절성·학업발전가능성 평가. 전 학년 성적의 100점 만점 환산점수 필요; 전적대학 2개 이상이면 모든 전적대학 성적증명서 제출. 단, 편입 후 현 소속대학에서 한 학기도 이수하지 않았으면 각각의 성적증명서 모두 제출. 성적 반영은 최종 대학, 최종 대학 한 학기 성적이 없으면 편입 전 대학. 학점은행제 성적표 일반80·학사140학점, 접수일 기준 이하이면 진행 중 학점 증빙 추가; 타전공 48학점 성적표는 두 학위증명서 모두 제출. 전 모집단위 3학년 1학기 편입·4학기 이상 이수; 학점 인정 결과 수업연한 연장 가능. 총점 배점의 60% 이하 불합격, 서류·면접 영역 과락도 총점과 무관하게 불합격 가능. 1단계 동점자 모두 선발. 면접 전공기초 과목: 물리 / 화학 / 재료공학개론. 원문 ♣ 표시: 공학용 계산기 지참. 면접은 지원자 1인당 10~30분, 면접 전 문제 검토시간 제공; 전공기초 및 인성·사고 영역 평가.",
+  "new": "모집인원 표의 일반편입·학사편입 열만 수록; 정원 외 특별전형·전문대학 연계·계약학과 제외. 학과별 배정치이며 대학 전체 선발 상한은 85명 이내(입학정원 2%); 학과별 수치를 합산하여 실제 총정원으로 쓰지 않음. 공인영어는 성적/만점×30, 전적대학 성적은 100점 환산점수/100×배점(20 또는30), 소수점 셋째 자리 반올림. 서류평가 대상은 이수과목 적절성·학업발전가능성 평가. 전 학년 성적의 100점 만점 환산점수 필요; 전적대학 2개 이상이면 모든 전적대학 성적증명서 제출. 단, 편입 후 현 소속대학에서 한 학기도 이수하지 않았으면 각각의 성적증명서 모두 제출. 성적 반영은 최종 대학, 최종 대학 한 학기 성적이 없으면 편입 전 대학. 학점은행제 성적표 일반80·학사140학점, 접수일 기준 이하이면 진행 중 학점 증빙 추가; 타전공 48학점 성적표는 두 학위증명서 모두 제출. 전 모집단위 3학년 1학기 편입·4학기 이상 이수; 학점 인정 결과 수업연한 연장 가능. 총점 배점의 60% 이하 불합격, 서류·면접 영역 과락도 총점과 무관하게 불합격 가능. 1단계 동점자 모두 선발. 면접 전공기초 과목: 물리학 / 화학 / 재료공학개론. 원문 ♣ 표시: 공학용 계산기 지참. 면접은 지원자 1인당 10~30분, 면접 전 문제 검토시간 제공; 전공기초 및 인성·사고 영역 평가.",
+  "source_id": "pusan-2027-guide",
+  "page": "42",
+  "reason": "원문 출제과목 칸은 \"물리학\"이다. note 칸 전체가 아니라 이 구절만 바꾼다(나머지 문장은 그대로).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "requirements",
+  "match": {
+   "school": "부산대",
+   "campus": "부산캠퍼스",
+   "year": "2027",
+   "admission_type": "일반편입",
+   "college": "학부대학",
+   "unit": "첨단융합학부 광메카트로닉스공학전공"
+  },
+  "column": "note",
+  "old": "모집인원 표의 일반편입·학사편입 열만 수록; 정원 외 특별전형·전문대학 연계·계약학과 제외. 공인영어는 성적/만점×30, 전적대학 성적은 100점 환산점수/100×배점(20 또는30), 소수점 셋째 자리 반올림. 서류평가 대상은 이수과목 적절성·학업발전가능성 평가. 전 학년 성적의 100점 만점 환산점수 필요; 전적대학 2개 이상이면 모든 전적대학 성적증명서 제출. 단, 편입 후 현 소속대학에서 한 학기도 이수하지 않았으면 각각의 성적증명서 모두 제출. 성적 반영은 최종 대학, 최종 대학 한 학기 성적이 없으면 편입 전 대학. 학점은행제 성적표 일반80·학사140학점, 접수일 기준 이하이면 진행 중 학점 증빙 추가; 타전공 48학점 성적표는 두 학위증명서 모두 제출. 전 모집단위 3학년 1학기 편입·4학기 이상 이수; 학점 인정 결과 수업연한 연장 가능. 총점 배점의 60% 이하 불합격, 서류·면접 영역 과락도 총점과 무관하게 불합격 가능. 1단계 동점자 모두 선발. 면접 전공기초 과목: 공학수학 / 물리 / 화학. 원문 ♣ 표시: 공학용 계산기 지참. 면접은 지원자 1인당 10~30분, 면접 전 문제 검토시간 제공; 전공기초 및 인성·사고 영역 평가.",
+  "new": "모집인원 표의 일반편입·학사편입 열만 수록; 정원 외 특별전형·전문대학 연계·계약학과 제외. 공인영어는 성적/만점×30, 전적대학 성적은 100점 환산점수/100×배점(20 또는30), 소수점 셋째 자리 반올림. 서류평가 대상은 이수과목 적절성·학업발전가능성 평가. 전 학년 성적의 100점 만점 환산점수 필요; 전적대학 2개 이상이면 모든 전적대학 성적증명서 제출. 단, 편입 후 현 소속대학에서 한 학기도 이수하지 않았으면 각각의 성적증명서 모두 제출. 성적 반영은 최종 대학, 최종 대학 한 학기 성적이 없으면 편입 전 대학. 학점은행제 성적표 일반80·학사140학점, 접수일 기준 이하이면 진행 중 학점 증빙 추가; 타전공 48학점 성적표는 두 학위증명서 모두 제출. 전 모집단위 3학년 1학기 편입·4학기 이상 이수; 학점 인정 결과 수업연한 연장 가능. 총점 배점의 60% 이하 불합격, 서류·면접 영역 과락도 총점과 무관하게 불합격 가능. 1단계 동점자 모두 선발. 면접 전공기초 과목: 공학수학 / 물리학 / 화학. 원문 ♣ 표시: 공학용 계산기 지참. 면접은 지원자 1인당 10~30분, 면접 전 문제 검토시간 제공; 전공기초 및 인성·사고 영역 평가.",
+  "source_id": "pusan-2027-guide",
+  "page": "42",
+  "reason": "원문 출제과목 칸은 \"물리학\"이다. note 칸 전체가 아니라 이 구절만 바꾼다(나머지 문장은 그대로).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "requirements",
+  "match": {
+   "school": "부산대",
+   "campus": "부산캠퍼스",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "학부대학",
+   "unit": "첨단융합학부 광메카트로닉스공학전공"
+  },
+  "column": "note",
+  "old": "모집인원 표의 일반편입·학사편입 열만 수록; 정원 외 특별전형·전문대학 연계·계약학과 제외. 학과별 배정치이며 대학 전체 선발 상한은 85명 이내(입학정원 2%); 학과별 수치를 합산하여 실제 총정원으로 쓰지 않음. 공인영어는 성적/만점×30, 전적대학 성적은 100점 환산점수/100×배점(20 또는30), 소수점 셋째 자리 반올림. 서류평가 대상은 이수과목 적절성·학업발전가능성 평가. 전 학년 성적의 100점 만점 환산점수 필요; 전적대학 2개 이상이면 모든 전적대학 성적증명서 제출. 단, 편입 후 현 소속대학에서 한 학기도 이수하지 않았으면 각각의 성적증명서 모두 제출. 성적 반영은 최종 대학, 최종 대학 한 학기 성적이 없으면 편입 전 대학. 학점은행제 성적표 일반80·학사140학점, 접수일 기준 이하이면 진행 중 학점 증빙 추가; 타전공 48학점 성적표는 두 학위증명서 모두 제출. 전 모집단위 3학년 1학기 편입·4학기 이상 이수; 학점 인정 결과 수업연한 연장 가능. 총점 배점의 60% 이하 불합격, 서류·면접 영역 과락도 총점과 무관하게 불합격 가능. 1단계 동점자 모두 선발. 면접 전공기초 과목: 공학수학 / 물리 / 화학. 원문 ♣ 표시: 공학용 계산기 지참. 면접은 지원자 1인당 10~30분, 면접 전 문제 검토시간 제공; 전공기초 및 인성·사고 영역 평가.",
+  "new": "모집인원 표의 일반편입·학사편입 열만 수록; 정원 외 특별전형·전문대학 연계·계약학과 제외. 학과별 배정치이며 대학 전체 선발 상한은 85명 이내(입학정원 2%); 학과별 수치를 합산하여 실제 총정원으로 쓰지 않음. 공인영어는 성적/만점×30, 전적대학 성적은 100점 환산점수/100×배점(20 또는30), 소수점 셋째 자리 반올림. 서류평가 대상은 이수과목 적절성·학업발전가능성 평가. 전 학년 성적의 100점 만점 환산점수 필요; 전적대학 2개 이상이면 모든 전적대학 성적증명서 제출. 단, 편입 후 현 소속대학에서 한 학기도 이수하지 않았으면 각각의 성적증명서 모두 제출. 성적 반영은 최종 대학, 최종 대학 한 학기 성적이 없으면 편입 전 대학. 학점은행제 성적표 일반80·학사140학점, 접수일 기준 이하이면 진행 중 학점 증빙 추가; 타전공 48학점 성적표는 두 학위증명서 모두 제출. 전 모집단위 3학년 1학기 편입·4학기 이상 이수; 학점 인정 결과 수업연한 연장 가능. 총점 배점의 60% 이하 불합격, 서류·면접 영역 과락도 총점과 무관하게 불합격 가능. 1단계 동점자 모두 선발. 면접 전공기초 과목: 공학수학 / 물리학 / 화학. 원문 ♣ 표시: 공학용 계산기 지참. 면접은 지원자 1인당 10~30분, 면접 전 문제 검토시간 제공; 전공기초 및 인성·사고 영역 평가.",
+  "source_id": "pusan-2027-guide",
+  "page": "42",
+  "reason": "원문 출제과목 칸은 \"물리학\"이다. note 칸 전체가 아니라 이 구절만 바꾼다(나머지 문장은 그대로).",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "세종대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "일반편입",
+   "college": "공과",
+   "unit": "우주항공드론공학부(우주항공공학전공)"
+  },
+  "column": "note",
+  "old": "원문 일반·학사 모집인원. 공란 전형은 행을 생성하지 않음. 모집단위 내 전공별 미달 시 다른 전공으로 모집인원 변경 가능. 원문 첨단 표시 모집단위/전공.",
+  "new": "원문 일반·학사 모집인원. 공란 전형은 행을 생성하지 않음. 모집단위 내 전공별 미달 시 다른 전공으로 모집인원 변경 가능.",
+  "source_id": "sejong-2026-guide",
+  "page": "4",
+  "reason": "모집표에서 첨단 표시는 지능형드론융합전공·스마트생명산업융합학과·인공지능데이터사이언스학과·AI로봇학과에만 있고 우주항공공학전공에는 없다. 숫자(일반 3, 학사 1)는 그림과 같다.",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "세종대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "공과",
+   "unit": "우주항공드론공학부(우주항공공학전공)"
+  },
+  "column": "note",
+  "old": "원문 일반·학사 모집인원. 공란 전형은 행을 생성하지 않음. 모집단위 내 전공별 미달 시 다른 전공으로 모집인원 변경 가능. 원문 첨단 표시 모집단위/전공.",
+  "new": "원문 일반·학사 모집인원. 공란 전형은 행을 생성하지 않음. 모집단위 내 전공별 미달 시 다른 전공으로 모집인원 변경 가능.",
+  "source_id": "sejong-2026-guide",
+  "page": "4",
+  "reason": "모집표에서 첨단 표시는 지능형드론융합전공·스마트생명산업융합학과·인공지능데이터사이언스학과·AI로봇학과에만 있고 우주항공공학전공에는 없다. 숫자(일반 3, 학사 1)는 그림과 같다.",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "문화예술·공과대학",
+   "unit": "기계의용·메카트로닉스·재료공학부(재료공학전공)"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "문화예술·공과대학",
+   "unit": "에너지자원·산업공학부(산업공학전공)"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "문화예술·공과대학",
+   "unit": "에너지자원·산업공학부(에너지자원공학전공)"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "문화예술·공과대학",
+   "unit": "디자인학과"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "문화예술·공과대학",
+   "unit": "미술학과"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "문화예술·공과대학",
+   "unit": "음악학과"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "문화예술·공과대학",
+   "unit": "영상문화학과"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "문화예술·공과대학",
+   "unit": "부동산학과"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "행정·심리학부(행정학전공)"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "산림환경과학대학",
+   "unit": "산림응용공학부(산림소재공학전공)"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "산림환경과학대학",
+   "unit": "산림응용공학부(제지공학전공)"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "수의과대학",
+   "unit": "수의학과"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "의생명과학대학",
+   "unit": "분자생명과학과"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "의생명과학대학",
+   "unit": "의생명융합학부(의생명공학전공)"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "의생명과학대학",
+   "unit": "인문학부(국어국문학전공)"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "인문대학",
+   "unit": "인문학부(사학전공)"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "인문대학",
+   "unit": "인문학부(영어영문학전공)"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "인문대학",
+   "unit": "인문학부(일본학전공)"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "인문대학",
+   "unit": "인문학부(중어중문학전공)"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "인문대학",
+   "unit": "인문학부(철학전공)"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "생명과학과"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "화학·생화학부(생화학전공)"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "화학·생화학부(화학전공)"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "IT대학",
+   "unit": "전기전자공학과"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "IT대학",
+   "unit": "전자공학과"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "강원대",
+   "campus": "춘천",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "IT대학",
+   "unit": "컴퓨터공학과"
+  },
+  "column": "confidence",
+  "old": "글자만 읽음",
+  "new": "그림 대조함",
+  "source_id": "kangwon-2023-chuncheon-result",
+  "page": "3",
+  "reason": "근거 그림 p3이 잘림 없이 읽혀 모집·지원·경쟁률을 줄마다 맞춰 보았고 값이 같음. 단과대 칸은 원문 표가 인쇄한 대로임",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "requirements",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "일반편입",
+   "college": "스크랜튼대학",
+   "unit": "국제학부 국제학전공"
+  },
+  "column": "cert_use",
+  "old": "지원 자격",
+  "new": "필수 제출",
+  "source_id": "ewha-2027-guide",
+  "page": "9",
+  "reason": "요강 p9 제출 서류 표에만 있고 p6 지원 자격에는 없음. 최저 점수와 배점이 없어 지원 자격·점수 반영 어느 쪽도 아님",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "requirements",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "스크랜튼대학",
+   "unit": "국제학부 국제학전공"
+  },
+  "column": "cert_use",
+  "old": "지원 자격",
+  "new": "필수 제출",
+  "source_id": "ewha-2027-guide",
+  "page": "9",
+  "reason": "요강 p9 제출 서류 표에만 있고 p6 지원 자격에는 없음. 최저 점수와 배점이 없어 지원 자격·점수 반영 어느 쪽도 아님",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "requirements",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "일반편입",
+   "college": "스크랜튼대학",
+   "unit": "국제학부 글로벌한국학전공"
+  },
+  "column": "cert_use",
+  "old": "지원 자격",
+  "new": "필수 제출",
+  "source_id": "ewha-2027-guide",
+  "page": "9",
+  "reason": "요강 p9 제출 서류 표에만 있고 p6 지원 자격에는 없음. 최저 점수와 배점이 없어 지원 자격·점수 반영 어느 쪽도 아님",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "requirements",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "스크랜튼대학",
+   "unit": "국제학부 글로벌한국학전공"
+  },
+  "column": "cert_use",
+  "old": "지원 자격",
+  "new": "필수 제출",
+  "source_id": "ewha-2027-guide",
+  "page": "9",
+  "reason": "요강 p9 제출 서류 표에만 있고 p6 지원 자격에는 없음. 최저 점수와 배점이 없어 지원 자격·점수 반영 어느 쪽도 아님",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "국어국문학과"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "중어중문학과"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "불어불문학과"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "독어독문학과"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "사학과"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "철학과"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "기독교학과"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "영어영문학부"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "정치외교학과"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "행정학과"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "경제학과"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "문헌정보학과"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "사회학과"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "사회복지학과"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "심리학과"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "소비자학과"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "커뮤니케이션·미디어학부"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "경영대학",
+   "unit": "경영학부"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "융합콘텐츠학과"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "의류산업학과"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "국제사무학과"
+  },
+  "column": "ratio",
+  "old": "13.78 : 1",
+  "new": "인문계열 전체 13.78 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "식품영양학과"
+  },
+  "column": "ratio",
+  "old": "10.44 : 1",
+  "new": "자연계열 전체 10.44 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "융합보건학과"
+  },
+  "column": "ratio",
+  "old": "10.44 : 1",
+  "new": "자연계열 전체 10.44 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "수학과"
+  },
+  "column": "ratio",
+  "old": "10.44 : 1",
+  "new": "자연계열 전체 10.44 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "통계학과"
+  },
+  "column": "ratio",
+  "old": "10.44 : 1",
+  "new": "자연계열 전체 10.44 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "물리학과"
+  },
+  "column": "ratio",
+  "old": "10.44 : 1",
+  "new": "자연계열 전체 10.44 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "화학생명분자과학부 화학·나노과학전공"
+  },
+  "column": "ratio",
+  "old": "10.44 : 1",
+  "new": "자연계열 전체 10.44 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "화학생명분자과학부 생명과학전공"
+  },
+  "column": "ratio",
+  "old": "10.44 : 1",
+  "new": "자연계열 전체 10.44 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "소프트웨어학부 컴퓨터공학전공"
+  },
+  "column": "ratio",
+  "old": "10.44 : 1",
+  "new": "자연계열 전체 10.44 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "소프트웨어학부 사이버보안전공"
+  },
+  "column": "ratio",
+  "old": "10.44 : 1",
+  "new": "자연계열 전체 10.44 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "차세대기술공학부 전자전기공학전공"
+  },
+  "column": "ratio",
+  "old": "10.44 : 1",
+  "new": "자연계열 전체 10.44 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "차세대기술공학부 식품공학전공"
+  },
+  "column": "ratio",
+  "old": "10.44 : 1",
+  "new": "자연계열 전체 10.44 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "차세대기술공학부 화학신소재공학전공"
+  },
+  "column": "ratio",
+  "old": "10.44 : 1",
+  "new": "자연계열 전체 10.44 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "미래사회공학부 건축학전공"
+  },
+  "column": "ratio",
+  "old": "10.44 : 1",
+  "new": "자연계열 전체 10.44 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "미래사회공학부 건축도시시스템공학전공"
+  },
+  "column": "ratio",
+  "old": "10.44 : 1",
+  "new": "자연계열 전체 10.44 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "미래사회공학부 환경공학전공"
+  },
+  "column": "ratio",
+  "old": "10.44 : 1",
+  "new": "자연계열 전체 10.44 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "미래사회공학부 기후·에너지시스템공학전공"
+  },
+  "column": "ratio",
+  "old": "10.44 : 1",
+  "new": "자연계열 전체 10.44 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "휴먼기계바이오공학부"
+  },
+  "column": "ratio",
+  "old": "10.44 : 1",
+  "new": "자연계열 전체 10.44 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "간호대학",
+   "unit": "간호학부 간호학전공"
+  },
+  "column": "ratio",
+  "old": "20.33 : 1",
+  "new": "간호계열 전체 20.33 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "간호대학",
+   "unit": "간호학부 글로벌건강간호학전공"
+  },
+  "column": "ratio",
+  "old": "20.33 : 1",
+  "new": "간호계열 전체 20.33 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "스크랜튼대학",
+   "unit": "국제학부 국제학전공"
+  },
+  "column": "ratio",
+  "old": "4.00 : 1",
+  "new": "국제계열 전체 4.00 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2023",
+   "admission_type": "학사편입",
+   "college": "스크랜튼대학",
+   "unit": "국제학부 글로벌한국학전공"
+  },
+  "column": "ratio",
+  "old": "4.00 : 1",
+  "new": "국제계열 전체 4.00 : 1",
+  "source_id": "ewha-2023-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "국어국문학과"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "중어중문학과"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "불어불문학과"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "독어독문학과"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "사학과"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "철학과"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "기독교학과"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "영어영문학부"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "정치외교학과"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "행정학과"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "경제학과"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "문헌정보학과"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "사회학과"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "사회복지학과"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "심리학과"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "소비자학과"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "커뮤니케이션·미디어학부"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "경영대학",
+   "unit": "경영학부"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "융합콘텐츠학과"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "의류산업학과"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "국제사무학과"
+  },
+  "column": "ratio",
+  "old": "16.16 : 1",
+  "new": "인문계열 전체 16.16 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "식품영양학과"
+  },
+  "column": "ratio",
+  "old": "10.64 : 1",
+  "new": "자연계열 전체 10.64 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "융합보건학과"
+  },
+  "column": "ratio",
+  "old": "10.64 : 1",
+  "new": "자연계열 전체 10.64 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "수학과"
+  },
+  "column": "ratio",
+  "old": "10.64 : 1",
+  "new": "자연계열 전체 10.64 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "통계학과"
+  },
+  "column": "ratio",
+  "old": "10.64 : 1",
+  "new": "자연계열 전체 10.64 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "물리학과"
+  },
+  "column": "ratio",
+  "old": "10.64 : 1",
+  "new": "자연계열 전체 10.64 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "화학생명분자과학부 화학·나노과학전공"
+  },
+  "column": "ratio",
+  "old": "10.64 : 1",
+  "new": "자연계열 전체 10.64 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "화학생명분자과학부 생명과학전공"
+  },
+  "column": "ratio",
+  "old": "10.64 : 1",
+  "new": "자연계열 전체 10.64 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "소프트웨어학부 컴퓨터공학전공"
+  },
+  "column": "ratio",
+  "old": "10.64 : 1",
+  "new": "자연계열 전체 10.64 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "소프트웨어학부 사이버보안전공"
+  },
+  "column": "ratio",
+  "old": "10.64 : 1",
+  "new": "자연계열 전체 10.64 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "차세대기술공학부 전자전기공학전공"
+  },
+  "column": "ratio",
+  "old": "10.64 : 1",
+  "new": "자연계열 전체 10.64 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "차세대기술공학부 식품생명공학전공"
+  },
+  "column": "ratio",
+  "old": "10.64 : 1",
+  "new": "자연계열 전체 10.64 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "차세대기술공학부 화공신소재공학전공"
+  },
+  "column": "ratio",
+  "old": "10.64 : 1",
+  "new": "자연계열 전체 10.64 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "미래사회공학부 건축학전공"
+  },
+  "column": "ratio",
+  "old": "10.64 : 1",
+  "new": "자연계열 전체 10.64 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "미래사회공학부 건축도시시스템공학전공"
+  },
+  "column": "ratio",
+  "old": "10.64 : 1",
+  "new": "자연계열 전체 10.64 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "미래사회공학부 환경공학전공"
+  },
+  "column": "ratio",
+  "old": "10.64 : 1",
+  "new": "자연계열 전체 10.64 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "미래사회공학부 기후·에너지시스템공학전공"
+  },
+  "column": "ratio",
+  "old": "10.64 : 1",
+  "new": "자연계열 전체 10.64 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "휴먼기계바이오공학부"
+  },
+  "column": "ratio",
+  "old": "10.64 : 1",
+  "new": "자연계열 전체 10.64 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "간호대학",
+   "unit": "간호학부 간호학전공"
+  },
+  "column": "ratio",
+  "old": "22.00 : 1",
+  "new": "간호계열 전체 22.00 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "간호대학",
+   "unit": "간호학부 글로벌건강간호학전공"
+  },
+  "column": "ratio",
+  "old": "22.00 : 1",
+  "new": "간호계열 전체 22.00 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "스크랜튼대학",
+   "unit": "국제학부 국제학전공"
+  },
+  "column": "ratio",
+  "old": "4.00 : 1",
+  "new": "국제계열 전체 4.00 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2024",
+   "admission_type": "학사편입",
+   "college": "스크랜튼대학",
+   "unit": "국제학부 글로벌한국학전공"
+  },
+  "column": "ratio",
+  "old": "4.00 : 1",
+  "new": "국제계열 전체 4.00 : 1",
+  "source_id": "ewha-2024-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "국어국문학과"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "중어중문학과"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "불어불문학과"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "독어독문학과"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "사학과"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "철학과"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "기독교학과"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "영어영문학부"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "정치외교학과"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "행정학과"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "경제학과"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "문헌정보학과"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "사회학과"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "사회복지학과"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "심리학과"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "소비자학과"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "커뮤니케이션·미디어학부"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "경영대학",
+   "unit": "경영학부"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "융합콘텐츠학과"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "의류산업학과"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "국제사무학과"
+  },
+  "column": "ratio",
+  "old": "18.52 : 1",
+  "new": "인문계열 전체 18.52 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "식품영양학과"
+  },
+  "column": "ratio",
+  "old": "12.80 : 1",
+  "new": "자연계열 전체 12.80 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "융합보건학과"
+  },
+  "column": "ratio",
+  "old": "12.80 : 1",
+  "new": "자연계열 전체 12.80 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "수학과"
+  },
+  "column": "ratio",
+  "old": "12.80 : 1",
+  "new": "자연계열 전체 12.80 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "통계학과"
+  },
+  "column": "ratio",
+  "old": "12.80 : 1",
+  "new": "자연계열 전체 12.80 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "물리학과"
+  },
+  "column": "ratio",
+  "old": "12.80 : 1",
+  "new": "자연계열 전체 12.80 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "화학생명분자과학부 화학·나노과학전공"
+  },
+  "column": "ratio",
+  "old": "12.80 : 1",
+  "new": "자연계열 전체 12.80 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "화학생명분자과학부 생명과학전공"
+  },
+  "column": "ratio",
+  "old": "12.80 : 1",
+  "new": "자연계열 전체 12.80 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "소프트웨어학부 컴퓨터공학전공"
+  },
+  "column": "ratio",
+  "old": "12.80 : 1",
+  "new": "자연계열 전체 12.80 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "소프트웨어학부 사이버보안전공"
+  },
+  "column": "ratio",
+  "old": "12.80 : 1",
+  "new": "자연계열 전체 12.80 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "차세대기술공학부 전자전기공학전공"
+  },
+  "column": "ratio",
+  "old": "12.80 : 1",
+  "new": "자연계열 전체 12.80 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "차세대기술공학부 식품생명공학전공"
+  },
+  "column": "ratio",
+  "old": "12.80 : 1",
+  "new": "자연계열 전체 12.80 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "차세대기술공학부 화공신소재공학전공"
+  },
+  "column": "ratio",
+  "old": "12.80 : 1",
+  "new": "자연계열 전체 12.80 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "미래사회공학부 건축학전공"
+  },
+  "column": "ratio",
+  "old": "12.80 : 1",
+  "new": "자연계열 전체 12.80 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "미래사회공학부 건축도시시스템공학전공"
+  },
+  "column": "ratio",
+  "old": "12.80 : 1",
+  "new": "자연계열 전체 12.80 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "미래사회공학부 환경공학전공"
+  },
+  "column": "ratio",
+  "old": "12.80 : 1",
+  "new": "자연계열 전체 12.80 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "미래사회공학부 기후·에너지시스템공학전공"
+  },
+  "column": "ratio",
+  "old": "12.80 : 1",
+  "new": "자연계열 전체 12.80 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "엘텍공과대학",
+   "unit": "휴먼기계바이오공학부"
+  },
+  "column": "ratio",
+  "old": "12.80 : 1",
+  "new": "자연계열 전체 12.80 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "간호대학",
+   "unit": "간호학부 간호학전공"
+  },
+  "column": "ratio",
+  "old": "20.67 : 1",
+  "new": "간호계열 전체 20.67 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "간호대학",
+   "unit": "간호학부 글로벌건강간호학전공"
+  },
+  "column": "ratio",
+  "old": "20.67 : 1",
+  "new": "간호계열 전체 20.67 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "스크랜튼대학",
+   "unit": "국제학부 국제학전공"
+  },
+  "column": "ratio",
+  "old": "6.50 : 1",
+  "new": "국제계열 전체 6.50 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2025",
+   "admission_type": "학사편입",
+   "college": "스크랜튼대학",
+   "unit": "국제학부 글로벌한국학전공"
+  },
+  "column": "ratio",
+  "old": "6.50 : 1",
+  "new": "국제계열 전체 6.50 : 1",
+  "source_id": "ewha-2025-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "국어국문학과"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "중어중문학과"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "불어불문학과"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "독어독문학과"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "사학과"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "철학과"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "기독교학과"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "영어영문학부"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "정치외교학과"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "행정학과"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "경제학과"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "문헌정보학과"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "사회학과"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "사회복지학과"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "심리학과"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "소비자학과"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "커뮤니케이션·미디어학부"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "경영대학",
+   "unit": "경영학부"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "융합콘텐츠학과"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "의류산업학과"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "국제사무학과"
+  },
+  "column": "ratio",
+  "old": "13.55 : 1",
+  "new": "인문계열 전체 13.55 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "식품영양학과"
+  },
+  "column": "ratio",
+  "old": "10.87 : 1",
+  "new": "자연계열 전체 10.87 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "융합보건학과"
+  },
+  "column": "ratio",
+  "old": "10.87 : 1",
+  "new": "자연계열 전체 10.87 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "수학과"
+  },
+  "column": "ratio",
+  "old": "10.87 : 1",
+  "new": "자연계열 전체 10.87 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "통계학과"
+  },
+  "column": "ratio",
+  "old": "10.87 : 1",
+  "new": "자연계열 전체 10.87 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "물리학과"
+  },
+  "column": "ratio",
+  "old": "10.87 : 1",
+  "new": "자연계열 전체 10.87 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "화학생명분자과학부 화학·나노과학전공"
+  },
+  "column": "ratio",
+  "old": "10.87 : 1",
+  "new": "자연계열 전체 10.87 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "화학생명분자과학부 생명과학전공"
+  },
+  "column": "ratio",
+  "old": "10.87 : 1",
+  "new": "자연계열 전체 10.87 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "공과대학",
+   "unit": "융합전자반도체공학부 전자전기공학전공"
+  },
+  "column": "ratio",
+  "old": "10.87 : 1",
+  "new": "자연계열 전체 10.87 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "공과대학",
+   "unit": "식품생명공학과"
+  },
+  "column": "ratio",
+  "old": "10.87 : 1",
+  "new": "자연계열 전체 10.87 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "공과대학",
+   "unit": "화공신소재공학과"
+  },
+  "column": "ratio",
+  "old": "10.87 : 1",
+  "new": "자연계열 전체 10.87 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "공과대학",
+   "unit": "건축학과"
+  },
+  "column": "ratio",
+  "old": "10.87 : 1",
+  "new": "자연계열 전체 10.87 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "공과대학",
+   "unit": "건축도시시스템공학과"
+  },
+  "column": "ratio",
+  "old": "10.87 : 1",
+  "new": "자연계열 전체 10.87 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "공과대학",
+   "unit": "환경공학과"
+  },
+  "column": "ratio",
+  "old": "10.87 : 1",
+  "new": "자연계열 전체 10.87 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "공과대학",
+   "unit": "기후에너지시스템공학과"
+  },
+  "column": "ratio",
+  "old": "10.87 : 1",
+  "new": "자연계열 전체 10.87 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "공과대학",
+   "unit": "휴먼기계바이오공학과"
+  },
+  "column": "ratio",
+  "old": "10.87 : 1",
+  "new": "자연계열 전체 10.87 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "인공지능대학",
+   "unit": "컴퓨터공학과"
+  },
+  "column": "ratio",
+  "old": "10.87 : 1",
+  "new": "자연계열 전체 10.87 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "인공지능대학",
+   "unit": "사이버보안학과"
+  },
+  "column": "ratio",
+  "old": "10.87 : 1",
+  "new": "자연계열 전체 10.87 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "간호대학",
+   "unit": "간호학부 간호학전공"
+  },
+  "column": "ratio",
+  "old": "23.33 : 1",
+  "new": "간호계열 전체 23.33 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "간호대학",
+   "unit": "간호학부 글로벌건강간호학전공"
+  },
+  "column": "ratio",
+  "old": "23.33 : 1",
+  "new": "간호계열 전체 23.33 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "스크랜튼대학",
+   "unit": "국제학부 국제학전공"
+  },
+  "column": "ratio",
+  "old": "6.50 : 1",
+  "new": "국제계열 전체 6.50 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "학사편입",
+   "college": "스크랜튼대학",
+   "unit": "국제학부 글로벌한국학전공"
+  },
+  "column": "ratio",
+  "old": "6.50 : 1",
+  "new": "국제계열 전체 6.50 : 1",
+  "source_id": "ewha-2026-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "국어국문학과"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "중어중문학과"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "불어불문학과"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "독어독문학과"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "사학과"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "철학과"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "기독교학과"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "인문과학대학",
+   "unit": "영어영문학부"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "정치외교학과"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "행정학과"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "경제학과"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "문헌정보학과"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "사회학과"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "사회복지학과"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "심리학과"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "소비자학과"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "사회과학대학",
+   "unit": "커뮤니케이션·미디어학부"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "경영대학",
+   "unit": "경영학부"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "융합콘텐츠학과"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "의류산업학과"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "국제사무학과"
+  },
+  "column": "ratio",
+  "old": "14.81 : 1",
+  "new": "인문계열 전체 14.81 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "식품영양학과"
+  },
+  "column": "ratio",
+  "old": "11.74 : 1",
+  "new": "자연계열 전체 11.74 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "신산업융합대학",
+   "unit": "융합보건학과"
+  },
+  "column": "ratio",
+  "old": "11.74 : 1",
+  "new": "자연계열 전체 11.74 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "수학과"
+  },
+  "column": "ratio",
+  "old": "11.74 : 1",
+  "new": "자연계열 전체 11.74 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "통계학과"
+  },
+  "column": "ratio",
+  "old": "11.74 : 1",
+  "new": "자연계열 전체 11.74 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "물리학과"
+  },
+  "column": "ratio",
+  "old": "11.74 : 1",
+  "new": "자연계열 전체 11.74 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "화학·나노과학과"
+  },
+  "column": "ratio",
+  "old": "11.74 : 1",
+  "new": "자연계열 전체 11.74 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "자연과학대학",
+   "unit": "생명과학과"
+  },
+  "column": "ratio",
+  "old": "11.74 : 1",
+  "new": "자연계열 전체 11.74 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "공과대학",
+   "unit": "식품생명공학과"
+  },
+  "column": "ratio",
+  "old": "11.74 : 1",
+  "new": "자연계열 전체 11.74 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "공과대학",
+   "unit": "화공신소재공학과"
+  },
+  "column": "ratio",
+  "old": "11.74 : 1",
+  "new": "자연계열 전체 11.74 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "공과대학",
+   "unit": "건축학과"
+  },
+  "column": "ratio",
+  "old": "11.74 : 1",
+  "new": "자연계열 전체 11.74 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "공과대학",
+   "unit": "건축도시시스템공학과"
+  },
+  "column": "ratio",
+  "old": "11.74 : 1",
+  "new": "자연계열 전체 11.74 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "공과대학",
+   "unit": "환경공학과"
+  },
+  "column": "ratio",
+  "old": "11.74 : 1",
+  "new": "자연계열 전체 11.74 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "공과대학",
+   "unit": "기후에너지시스템공학과"
+  },
+  "column": "ratio",
+  "old": "11.74 : 1",
+  "new": "자연계열 전체 11.74 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "공과대학",
+   "unit": "휴먼기계바이오공학과"
+  },
+  "column": "ratio",
+  "old": "11.74 : 1",
+  "new": "자연계열 전체 11.74 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "인공지능대학",
+   "unit": "컴퓨터공학과"
+  },
+  "column": "ratio",
+  "old": "11.74 : 1",
+  "new": "자연계열 전체 11.74 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "인공지능대학",
+   "unit": "사이버보안학과"
+  },
+  "column": "ratio",
+  "old": "11.74 : 1",
+  "new": "자연계열 전체 11.74 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "간호대학",
+   "unit": "간호학부 간호학전공"
+  },
+  "column": "ratio",
+  "old": "30.00 : 1",
+  "new": "간호계열 전체 30.00 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "간호대학",
+   "unit": "간호학부 글로벌건강간호학전공"
+  },
+  "column": "ratio",
+  "old": "30.00 : 1",
+  "new": "간호계열 전체 30.00 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "스크랜튼대학",
+   "unit": "국제학부 국제학전공"
+  },
+  "column": "ratio",
+  "old": "7.50 : 1",
+  "new": "국제계열 전체 7.50 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "이화여대",
+   "campus": "서울",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "스크랜튼대학",
+   "unit": "국제학부 글로벌한국학전공"
+  },
+  "column": "ratio",
+  "old": "7.50 : 1",
+  "new": "국제계열 전체 7.50 : 1",
+  "source_id": "ewha-2027-ratio",
+  "page": "2; 3",
+  "reason": "원문 표에서 계열 전체로 병합된 한 칸의 값. 값은 그대로 두고 계열 전체 값임을 붙여 적음",
+  "checked": "2026-12-14"
+ }
+]

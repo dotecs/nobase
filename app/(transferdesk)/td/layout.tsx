@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Header, Footer } from '@/components/transferdesk/Shared';
+import { Header, Footer, SideMenu } from '@/components/transferdesk/Shared';
 import styles from '@/components/transferdesk/transferdesk.module.css';
 import { loadContent } from '@/lib/transferdesk/content';
 import { isPreview } from '@/lib/transferdesk/settings';
@@ -19,6 +19,6 @@ export default function TransferdeskLayout({ children }: { children: React.React
   return <div className={styles.site}>
     <a className={styles.skip} href="#td-main">본문으로 건너뛰기</a>
     {isPreview() && <div className={styles.previewNote}>검토용 화면입니다. 준비 중인 글도 함께 표시합니다.</div>}
-    <Header/>{children}<Footer/>
+    <Header/><div className={styles.shell}><SideMenu/>{children}</div><Footer/>
   </div>;
 }

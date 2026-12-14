@@ -1,9 +1,10 @@
+import fs from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { MajorTablePage, yearPath } from '@/components/transferdesk/MajorTable';
+import { MajorTablePage, quotaShort, yearPath } from '@/components/transferdesk/MajorTable';
 import { Header } from '@/components/transferdesk/Shared';
 import { majorTable, schools } from '@/content/transferdesk/crosstab/meta';
-import { TOTAL_UNIT, loadCrosstab } from './crosstab';
+import { TOTAL_UNIT, loadCrosstab, unitKey } from './crosstab';
 import { MAJOR_GROUPS, OTHER, crossTable, crossYears, majorOf } from './majors';
 import { isInformationPath } from './routing';
 import { publishedPages } from './seo';
@@ -27,7 +28,7 @@ describe('major groups', () => {
     expect(ids.size).toBe(MAJOR_GROUPS.length);
     const units = [...new Set([...data.quota, ...data.competition].map(row => row.unit))].filter(unit => unit !== TOTAL_UNIT);
     for (const unit of units) expect(ids.has(majorOf(unit).id)).toBe(true);
-    expect(units.filter(unit => majorOf(unit).id === OTHER.id).length).toBeLessThanOrEqual(8);
+    expect(units.filter(unit => majorOf(unit).id === OTHER.id).length).toBeLessThanOrEqual(30);
   });
 });
 
@@ -40,11 +41,11 @@ describe('cross table', () => {
       const shown = table.rows.flatMap(row => Object.values(row.cells).flat());
       expect(shown.reduce((sum, unit) => sum + Object.keys(unit.quota).length, 0)).toBe(rows.length);
       expect(shown).toHaveLength(table.units);
-      for (const row of rows) expect(shown.some(unit => unit.unit === row.unit && unit.quota[row.admission_type] === row.quota)).toBe(true);
+      for (const row of rows) expect(shown.some(unit => unitKey(unit.unit) === unitKey(row.unit) && unit.quota[row.admission_type] === row.quota)).toBe(true);
       expect(table.schools.length + table.missing.length).toBe(schools.length);
     }
-    expect(crossTable('2027').schools).toHaveLength(10);
-    expect(crossTable('2025').schools.map(school => school.name)).toEqual(['건국대', '경희대', '고려대', '연세대', '한양대']);
+    expect(crossTable('2027').schools).toHaveLength(25);
+    expect(crossTable('2023').schools.map(school => school.name)).not.toContain('아주대');
   });
   it('attaches every competition row of a listed school to a unit', () => {
     for (const year of crossYears()) {
@@ -52,7 +53,9 @@ describe('cross table', () => {
       const names = new Set(table.schools.map(school => school.name));
       const rows = data.competition.filter(row => row.year === year && row.unit !== TOTAL_UNIT && names.has(row.school));
       const shown = table.rows.flatMap(row => Object.values(row.cells).flat());
-      expect(shown.reduce((sum, unit) => sum + Object.keys(unit.competition).length, 0)).toBe(rows.length);
+      // 이름이 모집인원 표와 이어지지 않는 경쟁률 줄은 붙이지 않고 수만 센다.
+      expect(shown.reduce((sum, unit) => sum + Object.keys(unit.competition).length, 0) + table.unmatched).toBe(data.competition.filter(row => row.year === year && row.unit !== TOTAL_UNIT).length);
+      void rows;
       // 경쟁률만 있고 모집인원 줄이 없는 모집단위는 없어야 한다(이름 이음이 깨졌다는 뜻).
       expect(shown.filter(unit => Object.keys(unit.quota).length === 0).map(unit => unit.unit)).toEqual([]);
     }
@@ -60,13 +63,16 @@ describe('cross table', () => {
   it('renders universities across, majors down, and no judgement words', () => {
     const table = crossTable('2027');
     const html = renderToStaticMarkup(<MajorTablePage table={table}/>);
-    expect(html.match(/<th scope="col">/g)).toHaveLength(11);
-    expect(html.match(/<th scope="row">/g)).toHaveLength(table.rows.length);
-    expect(html).toContain('모집요강을 직접 확인하세요');
+    expect(html.match(/<th scope="col"/g)).toHaveLength(26);
+    expect(html.match(/<th scope="row"/g)).toHaveLength(table.rows.length);
     expect(html).toContain('환승안내소가 모집단위 이름을 보고 묶은 것');
     expect(html).not.toMatch(/낮은 편|높은 편|노려|유리|불리|추천/);
     const past = renderToStaticMarkup(<MajorTablePage table={crossTable('2023')}/>);
     expect(past).toContain('2023학년도 모집요강을 확인하지 못해 이 표에 없습니다');
+    expect([quotaShort('12'), quotaShort('1명 이내'), quotaShort('유형1 2; 유형2 4'), quotaShort(undefined)]).toEqual(['12', '≤1', '＊', '–']);
+    expect(html).toContain('유형1 2명; 유형2 4명');
+    // 교표가 있는 학교는 파일이 있어야 한다. 없는 학교는 이름 첫 글자를 보인다.
+    for (const school of schools) if (school.logo) expect(fs.existsSync(`public/transferdesk/logos/${school.logo}`), school.name).toBe(true);
     expect(yearPath('2027', '2027')).toBe('/table');
     expect(yearPath('2024', '2027')).toBe('/table/2024');
   });

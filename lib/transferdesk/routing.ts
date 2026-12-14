@@ -29,7 +29,7 @@ export function isPreviewHost(host: string): boolean {
 export function isInformationPath(pathname: string): boolean {
   return ['/', '/glossary', '/notices', '/about', '/univ', '/exam-subjects', '/table', '/sitemap.xml', '/robots.txt'].includes(pathname) ||
     /^\/guide\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(pathname) ||
-    /^\/univ\/[a-z]+$/.test(pathname) || /^\/table\/20\d{2}$/.test(pathname);
+    /^\/univ\/[a-z]+(?:-[a-z]+)*$/.test(pathname) || /^\/table\/20\d{2}$/.test(pathname);
 }
 
 /** Preserve the old middleware matcher behavior for every existing nobase URL. */
