@@ -40,7 +40,17 @@ export type RouteInput = {
 
 export const ROUTE_CARD_LIMIT = 4;
 const MASTERED: readonly AbilityState[] = ['verified', 'retained'];
-const label = (id: string) => abilityCatalogById.get(id)?.label ?? id;
+/**
+ * 화면에 적는 능력 이름. 짧은 이름(label)이 없는 능력은 목록이 문장 앞부분("…을 구")만 돌려주므로
+ * 그때는 문장 전체("…을 구할 수 있다")를 쓴다. 짧은 이름을 채우는 일은 기준안의 M4다.
+ */
+export const routeAbilityLabel = (id: string) => {
+  const entry = abilityCatalogById.get(id);
+  if (!entry) return id;
+  const text = entry.text.replace(/\.$/, '');
+  return entry.label !== text && text.startsWith(entry.label) ? text : entry.label;
+};
+const label = routeAbilityLabel;
 
 /** 강의가 가르치는 표준 능력. 연결표(ability-links.json)가 없으면 소단원(lesson-topics.json)의 능력으로 대신한다. */
 export function routeLessonAbilities(lessonId: string): string[] {
@@ -57,10 +67,11 @@ export function routeLessons(course: CurriculumView): RouteInput['lessons'] {
   ]));
 }
 
-const reasonText = (kind: RouteReasonKind, name: string) =>
-  kind === 'repair' ? `${name}에서 막혔어요. 이것부터 다시 잡아요`
-    : kind === 'next' ? `방금 배운 ${name} 다음에 바로 이어져요`
-      : kind === 'goal' ? `목표 ${name}까지 꼭 필요해요`
+/** 이유 한 줄. 능력 이름은 카드의 능력 줄에 따로 나오므로 문장에 끼워 넣지 않는다(이름이 문장형이면 어색해진다). */
+const reasonText = (kind: RouteReasonKind) =>
+  kind === 'repair' ? '전에 막혔던 곳이에요. 이것부터 다시 잡아요'
+    : kind === 'next' ? '방금 배운 내용에 바로 이어져요'
+      : kind === 'goal' ? '목표까지 가는 길에 꼭 필요해요'
         : kind === 'start' ? '이 과목을 시작하는 강의예요'
           : '지금 강의에 이어서 들으면 좋아요';
 
@@ -109,7 +120,7 @@ export function planLessonRoute(input: RouteInput): LessonRoute {
   const add = (lesson: RouteInput['lessons'][number], kind: RouteReasonKind, name: string, focus?: string) => {
     used.add(lesson.id);
     const own = abilitiesOf.get(lesson.id) ?? [], ordered = focus ? [focus, ...own.filter(id => id !== focus)] : own;
-    cards.push({ lessonId: lesson.id, title: lesson.title, abilities: ordered.slice(0, 2).map(label), reason: { kind, text: reasonText(kind, name) }, available: lesson.available });
+    cards.push({ lessonId: lesson.id, title: lesson.title, abilities: ordered.slice(0, 2).map(label), reason: { kind, text: reasonText(kind) }, available: lesson.available });
   };
   for (const row of needed) {
     if (cards.length >= ROUTE_CARD_LIMIT) break;

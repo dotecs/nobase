@@ -1,5 +1,6 @@
 import {describe,it,expect} from 'vitest';
-import {planLessonRoute,routeLessonAbilities,routeNext,standardStates,ROUTE_CARD_LIMIT} from './route';
+import {planLessonRoute,routeLessonAbilities,routeNext,standardStates,routeAbilityLabel,ROUTE_CARD_LIMIT} from './route';
+import {ABILITY_CATALOG} from '../ability-relations';
 import {lessonAbilityIds} from './abilities';
 import type {AbilityState} from '../types';
 
@@ -16,7 +17,7 @@ describe('지금 필요한 강의',()=>{
   it('막힌 능력의 강의를 맨 위로 올리고 이유를 말한다 — 이미 본 강의여도',()=>{
     const repair=lessonAbilityIds('rm-02')[0];
     const route=planLessonRoute({lessonId:'rm-05',lessons,completed:['rm-01','rm-02','rm-03','rm-04'],states:{[repair]:'needs_repair'},relations:[]});
-    expect(route.cards[0]).toMatchObject({lessonId:'rm-02',reason:{kind:'repair'}});expect(route.cards[0].reason.text).toContain('막혔어요');
+    expect(route.cards[0]).toMatchObject({lessonId:'rm-02',reason:{kind:'repair'}});expect(route.cards[0].reason.text).toContain('막혔던 곳');
     expect(ids(route)).not.toContain('rm-05');expect(ids(route)).not.toContain('rm-01');
   });
   it('막힌 능력의 선수 능력을 먼저 세운다',()=>{
@@ -54,6 +55,13 @@ describe('지금 필요한 강의',()=>{
   it('연결표가 없는 강의는 소단원의 능력으로 대신한다',()=>{
     expect(routeLessonAbilities('rm-01')).toEqual(lessonAbilityIds('rm-01'));
     expect(routeLessonAbilities('basic-01-05').length).toBeGreaterThan(0);expect(routeLessonAbilities('없는-강의')).toEqual([]);
+  });
+});
+
+describe('능력 이름',()=>{
+  it('짧은 이름이 없으면 끊긴 앞부분 대신 문장 전체를 쓴다',()=>{
+    for(const ability of ABILITY_CATALOG){const name=routeAbilityLabel(ability.id);expect(name).not.toMatch(/[을를] ?구$|풀 ?$|읽을 ?$/);expect(name.endsWith('.')).toBe(false);}
+    expect(routeAbilityLabel('a.basic.number.01')).toBe('수의 포함 관계');
   });
 });
 
