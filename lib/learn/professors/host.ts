@@ -1,7 +1,7 @@
 import master from '../../../content/curricula/master.json' with {type:'json'};
 import {createAdminSupabaseClient} from '@/lib/supabase-admin';
 import {professorForLesson} from './index';
-import {professorCover,type ProfessorCover} from './assets';
+import {professorCover,type ProfessorCover,type LessonThumb} from './assets';
 import {professorRows,rowToProfessor,type ProfessorsClient} from './personas';
 import type {ProfessorBackground,ProfessorPortrait} from './schema';
 
@@ -21,4 +21,20 @@ export async function lessonHost(lessonId:string,client:ProfessorsClient=createA
   const row=rows.find(entry=>entry.id===professor.id),subject=(master.subjects as {id:string;title:string}[]).find(entry=>entry.id===professor.subject_ids[0])?.title??'';
   return {id:professor.id,name:professor.name,subject,...(professor.background?{background:professor.background}:{}),...(row?.portrait?{portrait:row.portrait}:{}),...(professorCover(professor.id)?{cover:professorCover(professor.id)}:{}),...(professor.music?{music:professor.music.main}:{})};
  }catch{return undefined;}
+}
+
+/**
+ * 강의 목록의 썸네일 자료: 강의마다 맡은 교수의 커버·이름·과목. 교수 등록부를 한 번만 읽는다.
+ * 교수가 없는 강의는 빠진다(썸네일은 그림 없는 기본 모양으로 그려진다). 읽지 못하면 빈 값.
+ */
+export async function lessonThumbs(lessonIds:readonly string[],client:ProfessorsClient=createAdminSupabaseClient() as unknown as ProfessorsClient):Promise<Record<string,LessonThumb>>{
+ try{
+  const professors=(await professorRows(client)).filter(row=>row.registered).map(rowToProfessor),subjects=master.subjects as {id:string;title:string}[],out:Record<string,LessonThumb>={};
+  for(const id of new Set(lessonIds)){
+   const professor=professorForLesson(id,professors);if(!professor)continue;
+   const cover=professorCover(professor.id)?.src,subject=subjects.find(entry=>entry.id===professor.subject_ids[0])?.title;
+   out[id]={professor:professor.name,...(cover?{cover}:{}),...(subject?{subject}:{})};
+  }
+  return out;
+ }catch{return {};}
 }

@@ -1,0 +1,15 @@
+/* 강의 썸네일 포맷(16:9). 글자 크기는 썸네일 너비를 따라간다(cqw). 색은 토큰만 쓴다 — 그림 위라 테마와 상관없이 어두운 막 + 밝은 글자다. */
+.thumb { position:relative; display:block; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:8px; container-type:inline-size; background:linear-gradient(135deg,var(--color-primary-700),var(--color-gray-900)); color:var(--color-gray-50); isolation:isolate; flex:none; }
+.image { object-fit:cover; z-index:-2; }
+.scrim { position:absolute; inset:0; z-index:-1; background:linear-gradient(0deg,color-mix(in srgb,var(--color-gray-950) 86%,transparent),color-mix(in srgb,var(--color-gray-950) 38%,transparent) 55%,color-mix(in srgb,var(--color-gray-950) 22%,transparent)); }
+.badge { position:absolute; top:5cqw; left:5cqw; max-width:70%; padding:1.2cqw 3cqw; border-radius:999px; background:var(--color-primary-500); color:var(--color-gray-50); font-size:max(9px,5.4cqw); font-weight:700; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.title { position:absolute; left:5cqw; right:5cqw; bottom:5cqw; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-weight:900; line-height:1.14; letter-spacing:-.02em; word-break:keep-all; overflow-wrap:anywhere; text-shadow:0 0 .12em var(--color-gray-950),0 .06em .18em var(--color-gray-950); }
+.title[data-size="xl"] { font-size:19cqw; }
+.title[data-size="lg"] { font-size:15cqw; }
+.title[data-size="md"] { font-size:12cqw; }
+.title[data-size="sm"] { font-size:10cqw; }
+.corner { position:absolute; right:3cqw; bottom:3cqw; padding:.8cqw 2.4cqw; border-radius:4px; background:color-mix(in srgb,var(--color-gray-950) 82%,transparent); font-size:max(9px,5cqw); font-weight:600; line-height:1.3; white-space:nowrap; }
+.thumb:has(.corner) .title { right:30%; }
+.thumb[data-state="done"]::after { content:''; position:absolute; left:0; right:0; bottom:0; height:max(3px,2cqw); background:var(--color-primary-400); }
+.thumb[data-state="soon"] .image { filter:grayscale(1); opacity:.55; }
+.thumb[data-state="soon"] .title { opacity:.75; }

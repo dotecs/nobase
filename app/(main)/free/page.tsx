@@ -6,6 +6,8 @@ import { freePacks } from '@/lib/learn/lessons/packs';
 import { FREE_GUEST_LESSON_ID, FREE_GUEST_COUNT, COACHING_CTA, isGuestLesson } from '@/lib/learn/lessons/free-access';
 import { originalMaterials } from '@/lib/learn/lessons/free-materials';
 import { loadCurriculum } from '@/lib/learn/lessons/curriculum-server';
+import { lessonThumbs } from '@/lib/learn/professors/host';
+import { LessonThumbnail } from '@/components/learn/lesson/LessonThumbnail';
 import styles from './free.module.css';
 
 export const metadata = { title: '뿌리깊은수학 무료 강의', description: '수 체계부터 함수까지, 수학 기초를 처음부터 다시 쌓는 무료 강의', robots: { index: false, follow: false } };
@@ -20,11 +22,16 @@ export default async function FreeLessonsPage({ searchParams }: { searchParams: 
   // 공개된(검수 완료·게시) 강의만 연다. 조회에 실패하면 목록은 그대로 보여 준다.
   const view = await loadCurriculum(curriculum.id, user?.id ?? null).catch(() => undefined);
   const ready = (id: string) => !view || view.available.includes(id);
+  const done = (id: string) => !!view?.completed?.includes(id);
+  // 목록의 썸네일(교수 커버 + 굵은 제목). 못 읽으면 그림 없는 기본 썸네일로 그려진다.
+  const thumbs = await lessonThumbs(curriculum.chapters.flatMap(chapter => chapter.items.flatMap(item => [item.lesson_id, ...(item.worked ?? []).map(worked => worked.lesson_id)])));
+  const thumbnail = (id: string, no: string, title: string) => <LessonThumbnail className={styles.thumb} lessonId={id} title={title} thumb={thumbs[id]} badge={no || undefined} state={!ready(id) ? 'soon' : done(id) ? 'done' : undefined} sizes="136px" />;
+  const text = (id: string, title: string) => <span className={styles.text}><span className={styles.name}>{title}</span>{thumbs[id]?.professor && <span className={styles.host}>{thumbs[id].professor}</span>}</span>;
   const items = curriculum.chapters.flatMap(chapter => chapter.items), count = items.length, last = items.at(-1)?.title ?? '';
   const row = (id: string, no: string, title: string, worked = false) => <li key={id} className={styles.row} data-worked={worked}>
     {ready(id)
-      ? <Link className={styles.lesson} href={lessonHref(id)}><span className={styles.no}>{no}</span><span className={styles.name}>{title}</span>{!user && isGuestLesson(id) && <span className={styles.badge}>로그인 없이</span>}</Link>
-      : <span className={styles.lesson} aria-disabled="true"><span className={styles.no}>{no}</span><span className={styles.name}>{title}</span><span className={styles.soon}>준비 중</span></span>}
+      ? <Link className={styles.lesson} href={lessonHref(id)}>{thumbnail(id, no, title)}{text(id, title)}{!user && isGuestLesson(id) && <span className={styles.badge}>로그인 없이</span>}</Link>
+      : <span className={styles.lesson} aria-disabled="true">{thumbnail(id, no, title)}{text(id, title)}</span>}
   </li>;
   return <div className={styles.page}>
     <Header glassHeader userName={profile?.name || user?.email} isLoggedIn={!!user} userRole={profile?.role} />

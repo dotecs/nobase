@@ -18,3 +18,6 @@ export const shippedBackground=(id:string):ProfessorBackground|undefined=>shippe
  light:`/learn/professors/${id}/bg-landscape-light-v1.webp`,dark:`/learn/professors/${id}/bg-landscape-dark-v1.webp`,
  portrait_light:`/learn/professors/${id}/bg-portrait-light-v1.webp`,portrait_dark:`/learn/professors/${id}/bg-portrait-dark-v1.webp`,
 }:undefined;
+
+/** 강의 썸네일에 쓰는 교수 자료(강의 목록). 썸네일 포맷은 components/learn/lesson/LessonThumbnail.tsx. */
+export interface LessonThumb{/** 교수의 강의 커버 */cover?:string;/** 교수 이름 */professor?:string;/** 과목 이름(썸네일 왼쪽 위 시리즈 표시) */subject?:string}

@@ -4,6 +4,7 @@ import type {AbilityState} from '../types';
 import {legacyAbilityIds} from './abilities';
 import type {CurriculumView} from './curriculum';
 import {planLessonRoute,routeLessons,standardStates,type LessonRoute} from './route';
+import {lessonThumbs} from '../professors/host';
 
 /** 옛 능력 번호의 출처 이름(ability-links.json의 legacy 키). 학습자 상태 표는 이 번호로 적혀 있다. */
 const LEGACY_SOURCE='root-math';
@@ -22,5 +23,8 @@ export async function loadLessonRoute(lessonId:string,course:CurriculumView|unde
   }catch{ /* 상태 없이 짠다. */ }
  }
  const route=planLessonRoute({lessonId,lessons:routeLessons(course),completed:course.completed,states});
- return route.gains.length||route.cards.length?route:undefined;
+ if(!route.gains.length&&!route.cards.length)return undefined;
+ // 목록의 썸네일 자료(교수 커버·이름·과목). 못 읽으면 그림 없는 기본 썸네일로 그려진다.
+ const thumbs=await lessonThumbs([...route.cards,...route.skipped].map(row=>row.lessonId));
+ return {...route,cards:route.cards.map(card=>({...card,thumb:thumbs[card.lessonId]})),skipped:route.skipped.map(row=>({...row,thumb:thumbs[row.lessonId]}))};
 }

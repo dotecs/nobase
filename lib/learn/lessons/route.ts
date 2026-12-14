@@ -3,6 +3,7 @@ import { ABILITY_RELATIONS, SUBJECT_GOALS, abilityCatalogById, planAbilityPath, 
 import { abilitiesOfTopic, lessonAbilityIds } from './abilities';
 import { LESSON_TOPICS } from './master';
 import type { CurriculumView } from './curriculum';
+import type { LessonThumb } from '../professors/assets';
 
 /**
  * 강의실 왼쪽 패널의 "지금 필요한 강의" 추천(docs/spec-learning-studio-hud.md 2-2).
@@ -12,7 +13,7 @@ import type { CurriculumView } from './curriculum';
 export type RouteAbilityState = 'done' | 'repair' | 'new';
 export type RouteReasonKind = 'repair' | 'next' | 'goal' | 'start' | 'continue';
 export type RouteAbility = { id: string; label: string; state: RouteAbilityState };
-export type RouteCard = { lessonId: string; title: string; abilities: string[]; reason: { kind: RouteReasonKind; text: string }; available: boolean };
+export type RouteCard = { lessonId: string; title: string; abilities: string[]; reason: { kind: RouteReasonKind; text: string }; available: boolean; /** 썸네일 자료(서버가 채운다) */ thumb?: LessonThumb };
 export type LessonRoute = {
   /** 이 강의로 얻는 능력(최대 5개) */
   gains: RouteAbility[];
@@ -21,7 +22,7 @@ export type LessonRoute = {
   /** 지금 필요한 강의. 첫 장이 "다음은 이 강의"다. */
   cards: RouteCard[];
   /** 이미 할 수 있어서 추천에서 뺀 강의 */
-  skipped: { lessonId: string; title: string }[];
+  skipped: { lessonId: string; title: string; thumb?: LessonThumb }[];
   /** 학습자별 판정 자료(능력 상태)가 있었는지. 없으면 화면이 진단 안내를 보여 준다. */
   personal: boolean;
 };
