@@ -147,3 +147,9 @@ describe('맨 위 바의 수강 지도',()=>{
   expect(html).not.toContain('href="/learn/lesson/func-02-06');
  });
 });
+
+it('강의 커버를 화면 바탕에 흐리게 깐다(집중 모드와 영상 틀은 빼고)',()=>{
+ const css=readFileSync('components/studio/studio.module.css','utf8');
+ expect(css).toContain('.studio[data-ambient="true"]:not([data-focus="true"]):not([data-frame="true"])::before');expect(css).toContain('var(--studio-ambient) center/cover');
+ expect(readFileSync('components/studio/StudioViewer.tsx','utf8')).toContain('ambient={host?.cover?.src}');
+});

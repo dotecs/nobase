@@ -218,3 +218,6 @@
  .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle [data-contents-trigger] { display:none; }
  .studio:not([data-focus="true"]):not([data-chrome="false"]) .topTitle [data-contents-panel] { position:fixed; top:auto; left:36px; bottom:176px; max-height:min(60dvh,calc(100dvh - 260px)); }
 }
+
+/* 화면 바탕: 강의 커버를 흐리게 깔고 바탕색을 덮는다(재생 영역 밖의 분위기). 집중 모드와 영상 틀에는 깔지 않는다. */
+.studio[data-ambient="true"]:not([data-focus="true"]):not([data-frame="true"])::before { content:''; position:absolute; inset:-80px; z-index:-1; pointer-events:none; background:linear-gradient(color-mix(in srgb,var(--studio-bg) 58%,transparent),color-mix(in srgb,var(--studio-bg) 58%,transparent)),var(--studio-ambient) center/cover no-repeat; filter:blur(36px) saturate(1.25); }
