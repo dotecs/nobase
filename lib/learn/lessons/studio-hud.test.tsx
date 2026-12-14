@@ -61,9 +61,9 @@ describe('왼쪽 패널 — 지금 필요한 강의',()=>{
 
 describe('도입 화면',()=>{
  it('교수 표지와 강의 시작, 건너뛰기를 보여 준다',()=>{
-  const html=renderToStaticMarkup(<StudioIntro host={host} title="절댓값과 거리" goal="거리로 이해해요" meta={introMeta(700000,8)} seconds={10} music onDone={noop}/>);
-  for(const text of ['수학 기초 · 마렌 토브','절댓값과 거리','강의 시작','건너뛰기','11분 40초 · 8장면','data-studio-intro-music','portrait-v1.webp'])expect(html).toContain(text);
-  expect(html).not.toMatch(/autoPlay|autoplay/);
+  const html=renderToStaticMarkup(<StudioIntro host={host} title="절댓값과 거리" goal="거리로 이해해요" meta={introMeta(700000)} seconds={10} music onDone={noop}/>);
+  for(const text of ['수학 기초 · 마렌 토브','절댓값과 거리','강의 시작','건너뛰기','11분 40초','data-studio-intro-music','portrait-v1.webp'])expect(html).toContain(text);
+  expect(html).not.toMatch(/autoPlay|autoplay/);expect(html).not.toContain('장면');
  });
  it('강의 커버가 있으면 배경으로 깔고, 없으면 스튜디오 바탕을 쓴다',()=>{
   const props={title:'t',meta:'m',seconds:10,music:true,onDone:noop};
@@ -75,7 +75,7 @@ describe('도입 화면',()=>{
  it('곡은 0.4초에 올리고 마지막 1.5초에 내린다',()=>{
   expect(introVolume(0,10)).toBe(0);expect(introVolume(.2,10)).toBeCloseTo(INTRO_VOLUME/2);expect(introVolume(5,10)).toBe(INTRO_VOLUME);expect(introVolume(9.25,10)).toBeCloseTo(INTRO_VOLUME/2);expect(introVolume(10,10)).toBe(0);
  });
- it('길이를 분·초로 적는다',()=>{expect(introMeta(45000,1)).toBe('45초 · 1장면');expect(introMeta(120000,3)).toBe('2분 · 3장면');});
+ it('길이를 분·초로 적는다',()=>{expect(introMeta(45000)).toBe('45초');expect(introMeta(120000)).toBe('2분');expect(introMeta(293000)).toBe('4분 53초');});
  it('서버가 그린 첫 화면에는 도입 화면도 배경음악도 없다(재생 위치를 안 뒤에 띄운다)',()=>{
   const html=renderToStaticMarkup(<StudioViewer lesson={studioDemo} host={host} route={route}/>);
   expect(html).not.toContain('강의 도입');expect(html).not.toContain('data-studio-music');expect(html).toContain('수학 기초 · 마렌 토브');expect(html).toContain('추천 강의 이어 듣기');

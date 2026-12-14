@@ -15,10 +15,10 @@ export function introVolume(elapsed:number,seconds:number,peak=INTRO_VOLUME){
  if(elapsed<=0||elapsed>=seconds)return 0;
  return peak*Math.max(0,Math.min(1,elapsed/INTRO_FADE_IN,(seconds-elapsed)/INTRO_FADE_OUT));
 }
-/** "11분 40초 · 8장면" */
-export function introMeta(totalMs:number,scenes:number){
+/** 강의 길이 "11분 40초". 장면 수는 도입 화면에 적지 않는다(대표 의견) — 수강생에게 뜻이 없는 제작 단위다. */
+export function introMeta(totalMs:number){
  const seconds=Math.round(totalMs/1000),minutes=Math.floor(seconds/60),rest=seconds%60;
- return [(minutes?minutes+'분 ':'')+(rest||!minutes?rest+'초':''),scenes+'장면'].map(text=>text.trim()).filter(Boolean).join(' · ');
+ return ((minutes?minutes+'분 ':'')+(rest||!minutes?rest+'초':'')).trim();
 }
 
 /**
