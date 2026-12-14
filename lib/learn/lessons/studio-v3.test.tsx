@@ -9,7 +9,8 @@ import rootBase from '@/content/packs/free-root-math.json';
 const root={...rootBase,chapters:rootBase.chapters.map(chapter=>({...chapter,items:chapter.items.map(item=>item.lesson_id==='rm-11'?{...item,worked:[{title:'문제풀이 1 · 실근을 갖지 않을 조건',lesson_id:'rm-11-w1'}]}:item)}))};
 import {studioDemo} from './studio-demo';
 import {currentChapter} from './curriculum';
-it('opens chapter 02 and marks current or worked lessons while disabling unavailable entries',()=>{for(const id of ['rm-11','rm-11-w1']){expect(currentChapter(root,id)).toBe(2);const html=renderToStaticMarkup(<CourseSidebar lesson={{...studioDemo,id}} index={0} course={{curriculum:root,available:['rm-11','rm-11-w1']}}/>);expect(html).toContain('aria-current="page"');expect(html).toContain('aria-disabled="true"');expect(html).not.toContain('href="/learn/lesson/rm-01"');}});
+// 패널의 "전체 과정" 목록은 덜어 냈다(2026-12-14 대표 지시). 다른 강의로는 맨 위 바의 강의 검색으로 옮긴다.
+it('finds the chapter of main and worked lessons, and the panel no longer lists the whole course',()=>{for(const id of ['rm-11','rm-11-w1']){expect(currentChapter(root,id)).toBe(2);const html=renderToStaticMarkup(<CourseSidebar lesson={{...studioDemo,id}} index={0} course={{curriculum:root,available:['rm-11','rm-11-w1']}}/>);expect(html).not.toContain('전체 과정');expect(html).not.toContain('<details');expect(html).not.toContain('href="/learn/lesson/rm-01"');}});
 
 import {formatNum,formulaValues} from './format-num';
 import {lessonSchema} from './schema';
@@ -35,7 +36,7 @@ import {ChalkLayer} from '@/components/studio/ChalkLayer';
 it('centers a responsive memo by its actual width',()=>{const mark=chalkAt({type:'handwrite',position:{x:0,y:2},text:'메모',align:'middle'},0,900,'memo')!;const html=renderToStaticMarkup(<svg><ChalkLayer marks={[mark]} space={{x:[-3,3],y:[-2,4],sx:x=>300+x*50,sy:y=>300-y*50,target:()=>null}}/></svg>);expect(html).toContain('x="190"');expect(html).toContain('width="220"');});
 
 it.each([['+ {{c}}',{c:-3},'- 3'],['+ {{c}}',{c:3},'+ 3'],['+ {{c}}',{c:0},'+ 0'],['- {{c}}',{c:-1.5},'+ \\dfrac{3}{2}'],['(a = {{a}})',{a:-2},'(a = −2)']] as const)('combines placeholder signs: %s with %j', (formula,params,expected)=>{expect(formulaValues(formula,params)).toBe(expected);});
-it('marks completed main and worked lessons without marking an unfinished row',()=>{const html=renderToStaticMarkup(<CourseSidebar lesson={{...studioDemo,id:'rm-11'}} index={0} course={{curriculum:root,available:['rm-11','rm-11-w1'],completed:['rm-11','rm-11-w1']}}/>);expect((html.match(/data-completed="true"/g)??[])).toHaveLength(2);expect(html).toContain('학습 완료');expect(html).toContain('data-completed="false"');});
+
 
 import {snapToStep} from './stage-controls';
 it('snaps animated parameter values to the step grid for display',()=>{const p={min:-2,max:5,step:0.25};expect(snapToStep(2.070333999999999,p)).toBe(2);expect(snapToStep(2.13,p)).toBe(2.25);expect(snapToStep(9,p)).toBe(5);expect(snapToStep(-3,p)).toBe(-2);});
