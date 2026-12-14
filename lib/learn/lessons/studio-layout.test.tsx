@@ -153,3 +153,9 @@ it('강의 커버를 화면 바탕에 흐리게 깐다(집중 모드와 영상 �
  expect(css).toContain('.studio[data-ambient="true"]:not([data-focus="true"]):not([data-frame="true"])::before');expect(css).toContain('var(--studio-ambient) center/cover');
  expect(readFileSync('components/studio/StudioViewer.tsx','utf8')).toContain('ambient={host?.cover?.src}');
 });
+it('바탕 그림 위의 글씨 자리에는 반투명한 판을 깐다',()=>{
+ const css=readFileSync('components/studio/studio.module.css','utf8'),bar=readFileSync('components/studio/topbar.module.css','utf8');
+ expect(css).toContain('--studio-plate:color-mix(in srgb,var(--studio-bg) 76%,transparent)');
+ for(const part of ['.panel','.topbar'])expect(css).toContain(':not([data-frame="true"]) '+part+' { margin');
+ expect((bar.match(/var\(--studio-plate,/g)??[]).length).toBe(2);
+});
