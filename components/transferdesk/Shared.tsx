@@ -9,7 +9,7 @@ const navigation = [['질문', '/#route-map'], ['입학처 소식', '/notices'],
 export function Navigation() { return <>{navigation.filter(([, path]) => (path !== '/univ' || contentVisible(crosstab.status)) && (path !== '/table' || contentVisible(majorTable.status))).map(([label, path]) => <a href={href(path)} key={path}>{label}</a>)}</>; }
 export function Header() { return <header className={styles.header}>
   <div className={styles.headerInner}>
-    <a className={styles.wordmark} href={href('/')}>환승안내소</a>
+    <div className={styles.brandRow}><a className={styles.wordmark} href={href('/')}>환승안내소</a><span className={styles.tagline}>편입 정보를 한눈에</span></div>
     <details className={styles.mobileNav}><summary aria-label="메뉴"><span aria-hidden="true">☰</span></summary><nav aria-label="휴대전화 주 메뉴"><Navigation/></nav></details>
   </div>
   <div className={styles.navBar}><nav className={styles.desktopNav} aria-label="주 메뉴"><Navigation/></nav></div>

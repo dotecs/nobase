@@ -27,6 +27,8 @@
 .navBar { background: var(--td-brand); }
 .headerInner { max-width: 1120px; margin: auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .site .wordmark { color: var(--td-brand); font-size: 24px; font-weight: 800; text-decoration: none; letter-spacing: -.03em; white-space: nowrap; }
+.brandRow { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; min-width: 0; }
+.tagline { color: var(--td-muted); font-size: 13px; letter-spacing: -.01em; }
 .desktopNav { display: none; }
 .mobileNav { position: relative; }
 .mobileNav summary { width: 44px; min-height: 44px; display: grid; place-items: center; cursor: pointer; font-size: 25px; list-style: none; }
@@ -278,8 +280,22 @@
 .site .schoolLink { display: inline-flex; align-items: center; gap: 8px; }
 .site .schoolTitle { display: flex; align-items: center; gap: 12px; }
 .cross thead th a { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.crossLegend { color: var(--td-muted); font-size: 13px; }
-@media (min-width: 1180px) { .crossWrap { overflow: visible; max-height: none; } .cross thead th:first-child { border-top-left-radius: 3px; } .cross thead th:last-child { border-top-right-radius: 3px; } }
+/* 표 읽는 법: 물음표에 올리거나 초점을 주면 나온다 */
+.crossHelp { display: flex; justify-content: flex-end; margin: 12px 0 -4px; }
+.crossHelpIcon { position: relative; display: inline-grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--td-border); border-radius: 50%; background: var(--td-panel); color: var(--td-muted); font-size: 13px; font-weight: 700; line-height: 1; cursor: help; }
+.crossHelpIcon:hover, .crossHelpIcon:focus { border-color: var(--td-muted); color: var(--td-text); }
+.crossHelpIcon:focus-visible { outline: 2px solid var(--td-line-3); outline-offset: 2px; }
+.crossHelpPop { display: none; position: absolute; z-index: 6; top: calc(100% + 8px); right: 0; width: min(320px, calc(100vw - 48px)); padding: 12px 14px; border-radius: var(--td-radius); background: var(--td-board); color: var(--td-board-text); text-align: left; font-size: 12px; font-weight: 400; line-height: 1.6; box-shadow: 0 8px 24px rgb(0 0 0 / 35%); cursor: auto; }
+.crossHelpPop::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; }
+.crossHelpIcon:hover .crossHelpPop, .crossHelpIcon:focus .crossHelpPop, .crossHelpIcon:focus-within .crossHelpPop { display: block; }
+.crossHelpPop > * { display: block; }
+.crossHelpPop > strong { margin-bottom: 6px; font-size: 13px; }
+.crossHelpPop > span + span { margin-top: 4px; }
+.crossHelpPop .crossChip { margin-right: 4px; background: rgb(255 255 255 / 12%); }
+.crossHelpPop .crossChip b[data-type="general"] { color: #8bb5ff; }
+.crossHelpPop .crossChip b[data-type="bachelor"] { color: #64d5c6; }
+.crossHelpPop .crossChip b + b { border-left-color: rgb(255 255 255 / 18%); }
+/* 대학이 25곳이라 넓은 화면에서도 표가 상자보다 넓다. 상자 안에서 가로·세로로 굴리고 머리 줄과 학과 칸은 붙여 둔다. */
 .site .tags a[aria-current="page"] { font-weight: 700; background: var(--td-text); border-color: var(--td-text); color: var(--td-panel); }
 .scroll { overflow-x: auto; margin: 20px 0; border: 1px solid var(--td-border); border-radius: var(--td-radius); background: var(--td-panel); }
 .pivot { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }

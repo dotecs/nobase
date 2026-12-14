@@ -48,8 +48,15 @@ export function MajorTablePage({ table }: { table: CrossTable }) {
       : <a key={year} href={href(yearPath(year, latest))}>{year}학년도</a>)}</nav>
     <nav className={styles.tags} aria-label="계열">{areas.map(area => <a key={area} href={`#area-${AREAS.indexOf(area)}`}>{area}</a>)}</nav>
     <section className={styles.noticeSection} aria-label="교차표">
-      <p className={styles.muted}>{table.year}학년도 · 대학 {table.schools.length}곳 · 모집단위 {table.units}곳</p>
-      <p className={styles.crossLegend}>칸 하나가 모집단위 하나입니다. <span className={styles.crossChip} aria-hidden="true"><b data-type="general">일반</b><b data-type="bachelor">학사</b></span> 왼쪽은 일반편입, 오른쪽은 학사편입 모집인원(명)입니다. ≤는 “이내”, ＊는 조건이 붙은 인원입니다. 칸에 마우스를 올리거나 누르면 모집단위 이름과 경쟁률이 나옵니다.</p>
+      <div className={styles.crossHelp}><span className={styles.crossHelpIcon} tabIndex={0} role="button" aria-label="표 읽는 법">?
+        <span className={styles.crossHelpPop} role="tooltip">
+          <strong>{table.year}학년도 · 대학 {table.schools.length}곳 · 모집단위 {table.units}곳</strong>
+          <span>칸 하나가 모집단위 하나입니다.</span>
+          <span><span className={styles.crossChip} aria-hidden="true"><b data-type="general">일반</b><b data-type="bachelor">학사</b></span> 왼쪽은 일반편입, 오른쪽은 학사편입 모집인원(명)입니다.</span>
+          <span>≤는 “이내”, ＊는 조건이 붙은 인원입니다.</span>
+          <span>칸에 마우스를 올리거나 누르면 모집단위 이름과 경쟁률이 나옵니다.</span>
+        </span>
+      </span></div>
       <div className={styles.crossWrap}><table className={styles.cross} style={{ '--cols': table.schools.length } as CSSProperties}>
         <thead><tr><th scope="col">학과</th>{table.schools.map(school => <th key={school.slug} scope="col">
           <a href={href(`/univ/${school.slug}`)}><SchoolLogo logo={school.logo} name={school.name} size={32}/>{school.name}</a>
