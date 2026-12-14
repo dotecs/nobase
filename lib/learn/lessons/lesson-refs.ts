@@ -1,6 +1,5 @@
 import type { Curriculum } from './curriculum';
 import type { Lesson } from './schema';
-import { lessonEntry } from './packs';
 
 /**
  * 강의 참조. 다른 강의를 가리킬 때 대본에 숫자를 적지 않고 표시만 둔다.
@@ -17,13 +16,10 @@ export function resolveRefText(text: string, _pack?: Curriculum, _selfId?: strin
   return text.replace(LESSON_REF, (_, _id: string, name: string) => name.trim());
 }
 
-/** 머리글 "12강 · 함수의 정의"의 번호는 이 강의의 팩 번호로 바꾸고, 팩 밖에서는 번호를 뗀다. */
+/** 머리글에 적힌 강 번호("12강 · 함수의 정의")는 뗀다. 강의는 번호 없이 이름으로만 보여 준다. */
 const EYEBROW_NO = /^\s*\d+강(?:-\d+)?\s*·\s*/;
-export function resolveEyebrow(eyebrow: string, pack: Curriculum | undefined, selfId: string): string {
-  const text = resolveRefText(eyebrow, pack, selfId);
-  if (!EYEBROW_NO.test(text)) return text;
-  const entry = lessonEntry(pack, selfId), rest = text.replace(EYEBROW_NO, '');
-  return entry ? `${entry.no}강 · ${rest}` : rest;
+export function resolveEyebrow(eyebrow: string, pack?: Curriculum, selfId?: string): string {
+  return resolveRefText(eyebrow, pack, selfId).replace(EYEBROW_NO, '');
 }
 
 type Json = unknown;

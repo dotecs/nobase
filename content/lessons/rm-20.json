@@ -14,7 +14,7 @@
       "title": "상수함수",
       "tag": "define",
       "headline": {
-        "eyebrow": "20강 · 상수함수",
+        "eyebrow": "상수함수",
         "title": "x와 상관없이\n일정한 함수",
         "accent": "일정한",
         "subtitle": "기본형 관계식 y=a (x의 계수가 0)",
@@ -130,7 +130,7 @@
       "title": "상수함수의 그래프",
       "tag": "derive",
       "headline": {
-        "eyebrow": "20강 · 상수함수",
+        "eyebrow": "상수함수",
         "title": "x축에 평행한\n직선",
         "accent": "평행한",
         "subtitle": "y=a의 그래프는 y좌표가 a인 점을 모두 모은 직선",
@@ -325,7 +325,7 @@
       "title": "y축에 평행한 직선",
       "tag": "derive",
       "headline": {
-        "eyebrow": "20강 · 상수함수",
+        "eyebrow": "상수함수",
         "title": "x=3은\n함수가 아니다",
         "accent": "함수가 아니다",
         "subtitle": "x 하나에 y가 끝없이 많이 대응된다",

@@ -47,8 +47,8 @@ describe('lesson number references', () => {
     expect(resolveRefText('{{강:rm-15|함수의 관계식과 그래프|번호}}', undefined, 'rm-16')).toBe('함수의 관계식과 그래프');
     expect(resolveRefText('{{강:self|상수함수}}', free, 'rm-20')).toBe('상수함수');
   });
-  it('renumbers the headline eyebrow and leaves scene labels alone', () => {
-    expect(resolveEyebrow('15강 · 함수의 관계식과 그래프', other, 'rm-15')).toBe('42강 · 함수의 관계식과 그래프');
+  it('drops the lesson number from the headline eyebrow and leaves scene labels alone', () => {
+    expect(resolveEyebrow('15강 · 함수의 관계식과 그래프', other, 'rm-15')).toBe('함수의 관계식과 그래프');
     expect(resolveEyebrow('11강 · 문제풀이', free, 'rm-11-w1')).toBe('문제풀이');
     expect(resolveEyebrow('확인', free, 'rm-15')).toBe('확인');
   });

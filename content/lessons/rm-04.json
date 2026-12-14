@@ -17,7 +17,7 @@
       "id": "s1",
       "title": "분수의 뜻",
       "headline": {
-        "eyebrow": "4강 · 분수의 성질",
+        "eyebrow": "분수의 성질",
         "title": "분수",
         "accent": "분수",
         "subtitle": "분모·분자, 그리고 분모 ≠ 0"
@@ -155,7 +155,7 @@
       "id": "s2",
       "title": "분수의 성질",
       "headline": {
-        "eyebrow": "4강 · 분수의 성질",
+        "eyebrow": "분수의 성질",
         "title": "분수의 성질",
         "accent": "성질",
         "subtitle": "분모·분자에 0이 아닌 같은 수를 곱하거나 나누어도 값이 변하지 않는다"
@@ -372,7 +372,7 @@
       "id": "s3",
       "title": "약분과 기약분수",
       "headline": {
-        "eyebrow": "4강 · 분수의 성질",
+        "eyebrow": "분수의 성질",
         "title": "약분과 기약분수",
         "accent": "기약분수",
         "subtitle": "같은 수로 나누기, 더 이상 나눠지지 않을 때까지"
@@ -606,7 +606,7 @@
       "id": "s4",
       "title": "분수의 덧셈과 통분",
       "headline": {
-        "eyebrow": "4강 · 분수의 성질",
+        "eyebrow": "분수의 성질",
         "title": "분수의 덧셈",
         "accent": "덧셈",
         "subtitle": "분모를 같게 만든 후 분자만 더한다"
@@ -810,7 +810,7 @@
       "id": "s5",
       "title": "분수의 곱셈",
       "headline": {
-        "eyebrow": "4강 · 분수의 성질",
+        "eyebrow": "분수의 성질",
         "title": "분수의 곱셈",
         "accent": "곱셈",
         "subtitle": "분자는 분자끼리, 분모는 분모끼리"
@@ -956,7 +956,7 @@
       "id": "s6",
       "title": "번분수",
       "headline": {
-        "eyebrow": "4강 · 분수의 성질",
+        "eyebrow": "분수의 성질",
         "title": "번분수",
         "accent": "번분수",
         "subtitle": "안쪽끼리 곱해 분모로, 바깥쪽끼리 곱해 분자로"

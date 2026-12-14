@@ -16,7 +16,7 @@
       "id": "s1",
       "title": "곱셈 기호의 생략",
       "headline": {
-        "eyebrow": "2강 · 문자와 식",
+        "eyebrow": "문자와 식",
         "title": "곱셈 기호의 생략",
         "accent": "생략",
         "subtitle": "수와 문자, 문자와 문자 사이의 ×는 쓰지 않는다",
@@ -202,7 +202,7 @@
       "id": "s2",
       "title": "부호와 항, 상수항",
       "headline": {
-        "eyebrow": "2강 · 문자와 식",
+        "eyebrow": "문자와 식",
         "title": "부호 · 항 · 상수항",
         "accent": "항",
         "subtitle": "부호로 끊은 덩어리가 항, 문자 없는 항이 상수항",
@@ -401,7 +401,7 @@
       "id": "s3",
       "title": "계수",
       "headline": {
-        "eyebrow": "2강 · 문자와 식",
+        "eyebrow": "문자와 식",
         "title": "계수",
         "accent": "계수",
         "subtitle": "문자 앞에 곱해진 수, 부호까지 포함",
@@ -570,7 +570,7 @@
       "id": "s4",
       "title": "지수와 차수",
       "headline": {
-        "eyebrow": "2강 · 문자와 식",
+        "eyebrow": "문자와 식",
         "title": "지수와 차수",
         "accent": "차수",
         "subtitle": "지수는 거듭제곱 횟수, 차수는 문자가 곱해진 횟수",
@@ -890,7 +890,7 @@
       "id": "s5",
       "title": "동류항",
       "headline": {
-        "eyebrow": "2강 · 문자와 식",
+        "eyebrow": "문자와 식",
         "title": "동류항",
         "accent": "동류항",
         "subtitle": "문자와 차수가 각각 같은 항끼리만 더하고 뺀다",
