@@ -1,12 +1,12 @@
 import master from '../../../content/curricula/master.json' with {type:'json'};
 import {createAdminSupabaseClient} from '@/lib/supabase-admin';
 import {professorForLesson} from './index';
-import {professorCover,type ProfessorCover,type LessonThumb} from './assets';
+import {professorCover,professorLessonMusic,type ProfessorCover,type LessonThumb} from './assets';
 import {professorRows,rowToProfessor,type ProfessorsClient} from './personas';
 import type {ProfessorBackground,ProfessorPortrait} from './schema';
 
 /** 강의 화면에 나가는 교수 정보(도입 화면·위쪽 바·왼쪽 패널·배경음악). 화면에 필요한 것만 담는다. */
-export type LessonHost={id:string;name:string;subject:string;background?:ProfessorBackground;portrait?:ProfessorPortrait;/** 강의 커버(도입 화면의 배경) */cover?:ProfessorCover;music?:string};
+export type LessonHost={id:string;name:string;subject:string;background?:ProfessorBackground;portrait?:ProfessorPortrait;/** 강의 커버(도입 화면의 배경) */cover?:ProfessorCover;/** 도입 화면의 곡 */music?:string;/** 강의 중 배경음악(잔잔한 곡). 없으면 도입 곡을 대신 쓴다 */lessonMusic?:string};
 /** 인트로 곡 길이(초). 도입 화면에서 이만큼만 튼다 — 기준 8~12초. */
 export const INTRO_SECONDS=10;
 
@@ -19,7 +19,7 @@ export async function lessonHost(lessonId:string,client:ProfessorsClient=createA
   const rows=(await professorRows(client)).filter(row=>row.registered),professor=professorForLesson(lessonId,rows.map(rowToProfessor));
   if(!professor)return undefined;
   const row=rows.find(entry=>entry.id===professor.id),subject=(master.subjects as {id:string;title:string}[]).find(entry=>entry.id===professor.subject_ids[0])?.title??'';
-  return {id:professor.id,name:professor.name,subject,...(professor.background?{background:professor.background}:{}),...(row?.portrait?{portrait:row.portrait}:{}),...(professorCover(professor.id)?{cover:professorCover(professor.id)}:{}),...(professor.music?{music:professor.music.main}:{})};
+  return {id:professor.id,name:professor.name,subject,...(professor.background?{background:professor.background}:{}),...(row?.portrait?{portrait:row.portrait}:{}),...(professorCover(professor.id)?{cover:professorCover(professor.id)}:{}),...(professor.music?{music:professor.music.main}:{}),...(professorLessonMusic(professor.id)?{lessonMusic:professorLessonMusic(professor.id)}:{})};
  }catch{return undefined;}
 }
 

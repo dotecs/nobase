@@ -1,5 +1,6 @@
 import {describe,it,expect} from 'vitest';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
+import {LESSON_BGM_IDS,professorLessonMusic} from '@/lib/learn/professors/assets';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {Transport} from '@/components/studio/Transport';
 import {LessonNavigation} from '@/components/studio/LessonNavigation';
@@ -95,5 +96,19 @@ describe('맨 위 바: 다른 강의로 이동',()=>{
  it('학습 홈과 강의 검색 칸을 그린다',()=>{
   const html=renderToStaticMarkup(<LessonTopBar course={course} lessonId="b-1"/>);
   for(const text of ['aria-label="강의 이동"','href="/learn"','aria-label="강의 검색"','role="combobox"'])expect(html).toContain(text);
+ });
+});
+
+describe('강의 중 배경음악',()=>{
+ const viewer=readFileSync('components/studio/StudioViewer.tsx','utf8');
+ it('장면 플레이어 밖에 있어 장면이 바뀌어도 곡이 이어진다',()=>{
+  // StudioPlayer는 장면마다 새로 만들어진다(key=scene.id). 그 안에 두면 곡이 장면마다 처음부터 다시 나온다.
+  expect(viewer).toMatch(/<\/StudioPlayer><\/StudioFrame>\{lessonMusic&&sound\.on&&intro==='done'&&<StudioSoundtrack /);
+  expect(viewer.split('<StudioSoundtrack').length).toBe(2);
+ });
+ it('강의용 곡이 있으면 그것을, 없으면 도입 곡을 쓴다',()=>{
+  expect(viewer).toContain('const lessonMusic=host?.lessonMusic??host?.music;');
+  for(const id of LESSON_BGM_IDS){expect(professorLessonMusic(id)).toBe(`/learn/professors/${id}/bgm-v1.mp3`);expect(existsSync('public'+professorLessonMusic(id))).toBe(true);}
+  expect(professorLessonMusic('nobody')).toBeUndefined();
  });
 });

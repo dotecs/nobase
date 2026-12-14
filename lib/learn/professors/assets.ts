@@ -21,3 +21,11 @@ export const shippedBackground=(id:string):ProfessorBackground|undefined=>shippe
 
 /** 강의 썸네일에 쓰는 교수 자료(강의 목록). 썸네일 포맷은 components/learn/lesson/LessonThumbnail.tsx. */
 export interface LessonThumb{/** 교수의 강의 커버 */cover?:string;/** 교수 이름 */professor?:string;/** 과목 이름(썸네일 왼쪽 위 시리즈 표시) */subject?:string}
+
+/**
+ * 강의 중 배경음악(잔잔한 곡). 도입 화면의 곡(intro-v1.mp3)과 다른 파일이다.
+ * 곡 파일을 public/learn/professors/<id>/bgm-v1.mp3 로 넣고 여기에 교수 id를 적으면 그 교수의 강의에서 쓰인다.
+ * 아직 없는 교수의 강의에서는 도입 곡을 대신 낮게 튼다.
+ */
+export const LESSON_BGM_IDS:readonly string[]=[];
+export const professorLessonMusic=(id:string):string|undefined=>LESSON_BGM_IDS.includes(id)?`/learn/professors/${id}/bgm-v1.mp3`:undefined;
