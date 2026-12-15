@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   description: '편입을 준비하며 묻게 되는 질문에 하나씩 답합니다.',
   icons: { icon: '/transferdesk/icon.svg', apple: [] },
   robots: { index: !isPreview(), follow: true },
+  // 네이버 서치어드바이저 소유 확인. 공개 페이지에 실리는 값이라 비밀이 아니다.
+  verification: { other: { 'naver-site-verification': 'f2d5000500fa05de9a9985a61bb1b2976775cc38' } },
 };
 
 export default function TransferdeskLayout({ children }: { children: React.ReactNode }) {
