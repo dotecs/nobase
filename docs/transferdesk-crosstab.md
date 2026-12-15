@@ -65,6 +65,23 @@
 | 중앙대 | cau.svg | 위키미디어 공용 `File:Logo of Chung-Ang University.svg` | 퍼블릭 도메인 표기 |
 | 한양대 | hanyang.svg | 영문 위키백과 `File:Hanyang University new UI.svg` | 비자유(공정 이용) |
 | 홍익대 | hongik.svg | 위키미디어 공용 `File:Hongik emblem.svg` | 퍼블릭 도메인 표기 |
+| 동국대 | dongguk.svg | 영문 위키백과 `File:Dongguk University logo.svg` | 비자유(공정 이용) |
+| 서울대 | snu.svg | 영문 위키백과 `File:Seoul national university emblem.svg` | 비자유(공정 이용) |
+| 세종대 | sejong.svg | 영문 위키백과 `File:Sejong University logo.svg` | 비자유(공정 이용) |
+| 숭실대 | ssu.png | 위키미디어 공용 `File:Logo of soongsil university.png` | 퍼블릭 도메인 표기 |
+| 이화여대 | ewha.svg | 영문 위키백과 `File:Ewha Womans University logo.svg` | 비자유(공정 이용) |
+| 가천대 | gachon.jpg | 위키미디어 공용 `File:Gachonemblem.jpg` | CC BY-SA 4.0 표기 |
+| 경기대 | kyonggi.svg | 위키미디어 공용 `File:Logo of Kyonggi University.svg` | 퍼블릭 도메인 표기 |
+| 단국대 | dankook.svg | 영문 위키백과 `File:Dankook University emblem.svg` | 비자유(공정 이용) |
+| 인하대 | inha.svg | 영문 위키백과 `File:Inha University.svg` | 비자유(공정 이용) |
+| 한양대 ERICA | hanyang.svg | 한양대와 같은 파일 | 비자유(공정 이용) |
+| 강원대 | kangwon.svg | 위키미디어 공용 `File:Logo of kangwon national university.svg` | 퍼블릭 도메인 표기 |
+| 경북대 | knu.jpg | 위키미디어 공용 `File:Knuemblem00.jpg` | CC BY 4.0 표기 |
+| 부산대 | pusan.svg | 영문 위키백과 `File:Pusan National University logo.svg` | 비자유(공정 이용) |
+| 충북대 | chungbuk.png | 영문 위키백과 `File:Logo for Chungbuk University.png` | 비자유(공정 이용) |
+| 아주대 | ajou.png | 대표가 직접 준 그림 파일(2026-12-14) | 출처·이용 조건 확인 못 함 |
+
+2차 학교 15곳은 2026-12-14에 받았다. 강원대·경기대 파일은 가로로 긴 로고다.
 
 교표는 모두 각 대학의 상표다. 대학에 사용 허락을 받지는 않았다. 각 대학 공식 UI 규정과 대조하지 않았다.
 
@@ -90,7 +107,7 @@
 - 학과 묶음 규칙을 넓혔고 '소방·방재·안전' 줄을 더했다. 모집단위 이름 1,428개 가운데 '그 밖'은 28개다.
 - 주소 `/univ/<slug>`는 하이픈을 받는다(`hanyang-erica`).
 
-**교표**: 2차 학교 15곳은 교표 파일이 없어 이름 첫 글자를 둥근 칸에 적는다.
+**교표**: 25곳 모두 파일이 있다. 파일이 없는 학교를 더하면 이름 첫 글자를 둥근 칸에 적는다.
 
 **검수 기록**: `C:\microSaas\nobase\docs\marketing\content\transferdesk-crosstab-review-2.md`.
 

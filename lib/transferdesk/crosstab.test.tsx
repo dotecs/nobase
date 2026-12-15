@@ -199,6 +199,16 @@ describe('second batch', () => {
     expect(ewha).not.toContain('cert_use');
     expect(kyonggi).not.toContain('원문 모집단위 단위 유지');
   });
+  it('links out to universities only from the source list at the bottom', () => {
+    for (const item of schools) {
+      const page = schoolData(item), html = renderToStaticMarkup(<UnivPage data={page}/>);
+      const [before, rest] = html.split('id="sources"'), list = rest.split('</section>')[0];
+      expect(before, item.name).not.toMatch(/href="https?:/);
+      expect(list.match(/href="https?:/g), item.name).toHaveLength(page.sources.length);
+      for (const link of html.match(/<a [^>]*href="https?:[^>]*>/g) ?? []) expect(link, item.name).toMatch(/target="_blank" rel="noopener noreferrer"/);
+      for (const id of before.match(/href="#src-[^"]+"/g) ?? []) expect(list).toContain(`id="${id.slice(7, -1)}"`);
+    }
+  });
   it('names the source of each year, also when the table sits in a later guide', () => {
     const html = renderToStaticMarkup(<UnivPage data={school('경기대')}/>);
     expect(html).toMatch(/2025학년도 자료에 실린 2024학년도 표/);

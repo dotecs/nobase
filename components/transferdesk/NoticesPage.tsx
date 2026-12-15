@@ -1,7 +1,7 @@
 import type { Notices } from '@/lib/transferdesk/content';
 import { koreaToday } from '@/lib/transferdesk/schedule';
-import { settings } from '@/lib/transferdesk/settings';
-import { schools } from '@/content/transferdesk/crosstab/meta';
+import { contentVisible, href, settings } from '@/lib/transferdesk/settings';
+import { crosstab, schools } from '@/content/transferdesk/crosstab/meta';
 import { Breadcrumb, FreeLessons, SchoolLogo } from './Shared';
 import styles from './transferdesk.module.css';
 
@@ -22,6 +22,9 @@ export function calendarEvents(notices: Notices): Event[] {
 }
 /** 일정 자료의 이름은 "홍익대(서울)"처럼 캠퍼스가 붙기도 한다. */
 const logoOf = (name: string) => schools.find(school => name.startsWith(school.name))?.logo;
+/** 대학 사이트로 나가는 링크는 '대학별 바로가기'에만 둔다. 다른 곳에서는 그 칸으로 잇는다. */
+const linkId = (name: string) => `links-${schools.find(school => school.name === name)?.slug ?? encodeURIComponent(name)}`;
+const pageOf = (name: string) => { const school = schools.find(item => item.name === name); return school && contentVisible(crosstab.status) ? href(`/univ/${school.slug}`) : undefined; };
 /** 달력의 항목 하나. 올리거나 누르면 그 대학의 일정을 모은 카드가 뜬다. */
 function EventItem({ event, today }: { event: Event; today: string }) {
   const u = event.info, logo = logoOf(u.name);
@@ -34,7 +37,7 @@ function EventItem({ event, today }: { event: Event; today: string }) {
       <span className={styles.calPopRows}>{rows.map(([kind, label, text, date]) => <span key={kind} data-kind={kind} data-current={kind === event.kind} data-past={!!date && date < today}><b>{label}</b><span>{text}</span></span>)}</span>
       {u.guideNote && <small>{u.guideNote}</small>}
       {u.noticeNote && <small>{u.noticeNote}</small>}
-      <span className={styles.calPopLinks}><a href={u.guide}>{u.guideNote?.includes('기본계획') ? '기본계획' : '모집요강'} ↗</a><a href={u.notice}>편입 공지 ↗</a><a href={u.admissions}>입학처 ↗</a></span>
+      <span className={styles.calPopLinks}>{pageOf(u.name) && <a href={pageOf(u.name)}>{u.name} 전형 보기</a>}<a href={`#${linkId(u.name)}`}>대학 원문 링크</a></span>
       <small>일정은 바뀔 수 있습니다. 대학 원문에서 확인하세요.</small>
     </span>
   </span>;
@@ -77,11 +80,11 @@ export function NoticesPage({ notices, today = koreaToday() }: { notices: Notice
         <td className={u.application.end < today ? styles.past : undefined}><span className={styles.cellLabel} aria-hidden="true">원서접수</span><span>{u.application.text}</span></td>
         <td className={u.exam.date && u.exam.date < today ? styles.past : undefined}><span className={styles.cellLabel} aria-hidden="true">필기시험</span><span>{u.exam.text}</span></td>
         <td className={u.announcement.date && u.announcement.date < today ? styles.past : undefined}><span className={styles.cellLabel} aria-hidden="true">합격자 발표</span><span>{u.announcement.text}</span></td>
-        <td><span className={styles.cellLabel} aria-hidden="true">상태·출처</span><span><span className={styles.fact}>{u.state}</span><br/><a href={u.guide}>대학 원문 ↗</a><br/><small>{u.checked} 확인</small></span></td>
+        <td><span className={styles.cellLabel} aria-hidden="true">상태·출처</span><span><span className={styles.fact}>{u.state}</span><br/><a href={`#${linkId(u.name)}`}>대학 원문 링크</a><br/><small>{u.checked} 확인</small></span></td>
       </tr>)}</tbody>
     </table></div></section>
-    <section className={styles.noticeSection}><h2>대학별 바로가기</h2><div className={styles.universityLinks}>{notices.universities.map(u => <section className={styles.panel} key={u.name}><h3>{u.name}</h3>
-      <nav aria-label={`${u.name} 외부 사이트`}><a href={u.admissions}>입학처 ↗</a><a href={u.notice}>편입 공지 ↗</a><a href={u.guide}>{u.guideNote?.includes('기본계획') ? '기본계획' : '모집요강'} ↗</a></nav>
+    <section className={styles.noticeSection}><h2>대학별 바로가기</h2><p className={styles.muted}>대학 사이트로 나가는 링크는 여기에만 있습니다.</p><div className={styles.universityLinks}>{notices.universities.map(u => <section className={styles.panel} key={u.name} id={linkId(u.name)}><h3>{u.name}</h3>
+      <nav aria-label={`${u.name} 바로가기`}>{pageOf(u.name) && <a href={pageOf(u.name)}>환승안내소의 {u.name} 전형</a>}<a href={u.notice} target="_blank" rel="noopener noreferrer">편입 공지 ↗</a><a href={u.guide} target="_blank" rel="noopener noreferrer">{u.guideNote?.includes('기본계획') ? '기본계획' : '모집요강'} ↗</a></nav>
       {u.noticeNote && <p>{u.noticeNote}</p>}{u.guideNote && <p>{u.guideNote}</p>}
     </section>)}</div></section>
     <section className={styles.noticeSection}><h2>읽는 법</h2><p>공지의 제목과 링크, 일정만 싣습니다.</p><p>일정은 바뀔 수 있고, 옮기는 과정에서 늦거나 틀릴 수 있습니다. 원서접수와 시험 날짜는 반드시 대학의 원문에서 확인하세요.</p>{settings.contact && <a href={`mailto:${settings.contact}`}>틀린 내용 알려 주기</a>}</section>

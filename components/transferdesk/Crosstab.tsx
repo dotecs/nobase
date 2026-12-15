@@ -194,10 +194,10 @@ function Missing({ years, what }: { years: string[]; what: string }) {
   const missing = expectedYears().filter(y => !years.includes(y));
   return missing.length ? <p className={styles.muted}>{what} 자료를 확인하지 못한 학년도: {missing.join(', ')}</p> : null;
 }
-/** 표 아래에 학년도마다 어느 자료에서 옮겼는지 적는다. 칸의 쪽 번호는 칸에 마우스를 올리면 나온다. */
+/** 표 아래에 학년도마다 어느 자료에서 옮겼는지 적는다. 자료 이름은 페이지 맨 아래 출처 목록으로 잇고, 밖으로 나가는 링크는 그 목록에만 둔다. 칸의 쪽 번호는 칸에 마우스를 올리면 나온다. */
 function TableSources({ sources }: { sources: { year: string; source: Source }[] }) {
   return <ul className={styles.tableSources}>{sources.map(({ year, source }) => <li key={`${year}-${source.source_id}`}>
-    <b>{year}</b> <a href={source.url}>{source.title} ↗</a> <small>{source.kind}{source.year !== year && ` · ${source.year}학년도 자료에 실린 ${year}학년도 표`} · {source.checked} 확인</small>
+    <b>{year}</b> <a href={`#src-${source.source_id}`}>{source.title}</a> <small>{source.kind}{source.year !== year && ` · ${source.year}학년도 자료에 실린 ${year}학년도 표`} · {source.checked} 확인</small>
   </li>)}</ul>;
 }
 function PivotTable<T extends { page: string }>({ caption, table, multi, render }: { caption: string; table: Pivot<T>; multi: boolean; render: (value: T) => ReactNode }) {
@@ -225,7 +225,7 @@ function Notes({ notes, sources }: { notes: DisplayNote[]; sources: Source[] }) 
   if (!notes.length) return null;
   return <div className={styles.noteBox}><h3>알아 둘 점</h3><ul>{notes.map((note, index) => {
     const source = sources.find(item => item.source_id === note.source_id);
-    return <li key={index}>{note.text} {source && <small><a href={source.url}>{source.title} ↗</a>{note.page && ` ${pages(note.page)}`} · {source.checked} 확인</small>}</li>;
+    return <li key={index}>{note.text} {source && <small><a href={`#src-${source.source_id}`}>{source.title}</a>{note.page && ` ${pages(note.page)}`} · {source.checked} 확인</small>}</li>;
   })}</ul></div>;
 }
 function PendingRows({ pending }: { pending: Pending[] }) {
@@ -264,7 +264,7 @@ export function UnivPage({ data }: { data: SchoolData }) {
     </nav>
     {has && guide ? <>
       <section id="requirements" className={styles.noticeSection}><h2>모집단위별 전형</h2>
-        <p className={styles.muted}>근거: <a href={guide.url}>{guide.title} ↗</a> · {guide.checked} 확인</p>
+        <p className={styles.muted}>근거: <a href={`#src-${guide.source_id}`}>{guide.title}</a> · {guide.checked} 확인</p>
         {note('requirements')}
         <RequirementTable data={data}/>
         <Methods data={data}/>
@@ -295,7 +295,8 @@ export function UnivPage({ data }: { data: SchoolData }) {
       <PendingRows pending={data.pending}/>
     </section>
     <section id="sources" className={`${styles.noticeSection} ${styles.sources}`}><h2>출처와 확인 날짜</h2>
-      <ul>{data.sources.map(source => <li key={source.source_id}><a href={source.url}>{source.title} ↗</a> <small>{source.kind} · {source.checked} 확인</small></li>)}</ul>
+      <p className={styles.muted}>대학 사이트로 나가는 링크는 이 목록에만 있습니다. 표 아래의 자료 이름을 누르면 여기로 옵니다.</p>
+      <ul>{data.sources.map(source => <li key={source.source_id} id={`src-${source.source_id}`}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a> <small>{source.kind} · {source.checked} 확인</small></li>)}</ul>
     </section>
     <p><a href={href('/univ')}>← 다른 학교 보기</a></p>
     <FreeLessons campaign="univ"/>

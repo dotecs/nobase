@@ -24,7 +24,7 @@ export function SideMenu() {
   </aside>;
 }
 export function Footer() { return <footer className={styles.footer}><p>{settings.operator}</p><div><a href={href('/about')}>운영 원칙</a>{settings.contact && <a href={`mailto:${settings.contact}`}>고쳐 달라고 알리기</a>}<span>© 환승안내소</span></div></footer>; }
-export function FreeLessons({ campaign }: { campaign: string }) { return <aside className={styles.freeLessons} aria-label="무료 강의 안내"><a href={freeHref(campaign)}>{settings.freeLabel} <span aria-hidden="true">↗</span></a><p>{settings.freeOperator}</p></aside>; }
+export function FreeLessons({ campaign }: { campaign: string }) { return <aside className={styles.freeLessons} aria-label="무료 강의 안내"><a href={freeHref(campaign)} target="_blank" rel="noopener noreferrer">{settings.freeLabel} <span aria-hidden="true">↗</span></a><p>{settings.freeOperator}</p></aside>; }
 export function Breadcrumb({ title, line, parent }: { title: string; line?: LineId; parent?: { title: string; path: string } }) {
   return <nav className={styles.breadcrumb} aria-label="현재 위치"><ol><li><a href={href('/')}>환승안내소</a></li>{line && <li><a href={href(`/#line-${line}`)}><Badge line={line}/> {lineById(line).name}</a></li>}{parent && <li><a href={href(parent.path)}>{parent.title}</a></li>}<li aria-current="page">{title}</li></ol></nav>;
 }

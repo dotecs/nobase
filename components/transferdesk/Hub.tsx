@@ -9,7 +9,7 @@ import styles from './transferdesk.module.css';
 export function UpcomingBoard({ notices, limit, today }: { notices: Notices; limit?: number; today?: string }) {
   const events = upcoming(notices, today).slice(0, limit);
   return <div className={styles.board}><h2>{limit ? '입학처 소식' : '다가오는 일정'}</h2>
-    {events.length ? <ul>{events.map((event, i) => <li key={i}><time dateTime={event.date}>{Number(event.date.slice(5, 7))}월 {Number(event.date.slice(8))}일</time><a href={event.url}>{event.university} · {event.item} ↗</a>{event.state === '예정' && <span>예정</span>}</li>)}</ul> : <p>오늘부터 2주 안에 확인된 일정이 없습니다.</p>}
+    {events.length ? <ul>{events.map((event, i) => <li key={i}><time dateTime={event.date}>{Number(event.date.slice(5, 7))}월 {Number(event.date.slice(8))}일</time><a href={href('/notices')}>{event.university} · {event.item}</a>{event.state === '예정' && <span>예정</span>}</li>)}</ul> : <p>오늘부터 2주 안에 확인된 일정이 없습니다.</p>}
     {limit && <a href={href('/notices')}>대학별 일정 모두 보기 →</a>}
   </div>;
 }
@@ -58,7 +58,7 @@ export function Hub({ guides, glossary, notices }: { guides: Guide[]; glossary: 
     </div>
     <div className={styles.hubSide}>
       <section className={styles.box}><h2 className={styles.boxHead}><span>입학처 소식</span>{showNotices && <a href={href('/notices')}>더 보기</a>}</h2>
-        {!showNotices ? <p className={styles.boxEmpty}>준비 중</p> : events.length ? <ul className={styles.rows}>{events.map((event, i) => <li key={i}><a href={event.url}>{event.university} · {event.item}</a><time dateTime={event.date}>{event.date.slice(5).replace('-', '.')}</time></li>)}</ul> : <p className={styles.boxEmpty}>오늘부터 2주 안에 확인된 일정이 없습니다.</p>}
+        {!showNotices ? <p className={styles.boxEmpty}>준비 중</p> : events.length ? <ul className={styles.rows}>{events.map((event, i) => <li key={i}><a href={href('/notices')}>{event.university} · {event.item}</a><time dateTime={event.date}>{event.date.slice(5).replace('-', '.')}</time></li>)}</ul> : <p className={styles.boxEmpty}>오늘부터 2주 안에 확인된 일정이 없습니다.</p>}
       </section>
       {showSchools && <section className={styles.box}><h2 className={styles.boxHead}><span>학교별 전형</span><a href={href('/univ')}>더 보기</a></h2>
         <ul className={styles.schoolGrid}>{schools.map(school => <li key={school.slug}><a href={href(`/univ/${school.slug}`)}><SchoolLogo logo={school.logo} name={school.name} size={28}/>{school.name}</a></li>)}</ul>
