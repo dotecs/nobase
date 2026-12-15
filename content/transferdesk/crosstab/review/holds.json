@@ -1,0 +1,93 @@
+[
+ {
+  "file": "requirements",
+  "match": {
+   "school": "가천대",
+   "campus": "글로벌",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "경영대학",
+   "unit": "회계세무학과"
+  },
+  "reason": "요강 안에서 우선선발 대상이 다르게 적혀 있음(p3·p4는 회계세무학과 포함, p13·p15는 경영학과만)",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "quota",
+  "match": {
+   "school": "한양대 ERICA",
+   "campus": "ERICA",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "디자인",
+   "unit": "디자인계열"
+  },
+  "reason": "모집표에서 4명이 디자인계열 공동 인원인지 융합디자인학부 인원인지 가릴 수 없음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "requirements",
+  "match": {
+   "school": "한양대 ERICA",
+   "campus": "ERICA",
+   "year": "2027",
+   "admission_type": "학사편입",
+   "college": "디자인",
+   "unit": "디자인계열"
+  },
+  "reason": "모집표에서 4명이 디자인계열 공동 인원인지 융합디자인학부 인원인지 가릴 수 없음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "경기대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "일반편입",
+   "college": "관광문화대학",
+   "unit": "미디어영상학과"
+  },
+  "reason": "결과표와 같은 해 모집요강의 모집단위 이름이 한 줄씩 어긋나 어느 쪽이 맞는지 가릴 수 없음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "경기대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "일반편입",
+   "college": "관광문화대학",
+   "unit": "관광개발경영학과"
+  },
+  "reason": "결과표와 같은 해 모집요강의 모집단위 이름이 한 줄씩 어긋나 어느 쪽이 맞는지 가릴 수 없음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "경기대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "일반편입",
+   "college": "관광문화대학",
+   "unit": "호텔외식경영학부 호텔경영전공"
+  },
+  "reason": "결과표와 같은 해 모집요강의 모집단위 이름이 한 줄씩 어긋나 어느 쪽이 맞는지 가릴 수 없음",
+  "checked": "2026-12-14"
+ },
+ {
+  "file": "competition",
+  "match": {
+   "school": "경기대",
+   "campus": "서울",
+   "year": "2026",
+   "admission_type": "일반편입",
+   "college": "관광문화대학",
+   "unit": "호텔외식경영학부 외식·조리전공"
+  },
+  "reason": "결과표와 같은 해 모집요강의 모집단위 이름이 한 줄씩 어긋나 어느 쪽이 맞는지 가릴 수 없음",
+  "checked": "2026-12-14"
+ }
+]

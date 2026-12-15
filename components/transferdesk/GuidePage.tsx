@@ -19,7 +19,7 @@ export function GuidePage({ guide, guides }: { guide: Guide; guides: Guide[] }) 
       <small>{g.slug === peers[index - 1]?.slug ? '이전 역' : g.slug === peers[index + 1]?.slug ? '다음 역' : g.line !== guide.line ? `갈아타는 곳 · ${lineById(g.line).number} ${lineById(g.line).name}` : '같은 노선'}</small>
       <a href={href(`/guide/${g.slug}`)}>{g.title}</a></li>)}</ul></section>}
     <section className={styles.sources}><h2>출처와 확인 날짜</h2><ul>{guide.sources.map((source, i) => <li key={i}>
-      {source.url ? <a href={source.url}>{source.label} ↗</a> : source.label}{source.note && <> · {source.note}</>}{source.checked && <> · {source.checked} 확인</>}
+      {source.url ? <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a> : source.label}{source.note && <> · {source.note}</>}{source.checked && <> · {source.checked} 확인</>}
     </li>)}</ul><div className={styles.author}><p>처음 쓴 날짜 {guide.published} · 고친 날짜 {guide.updated}</p>{settings.contact && <a href={`mailto:${settings.contact}`}>고쳐 달라고 알리기</a>}</div></section>
     <FreeLessons campaign={guide.slug}/>
   </article></ReadingPage>;

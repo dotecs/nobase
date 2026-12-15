@@ -27,7 +27,7 @@ describe('transferdesk discovery and indexing', () => {
   });
   it('sitemaps published pages only even in preview; uses editorial dates', async () => {
     vi.stubEnv('VERCEL_ENV', 'preview');
-    expect(publishedPages().map(p => p.path).filter(path => !path.startsWith('/univ') && path !== '/exam-subjects')).toEqual(['/', '/about', '/notices']);
+    expect(publishedPages().map(p => p.path).filter(path => !path.startsWith('/univ') && !path.startsWith('/table') && path !== '/exam-subjects')).toEqual(['/', '/about', '/notices']);
     const xml = await sitemap().text();
     expect(xml).not.toMatch(/nobase911|\/td|\/guide\/|\/glossary/);
     expect(xml).toContain('<lastmod>2026-12-10</lastmod>');
