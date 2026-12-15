@@ -13,7 +13,7 @@ export const crosstab = {
 };
 
 /** 대학×학과 교차표(/table)의 공개 상태. 학과 묶음 기준은 lib/transferdesk/majors.ts에 있다. */
-export const majorTable = { status: 'draft' as 'draft' | 'published' };
+export const majorTable = { status: 'published' as 'draft' | 'published' };
 
 export type Region = '서울' | '경기·인천' | '지방 국립';
 export const REGIONS: Region[] = ['서울', '경기·인천', '지방 국립'];

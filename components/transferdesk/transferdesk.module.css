@@ -36,7 +36,13 @@
 .mobileNav nav { position: absolute; z-index: 4; right: 0; top: 48px; min-width: 180px; padding: 12px; border: 1px solid var(--td-border); border-radius: var(--td-radius); background: var(--td-panel); }
 .mobileNav nav a { display: block; padding: 8px 12px; }
 .footer { max-width: 1120px; margin: auto; padding: 24px 16px 40px; color: var(--td-muted); font-size: 13px; }
-.footer div { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; }
+.footer { border-top: 1px solid var(--td-border); }
+.footerTop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: baseline; }
+.footerTop p { margin: 0; }
+.footerTop nav { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; }
+.footerTop nav a { color: inherit; }
+.footerInfo { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 12px 0 0; font-size: 12px; }
+.footerCopy { margin: 6px 0 0; font-size: 12px; }
 /* 틀: 왼쪽 게시판 목록 + 본문. 본문은 흰 상자 하나다. */
 .shell { max-width: 1120px; margin: auto; padding: 12px 8px 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
 .sideMenu { display: none; }

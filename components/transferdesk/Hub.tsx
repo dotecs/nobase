@@ -53,7 +53,7 @@ export function Hub({ guides, glossary, notices }: { guides: Guide[]; glossary: 
   const events = showNotices ? upcoming(notices).slice(0, 5) : [];
   return <main id="td-main" className={styles.hub}>
     <div className={styles.hubMain}>
-      <div className={styles.hubIntro}><h1>편입을 준비하며 묻게 되는 질문에 하나씩 답합니다</h1><p>확인한 사실, 수험생들이 겪은 일, 강사의 의견을 나눠 적습니다. <a href={href('/about')}>운영 원칙</a></p></div>
+      <div className={styles.hubIntro}><h1>편입을 준비하며 묻게 되는 질문에 하나씩 답합니다</h1><p>확인한 사실, 수험생들이 겪은 일, 강사의 의견을 나눠 적습니다.</p></div>
       <Boards guides={guides}/>
     </div>
     <div className={styles.hubSide}>

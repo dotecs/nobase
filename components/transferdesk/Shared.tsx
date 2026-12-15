@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
 import { contentVisible, href, freeHref, settings } from '@/lib/transferdesk/settings';
+import { contact } from '@/content/contact';
 import { crosstab, majorTable } from '@/content/transferdesk/crosstab/meta';
 import type { LineId } from '@/content/transferdesk/lines';
 import { lineById, lines } from '@/content/transferdesk/lines';
 import styles from './transferdesk.module.css';
 
-const navigation = [['질문', '/#route-map'], ['입학처 소식', '/notices'], ['학교별 전형', '/univ'], ['교차표', '/table'], ['용어 사전', '/glossary'], ['운영 원칙', '/about']];
+const navigation = [['질문', '/#route-map'], ['입학처 소식', '/notices'], ['학교별 전형', '/univ'], ['교차표', '/table'], ['용어 사전', '/glossary']];
 export function Navigation() { return <>{navigation.filter(([, path]) => (path !== '/univ' || contentVisible(crosstab.status)) && (path !== '/table' || contentVisible(majorTable.status))).map(([label, path]) => <a href={href(path)} key={path}>{label}</a>)}</>; }
 export function Header() { return <header className={styles.header}>
   <div className={styles.headerInner}>
@@ -20,10 +21,20 @@ export function SideMenu() {
   return <aside className={styles.sideMenu} aria-label="게시판 목록">
     <h2>질문</h2><ul>{lines.map(line => <li key={line.id}><a href={href(`/#line-${line.id}`)}><Badge line={line.id}/>{line.name}</a></li>)}</ul>
     <h2>자료</h2><ul>{data.map(([label, path]) => <li key={path}><a href={href(path)}>{label}</a></li>)}</ul>
-    <h2>안내</h2><ul><li><a href={href('/about')}>운영 원칙</a></li></ul>
   </aside>;
 }
-export function Footer() { return <footer className={styles.footer}><p>{settings.operator}</p><div><a href={href('/about')}>운영 원칙</a>{settings.contact && <a href={`mailto:${settings.contact}`}>고쳐 달라고 알리기</a>}<span>© 환승안내소</span></div></footer>; }
+const NOBASE = 'https://nobase911.com', blank = { target: '_blank', rel: 'noopener noreferrer' };
+/** Same legal links and business details as the nobase911.com footer; the two sites share one operator. */
+export function Footer() {
+  return <footer className={styles.footer}>
+    <div className={styles.footerTop}>
+      <p>{settings.operator}</p>
+      <nav aria-label="약관과 문의"><a href={`${NOBASE}/terms`} {...blank}>이용약관</a><a href={`${NOBASE}/privacy`} {...blank}>개인정보처리방침</a><a href={contact.href} {...blank}>{contact.label}</a><a href={href('/about')}>운영 원칙</a></nav>
+    </div>
+    <p className={styles.footerInfo}><span>상호 도텍</span><span>대표 한철민</span><span>사업자등록번호 603-18-99267</span><span>통신판매 2020-수원장안-1017</span></p>
+    <p className={styles.footerCopy}>© {new Date().getFullYear()} NOBASE</p>
+  </footer>;
+}
 export function FreeLessons({ campaign }: { campaign: string }) { return <aside className={styles.freeLessons} aria-label="무료 강의 안내"><a href={freeHref(campaign)} target="_blank" rel="noopener noreferrer">{settings.freeLabel} <span aria-hidden="true">↗</span></a><p>{settings.freeOperator}</p></aside>; }
 export function Breadcrumb({ title, line, parent }: { title: string; line?: LineId; parent?: { title: string; path: string } }) {
   return <nav className={styles.breadcrumb} aria-label="현재 위치"><ol><li><a href={href('/')}>환승안내소</a></li>{line && <li><a href={href(`/#line-${line}`)}><Badge line={line}/> {lineById(line).name}</a></li>}{parent && <li><a href={href(parent.path)}>{parent.title}</a></li>}<li aria-current="page">{title}</li></ol></nav>;
