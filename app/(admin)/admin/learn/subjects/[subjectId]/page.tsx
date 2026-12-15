@@ -59,6 +59,9 @@ function Assets({row}:{row:ProfessorRow}){
    <Asset title="인트로 음악" ready={!!row.music} path={row.music?.main}>
     {row.music?<audio controls preload="none" src={row.music.main}/>:<p className={styles.muted}>등록부에 음악이 없습니다.</p>}
    </Asset>
+   <Asset title="강의실 배경음악" ready={!!row.music?.bgm} path={row.music?.bgm}>
+    {row.music?.bgm?<audio controls preload="none" src={row.music.bgm}/>:<p className={styles.muted}>따로 넣은 곡이 없어 강의 중에도 인트로 음악을 씁니다.</p>}
+   </Asset>
   </div>
  </>;
 }
