@@ -5,6 +5,7 @@ import {StudioSoundtrack} from './sound/StudioSoundtrack';
 import {useStudioSound,useStudioVoice} from './sound/useStudioSound';
 import {MemoConceptContext} from './chalk/MemoContext';
 import {routeNext,type LessonRoute} from '@/lib/learn/lessons/route';
+import {professorCaptionTint} from '@/lib/learn/professors/assets';
 import {INTRO_SECONDS,type LessonHost} from '@/lib/learn/professors/host';
 import {usePortrait} from './StageLayout';
 import {PortraitSurface} from './PortraitSurface';
@@ -92,7 +93,7 @@ function LessonViewer({studyMap,lesson,course,alignments,graph=EMPTY_GRAPH,audio
       const explore=(value:number)=>{pause();seek(sentenceStart);setManual(value);};
       const player=<>{bar}{events.notice&&<p role="status">{events.notice}</p>}</>;
       return <StudioShell onOpenVideo={video?()=>{pause();setVideoOpen(true);}:undefined} lessonTitle={lesson.title} topNav={<LessonTopBar course={shownCourse} lessonId={lesson.id} map={studyMap}/>} avatar={host?.portrait?.src} captionsOn={captions} eyebrow={host?[host.subject,host.name].filter(Boolean).join(' · '):undefined} contents={<LessonContents scenes={lesson.scenes} index={index} completed={nav.completed} onSelect={target=>{pause();move(target);}}/>} transition={nav.phase}
-        adminMode={adminMode} onAdminModeChange={admin&&chrome?toggleAdminMode:undefined} frame={frame} chrome={chrome} focusMode={focused} onFocusChange={setFocused} theme={theme} onThemeChange={changeTheme} scene={scene} background={background}
+        adminMode={adminMode} onAdminModeChange={admin&&chrome?toggleAdminMode:undefined} frame={frame} chrome={chrome} focusMode={focused} onFocusChange={setFocused} theme={theme} onThemeChange={changeTheme} scene={scene} background={background} captionTint={background&&host?professorCaptionTint(host.id):undefined}
         reference={adminOn&&chrome?<ReferenceChip key={referenceLessonId+'#'+scene.id} lessonId={referenceLessonId} id={scene.id}/>:undefined}
         sidebar={<CourseSidebar lesson={lesson} course={shownCourse} time={nav.time} total={clock.total} host={host} route={route} diagnosticHint={diagnosticHint}/>}
         controls={['graph','slider'].includes(scene.stage.type)?<StageControls scene={scene} value={value} onGrab={()=>explore(value)} onExplore={explore}/>:undefined}

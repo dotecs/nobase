@@ -2,7 +2,7 @@ import {buildStudyMap} from './study-map';
 import {StudyMapMenu} from '@/components/studio/LessonTopBar';
 import {describe,it,expect} from 'vitest';
 import {readFileSync,existsSync} from 'node:fs';
-import {LESSON_BGM_IDS,professorLessonMusic} from '@/lib/learn/professors/assets';
+import {LESSON_BGM_IDS,SHIPPED_PROFESSOR_IDS,professorCaptionTint,professorLessonMusic} from '@/lib/learn/professors/assets';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {Transport} from '@/components/studio/Transport';
 import {LessonNavigation} from '@/components/studio/LessonNavigation';
@@ -50,10 +50,13 @@ describe('재생 바 배치(영상 플레이어의 익숙한 배치)',()=>{
   const html=renderToStaticMarkup(bar());
   expect([...html.matchAll(/<option value="([\d.]+)"/g)].map(m=>Number(m[1]))).toEqual([.8,1,1.25,1.5,1.75,2]);
  });
- it('자막 상자는 두 테마 모두 짙은 바탕에 밝은 글씨다(화면 바탕에 묻히지 않는다)',()=>{
+ it('자막은 교수 배경의 색조를 입힌 짙은 유리에 밝은 글씨다(흐림을 못 쓰는 화면에서는 더 불투명하게)',()=>{
   const globals=readFileSync('styles/globals.css','utf8'),caption=readFileSync('components/studio/caption.module.css','utf8');
-  expect(globals).toMatch(/\[data-studio\]\[data-theme="light"\] \{[^}]*--studio-caption:color-mix\(in srgb,var\(--color-gray-900\) 70%,transparent\);/);
+  expect(globals).toContain('--studio-caption:hsl(var(--studio-caption-tint,222 47%) 16% / .52); --studio-caption-flat:hsl(var(--studio-caption-tint,222 47%) 16% / .86);');
   expect(caption).toMatch(/\.caption \{ --studio-text:var\(--color-gray-50\);/);
+  expect(caption).toContain('@media(prefers-reduced-transparency:reduce) { .caption::before { background:var(--studio-caption-flat);');
+  for(const id of SHIPPED_PROFESSOR_IDS)for(const value of Object.values(professorCaptionTint(id)!))expect(value).toMatch(/^\d{1,3} \d{1,2}%$/);
+  expect(professorCaptionTint('nobody')).toBeUndefined();
  });
  it('장면 표시를 누르면 목차가 열린다는 것을 알린다',()=>{
   const html=renderToStaticMarkup(bar({onScenes:noop}));

@@ -19,6 +19,17 @@ export const shippedBackground=(id:string):ProfessorBackground|undefined=>shippe
  portrait_light:`/learn/professors/${id}/bg-portrait-light-v1.webp`,portrait_dark:`/learn/professors/${id}/bg-portrait-dark-v1.webp`,
 }:undefined;
 
+/**
+ * 자막 유리에 입히는 색조("색상각 채도"). 교수의 강의 배경(bg-landscape-light/dark)에서 가장 많이 나오는 색조를 뽑고 화면에서 다듬은 값이다.
+ * 밝기와 투명도는 styles/globals.css의 --studio-caption이 테마별로 정한다. 배경 그림을 바꾸면 이 값도 다시 뽑는다.
+ */
+export interface CaptionTint{light:string;dark:string}
+const CAPTION_TINTS:Record<(typeof SHIPPED_PROFESSOR_IDS)[number],CaptionTint>={
+ maren:{light:'28 45%',dark:'28 40%'},rio:{light:'262 28%',dark:'238 30%'},ordin:{light:'23 32%',dark:'353 8%'},serin:{light:'318 26%',dark:'268 28%'},
+ isol:{light:'33 28%',dark:'163 28%'},teo:{light:'280 20%',dark:'232 36%'},nadia:{light:'43 32%',dark:'130 24%'},kael:{light:'26 40%',dark:'24 30%'},
+};
+export const professorCaptionTint=(id:string):CaptionTint|undefined=>(CAPTION_TINTS as Record<string,CaptionTint|undefined>)[id];
+
 /** 강의 썸네일에 쓰는 교수 자료(강의 목록). 썸네일 포맷은 components/learn/lesson/LessonThumbnail.tsx. */
 export interface LessonThumb{/** 교수의 강의 커버 */cover?:string;/** 교수 이름 */professor?:string;/** 과목 이름(썸네일 왼쪽 위 시리즈 표시) */subject?:string}
 
