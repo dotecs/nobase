@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { contact } from '@/content/contact';
 import { hub, pages, notice, type Page } from '@/content/ssit/pages';
 import { pathFor, visible } from '@/lib/ssit/content';
+import { jsonLd } from '@/lib/ssit/seo';
 import s from './ssit.module.css';
 
 // 정적 레이아웃에서는 하위 경로를 알 수 없어 각 페이지가 현재 항목을 전달한다.
@@ -10,6 +11,7 @@ export function Shell({ page, children }: { page?: Page; children: ReactNode }) 
     <a key={item.slug} href={pathFor(item)} aria-current={page === item ? 'page' : undefined}>{item.menu}</a>
   );
   return <>
+    {page && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(page) }} />}
     <header className={s.header}>
       <div className={s.headerInner}>
         <div className={s.brandRow}>
