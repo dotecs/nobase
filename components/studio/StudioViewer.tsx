@@ -86,15 +86,17 @@ function LessonViewer({studyMap,lesson,course,alignments,graph=EMPTY_GRAPH,audio
     transport={adminOn&&sceneBar?undefined:{time:nav.time,total:clock.total,chapters:lesson.scenes.map((s,i)=>({title:sceneTitle(s),time:clock.sceneStarts[i]})),onSeek:seekLesson}}
     referenceLessonId={adminOn&&chrome?referenceLessonId:undefined} showCaptions={captions} onToggleCaptions={toggleCaptions} music={lessonMusic?{on:sound.on,volume:sound.volume,onToggle:sound.toggle,onVolume:sound.setVolume}:undefined} voice={{muted:voice.muted,level:voice.level,onToggle:voice.toggle,onVolume:voice.setVolume}} fullscreen={chrome&&!frame?{on:focused,onToggle:toggleFullscreen}:undefined} audioUrls={audio} alignments={alignments} durations={known} worked={lesson.kind==='worked'} onEvent={nav.ready?emit:undefined} onDuration={recordDuration} refreshAudio={refreshAudio}
     onPrevious={()=>adminOn?move(index-1):seekLesson(nav.time-5000,true)} onNext={()=>adminOn?(index===lesson.scenes.length-1?completion.show():move(index+1)):seekLesson(nav.time+5000,true)} onResume={()=>{setManual(null);if(nav.time>=clock.total)seekLesson(0,true);}} onSeek={()=>setManual(null)}>
-    {({state,sentenceStart,bar,caption,pause,play,seek,ended})=>{
+    {({state,sentenceStart,bar,caption,pause,play,seek,ended,playing,voiceNotice})=>{
       startLesson.current=play;
       const explored=exploredState(scene,state,manual),display=nav.phase?{...explored,suppressMoves:true,chalk:[],callouts:[],regions:[],tints:{},tintOpacity:{},highlight:null,highlightOpacity:0,dimOthers:false,pulses:{}}:explored;
       const value=scene.stage.type==='slider'?display.params[scene.stage.param.name]:0;
       const explore=(value:number)=>{pause();seek(sentenceStart);setManual(value);};
       const player=<>{bar}{events.notice&&<p role="status">{events.notice}</p>}</>;
-      return <StudioShell onOpenVideo={video?()=>{pause();setVideoOpen(true);}:undefined} lessonTitle={lesson.title} topNav={<LessonTopBar course={shownCourse} lessonId={lesson.id} map={studyMap}/>} avatar={host?.portrait?.src} captionsOn={captions} eyebrow={host?[host.subject,host.name].filter(Boolean).join(' · '):undefined} contents={<LessonContents scenes={lesson.scenes} index={index} completed={nav.completed} onSelect={target=>{pause();move(target);}}/>} transition={nav.phase}
+      /* 답이나 '계속'을 기다리는 장면에서는 무대를 눌러도 처음부터 다시 틀지 않는다. */
+      const stageToggle=()=>{if(waiting||(ended&&sceneNeedsContinue(scene)))return;if(playing)pause();else play();};
+      return <StudioShell onStageToggle={stageToggle} onOpenVideo={video?()=>{pause();setVideoOpen(true);}:undefined} lessonTitle={lesson.title} topNav={<LessonTopBar course={shownCourse} lessonId={lesson.id} map={studyMap}/>} avatar={host?.portrait?.src} captionsOn={captions} eyebrow={host?[host.subject,host.name].filter(Boolean).join(' · '):undefined} contents={<LessonContents scenes={lesson.scenes} index={index} completed={nav.completed} onSelect={target=>{pause();move(target);}}/>} transition={nav.phase}
         adminMode={adminMode} onAdminModeChange={admin&&chrome?toggleAdminMode:undefined} frame={frame} chrome={chrome} focusMode={focused} onFocusChange={setFocused} theme={theme} onThemeChange={changeTheme} scene={scene} background={background} captionTint={background&&host?professorCaptionTint(host.id):undefined}
-        reference={adminOn&&chrome?<ReferenceChip key={referenceLessonId+'#'+scene.id} lessonId={referenceLessonId} id={scene.id}/>:undefined}
+        reference={<>{voiceNotice}{adminOn&&chrome&&<ReferenceChip key={referenceLessonId+'#'+scene.id} lessonId={referenceLessonId} id={scene.id}/>}</>}
         sidebar={<CourseSidebar lesson={lesson} course={shownCourse} time={nav.time} total={clock.total} host={host} route={route} diagnosticHint={diagnosticHint}/>}
         controls={['graph','slider'].includes(scene.stage.type)?<StageControls scene={scene} value={value} onGrab={()=>explore(value)} onExplore={explore}/>:undefined}
         stage={<MemoConceptContext.Provider value={loadConcept?id=>{pause();setConcept(id);}:undefined}><ChalkStage scene={scene} state={display}><StudioStage scene={scene} state={display}
