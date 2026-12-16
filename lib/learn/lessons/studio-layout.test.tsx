@@ -52,7 +52,7 @@ describe('재생 바 배치(영상 플레이어의 익숙한 배치)',()=>{
  });
  it('자막 상자는 두 테마 모두 짙은 바탕에 밝은 글씨다(화면 바탕에 묻히지 않는다)',()=>{
   const globals=readFileSync('styles/globals.css','utf8'),caption=readFileSync('components/studio/caption.module.css','utf8');
-  expect(globals).toMatch(/\[data-studio\]\[data-theme="light"\] \{[^}]*--studio-caption:color-mix\(in srgb,var\(--color-gray-900\) 88%,transparent\);/);
+  expect(globals).toMatch(/\[data-studio\]\[data-theme="light"\] \{[^}]*--studio-caption:color-mix\(in srgb,var\(--color-gray-900\) 70%,transparent\);/);
   expect(caption).toMatch(/\.caption \{ --studio-text:var\(--color-gray-50\);/);
  });
  it('장면 표시를 누르면 목차가 열린다는 것을 알린다',()=>{
