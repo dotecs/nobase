@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
 import { contentVisible, href, freeHref, settings } from '@/lib/transferdesk/settings';
 import { contact } from '@/content/contact';
+import { community, tags } from '@/content/transferdesk/community';
 import { crosstab, majorTable } from '@/content/transferdesk/crosstab/meta';
 import type { LineId } from '@/content/transferdesk/lines';
 import { lineById, lines } from '@/content/transferdesk/lines';
 import styles from './transferdesk.module.css';
 
-const navigation = [['질문', '/#route-map'], ['입학처 소식', '/notices'], ['학교별 전형', '/univ'], ['교차표', '/table'], ['용어 사전', '/glossary']];
-export function Navigation() { return <>{navigation.filter(([, path]) => (path !== '/univ' || contentVisible(crosstab.status)) && (path !== '/table' || contentVisible(majorTable.status))).map(([label, path]) => <a href={href(path)} key={path}>{label}</a>)}</>; }
+const navigation = [['질문', '/#route-map'], ['게시판', '/community'], ['입학처 소식', '/notices'], ['학교별 전형', '/univ'], ['교차표', '/table'], ['용어 사전', '/glossary']];
+export function Navigation() { return <>{navigation.filter(([, path]) => (path !== '/community' || contentVisible(community.status)) && (path !== '/univ' || contentVisible(crosstab.status)) && (path !== '/table' || contentVisible(majorTable.status))).map(([label, path]) => <a href={href(path)} key={path}>{label}</a>)}</>; }
 export function Header() { return <header className={styles.header}>
   <div className={styles.headerInner}>
     <div className={styles.brandRow}><a className={styles.wordmark} href={href('/')}>환승안내소</a><span className={styles.tagline}>편입 정보를 한눈에</span></div>
@@ -20,6 +21,7 @@ export function SideMenu() {
   const data = [contentVisible(crosstab.status) && ['학교별 전형', '/univ'], contentVisible(majorTable.status) && ['대학 × 학과 교차표', '/table'], contentVisible(crosstab.status) && ['필기 과목으로 찾기', '/exam-subjects'], ['입학처 소식', '/notices'], ['용어 사전', '/glossary']].filter(Boolean) as string[][];
   return <aside className={styles.sideMenu} aria-label="게시판 목록">
     <h2>질문</h2><ul>{lines.map(line => <li key={line.id}><a href={href(`/#line-${line.id}`)}><Badge line={line.id}/>{line.name}</a></li>)}</ul>
+    {contentVisible(community.status) && <><h2>게시판</h2><ul><li><a href={href('/community')}>전체 글</a></li>{tags.map(tag => <li key={tag.id}><a href={`${href('/community')}?tag=${tag.id}`}>{tag.name}</a></li>)}</ul></>}
     <h2>자료</h2><ul>{data.map(([label, path]) => <li key={path}><a href={href(path)}>{label}</a></li>)}</ul>
   </aside>;
 }

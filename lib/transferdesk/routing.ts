@@ -10,7 +10,7 @@ export const SITE_HOSTS = {
 
 export type RoutingDecision =
   | { kind: 'session' | 'next' | 'not-found' }
-  | { kind: 'public'; pathname: string; rewrite: boolean }
+  | { kind: 'public' | 'member'; pathname: string; rewrite: boolean }
   | { kind: 'redirect'; pathname: string };
 
 export function hostnameFromHost(host: string): string {
@@ -32,6 +32,12 @@ export function isInformationPath(pathname: string): boolean {
     /^\/univ\/[a-z]+(?:-[a-z]+)*$/.test(pathname) || /^\/table\/20\d{2}$/.test(pathname);
 }
 
+/** Community and sign-in pages: the only transferdesk paths that read a session or accept a form. */
+export function isMemberPath(pathname: string): boolean {
+  return ['/community', '/community/write', '/community/rules', '/community/admin', '/login', '/me', '/auth/callback'].includes(pathname) ||
+    /^\/community\/[1-9]\d{0,14}(?:\/edit)?$/.test(pathname);
+}
+
 /** Preserve the old middleware matcher behavior for every existing nobase URL. */
 export function skippedByOriginalMatcher(pathname: string): boolean {
   return /^\/(?:_next\/static|_next\/image|favicon.ico)/.test(pathname) ||
@@ -51,8 +57,8 @@ export function routeRequest(hostHeader: string, rawPathname: string): RoutingDe
 
   if (SITE_HOSTS.transferdesk.some(value => value === host)) {
     if (isInformationPath(pathname)) return { kind: 'public', pathname, rewrite: true };
+    if (isMemberPath(pathname)) return { kind: 'member', pathname, rewrite: true };
     if (isTransferdeskAsset(pathname)) return { kind: 'next' };
-    // Reserved community/auth URLs are not session-enabled until explicitly implemented.
     return { kind: 'not-found' };
   }
 
@@ -62,6 +68,7 @@ export function routeRequest(hostHeader: string, rawPathname: string): RoutingDe
     if (isPreviewHost(host) && isInformationPath(publicPath)) {
       return { kind: 'public', pathname: publicPath, rewrite: false };
     }
+    if (isPreviewHost(host) && isMemberPath(publicPath)) return { kind: 'member', pathname: publicPath, rewrite: false };
     return { kind: 'not-found' };
   }
   return { kind: skippedByOriginalMatcher(rawPathname) ? 'next' : 'session' };

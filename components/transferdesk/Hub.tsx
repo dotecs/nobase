@@ -3,6 +3,7 @@ import { lines } from '@/content/transferdesk/lines';
 import { contentVisible, href, isPreview } from '@/lib/transferdesk/settings';
 import { upcoming } from '@/lib/transferdesk/schedule';
 import { crosstab, majorTable, schools } from '@/content/transferdesk/crosstab/meta';
+import { shortDate, type ListItem } from '@/lib/transferdesk/community-date';
 import { Badge, FreeLessons, SchoolLogo } from './Shared';
 import styles from './transferdesk.module.css';
 
@@ -47,7 +48,7 @@ export function Boards({ guides, preview = isPreview() }: { guides: Guide[]; pre
     </section>)}
   </section>;
 }
-export function Hub({ guides, glossary, notices }: { guides: Guide[]; glossary: Glossary; notices: Notices }) {
+export function Hub({ guides, glossary, notices, posts = [] }: { guides: Guide[]; glossary: Glossary; notices: Notices; posts?: ListItem[] }) {
   const recent = guides.filter(g => contentVisible(g.status)).sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 5);
   const showNotices = contentVisible(notices.status), showGlossary = contentVisible(glossary.status), showSchools = contentVisible(crosstab.status);
   const events = showNotices ? upcoming(notices).slice(0, 5) : [];
@@ -57,6 +58,8 @@ export function Hub({ guides, glossary, notices }: { guides: Guide[]; glossary: 
       <Boards guides={guides}/>
     </div>
     <div className={styles.hubSide}>
+      {posts.length > 0 && <section className={styles.box}><h2 className={styles.boxHead}><span>게시판</span><a href={href('/community')}>더 보기</a></h2>
+        <ul className={styles.rows}>{posts.map(post => <li key={post.id}><a href={href(`/community/${post.id}`)}>{post.title}{post.comments > 0 && ` [${post.comments}]`}</a><time dateTime={post.created_at}>{shortDate(post.created_at)}</time></li>)}</ul></section>}
       <section className={styles.box}><h2 className={styles.boxHead}><span>입학처 소식</span>{showNotices && <a href={href('/notices')}>더 보기</a>}</h2>
         {!showNotices ? <p className={styles.boxEmpty}>준비 중</p> : events.length ? <ul className={styles.rows}>{events.map((event, i) => <li key={i}><a href={href('/notices')}>{event.university} · {event.item}</a><time dateTime={event.date}>{event.date.slice(5).replace('-', '.')}</time></li>)}</ul> : <p className={styles.boxEmpty}>오늘부터 2주 안에 확인된 일정이 없습니다.</p>}
       </section>
