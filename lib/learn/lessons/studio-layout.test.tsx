@@ -44,7 +44,11 @@ describe('재생 바 배치(영상 플레이어의 익숙한 배치)',()=>{
   const html=renderToStaticMarkup(bar({fullscreen:{on:false,onToggle:noop}}));
   expect(html.indexOf('자막 켜기/끄기')).toBeLessThan(html.indexOf('aria-label="전체 화면"'));expect(html).toContain('aria-label="전체 화면" aria-pressed="false"');
   expect(renderToStaticMarkup(bar({fullscreen:{on:true,onToggle:noop}}))).toContain('title="전체 화면 끝내기"');
-  expect(readFileSync('components/studio/StudioShell.tsx','utf8')).not.toContain('aria-label="집중 모드"');
+  for(const label of ['aria-label="집중 모드"','집중 모드 종료'])expect(readFileSync('components/studio/StudioShell.tsx','utf8')).not.toContain(label);
+ });
+ it('배속은 0.8배부터 2배까지 고른다',()=>{
+  const html=renderToStaticMarkup(bar());
+  expect([...html.matchAll(/<option value="([\d.]+)"/g)].map(m=>Number(m[1]))).toEqual([.8,1,1.25,1.5,1.75,2]);
  });
  it('장면 표시를 누르면 목차가 열린다는 것을 알린다',()=>{
   const html=renderToStaticMarkup(bar({onScenes:noop}));

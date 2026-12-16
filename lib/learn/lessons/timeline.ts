@@ -1,6 +1,6 @@
 import type { Scene } from './schema';
 import { captionDuration } from './events';
-export const PLAYBACK_RATES=[.8,1,1.25,1.5] as const;
+export const PLAYBACK_RATES=[.8,1,1.25,1.5,1.75,2] as const;
 export function buildTimeline(scene:Scene,durations:Record<string,number|null|undefined>={}){
  let cursor=0;const entries=scene.narration.map(sentence=>{const duration=durations[sentence.id],durationMs=duration&&Number.isFinite(duration)&&duration>0?duration:captionDuration(sentence.text,1),startMs=cursor;cursor+=durationMs;return {sentence,startMs,endMs:cursor,durationMs};});
  return {entries,starts:entries.map(e=>e.startMs),totalMs:cursor};
