@@ -73,6 +73,7 @@ export default function TransferLanding({ content: c, course, cohorts, enrolledI
           <td>{subject.order}</td><th scope="row">{subject.name}</th><td><span className={subject.available ? local.status : undefined}>{subject.status}</span></td>
         </tr>)}</tbody>
       </table>
+      <div className={`${styles.actions} ${local.subjectsAction}`}><Link className={styles.secondary} href={c.links.subjects}>{c.cta.subjects}<span aria-hidden="true">›</span></Link></div>
       <div className={`${styles.three} ${styles.steps}`}>{c.curriculum.steps.map((item, i) => {
         const Icon = learningIcons[i];
         return <article className={styles.card} key={item.title}><Icon aria-hidden="true" /><h3>{item.title}</h3><p>{item.text}</p></article>;

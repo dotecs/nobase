@@ -50,6 +50,7 @@ describe('환승수학 라우트 — DB 대신 고정 자료', () => {
     const html = renderToStaticMarkup(await LandingPage(params));
     expect(html).toContain('서울에서.');
     expect(html).toContain('href="/free"');
+    expect(html).toContain('href="/subjects"');
     expect(mocks.curriculum).not.toHaveBeenCalled();
     expect(mocks.freeLesson).not.toHaveBeenCalled();
   });

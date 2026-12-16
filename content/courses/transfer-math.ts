@@ -1,12 +1,12 @@
 import { trainingLanding } from './n-training';
 
 export const transferLanding = {
-  links: { pricing: '/courses/transfer-math/pricing', compare: '/courses/transfer-math/pricing#plans', free: '/free' },
+  links: { pricing: '/courses/transfer-math/pricing', compare: '/courses/transfer-math/pricing#plans', free: '/free', subjects: '/subjects' },
   navigation: [
     { label: '과정 소개', href: '#overview' }, { label: '커리큘럼', href: '#curriculum' },
     { label: '학습 지원', href: '#support' }, { label: '플랜 안내', href: '#plans' },
   ],
-  cta: { primary: '나에게 맞는 플랜 보기', free: '무료 강의 20강 먼저 보기', header: '플랜 보기', compare: '플랜별 지원 비교하기' },
+  cta: { primary: '나에게 맞는 플랜 보기', free: '무료 강의 20강 먼저 보기', header: '플랜 보기', compare: '플랜별 지원 비교하기', subjects: '과목별로 자세히 보기' },
   background: '/pricing/n-training/hero-bg.webp',
   hero: {
     eyebrow: '노베이스 편입수학', title: ['3학년은', '서울에서.'],
