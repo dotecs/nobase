@@ -5,6 +5,7 @@ import { isPreview } from './settings';
 import { TRANSFERDESK_ORIGIN } from './routing';
 import { lineById } from '@/content/transferdesk/lines';
 import { crossYears } from './majors';
+import { community } from '@/content/transferdesk/community';
 import { crosstab, majorTable, schools } from '@/content/transferdesk/crosstab/meta';
 
 export const siteName = '환승안내소';
@@ -61,6 +62,7 @@ export function publishedPages(data = loadContent()) {
     const years = crossYears();
     for (const year of years) pages.push({ path: year === years[0] ? '/table' : `/table/${year}`, updated: crosstab.reviewed });
   }
+  if (community.status === 'published') pages.push({ path: '/community' }, { path: '/community/rules', updated: community.rulesVersion });
   return pages;
 }
 export function breadcrumbStructuredData(items: { name: string; path: string }[]) {

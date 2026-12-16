@@ -30,8 +30,9 @@ describe('transferdesk host boundary', () => {
       expect(updateSession).not.toHaveBeenCalled();
     },
   );
-  it.each(['/login', '/courses', '/dashboard', '/api/test', '/api/test.png', '/community', '/me',
-    '/payments/success', '/auth/callback', '/learn', '/td', '/td/guide/test', '/logo_sim_b.png',
+  // 게시판 주소(/community, /login, /me, /auth/callback)는 community.test.tsx 에서 본다.
+  it.each(['/courses', '/dashboard', '/api/test', '/api/test.png',
+    '/payments/success', '/complete-profile', '/learn', '/td', '/td/guide/test', '/logo_sim_b.png',
     '/favicon.ico', '/_next/image', '/guide/a/b', '/guide/INVALID', '/glossary.json', '/univ/a/b', '/univ/Yonsei', '/major/math'])(
     '%s is a real 404 rather than a nobase page', async path => {
       const response = await middleware(request('transferdesk.net', path));
