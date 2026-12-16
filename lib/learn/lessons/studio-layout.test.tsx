@@ -78,6 +78,10 @@ describe('강의 화면 배치',()=>{
   // 도구가 없을 때는 자막이 그 자리로 내려온다.
   expect(revamp).toContain('.captionSlot { bottom:calc(var(--studio-caption-dock,calc(var(--studio-dock-space) - 28px)) + 12px);');
   expect(revamp).toContain('.studio[data-transport-visible="false"]:not(:has(.navigation :focus-visible)) { --studio-caption-dock:0px; }');
+  // 전체 화면에서는 자막이 화면 끝보다 위에 머물고, 도구가 사라져도 자막과 판서가 움직이지 않는다.
+  expect(revamp).toContain('--studio-caption-rest:max(calc(var(--studio-dock-space) - 16px),12dvh);');
+  expect(revamp).toContain('.studio[data-focus="true"] .captionSlot { bottom:var(--studio-caption-rest); }');
+  expect(studio).not.toContain('--studio-dock-space:0px; }\n.studio[data-focus="true"][data-transport-visible="false"] .navigation');
   // 도구가 다 사라진 뒤에 자막이 내려온다.
   expect(revamp).toContain('.captionSlot { transition-delay:200ms; }');expect(studio).toMatch(/\.navigation \{[^}]*transition:opacity 180ms ease/);
   expect(shouldAutoHideTransport(false,false)).toBe(true);expect(shouldAutoHideTransport(false,true)).toBe(false);

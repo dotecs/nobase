@@ -22,7 +22,6 @@
 .studio[data-focus="true"] { grid-template-rows:minmax(0,1fr); padding-top:0; }
 .studio[data-focus="true"] .topbar,.studio[data-focus="true"] .panel { display:none; }
 .studio[data-focus="true"] .content { grid-template-columns:minmax(0,1fr); }
-.studio[data-focus="true"][data-transport-visible="false"]:not(:has(.navigation :focus-visible)) { --studio-dock-space:0px; }
 .studio[data-focus="true"][data-transport-visible="false"] .navigation { opacity:0; pointer-events:none; }
 .studio[data-focus="true"] .navigation:has(:focus-visible) { opacity:1; pointer-events:auto; }
 .studio[data-frame="true"] { position:absolute; inset:auto; left:50%; top:50%; width:1600px; height:900px; transform:translate(-50%,-50%) scale(var(--studio-scale,1)); transform-origin:center; }
@@ -186,6 +185,10 @@
  .studio[data-transport-visible="false"]:not(:has(.navigation :focus-visible)) { --studio-caption-dock:0px; }
  /* 순서: 도구가 다 사라진 뒤에(180ms) 자막이 내려온다. 나타날 때는 자막이 먼저 비켜 올라간다. */
  .studio[data-transport-visible="false"]:not(:has(.navigation :focus-visible)) .captionSlot { transition-delay:200ms; }
+ /* 전체 화면: 자막이 화면 끝에 걸리지 않게 판서 가까이 올려 두고, 도구가 뜨고 사라져도 자막과 판서는 움직이지 않는다. */
+ .studio[data-focus="true"] { --studio-caption-rest:max(calc(var(--studio-dock-space) - 16px),12dvh); }
+ .studio[data-focus="true"] .captionSlot { bottom:var(--studio-caption-rest); }
+ .studio[data-focus="true"]:not([data-captions="false"]) .stage[data-layout="landscape"] { padding-bottom:calc(var(--studio-caption-rest) + max(80px,var(--studio-caption-height,80px)) + 24px); }
 }
 @media(prefers-reduced-motion:reduce) { .captionSlot { transition:none; } }
 
