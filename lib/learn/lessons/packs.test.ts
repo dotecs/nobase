@@ -39,24 +39,21 @@ describe('packs', () => {
 
 describe('lesson number references', () => {
   const token = '앞에서 본 {{강:rm-15|함수의 관계식과 그래프}}';
-  it('shows the number of the pack being viewed, or only the name outside it', () => {
-    expect(resolveRefText(token, free, 'rm-16')).toBe('앞에서 본 15강 함수의 관계식과 그래프');
-    expect(resolveRefText(token, other, 'rm-16')).toBe('앞에서 본 42강 함수의 관계식과 그래프');
-    expect(resolveRefText(token, undefined, 'rm-16')).toBe('앞에서 본 함수의 관계식과 그래프');
-    expect(resolveRefText('{{강:rm-15|함수의 관계식과 그래프|번호}}', free, 'rm-16')).toBe('15강');
-    expect(resolveRefText('{{강:rm-15|함수의 관계식과 그래프|번호}}', undefined, 'rm-16')).toBe('함수의 관계식과 그래프');
-    expect(resolveRefText('{{강:self|상수함수}}', free, 'rm-20')).toBe('20강 상수함수');
+  it('names another lesson without its number', () => {
+    expect(resolveRefText(token)).toBe('앞에서 본 함수의 관계식과 그래프');
+    expect(resolveRefText('{{강:rm-15|함수의 관계식과 그래프|번호}}')).toBe('함수의 관계식과 그래프');
+    expect(resolveRefText('{{강:self|상수함수}}')).toBe('상수함수');
   });
-  it('renumbers the headline eyebrow and leaves scene labels alone', () => {
-    expect(resolveEyebrow('15강 · 함수의 관계식과 그래프', other, 'rm-15')).toBe('42강 · 함수의 관계식과 그래프');
-    expect(resolveEyebrow('11강 · 문제풀이', free, 'rm-11-w1')).toBe('문제풀이');
-    expect(resolveEyebrow('확인', free, 'rm-15')).toBe('확인');
+  it('drops the lesson number from the headline eyebrow and leaves scene labels alone', () => {
+    expect(resolveEyebrow('15강 · 함수의 관계식과 그래프')).toBe('함수의 관계식과 그래프');
+    expect(resolveEyebrow('11강 · 문제풀이')).toBe('문제풀이');
+    expect(resolveEyebrow('확인')).toBe('확인');
   });
   it('resolves stage, headline and cue text but never ids or narration', () => {
     const raw = JSON.parse(readFileSync('content/lessons/rm-16.json', 'utf8'));
     raw.scenes[0].narration[0].cue = { ...(raw.scenes[0].narration[0].cue ?? {}), highlight: '{{강:rm-15|함수의 관계식과 그래프}}' };
-    const lesson = lessonSchema.parse(raw) as Lesson, shown = resolveLessonRefs(lesson, other);
-    expect(shown.scenes[0].narration[0].cue?.highlight).toBe('42강 함수의 관계식과 그래프');
+    const lesson = lessonSchema.parse(raw) as Lesson, shown = resolveLessonRefs(lesson);
+    expect(shown.scenes[0].narration[0].cue?.highlight).toBe('함수의 관계식과 그래프');
     expect(shown.scenes[0].headline?.eyebrow).toBe('방정식과 부등식의 의미');
     expect(shown.scenes.map(scene => scene.id)).toEqual(lesson.scenes.map(scene => scene.id));
     expect(shown.scenes.flatMap(scene => scene.narration.map(s => [s.id, s.text, s.tts]))).toEqual(lesson.scenes.flatMap(scene => scene.narration.map(s => [s.id, s.text, s.tts])));
@@ -65,7 +62,7 @@ describe('lesson number references', () => {
   it('in the free pack the existing lessons look exactly as authored', () => {
     for (const id of packLessonIds(free)) {
       const lesson = lessonSchema.parse(JSON.parse(readFileSync(`content/lessons/${id}.json`, 'utf8'))) as Lesson;
-      expect(resolveLessonRefs(lesson, free)).toEqual(lesson);
+      expect(resolveLessonRefs(lesson)).toEqual(lesson);
     }
   });
   it('rejects a reference inside narration, which cannot be spoken', () => {

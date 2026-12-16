@@ -15,7 +15,7 @@
       "id": "s1",
       "title": "루트와 정사각형",
       "headline": {
-        "eyebrow": "8강 · 제곱근의 성질",
+        "eyebrow": "제곱근의 성질",
         "title": "루트",
         "accent": "루트",
         "subtitle": "넓이가 a인 정사각형의 한 변의 길이"
@@ -272,7 +272,7 @@
       "id": "s2",
       "title": "근호 읽기와 수직선",
       "headline": {
-        "eyebrow": "8강 · 제곱근의 성질",
+        "eyebrow": "제곱근의 성질",
         "title": "근호는 '루트'라고 읽는다",
         "accent": "루트",
         "subtitle": "√4=2, √9=3, 그리고 √5는 그 사이"
@@ -420,7 +420,7 @@
       "id": "s3",
       "title": "근호가 있는 식의 계산",
       "headline": {
-        "eyebrow": "8강 · 제곱근의 성질",
+        "eyebrow": "제곱근의 성질",
         "title": "근호의 곱셈과 나눗셈",
         "accent": "곱셈과 나눗셈",
         "subtitle": "곱하거나 나눌 때만 한 근호 안으로 합칠 수 있다"
@@ -649,7 +649,7 @@
       "id": "s4",
       "title": "a의 제곱근",
       "headline": {
-        "eyebrow": "8강 · 제곱근의 성질",
+        "eyebrow": "제곱근의 성질",
         "title": "a의 제곱근",
         "accent": "제곱근",
         "subtitle": "제곱해서 a가 되는 수는 a의 부호에 따라 다르다"
@@ -940,7 +940,7 @@
       "id": "s5",
       "title": "제곱근 예시",
       "headline": {
-        "eyebrow": "8강 · 제곱근의 성질",
+        "eyebrow": "제곱근의 성질",
         "title": "부호부터 본다",
         "accent": "부호",
         "subtitle": "7의 제곱근, 0의 제곱근, −3의 제곱근"

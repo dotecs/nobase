@@ -15,7 +15,7 @@
       "title": "일대일대응",
       "tag": "define",
       "headline": {
-        "eyebrow": "14강 · 역함수",
+        "eyebrow": "역함수",
         "title": "공역도 조건을 지키는\n일대일대응",
         "accent": "일대일대응",
         "subtitle": "공역의 원소도 모두, 꼭 한 번씩 대응에 참여한다",
@@ -280,7 +280,7 @@
       "title": "역함수",
       "tag": "define",
       "headline": {
-        "eyebrow": "14강 · 역함수",
+        "eyebrow": "역함수",
         "title": "화살표를 뒤집어도\n함수가 된다",
         "accent": "뒤집어도",
         "subtitle": "그 뒤집은 함수가 역함수 f⁻¹",
@@ -528,7 +528,7 @@
       "title": "식으로 보는 역함수",
       "tag": "derive",
       "headline": {
-        "eyebrow": "14강 · 역함수",
+        "eyebrow": "역함수",
         "title": "넣는 것과 나오는 것이\n자리를 바꾼다",
         "accent": "자리를 바꾼다",
         "subtitle": "f(1)=b 이면 f⁻¹(b)=1",
@@ -775,7 +775,7 @@
       "title": "예제: k 구하기",
       "tag": "example",
       "headline": {
-        "eyebrow": "14강 · 역함수",
+        "eyebrow": "역함수",
         "title": "역함수 기호는\n원래 함수로 바꾼다",
         "accent": "원래 함수로",
         "subtitle": "f⁻¹(g(k))=k ⇔ f(k)=g(k)",

@@ -15,7 +15,7 @@
       "id": "s1",
       "title": "밑과 지수",
       "headline": {
-        "eyebrow": "7강 · 지수법칙",
+        "eyebrow": "지수법칙",
         "title": "밑과 지수",
         "accent": "지수",
         "subtitle": "a를 n번 곱한 것이 a의 n제곱"
@@ -167,7 +167,7 @@
       "id": "s2",
       "title": "지수의 합과 곱",
       "headline": {
-        "eyebrow": "7강 · 지수법칙",
+        "eyebrow": "지수법칙",
         "title": "지수의 합과 곱",
         "accent": "합과 곱",
         "subtitle": "곱하면 지수를 더하고, 거듭제곱하면 지수를 곱한다"
@@ -370,7 +370,7 @@
       "id": "s3",
       "title": "지수의 차",
       "headline": {
-        "eyebrow": "7강 · 지수법칙",
+        "eyebrow": "지수법칙",
         "title": "지수의 차",
         "accent": "차",
         "subtitle": "위아래의 a를 약분하고 남는 쪽을 본다"
@@ -602,7 +602,7 @@
       "id": "s4",
       "title": "지수의 분배",
       "headline": {
-        "eyebrow": "7강 · 지수법칙",
+        "eyebrow": "지수법칙",
         "title": "지수의 분배",
         "accent": "분배",
         "subtitle": "괄호 전체의 지수는 안의 각 수에 들어간다"
@@ -779,7 +779,7 @@
       "id": "s5",
       "title": "지수법칙 거꾸로 쓰기",
       "headline": {
-        "eyebrow": "7강 · 지수법칙",
+        "eyebrow": "지수법칙",
         "title": "거꾸로 쓰기",
         "accent": "거꾸로",
         "subtitle": "14³은 2·7³이 아니라 2³·7³"

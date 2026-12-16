@@ -12,7 +12,7 @@
       "title": "일차함수의 관계식",
       "tag": "define",
       "headline": {
-        "eyebrow": "21강 · 일차함수",
+        "eyebrow": "일차함수",
         "title": "x가 한 번\n곱해진 함수",
         "accent": "한 번",
         "subtitle": "기본형 관계식 y=ax+b (a≠0)",
@@ -166,7 +166,7 @@
       "title": "일차함수의 그래프",
       "tag": "example",
       "headline": {
-        "eyebrow": "21강 · 일차함수",
+        "eyebrow": "일차함수",
         "title": "점을 찍어\n이으면 직선",
         "accent": "직선",
         "subtitle": "y=2x+1의 그래프",
@@ -317,7 +317,7 @@
       "title": "기울기",
       "tag": "define",
       "headline": {
-        "eyebrow": "21강 · 일차함수",
+        "eyebrow": "일차함수",
         "title": "x가 변한 만큼\ny는 얼마나",
         "accent": "얼마나",
         "subtitle": "기울기 = y의 변화량 ÷ x의 변화량",
@@ -507,7 +507,7 @@
       "title": "x절편과 y절편",
       "tag": "define",
       "headline": {
-        "eyebrow": "21강 · 일차함수",
+        "eyebrow": "일차함수",
         "title": "축과 만나는\n자리의 좌표",
         "accent": "좌표",
         "subtitle": "x절편은 y에 0, y절편은 x에 0",
@@ -674,7 +674,7 @@
       "title": "관계식에서 읽기",
       "tag": "derive",
       "headline": {
-        "eyebrow": "21강 · 일차함수",
+        "eyebrow": "일차함수",
         "title": "a는 기울기,\nb는 y절편",
         "accent": "기울기",
         "subtitle": "관계식만 보고 그래프를 그린다",

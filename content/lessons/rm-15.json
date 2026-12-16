@@ -15,7 +15,7 @@
       "title": "실수 전체의 함수",
       "tag": "define",
       "headline": {
-        "eyebrow": "15강 · 함수의 관계식과 그래프",
+        "eyebrow": "함수의 관계식과 그래프",
         "title": "재료가 끝없이 많은\n함수",
         "accent": "끝없이",
         "subtitle": "정의역과 공역이 실수 전체이면 화살표로는 그릴 수 없다",
@@ -145,7 +145,7 @@
       "title": "좌표평면",
       "tag": "define",
       "headline": {
-        "eyebrow": "15강 · 함수의 관계식과 그래프",
+        "eyebrow": "함수의 관계식과 그래프",
         "title": "수직선 두 개를\n직각으로 놓으면",
         "accent": "직각",
         "subtitle": "가로 x축은 재료, 세로 y축은 결과물",
@@ -272,7 +272,7 @@
       "title": "점 하나가 대응 하나",
       "tag": "derive",
       "headline": {
-        "eyebrow": "15강 · 함수의 관계식과 그래프",
+        "eyebrow": "함수의 관계식과 그래프",
         "title": "화살표 대신\n점 하나",
         "accent": "점 하나",
         "subtitle": "점 (2, 3)은 2를 넣으면 3이 나온다는 대응",
@@ -399,7 +399,7 @@
       "title": "점이 모여 그래프",
       "tag": "define",
       "headline": {
-        "eyebrow": "15강 · 함수의 관계식과 그래프",
+        "eyebrow": "함수의 관계식과 그래프",
         "title": "점이 모이면\n선이 된다",
         "accent": "선",
         "subtitle": "대응을 나타내는 점들이 모인 선이 함수의 그래프",
@@ -553,7 +553,7 @@
       "title": "그래프 위의 점",
       "tag": "derive",
       "headline": {
-        "eyebrow": "15강 · 함수의 관계식과 그래프",
+        "eyebrow": "함수의 관계식과 그래프",
         "title": "그래프 위의 점은\n관계식을 만족한다",
         "accent": "관계식",
         "subtitle": "(x₁, y₁)이 그래프 위에 있으면 y₁=f(x₁)",
@@ -692,7 +692,7 @@
       "title": "관계식과 그래프의 관계",
       "tag": "derive",
       "headline": {
-        "eyebrow": "15강 · 함수의 관계식과 그래프",
+        "eyebrow": "함수의 관계식과 그래프",
         "title": "지난다 =\n대입하면 성립한다",
         "accent": "대입",
         "subtitle": "y=f(x)가 점 (a, b)를 지나면 b=f(a)",
