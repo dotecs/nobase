@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { contact } from '@/content/contact';
 import { hub, pages, notice, type Page } from '@/content/ssit/pages';
@@ -29,7 +30,7 @@ export function Shell({ page, children }: { page?: Page; children: ReactNode }) 
       <aside className={s.sideMenu}>
         {!!links.length && <><h2>안내</h2><ul>{links.map(link => <li key={link.key}>{link}</li>)}</ul></>}
         <h2>바로가기</h2>
-        <ul><li><a href="/free">무료 강의</a></li><li><a href="/">노베이스구조대</a></li></ul>
+        <ul><li><Link prefetch={false} href="/free">무료 강의</Link></li><li><Link prefetch={false} href="/">노베이스구조대</Link></li></ul>
       </aside>
       <main id="si-main" tabIndex={-1} className={page === hub ? s.hub : s.wide}>{children}</main>
     </div>
@@ -44,7 +45,7 @@ export function Caution({ checked }: { checked: string }) {
 
 export function FreeLessons() {
   return <aside className={s.freeLessons} aria-label="무료 강의">
-    <a href="/free">수학을 처음부터 다시 시작한다면 · 무료 강의 보기</a>
+    <Link prefetch={false} href="/free">수학을 처음부터 다시 시작한다면 · 무료 강의 보기</Link>
   </aside>;
 }
 
@@ -54,11 +55,12 @@ export function Footer() {
     <div className={s.footerTop}>
       <p>운영 노베이스구조대</p>
       <nav aria-label="약관과 문의">
-        <a href="/terms">이용약관</a><a href="/privacy">개인정보처리방침</a>
+        <Link prefetch={false} href="/terms">이용약관</Link><Link prefetch={false} href="/privacy">개인정보처리방침</Link>
         <a href={contact.href}>{contact.label}</a>
       </nav>
     </div>
-    <p className={s.footerInfo}><span>상호 도텍</span><a href="/">사업자 정보</a></p>
+    <p className={s.footerInfo}><span>상호 도텍</span><span>대표 한철민</span>
+      <span>사업자등록번호 603-18-99267</span><span>통신판매 2020-수원장안-1017</span></p>
     <p className={s.footerCopy}>© {new Date().getFullYear()} NOBASE</p>
   </footer>;
 }

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { facts } from '@/content/ssit/facts';
 import { details, factsPage, hub } from '@/content/ssit/pages';
 import { fact, hubFacts, latest, pathFor, shortValue, source, statuses, visible } from '@/lib/ssit/content';
@@ -51,7 +52,7 @@ export function Hub() {
         <h2 className={s.boxHead}>확인 중인 항목</h2>
         <ul className={s.rows}>{facts.filter(row => row.status === 'pending').map(row =>
           <li key={row.id}>{visible(factsPage)
-            ? <a href="/ssit/facts#pending">{row.label}</a>
+            ? <Link prefetch={false} href="/ssit/facts#pending">{row.label}</Link>
             : <><span>{row.label}</span><em>준비 중</em></>}</li>
         )}</ul>
       </section>

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { Fact } from '@/content/ssit/facts';
 import type { Detail, Page } from '@/content/ssit/pages';
@@ -18,7 +19,7 @@ export function DetailFrame({ page, rows, summary, links, children }: FrameProps
   const refs = Array.from(new Set(rows.flatMap(row => row.sources)), source);
   return <Shell page={page}>
     <nav className={s.breadcrumb} aria-label="현재 위치">
-      <ol><li><a href="/ssit">SSIT 안내</a></li><li aria-current="page">{page.menu}</li></ol>
+      <ol><li><Link prefetch={false} href="/ssit">SSIT 안내</Link></li><li aria-current="page">{page.menu}</li></ol>
     </nav>
     <h1>{page.title}</h1>
     <p className={s.intro}>{page.intro}</p>
@@ -40,7 +41,7 @@ export function DetailFrame({ page, rows, summary, links, children }: FrameProps
     </section>
     <FreeLessons />
     {page.slug === 'program' && <p className={s.freeLessons}>
-      <a href="/courses/n-campus-math">재학 중 배우는 수학이 궁금하다면 · 뇌지컬 캠퍼스 수학 보기</a>
+      <Link prefetch={false} href="/courses/n-campus-math">재학 중 배우는 수학이 궁금하다면 · 뇌지컬 캠퍼스 수학 보기</Link>
     </p>}
   </Shell>;
 }
