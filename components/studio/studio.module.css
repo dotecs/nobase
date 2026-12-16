@@ -186,7 +186,7 @@
  /* 순서: 도구가 다 사라진 뒤에(180ms) 자막이 내려온다. 나타날 때는 자막이 먼저 비켜 올라간다. */
  .studio[data-transport-visible="false"]:not(:has(.navigation :focus-visible)) .captionSlot { transition-delay:200ms; }
  /* 전체 화면: 자막이 화면 끝에 걸리지 않게 판서 가까이 올려 두고, 도구가 뜨고 사라져도 자막과 판서는 움직이지 않는다. */
- .studio[data-focus="true"] { --studio-caption-rest:max(calc(var(--studio-dock-space) - 16px),12dvh); }
+ .studio[data-focus="true"] { --studio-caption-rest:max(calc(var(--studio-dock-space) - 16px),9dvh); }
  .studio[data-focus="true"] .captionSlot { bottom:var(--studio-caption-rest); }
  .studio[data-focus="true"]:not([data-captions="false"]) .stage[data-layout="landscape"] { padding-bottom:calc(var(--studio-caption-rest) + max(80px,var(--studio-caption-height,80px)) + 24px); }
 }
