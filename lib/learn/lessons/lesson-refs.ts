@@ -1,4 +1,3 @@
-import type { Curriculum } from './curriculum';
 import type { Lesson } from './schema';
 
 /**
@@ -12,14 +11,14 @@ import type { Lesson } from './schema';
 export const LESSON_REF = /\{\{강:([A-Za-z0-9._-]+)\|([^|{}]+)(?:\|(번호))?\}\}/g;
 export const hasLessonRef = (text: string) => { LESSON_REF.lastIndex = 0; return LESSON_REF.test(text); };
 
-export function resolveRefText(text: string, _pack?: Curriculum, _selfId?: string): string {
+export function resolveRefText(text: string): string {
   return text.replace(LESSON_REF, (_, _id: string, name: string) => name.trim());
 }
 
 /** 머리글에 적힌 강 번호("12강 · 함수의 정의")는 뗀다. 강의는 번호 없이 이름으로만 보여 준다. */
 const EYEBROW_NO = /^\s*\d+강(?:-\d+)?\s*·\s*/;
-export function resolveEyebrow(eyebrow: string, pack?: Curriculum, selfId?: string): string {
-  return resolveRefText(eyebrow, pack, selfId).replace(EYEBROW_NO, '');
+export function resolveEyebrow(eyebrow: string): string {
+  return resolveRefText(eyebrow).replace(EYEBROW_NO, '');
 }
 
 type Json = unknown;
@@ -29,12 +28,12 @@ const walk = (value: Json, fn: (text: string) => string): Json =>
     : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, walk(entry, fn)]))
     : value;
 
-/** 보는 사람의 팩 기준으로 강 번호 참조를 풀어 준 강의. id와 음성 대본(text·tts)은 건드리지 않아 음성 해시가 바뀌지 않는다. */
-export function resolveLessonRefs(lesson: Lesson, pack: Curriculum | undefined): Lesson {
-  const fn = (text: string) => resolveRefText(text, pack, lesson.id);
+/** 강의 참조를 이름으로 풀어 준 강의. id와 음성 대본(text·tts)은 건드리지 않아 음성 해시가 바뀌지 않는다. */
+export function resolveLessonRefs(lesson: Lesson): Lesson {
+  const fn = resolveRefText;
   return { ...lesson, scenes: lesson.scenes.map(scene => ({
     ...scene,
-    headline: scene.headline ? { ...(walk(scene.headline, fn) as typeof scene.headline), ...(scene.headline.eyebrow ? { eyebrow: resolveEyebrow(scene.headline.eyebrow, pack, lesson.id) } : {}) } : scene.headline,
+    headline: scene.headline ? { ...(walk(scene.headline, fn) as typeof scene.headline), ...(scene.headline.eyebrow ? { eyebrow: resolveEyebrow(scene.headline.eyebrow) } : {}) } : scene.headline,
     stage: walk(scene.stage, fn) as typeof scene.stage,
     narration: scene.narration.map(sentence => sentence.cue ? { ...sentence, cue: walk(sentence.cue, fn) as typeof sentence.cue } : sentence),
   })) } as Lesson;
