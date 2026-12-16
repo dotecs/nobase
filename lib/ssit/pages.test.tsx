@@ -38,7 +38,7 @@ it.each(pages)('renders readable HTML and local references for $menu', page => {
   const detail = details.find(item => item.slug === page.slug);
   const view = detail ? <DetailPage page={detail} /> : page === factsPage ? <FactsPage /> : <Hub />;
   const html = renderToStaticMarkup(<Layout>{view}</Layout>);
-  const text = html.replace(/<script.*?<\/script>/gs, '').replace(/<[^>]+>/g, ' ');
+  const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
   expect(html.match(/<h1\b/g)).toHaveLength(1);
   expect(text).toContain(notice);
   expect(text).not.toMatch(/\b(?:AI|undefined|null)\b/);
