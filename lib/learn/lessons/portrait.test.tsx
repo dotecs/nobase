@@ -73,7 +73,7 @@ it('parses near for items, callouts and handwriting and checks reference IDs',()
   expect(positionSchema.safeParse({near:'x',gap:-1}).success).toBe(false);
 });
 it('turns tables with three columns into cards without changing target IDs or desktop markup',()=>{
-  const scene=studioDemo.scenes.find(s=>s.id==='precision-cancellation')!,state=stageStateAt(scene,500,[0,3000]),props={scene,state,onWhy:()=>{},onTrace:()=>{},onQuiz:()=>{}};
+  const scene=studioDemo.scenes.find(s=>s.id==='precision-cancellation')!,state=stageStateAt(scene,500,[0,3000]),props={scene,state,onTrace:()=>{},onQuiz:()=>{}};
   const mobile=renderToStaticMarkup(<StageLayoutContext.Provider value><StudioStage {...props}/></StageLayoutContext.Provider>);
   const desktop=renderToStaticMarkup(<StudioStage {...props}/>);
   expect(mobile).toContain('<article');expect(mobile).not.toContain('<table>');

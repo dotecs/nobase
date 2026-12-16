@@ -97,8 +97,8 @@ function LessonViewer({studyMap,lesson,course,alignments,graph=EMPTY_GRAPH,audio
         reference={adminOn&&chrome?<ReferenceChip key={referenceLessonId+'#'+scene.id} lessonId={referenceLessonId} id={scene.id}/>:undefined}
         sidebar={<CourseSidebar lesson={lesson} course={shownCourse} time={nav.time} total={clock.total} host={host} route={route} diagnosticHint={diagnosticHint}/>}
         controls={['graph','slider'].includes(scene.stage.type)?<StageControls scene={scene} value={value} onGrab={()=>explore(value)} onExplore={explore}/>:undefined}
-        stage={<MemoConceptContext.Provider value={loadConcept?id=>{pause();setConcept(id);}:undefined}><ChalkStage scene={scene} state={display}><StudioStage scene={scene} state={display} conceptNames={names} openConcept={loadConcept?id=>{pause();setConcept(id);}:undefined}
-          onWhy={id=>emit({type:'why_click',payload:{scene_id:scene.id,concept_id:id}})} onTrace={id=>{pause();setTrace(id);emit({type:'dontknow',payload:{scene_id:scene.id,concept_id:id}});}}
+        stage={<MemoConceptContext.Provider value={loadConcept?id=>{pause();setConcept(id);}:undefined}><ChalkStage scene={scene} state={display}><StudioStage scene={scene} state={display}
+          onTrace={id=>{pause();setTrace(id);emit({type:'dontknow',payload:{scene_id:scene.id,concept_id:id}});}}
           onQuiz={(option_id,correct)=>{emit({type:'quiz',payload:{scene_id:scene.id,option_id,correct}});if(correct){setAnswered(true);if(waiting||ended)continueLesson();}}}/></ChalkStage></MemoConceptContext.Provider>}
         caption={caption} player={player}
         navigation={<LessonNavigation admin={adminOn} sceneBar={sceneBar} onScope={()=>setSceneBar(value=>!value)} autoAdvance={autoAdvance} onToggleAutoAdvance={toggleAutoAdvance} autoLabel={recommended?'추천 강의 이어 듣기':undefined} completionLabel={next.label} player={player} scenes={lesson.scenes} index={index} ended={ended} waiting={waiting||(ended&&sceneNeedsContinue(scene))} waitingHint={scene.stage.type==='slider'?'직접 움직여 본 뒤 계속을 누르세요':undefined} onContinue={continueLesson} onMove={target=>{pause();move(target);}} onComplete={()=>{pause();completion.show();}}/>}

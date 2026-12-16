@@ -5,8 +5,17 @@
 .equation { display:flex; align-items:center; gap:18px; font-size:clamp(19px,2vw,28px); }
 .number { color:var(--studio-muted); font-size:12px; }
 .think { color:var(--studio-muted); font-size:14px; margin:10px 0; }
-.tools { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
-.tools button,.traceButton { padding:7px 12px; border:1px solid var(--studio-grid); border-radius:var(--radius-button); background:var(--studio-panel); color:var(--studio-accent); font-size:13px; }
+/* 풀이 줄: 식 | "모르겠어요" 아이콘. 아이콘 칸은 모든 줄에 늘 비워 두고 줄 높이에도 넣지 않아, 지금 줄이 바뀌어도 식이 움직이지 않는다. */
+.steps li { --step-ask:36px; display:grid; grid-template-columns:minmax(0,1fr) var(--step-ask); column-gap:12px; align-items:center; }
+.steps .think { grid-column:1/-1; }
+.askButton { grid-column:2; grid-row:1; position:relative; display:grid; place-items:center; width:var(--step-ask); height:var(--step-ask); margin-block:-10px; padding:0; border:0; border-radius:999px; background:transparent; color:var(--studio-accent); font-size:20px; cursor:pointer; }
+.askButton:hover { background:color-mix(in srgb,var(--studio-accent) 14%,transparent); }
+.askButton:focus-visible { outline:2px solid var(--studio-accent); outline-offset:2px; }
+/* 이름표는 마우스를 올리거나 키보드로 갔을 때만 왼쪽에 뜬다(화면 읽기 프로그램은 늘 읽는다). */
+.askButton span { position:absolute; right:calc(100% + 6px); padding:4px 10px; border:1px solid var(--studio-card-border); border-radius:8px; background:var(--studio-bg); color:var(--studio-text); font-size:13px; line-height:20px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity 120ms ease; }
+.askButton:hover span,.askButton:focus-visible span { opacity:1; }
+@media(pointer:coarse) { .steps li { --step-ask:44px; } }
+.traceButton { padding:7px 12px; border:1px solid var(--studio-grid); border-radius:var(--radius-button); background:var(--studio-panel); color:var(--studio-accent); font-size:13px; }
 .explanation { margin-top:14px; color:var(--studio-muted); font-size:16px; line-height:1.7; animation:reveal 300ms ease; }
 .explanation strong { display:block; color:var(--studio-text); }
 .chain { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:32px; }
@@ -70,12 +79,8 @@
 .problem p { margin:0; font-size:clamp(17px,1.6vw,22px); line-height:2; word-break:keep-all; }
 .problemLabel { flex:none; padding:1px 10px; border:1px solid var(--studio-grid); border-radius:999px; color:var(--studio-muted); font-size:12px; line-height:1.6; }
 .phrase { display:inline-block; white-space:nowrap; }
-.steps[data-paper] li { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; }
-.steps[data-paper] .tools { margin:0 0 0 auto; }
-.steps[data-paper] .explanation { flex-basis:100%; margin-top:4px; }
 .steps li[data-reserved] { visibility:hidden; animation:none; }
 :global([data-frame="true"]) .problem p { font-size:22px; }
 :global([data-layout="portrait"]) .paper { width:100%; }
 :global([data-layout="portrait"]) .problem { position:sticky; top:0; z-index:1; gap:8px; padding:10px 12px 12px; margin-bottom:4px; background:var(--studio-bg); }
 :global([data-layout="portrait"]) .problem p { font-size:16px; line-height:1.9; }
-:global([data-layout="portrait"]) .steps[data-paper] .tools { margin-left:0; }

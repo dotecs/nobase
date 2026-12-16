@@ -32,12 +32,12 @@ describe('시험지 지면: 문제를 고정한 풀이 무대', () => {
   });
   it('문제는 처음부터 보이고, 아직 적지 않은 줄은 자리만 차지한다', () => {
     const target = scene({});
-    const before = renderToStaticMarkup(<StudioStage scene={target} state={stageStateAt(target, 0, [0, 1000])} onWhy={noop} onTrace={noop} onQuiz={noop} />);
+    const before = renderToStaticMarkup(<StudioStage scene={target} state={stageStateAt(target, 0, [0, 1000])} onTrace={noop} onQuiz={noop} />);
     expect(before).toContain('data-stage-target="problem/touch"');
     expect(before).toContain('data-stage-target="problem/q"');
     expect(before).not.toContain('data-stage-target="step:0"');
     expect(before.match(/data-reserved="true"/g)).toHaveLength(2);
-    const after = renderToStaticMarkup(<StudioStage scene={target} state={{ ...stageStateAt(target, 0, [0, 1000]), revealed: { step: [0], node: [], row: [] } }} onWhy={noop} onTrace={noop} onQuiz={noop} />);
+    const after = renderToStaticMarkup(<StudioStage scene={target} state={{ ...stageStateAt(target, 0, [0, 1000]), revealed: { step: [0], node: [], row: [] } }} onTrace={noop} onQuiz={noop} />);
     expect(after).toContain('data-stage-target="step:0"');
     expect(after.match(/data-reserved="true"/g)).toHaveLength(1);
     expect(after.indexOf('data-stage-target="problem"')).toBeLessThan(after.indexOf('data-stage-target="step:0"'));
@@ -45,7 +45,7 @@ describe('시험지 지면: 문제를 고정한 풀이 무대', () => {
   it('problem이 없는 풀이 무대는 예전처럼 그린다', () => {
     const plain = stageSchema.parse({ type: 'steps', steps: [{ tex: 'x' }, { tex: 'y' }] });
     const target = { ...scene({}), stage: plain } as Scene;
-    const html = renderToStaticMarkup(<StudioStage scene={target} state={{ ...stageStateAt(target, 0, [0, 1000]), revealed: { step: [0], node: [], row: [] } }} onWhy={noop} onTrace={noop} onQuiz={noop} />);
+    const html = renderToStaticMarkup(<StudioStage scene={target} state={{ ...stageStateAt(target, 0, [0, 1000]), revealed: { step: [0], node: [], row: [] } }} onTrace={noop} onQuiz={noop} />);
     expect(html).not.toContain('data-reserved');
     expect(html).not.toContain('problem');
   });

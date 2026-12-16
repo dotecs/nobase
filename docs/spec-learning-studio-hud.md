@@ -41,7 +41,7 @@
 | W5 | 밑줄 | `underline` — `target`, `from`/`to` | `ChalkLayer.tsx` 분기 | — |
 | W6 | 강조 | `circle`(동그라미), `flash`(번쩍), `strike`(지우기 줄), `pointer`(가리키기) | `ChalkLayer.tsx` 분기 | — |
 | W7 | 구간·영역 | `bracket`(구간 괄호 + 라벨), `shade`(영역 칠) | `ChalkLayer.tsx` 분기 | — |
-| W8 | 개념 카드 연결 | `steps`의 `concept_id`만 — "왜?/개념 카드/모르겠어요" 버튼 | `stages/StudioStage.tsx` | **필기에는 연결이 없다.** 필기 층은 `pointer-events:none`이라 누를 수도 없다 |
+| W8 | 개념 카드 연결 | `steps`의 `concept_id`만 — 지금 줄의 식 오른쪽 끝 "모르겠어요" 아이콘(물음표, 이름표는 올렸을 때만). "왜?"와 "개념 카드"는 뺐다(2026-12-16) | `stages/StudioStage.tsx` | **필기에는 연결이 없다.** 필기 층은 `pointer-events:none`이라 누를 수도 없다 |
 | W9 | 색·수명 | `color`(mark/hand/chalk/accent), `ttl_ms`, `until` | `ChalkLayer.tsx`, `action-lifetime.ts` | — |
 
 같은 계열이지만 이번 범위 밖: 칠판 항목(`BoardItems`), 말풍선(`CalloutLayer`), 영역(`RegionLayer`), 이동(`MoveLayer`).

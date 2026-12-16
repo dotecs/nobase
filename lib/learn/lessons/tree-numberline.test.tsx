@@ -15,7 +15,7 @@ import { chalkSchema } from './chalk-schema';
 const scene = studioDemo.scenes.find(scene => scene.id === 'number-tree')!;
 const tree = treeSchema.parse(scene.stage);
 const starts = [0, 3000, 6000];
-const callbacks = { onWhy() {}, onTrace() {}, onQuiz() {} };
+const callbacks = { onTrace() {}, onQuiz() {} };
 
 describe('tree stage', () => {
   it.each(['right', 'down'] as const)('lays out %s deterministically without overlapping cards', direction => {
