@@ -31,7 +31,7 @@ export const factFigure = (id: string): Figure =>
 
 export function Figures({ items }: { items: Figure[] }) {
   return <dl className={s.figures}>{items.map(({ label, value, basis }) =>
-    <div key={label}><dt>{label}</dt><dd>{value}{basis && <small className={s.sub}>{basis}</small>}</dd></div>
+    <div key={label}><dt>{label}</dt><dd>{value}{basis && <small className={s.sub}>{basis} 기준</small>}</dd></div>
   )}</dl>;
 }
 

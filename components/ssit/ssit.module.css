@@ -97,7 +97,7 @@
 .fact[data-status="pending"] { background: var(--si-warm); }
 .cardTable { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
 .cardTable th, .cardTable td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--si-border); text-align: left; vertical-align: top; }
-.cardTable tr:last-child > * { border-bottom: 0; }
+.cardTable tbody tr:last-child > * { border-bottom: 0; }
 .cardTable thead th { border-bottom: 1px solid var(--si-text); background: none; color: var(--si-muted); font-size: 13px; padding-block: 6px; }
 .cardTable td a { display: block; font-size: 14px; }
 .cellLabel { display: none; }
