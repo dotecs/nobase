@@ -4,6 +4,7 @@ import Header from '@/components/Header/Header';
 import SectionNav from '@/components/SectionNav/SectionNav';
 import { mainNavigation, type MainNavigationItem } from '@/content/navigation';
 import { programs } from '@/content/programs';
+import { hub } from '@/content/ssit/pages';
 import { getNavigationTrail } from './main-navigation';
 import { getCourseNavigation } from './course-navigation';
 
@@ -49,6 +50,10 @@ describe('메인 메뉴와 서브 메뉴', () => {
     ['/terms', []],
   ])('%s 의 현재 위치는 %j', (pathname, labels) => {
     expect(getNavigationTrail(pathname).map(item => item.label)).toEqual(labels);
+  });
+  it('SSIT HUB 메뉴는 SSIT 허브의 공개 상태와 맞는다', () => {
+    const item = mainNavigation.flatMap(group => flat(group.items)).find(entry => entry.href === '/ssit');
+    expect(Boolean(item?.comingSoon)).toBe(hub.status !== 'published');
   });
   it('학습 커뮤니티에 환승안내소는 새 탭 링크로, 공개 전인 SSIT HUB는 링크 없이 보인다', () => {
     const html = renderToStaticMarkup(<Header />);
