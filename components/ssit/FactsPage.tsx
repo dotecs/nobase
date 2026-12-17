@@ -11,12 +11,12 @@ const groups: [string, string][] = [
 ];
 
 export function FactsPage() {
-  const counts = Object.entries(statuses).map(([status, [label]]): [string, number] =>
-    [label, facts.filter(row => row.status === status).length]
+  const counts = Object.entries(statuses).map(([status, [label]]) =>
+    ({ label, value: facts.filter(row => row.status === status).length })
   );
   return <DetailFrame page={factsPage} rows={facts} links={groups}
-    summary={[['전체 항목 수', facts.length], ...counts, ['마지막으로 확인한 날', latest(facts)]]}>
-    {groups.map(([id, title]) => <section key={id} id={id} className={s.noticeSection}>
+    summary={[{ label: '전체 항목 수', value: facts.length }, ...counts, { label: '마지막으로 확인한 날', value: latest(facts) }]}>
+    {groups.map(([id, title]) => <section key={id} id={id} className={s.section}>
       <h2>{title}</h2>
       <FactTable title={title} rows={facts.filter(row =>
         row.status === 'pending' ? id === 'pending' : id === row.group
