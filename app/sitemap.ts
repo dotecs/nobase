@@ -1,3 +1,4 @@
+import { ssitSitemap } from '@/lib/ssit/seo';
 import { MetadataRoute } from 'next';
 import { createServerClient } from '@supabase/ssr';
 import { Database } from '@/lib/database.types';
@@ -26,5 +27,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...(first ? [{ url: `${origin}${path}/free/${first.id}` }] : []),
     ];
   }));
-  return [{ url: origin }, { url: `${origin}/courses` }, ...entries.flat()];
+  return [{ url: origin }, { url: `${origin}/courses` }, ...entries.flat(), ...ssitSitemap()];
 }

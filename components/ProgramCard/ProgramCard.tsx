@@ -21,7 +21,7 @@ export default function ProgramCard({ program, enrolledHref }: { program: Progra
     <div className={styles.content}>
       {enrolledHref && <span className={styles.enrolled}>{text.enrolled}</span>}
       <h3>{program.title}</h3><p className={styles.audience}>{program.audience}</p><p className={styles.summary}>{program.summary}</p>
-      {program.status === 'comingSoon' ? <Button variant="outline" disabled aria-disabled="true" fullWidth>{text.comingSoon}</Button>
+      {program.status === 'comingSoon' && !program.href ? <Button variant="outline" disabled aria-disabled="true" fullWidth>{text.comingSoon}</Button>
         : <Button href={enrolledHref ?? program.href ?? undefined} variant="outline" fullWidth>{enrolledHref ? text.curriculum : text.more}<FiArrowRight size={24} strokeWidth={2} aria-hidden="true" /></Button>}
     </div>
   </article>;

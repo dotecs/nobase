@@ -1,0 +1,13 @@
+/* 세로로 놓인 메인 메뉴와 구분되도록 본문 위에 가로 띠와 알약 모양 탭을 쓴다. */
+.bar { position: sticky; top: var(--main-bar-height); z-index: calc(var(--z-sticky) - 1); flex-shrink: 0; box-sizing: border-box; height: 44px; background: var(--color-bg-secondary); border-bottom: 1px solid var(--color-border); }
+.static { position: relative; top: auto; }
+.inner { display: flex; align-items: center; gap: 16px; height: 100%; max-width: 1264px; margin: 0 auto; padding: 0 32px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+.inner::-webkit-scrollbar { display: none; }
+.title { padding-right: 16px; border-right: 1px solid var(--color-border); color: var(--color-text); font-size: 14px; font-weight: 700; line-height: 1.2; }
+.items { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.link { display: flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 999px; color: var(--color-text-secondary); font-size: 14px; font-weight: 500; transition: color var(--transition-fast), background-color var(--transition-fast); }
+.link:hover { color: var(--color-text); background: var(--color-bg-elevated); }
+.link[aria-current] { background: var(--color-primary-500); color: #fff; font-weight: 600; }
+.link:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+@media (max-width: 700px) { .inner { gap: 10px; padding: 0 16px; } .title { padding-right: 10px; } .items { gap: 0; } .link { padding: 0 11px; } }
+@media (prefers-reduced-motion: reduce) { .link { transition: none; } }

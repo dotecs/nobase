@@ -1,0 +1,399 @@
+{
+ "selected_from": "outputs/unit-thumbnails/v1/manifest.json",
+ "size": "960x540",
+ "quality": 82,
+ "files": [
+  {
+   "unit": "basic-01",
+   "source": "basic-01-thumb-v2.png",
+   "source_sha256": "c52a52ef0c892b4faf3b940bb61057187d87daf146b875ef431bac29844254a0",
+   "url": "/learn/units/basic-01-v1.webp",
+   "bytes": 45214
+  },
+  {
+   "unit": "basic-02",
+   "source": "basic-02-thumb-v2.png",
+   "source_sha256": "8e75a30ccdddca46c127ed1178bb6519d89e1d63efee5b71dd351ec132f0080a",
+   "url": "/learn/units/basic-02-v1.webp",
+   "bytes": 50390
+  },
+  {
+   "unit": "basic-03",
+   "source": "basic-03-thumb-v2.png",
+   "source_sha256": "54e0124e9963bb96b9d0b253c5549eecc7510aa2c05dbdfd617697dd475e3d1b",
+   "url": "/learn/units/basic-03-v1.webp",
+   "bytes": 50408
+  },
+  {
+   "unit": "basic-04",
+   "source": "basic-04-thumb-v2.png",
+   "source_sha256": "516eff6f7fc5bc724ff6eb1f45641fc56f0bbf42213b200e0218c336b3352c2d",
+   "url": "/learn/units/basic-04-v1.webp",
+   "bytes": 55160
+  },
+  {
+   "unit": "basic-05",
+   "source": "basic-05-thumb-v2.png",
+   "source_sha256": "60b8620bac557a575f52794cdb2311370cb31889685847a3d02b52df19261bab",
+   "url": "/learn/units/basic-05-v1.webp",
+   "bytes": 34234
+  },
+  {
+   "unit": "basic-06",
+   "source": "basic-06-thumb-v2.png",
+   "source_sha256": "596f9342df1c87c72d973f0350bdc9be666948b9d2181c55b00bced80d0e08f8",
+   "url": "/learn/units/basic-06-v1.webp",
+   "bytes": 45714
+  },
+  {
+   "unit": "func-01",
+   "source": "func-01-thumb-v2.png",
+   "source_sha256": "f2bdc2dfc43512ade0663b21b921a047dd195b27e0b7079a87fdff3fb9f0337a",
+   "url": "/learn/units/func-01-v1.webp",
+   "bytes": 57382
+  },
+  {
+   "unit": "func-02",
+   "source": "func-02-thumb-v1.png",
+   "source_sha256": "6957c4fe689dba1682b13b682645cd66396e0953d9aca95f31e56bfe34a613b0",
+   "url": "/learn/units/func-02-v1.webp",
+   "bytes": 73330
+  },
+  {
+   "unit": "func-03",
+   "source": "func-03-thumb-v3.png",
+   "source_sha256": "817d461dbe503bbad1a8d39ec9dac57958482aeff2568d066de26c9ec8a9ac0b",
+   "url": "/learn/units/func-03-v1.webp",
+   "bytes": 84984
+  },
+  {
+   "unit": "func-04",
+   "source": "func-04-thumb-v2.png",
+   "source_sha256": "60ea2bbf3d2c3cafd369d5750f2bbcac1fc639abdc48a99e1b1ef072e7d5c1d1",
+   "url": "/learn/units/func-04-v1.webp",
+   "bytes": 53094
+  },
+  {
+   "unit": "func-05",
+   "source": "func-05-thumb-v2.png",
+   "source_sha256": "0622885d61845589182dcf45ad9faef39f757f7859f413741fabd0582d99a0cb",
+   "url": "/learn/units/func-05-v1.webp",
+   "bytes": 54124
+  },
+  {
+   "unit": "func-06",
+   "source": "func-06-thumb-v5.png",
+   "source_sha256": "318d7cfb5f1c7ab09aaad6184e192bfb222f005503379ef5954d77c905384333",
+   "url": "/learn/units/func-06-v1.webp",
+   "bytes": 72052
+  },
+  {
+   "unit": "func-07",
+   "source": "func-07-thumb-v2.png",
+   "source_sha256": "df9c13551880db28c242156e9e4aa78abfce71d72f3139de1d5410e9a10dbeac",
+   "url": "/learn/units/func-07-v1.webp",
+   "bytes": 55350
+  },
+  {
+   "unit": "func-08",
+   "source": "func-08-thumb-v2.png",
+   "source_sha256": "128acc30dbaa9c0782f58c2003147b9d3e0ef1ba3b0b349aaf4c5aa23e661471",
+   "url": "/learn/units/func-08-v1.webp",
+   "bytes": 56976
+  },
+  {
+   "unit": "func-09",
+   "source": "func-09-thumb-v2.png",
+   "source_sha256": "8a1d98ba9b54c24a359d3240d916844afec39edbf211d72d2cf16871d5a2ebba",
+   "url": "/learn/units/func-09-v1.webp",
+   "bytes": 44702
+  },
+  {
+   "unit": "alggeo-01",
+   "source": "alggeo-01-thumb-v2.png",
+   "source_sha256": "4110bb94a8213f52f7c1aa0261829fdac2bbaf2bf8930a075049a221ffdd4449",
+   "url": "/learn/units/alggeo-01-v1.webp",
+   "bytes": 37000
+  },
+  {
+   "unit": "alggeo-02",
+   "source": "alggeo-02-thumb-v2.png",
+   "source_sha256": "5b57115e1b5ae92a21ac2cf24d67444e03fc825ef4c0613c6dd9871313107627",
+   "url": "/learn/units/alggeo-02-v1.webp",
+   "bytes": 44398
+  },
+  {
+   "unit": "alggeo-03",
+   "source": "alggeo-03-thumb-v1.png",
+   "source_sha256": "5a1f6043a762c8786ce6588a6044e46b9342bc23c072470252ece56d286beb56",
+   "url": "/learn/units/alggeo-03-v1.webp",
+   "bytes": 63464
+  },
+  {
+   "unit": "alggeo-04",
+   "source": "alggeo-04-thumb-v2.png",
+   "source_sha256": "7414e0cd0a417eddea69c7d6c1e8827bd5342225692ac688e5eaf1701a3076d3",
+   "url": "/learn/units/alggeo-04-v1.webp",
+   "bytes": 49896
+  },
+  {
+   "unit": "diff-01",
+   "source": "diff-01-thumb-v2.png",
+   "source_sha256": "fd7e9f295475d4e517420da4bf834e7e6746ce53f1d14373af0802bc4bf0ef59",
+   "url": "/learn/units/diff-01-v1.webp",
+   "bytes": 49928
+  },
+  {
+   "unit": "diff-02",
+   "source": "diff-02-thumb-v1.png",
+   "source_sha256": "185b714309235eea5022ccca3bc62c2be9679772ca7181c5307655f47494bd4d",
+   "url": "/learn/units/diff-02-v1.webp",
+   "bytes": 65826
+  },
+  {
+   "unit": "diff-03",
+   "source": "diff-03-thumb-v1.png",
+   "source_sha256": "defd4d49af7302631087fc8bb41c6000bc897ed22bb556058889e89f4d94b7e4",
+   "url": "/learn/units/diff-03-v1.webp",
+   "bytes": 54126
+  },
+  {
+   "unit": "diff-04",
+   "source": "diff-04-thumb-v2.png",
+   "source_sha256": "83eb9e31886f9a3f7a600c2ac74d9fdcd167643db25dc2a89986363af5b6663d",
+   "url": "/learn/units/diff-04-v1.webp",
+   "bytes": 42716
+  },
+  {
+   "unit": "integ-01",
+   "source": "integ-01-thumb-v2.png",
+   "source_sha256": "f4d0c4c29808c35d9f90b4a78491acd559ed1253152288759539ceb241d3ebb4",
+   "url": "/learn/units/integ-01-v1.webp",
+   "bytes": 57110
+  },
+  {
+   "unit": "integ-02",
+   "source": "integ-02-thumb-v3.png",
+   "source_sha256": "5992eb82d793bc99ae33055026bffcd1aadbc3eeea38c2b143ec1ec46f091f8d",
+   "url": "/learn/units/integ-02-v1.webp",
+   "bytes": 79352
+  },
+  {
+   "unit": "integ-03",
+   "source": "integ-03-thumb-v1.png",
+   "source_sha256": "75bb4c97f5abf5fe23714e354fc86a4463b88b20e24199fb5ae4707b30c3c495",
+   "url": "/learn/units/integ-03-v1.webp",
+   "bytes": 70694
+  },
+  {
+   "unit": "integ-04",
+   "source": "integ-04-thumb-v1.png",
+   "source_sha256": "ef5b75b9d0976d852722dd904e6455c4901736e8acc7677c3c8d1e0e0ada6f67",
+   "url": "/learn/units/integ-04-v1.webp",
+   "bytes": 79430
+  },
+  {
+   "unit": "integ-05",
+   "source": "integ-05-thumb-v2.png",
+   "source_sha256": "a60c5577885de3aef09d801bb2d7f838ab8cd7192bfe2310e2ffa1fa3003488d",
+   "url": "/learn/units/integ-05-v1.webp",
+   "bytes": 54662
+  },
+  {
+   "unit": "integ-06",
+   "source": "integ-06-thumb-v3.png",
+   "source_sha256": "5f57459c08a3fe25d1dd6743fae41f49c0c9540a4534c04b97de07ee8a599b84",
+   "url": "/learn/units/integ-06-v1.webp",
+   "bytes": 74970
+  },
+  {
+   "unit": "integ-07",
+   "source": "integ-07-thumb-v2.png",
+   "source_sha256": "b1133b38819fd00718d11c798defd89d6bcab1722e87f1ab3ee71c28f30a85ae",
+   "url": "/learn/units/integ-07-v1.webp",
+   "bytes": 67322
+  },
+  {
+   "unit": "linalg-01",
+   "source": "linalg-01-thumb-v2.png",
+   "source_sha256": "0b62020d1df1fdc383939532ffef4fe97e76888154643909c83367bb8d25bea8",
+   "url": "/learn/units/linalg-01-v1.webp",
+   "bytes": 56468
+  },
+  {
+   "unit": "linalg-02",
+   "source": "linalg-02-thumb-v2.png",
+   "source_sha256": "8613ec795cb0f3795bb2fdb1dd1bd007315cebc6ef4b389b010ca1f78bf59cb7",
+   "url": "/learn/units/linalg-02-v1.webp",
+   "bytes": 47356
+  },
+  {
+   "unit": "linalg-03",
+   "source": "linalg-03-thumb-v2.png",
+   "source_sha256": "d75d5f25f5a9ba1a9669a2425631c572461efe8e0d83564cddcfb6f76ade3603",
+   "url": "/learn/units/linalg-03-v1.webp",
+   "bytes": 51108
+  },
+  {
+   "unit": "linalg-04",
+   "source": "linalg-04-thumb-v2.png",
+   "source_sha256": "4562e6e31a829970d41c6bbd36e18c57dbb168bade14dfa67181bdd04d5d2b62",
+   "url": "/learn/units/linalg-04-v1.webp",
+   "bytes": 48420
+  },
+  {
+   "unit": "linalg-05",
+   "source": "linalg-05-thumb-v2.png",
+   "source_sha256": "c58843147e930aecfed6e80ea952f1736b687dd340ce5b4841d63b6bafa84654",
+   "url": "/learn/units/linalg-05-v1.webp",
+   "bytes": 47550
+  },
+  {
+   "unit": "linalg-06",
+   "source": "linalg-06-thumb-v2.png",
+   "source_sha256": "e1539e12c147e297d9d1ee06c2f57ca1a776d8a3c01b7d8bf0bd18d9bbf16fc4",
+   "url": "/learn/units/linalg-06-v1.webp",
+   "bytes": 65318
+  },
+  {
+   "unit": "linalg-07",
+   "source": "linalg-07-thumb-v2.png",
+   "source_sha256": "72855d9a0752ea592ea482c7abcfd42bf197030d4445999e9927d5b667d2c7d2",
+   "url": "/learn/units/linalg-07-v1.webp",
+   "bytes": 51512
+  },
+  {
+   "unit": "linalg-08",
+   "source": "linalg-08-thumb-v1.png",
+   "source_sha256": "158fcbd7696fb0b6f1d4064983b0d8ba89f24e5aaa5b06521255af6a08afc59f",
+   "url": "/learn/units/linalg-08-v1.webp",
+   "bytes": 73566
+  },
+  {
+   "unit": "linalg-09",
+   "source": "linalg-09-thumb-v2.png",
+   "source_sha256": "aae141fc7173069cc5fed002087b7e63a477a9ea781ce281c7de5d02555ee647",
+   "url": "/learn/units/linalg-09-v1.webp",
+   "bytes": 48384
+  },
+  {
+   "unit": "multi-01",
+   "source": "multi-01-thumb-v2.png",
+   "source_sha256": "a3fc8103817d5c6142096339b62e65d47faa91ab2db562cd43adfbb23d128f36",
+   "url": "/learn/units/multi-01-v1.webp",
+   "bytes": 43752
+  },
+  {
+   "unit": "multi-02",
+   "source": "multi-02-thumb-v2.png",
+   "source_sha256": "2d624062ebf324624e377547c0dd812a31da759d6e0e301660c6e3abd742bc94",
+   "url": "/learn/units/multi-02-v1.webp",
+   "bytes": 38474
+  },
+  {
+   "unit": "multi-03",
+   "source": "multi-03-thumb-v2.png",
+   "source_sha256": "b672a4023e3474d80378b84f82701e75002e23db000017e6888522dde1f50858",
+   "url": "/learn/units/multi-03-v1.webp",
+   "bytes": 34728
+  },
+  {
+   "unit": "multi-04",
+   "source": "multi-04-thumb-v2.png",
+   "source_sha256": "0b720c959fb8b50a7b80d8b2151d965630bd2f83d228ce5824a2ae34beea1e21",
+   "url": "/learn/units/multi-04-v1.webp",
+   "bytes": 46854
+  },
+  {
+   "unit": "multi-05",
+   "source": "multi-05-thumb-v2.png",
+   "source_sha256": "00053bc2d9fdd2dbee3da9ce270c9c930df2be728dfb43ec1c1ac8cd31e1d771",
+   "url": "/learn/units/multi-05-v1.webp",
+   "bytes": 51694
+  },
+  {
+   "unit": "multi-06",
+   "source": "multi-06-thumb-v1.png",
+   "source_sha256": "ac9ba8b5d32c8e2a5e31b369bb4f81ab36296bbf1b0ba6cd52b79f0ef78dabd4",
+   "url": "/learn/units/multi-06-v1.webp",
+   "bytes": 61258
+  },
+  {
+   "unit": "multi-07",
+   "source": "multi-07-thumb-v1.png",
+   "source_sha256": "c7a17d2b628064a265866ae9f0c6baa529e432d7204f862a3ef66125a5e070aa",
+   "url": "/learn/units/multi-07-v1.webp",
+   "bytes": 59416
+  },
+  {
+   "unit": "multi-08",
+   "source": "multi-08-thumb-v2.png",
+   "source_sha256": "f9acc50d514981a7cc2ad3674144b0202341b2ed8d95e9cdf5af9e24aadb4898",
+   "url": "/learn/units/multi-08-v1.webp",
+   "bytes": 53398
+  },
+  {
+   "unit": "multi-09",
+   "source": "multi-09-thumb-v2.png",
+   "source_sha256": "4718c2117875ca338aa905be4c4d07b08d6f215d21075fbf209ab1bba4b87309",
+   "url": "/learn/units/multi-09-v1.webp",
+   "bytes": 43122
+  },
+  {
+   "unit": "engmath-01",
+   "source": "engmath-01-thumb-v2.png",
+   "source_sha256": "040737aa7dff36a8578525146d0bc769082af33ab5e9e15d9f3e0ed9dea6a71e",
+   "url": "/learn/units/engmath-01-v1.webp",
+   "bytes": 55106
+  },
+  {
+   "unit": "engmath-02",
+   "source": "engmath-02-thumb-v2.png",
+   "source_sha256": "4e8f8a76d3cebd8b73b98e6cde5be23963e521470cc596a3ae76211ce96b77e6",
+   "url": "/learn/units/engmath-02-v1.webp",
+   "bytes": 54822
+  },
+  {
+   "unit": "engmath-03",
+   "source": "engmath-03-thumb-v2.png",
+   "source_sha256": "1a7107bc539376e732b5e8edfeea634f13d48d7a051097c64dd7be0dce13add4",
+   "url": "/learn/units/engmath-03-v1.webp",
+   "bytes": 48062
+  },
+  {
+   "unit": "engmath-04",
+   "source": "engmath-04-thumb-v2.png",
+   "source_sha256": "184d02916d28836331e1c66b6ebe4d200fc503ab23ba6bfb41674b4f80b0c95e",
+   "url": "/learn/units/engmath-04-v1.webp",
+   "bytes": 47486
+  },
+  {
+   "unit": "engmath-05",
+   "source": "engmath-05-thumb-v2.png",
+   "source_sha256": "5eec495f93d964c69f14d3c6fe590593349c8afd1bee7bab10d6ea26658d15f5",
+   "url": "/learn/units/engmath-05-v1.webp",
+   "bytes": 44900
+  },
+  {
+   "unit": "engmath-06",
+   "source": "engmath-06-thumb-v2.png",
+   "source_sha256": "c76b07db03813c2f43f5e287298ea8e1386b7b659b57dc418f89009420669c4f",
+   "url": "/learn/units/engmath-06-v1.webp",
+   "bytes": 53986
+  },
+  {
+   "unit": "engmath-07",
+   "source": "engmath-07-thumb-v2.png",
+   "source_sha256": "22abad259ba4a2c9e74fbc25902ee4cc746d4bca5d338c616981f1df48d744e5",
+   "url": "/learn/units/engmath-07-v1.webp",
+   "bytes": 53282
+  },
+  {
+   "unit": "engmath-08",
+   "source": "engmath-08-thumb-v2.png",
+   "source_sha256": "48dd35ef18af5caecb7da9acb9d39fedbee7e90348b0876494944e2da3768cb8",
+   "url": "/learn/units/engmath-08-v1.webp",
+   "bytes": 44372
+  }
+ ]
+}

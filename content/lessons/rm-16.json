@@ -15,7 +15,7 @@
       "title": "방정식과 해",
       "tag": "define",
       "headline": {
-        "eyebrow": "16강 · 방정식과 부등식의 의미",
+        "eyebrow": "방정식과 부등식의 의미",
         "title": "방정식과 해,\n다시 보기",
         "accent": "해",
         "subtitle": "참이 되게 하는 미지수의 값이 해(근)",
@@ -111,7 +111,7 @@
       "title": "방정식 = 교점 찾기",
       "tag": "derive",
       "headline": {
-        "eyebrow": "16강 · 방정식과 부등식의 의미",
+        "eyebrow": "방정식과 부등식의 의미",
         "title": "방정식의 해는\n교점의 x좌표",
         "accent": "교점",
         "subtitle": "f(x)=g(x)의 해 = 두 그래프가 만나는 점의 x좌표",
@@ -338,7 +338,7 @@
       "title": "부등식 = 위아래 비교",
       "tag": "derive",
       "headline": {
-        "eyebrow": "16강 · 방정식과 부등식의 의미",
+        "eyebrow": "방정식과 부등식의 의미",
         "title": "부등식의 해는\n위에 있는 구간",
         "accent": "위에",
         "subtitle": "f(x) ≥ g(x) → f의 그래프가 g의 그래프 위(또는 만나는 곳)",

@@ -8,7 +8,7 @@ export function Inline({ text }: { text: string }) {
   return <>{parts.map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>;
     const link = part.match(/^\[([^\]]+)\]\(([^\s)]+)\)$/);
-    if (link && safeLink(link[2])) return <a key={i} href={link[2].startsWith('/') ? href(link[2]) : link[2]}>{link[1]}{link[2].startsWith('http') && <span aria-label=" 외부 사이트"> ↗</span>}</a>;
+    if (link && safeLink(link[2])) return <a key={i} href={link[2].startsWith('/') ? href(link[2]) : link[2]} {...(link[2].startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{link[1]}{link[2].startsWith('http') && <span aria-label=" 외부 사이트"> ↗</span>}</a>;
     if (part.startsWith('`') && part.endsWith('`')) return <code key={i}>{part.slice(1, -1)}</code>;
     return part;
   })}</>;

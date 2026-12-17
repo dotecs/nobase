@@ -2,6 +2,7 @@ import { cache } from 'react';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { programs, type ProgramEntry, type ProgramStatus } from '@/content/programs';
 import { courseHref } from './courses';
+import { getPreviewCourse } from './course-preview';
 import type { Database, Course } from './database.types';
 
 // Unregistered public courses have no category and appear only in the all filter.
@@ -24,8 +25,9 @@ export const getPrograms = cache(async (client?: SupabaseClient<Database>): Prom
   const views: ProgramView[] = [...programs].sort((a, b) => a.sortOrder - b.sortOrder).map(entry => {
     const course = courses.find(course => course.slug === entry.slug);
     const comingSoon = entry.comingSoon || !course;
+    const preview = entry.comingSoon ? null : getPreviewCourse(entry.slug);
     return { ...entry, status: comingSoon ? 'comingSoon' : course.cohorts.some(cohort => cohort.is_active) ? 'open' : 'closed',
-      href: comingSoon ? null : courseHref(course), courseId: course?.id ?? null,
+      href: !comingSoon ? courseHref(course) : preview && courseHref(preview), courseId: course?.id ?? null,
       thumbnail: course?.thumbnail_url || entry.thumbnail };
   });
   for (const course of courses.filter(course => !programs.some(entry => entry.slug === course.slug))) {

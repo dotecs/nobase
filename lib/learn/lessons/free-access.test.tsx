@@ -20,6 +20,7 @@ describe('free lesson access', () => {
     expect(isFreeLesson('rm-20')).toBe(true);
     expect(isFreeLesson('other-01')).toBe(false);
     expect(lessonLoginHref('rm-06')).toBe('/login?returnTo=%2Flearn%2Flesson%2Frm-06');
+    expect(lessonLoginHref('rm-06', 'free-root-math')).toBe('/login?returnTo=%2Flearn%2Flesson%2Frm-06%3Fpack%3Dfree-root-math');
   });
   it('completion dialog shows coaching CTA instead of practice for free viewers', () => {
     const props = { open: true, seen: 1, total: 1, elapsed: 0, gaps: [], next: { href: '/x', label: '다음 강의' }, onClose: () => {}, onProceed: async () => {} };

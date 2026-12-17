@@ -3,11 +3,7 @@ export const trainingLanding = {
     pricing: '/courses/n-training/pricing', compare: '/courses/n-training/pricing#plans',
     freeLesson: (id: string) => `/courses/n-training/free/${id}`,
   },
-  navigation: [
-    { label: '과정 소개', href: '#overview' }, { label: '커리큘럼', href: '#curriculum' },
-    { label: '학습 지원', href: '#support' }, { label: '플랜 안내', href: '#plans' },
-  ],
-  cta: { primary: '나에게 맞는 플랜 보기', free: '무료 기초 강의 보기', compare: '플랜별 지원 비교하기', header: '플랜 보기' },
+  cta: { primary: '나에게 맞는 플랜 보기', free: '무료 기초 강의 보기', compare: '플랜별 지원 비교하기' },
   assets: { brand: '/pricing/n-training/hero-brand.webp', background: '/pricing/n-training/hero-bg.webp' },
   hero: {
     freeGuide: { text: '무료 강의 링크는 톡톡 문의로 받아보세요.', label: '톡톡으로 무료 강의 링크 받기' },

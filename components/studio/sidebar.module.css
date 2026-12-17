@@ -112,3 +112,31 @@
 .sidebar details.all { border-top:0; }
 .sidebar details.all>summary { padding:6px 4px 14px; font-size:14px; font-weight:600; color:var(--studio-text); }
 .sidebar details.all[open]>summary { color:var(--studio-text); }
+
+/* 추천 카드: 왼쪽에 강의 썸네일, 오른쪽에 제목·교수·이유(영상 목록의 익숙한 배치). */
+.sidebar .route ol li a,.sidebar .route ol li>span { grid-template-columns:104px minmax(0,1fr); gap:10px; padding:8px; align-items:start; }
+.sidebar .route ol li[data-first="true"] a,.sidebar .route ol li[data-first="true"]>span { padding:8px; }
+.sidebar .cardText { display:grid; gap:2px; min-width:0; padding:0; border:0; }
+.route .cardText strong { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:13px; line-height:1.35; }
+.route li[data-first="true"] .cardText strong { font-size:13px; }
+.sidebar .cardHost { display:block; padding:0; border:0; font-size:11px; line-height:1.4; color:var(--studio-muted); }
+.sidebar .cardReason { display:block; padding:0; border:0; }
+.route em { margin-bottom:2px; }
+.sidebar .skipped li a { display:grid; grid-template-columns:88px minmax(0,1fr); gap:10px; align-items:center; padding:6px 4px; }
+.skipped .cardText strong { font-size:12px; font-weight:500; line-height:1.35; color:var(--studio-text); }
+
+/* 넓은 화면에서는 이 패널이 오른쪽 목록이다: 추천 강의가 맨 위, 그다음 이 강의로 얻는 능력, 전체 과정.
+   학습 홈은 맨 위 바에, 지금 듣는 강의·교수는 재생 영역 아래 제목 줄에 있으므로 여기서는 뺀다(서랍으로 열리는 좁은 화면에서는 그대로 보인다). */
+@media(min-width:1280px) {
+ .sidebar { display:flex; flex-direction:column; padding:0 4px 24px 0; }
+ .sidebar .brand,.sidebar .current { display:none; }
+ .sidebar .route { order:1; margin-top:0; padding-top:0; border-top:0; }
+ .sidebar .gains { order:2; }
+ .sidebar .all { order:3; }
+ .sidebar .route ol { gap:8px; }
+ .sidebar .route ol li a,.sidebar .route ol li>span { grid-template-columns:168px minmax(0,1fr); gap:10px; align-items:start; border-color:transparent; background:transparent; padding:0; border-radius:10px; }
+ .sidebar .route ol li a:hover { background:transparent; border-color:transparent; }
+ .sidebar .route ol li[data-first="true"] a,.sidebar .route ol li[data-first="true"]>span { padding:0; border-color:transparent; background:transparent; }
+ .route .cardText strong,.route li[data-first="true"] .cardText strong { font-size:14px; line-height:20px; font-weight:600; }
+ .sidebar .skipped li a { grid-template-columns:120px minmax(0,1fr); }
+}

@@ -14,7 +14,7 @@
       "title": "평행이동",
       "tag": "define",
       "headline": {
-        "eyebrow": "17강 · 그래프의 평행이동",
+        "eyebrow": "그래프의 평행이동",
         "title": "모양 그대로\n옮기는 평행이동",
         "accent": "평행이동",
         "subtitle": "좌우로, 위아래로 그대로 옮긴다",
@@ -157,7 +157,7 @@
       "title": "평행이동과 관계식",
       "tag": "define",
       "headline": {
-        "eyebrow": "17강 · 그래프의 평행이동",
+        "eyebrow": "그래프의 평행이동",
         "title": "부호는\n반대로 들어간다",
         "accent": "반대로",
         "subtitle": "+p, +q만큼 옮기면 x−p, y−q를 대입",
@@ -310,7 +310,7 @@
       "title": "부호가 반대인 이유",
       "tag": "derive",
       "headline": {
-        "eyebrow": "17강 · 그래프의 평행이동",
+        "eyebrow": "그래프의 평행이동",
         "title": "관계식은\n점을 담는 그릇",
         "accent": "그릇",
         "subtitle": "늘어날 만큼 미리 빼 두면 옮긴 점이 딱 맞게 담긴다",

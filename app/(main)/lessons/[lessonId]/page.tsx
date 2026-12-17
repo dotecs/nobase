@@ -82,7 +82,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
 
       return (
         <div className={styles.page}>
-          <Header userName={profile?.name || user.email} isLoggedIn={true} userRole={profile?.role} />
+          <Header variant="bar" userName={profile?.name || user.email} isLoggedIn={true} userRole={profile?.role} />
           <ErrorPage
             icon="clock"
             title="아직 공개되지 않은 레슨입니다"
@@ -104,7 +104,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
   if (access.reason === 'cohort_closed') {
     return (
       <div className={styles.page}>
-        <Header userName={profile?.name || user.email} isLoggedIn={true} userRole={profile?.role} />
+        <Header variant="bar" userName={profile?.name || user.email} isLoggedIn={true} userRole={profile?.role} />
         <CohortClosedNotice />
       </div>
     );
@@ -115,7 +115,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
   if (!cohort) {
     return (
       <div className={styles.page}>
-        <Header userName={profile?.name || user.email} isLoggedIn={true} userRole={profile?.role} />
+        <Header variant="bar" userName={profile?.name || user.email} isLoggedIn={true} userRole={profile?.role} />
         <ErrorPage
           icon="lock"
           title="접근 권한이 없습니다"

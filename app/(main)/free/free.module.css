@@ -32,3 +32,11 @@
 .cta h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; color: var(--color-ink); }
 .cta p { color: var(--color-muted); margin-bottom: 20px; }
 @media (max-width: 767px) { .hero { padding-block: 40px 28px; } .actions > * { flex: 1 1 100%; } .cta { padding: 24px; } }
+
+/* 강의 목록: 왼쪽에 썸네일(교수 커버 + 굵은 제목), 오른쪽에 제목과 교수. */
+.thumb { width: 136px; flex: none; }
+.text { min-width: 0; display: grid; gap: 2px; }
+.host { font-size: 12px; color: var(--color-muted); }
+.lesson { align-items: center; gap: 12px; padding: 8px; }
+.row[data-worked="true"] .thumb { width: 104px; margin-left: 32px; }
+@media (max-width: 480px) { .thumb { width: 112px; } .row[data-worked="true"] .thumb { width: 88px; margin-left: 24px; } }

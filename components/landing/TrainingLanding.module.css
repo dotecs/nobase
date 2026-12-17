@@ -86,7 +86,7 @@
 @media (max-width: 700px) {
   .page { padding-bottom: 84px; }
   .page ~ :global(footer) { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
-  .container { padding: 0 16px; } .section { padding: 56px 0; scroll-margin-top: 84px; }
+  .container { padding: 0 16px; } .section { padding: 56px 0; scroll-margin-top: 108px; }
   .hero h1, .heading h2 { font-size: 30px; } .copy, .heading p { font-size: 15px; }
   .heroRow, .three, .four, .two { grid-template-columns: 1fr; }
   .heroBrand { max-height: 180px; object-fit: contain; } .hero::before { height: 680px; }

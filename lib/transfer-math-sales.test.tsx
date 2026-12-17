@@ -106,7 +106,7 @@ describe('고정 강좌로 그린 소개 화면', () => {
     }
     for (const subject of transferLanding.curriculum.subjects) { expect(text).toContain(subject.name); expect(text).toContain(subject.status); }
     for (const faq of transferLanding.faq.items) { expect(text).toContain(faq.q); expect(text).toContain(faq.a); }
-    expect(html.match(/href="\/free"/g)).toHaveLength(2);
+    expect(html.match(/href="\/subjects\/basic"[^>]*>무료 강의/g)).toHaveLength(2);
     expect(html).not.toMatch(/youtube|youtu\.be|ytimg|\/enroll\/|hero-brand|subject-.*\.webp|exam-sheet|materials-|curriculum-steps/i);
     expect(text).not.toContain('오전반');
     expect(text).not.toContain('톡톡으로 무료 강의 링크 받기');

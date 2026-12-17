@@ -14,7 +14,7 @@
       "title": "앞으로 배울 함수",
       "tag": "define",
       "headline": {
-        "eyebrow": "19강 · 함수 지식의 틀",
+        "eyebrow": "함수 지식의 틀",
         "title": "앞으로 배울\n여덟 가지 함수",
         "accent": "여덟 가지",
         "subtitle": "상수함수부터 삼각함수까지",
@@ -223,7 +223,7 @@
       "title": "함수를 이해한다는 것",
       "tag": "define",
       "headline": {
-        "eyebrow": "19강 · 함수 지식의 틀",
+        "eyebrow": "함수 지식의 틀",
         "title": "관계식과 그래프,\n그리고 둘의 관계",
         "accent": "둘의 관계",
         "subtitle": "함수를 이해한다 = 관계식·그래프·그 관계를 안다",
@@ -329,7 +329,7 @@
       "title": "함수를 배우는 다섯 단계",
       "tag": "derive",
       "headline": {
-        "eyebrow": "19강 · 함수 지식의 틀",
+        "eyebrow": "함수 지식의 틀",
         "title": "모든 함수는\n다섯 단계로 배운다",
         "accent": "다섯 단계",
         "subtitle": "정의 → 관계식과 그래프 → 이동 → 방정식 → 부등식",

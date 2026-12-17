@@ -8,6 +8,7 @@ type Scene = { id: string; stage: { type: string; items?: Item[]; problem?: stri
 const texVisible = (tex: string) => tex.replace(/\\(?:[dt]?frac|sqrt|text|mathrm|p)(?![a-zA-Z])/g, '').replace(/\\[a-zA-Z]+/g, 'X').replace(/\\./g, ' ').replace(/[{}^_]/g, '').length;
 const NUM ='(?:일|이|삼|사|오|육|칠|팔|구|십|영)';
 const rules: Array<{ code: string; test: (s: Sentence, scene: Scene) => string | null }> = [
+  { code: 'tts-tease', test: s => /\[(?:short )?pause\][^.?!\[\]]*(?:…|\.{3})/.test(s.tts ?? '') ? '멈춤 바로 뒤 말줄임표 금지 — 뜸이 겹쳐 과장되게 들린다, 답을 바로 말한다 (§9 25-3)' : null },
   { code: 'tts-emphasis', test: s => /\[[^\]]*emphasi[sz]/i.test(s.tts ?? '') ? '강조 지시어 금지 — 쉼표·[short pause]로 대신 (§4)' : null },
   { code: 'tts-plus-run', test: s => new RegExp(NUM + '플러스' + NUM).test(s.tts ?? '') ? '숫자끼리 덧셈은 "삼 더하기 오"처럼 띄어 읽기 (§4)' : null },
   { code: 'tts-long-run', test: s => { const m = (s.tts ?? '').match(/[가-힣]{9,}/g)?.find(w => /루트|플러스마이너스/.test(w)); return m ? `"${m}" 붙여 읽기 길음 — 의미 단위로 띄우기 (§4)` : null; } },

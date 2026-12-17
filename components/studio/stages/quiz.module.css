@@ -1,0 +1,112 @@
+/* 확인 문제. 크기는 브라우저가 아니라 재생 영역(무대)의 너비·높이를 기준으로 정한다(cqw·cqh).
+   문제 → 보기 → 버튼 → 결과 순서로 위에서부터 놓아, 결과가 나와도 문제와 보기가 움직이지 않는다. 색은 styles/globals.css의 --studio-quiz-*. */
+.frame { position:relative; width:100%; height:100%; container-type:size; color:var(--studio-quiz-ink);
+ --side:34px; --radius:22px; --row:clamp(58px,14cqh,122px); }
+/* 자막이 물러난 자리(--studio-quiz-extra, StudioShell)까지 아래로 늘려 쓴다. 기준 높이(cqh)는 그대로라 내용이 움직이지 않는다. */
+.scroller { width:100%; height:calc(100cqh + var(--studio-quiz-extra,0px)); overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:var(--studio-quiz-line) transparent; }
+.quiz { position:relative; width:max(76cqw,min(100% - 8px,680px)); max-width:1240px; margin:0 auto; padding:var(--gap-top) 2px 0; display:flex; flex-direction:column; animation:quizIn 220ms ease-out both;
+ --gap-top:clamp(0px,5cqh,60px); --gap-head:clamp(12px,8cqh,84px); --gap-stem:clamp(14px,9cqh,92px); --gap-act:clamp(14px,5cqh,46px); }
+.frame[data-long] .quiz,.frame[data-graph] .quiz { --gap-head:clamp(10px,4cqh,40px); --gap-stem:clamp(14px,5cqh,48px); }
+.frame[data-tight] { --row:54px; }
+.frame[data-tight] .quiz { --gap-top:0px; --gap-head:10px; --gap-stem:14px; --gap-act:12px; }
+
+/* 머리글: ───◆ 책 확인 문제 ◆─── */
+.heading { display:flex; align-items:center; justify-content:center; gap:clamp(14px,3cqw,44px); margin-bottom:var(--gap-head); color:var(--studio-quiz-heading); font-size:clamp(14px,11px + .6cqw,20px); font-weight:600; line-height:1.4; }
+.heading span { display:inline-flex; align-items:center; gap:.6em; white-space:nowrap; }
+.heading svg { width:1.65em; height:1.65em; stroke-width:1.5; color:var(--studio-quiz-gold); }
+.heading i { position:relative; width:clamp(36px,24cqw,310px); height:1px; background:linear-gradient(to right,transparent,var(--studio-quiz-gold)); }
+.heading i:last-child { transform:scaleX(-1); }
+.heading i::after { content:''; position:absolute; right:-3px; top:-3px; width:7px; height:7px; background:var(--studio-quiz-gold); transform:rotate(45deg); }
+
+/* 지문 */
+.stem { margin-bottom:var(--gap-stem); padding-block:4px; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; font-size:clamp(19px,14px + 1cqw,30px); font-weight:700; line-height:1.6; text-align:center; text-wrap:balance; white-space:pre-line; word-break:keep-all; overflow-wrap:break-word; text-shadow:0 0 14px var(--studio-quiz-halo),0 0 4px var(--studio-quiz-halo); }
+.frame[data-long] .stem { font-size:clamp(17px,13px + .75cqw,25px); font-weight:600; line-height:1.75; text-align:left; text-wrap:pretty; }
+/* 원고의 **강조**: 금색 밑줄 */
+.stem strong { font-weight:800; padding-bottom:.08em; background:linear-gradient(to right,transparent,var(--studio-quiz-gold) 10%,var(--studio-quiz-gold) 78%,transparent) 0 100%/100% .13em no-repeat; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.graph { width:min(100%,460px); margin:0 auto var(--gap-stem); }
+.graph svg { display:block; width:100%; height:auto; max-height:34cqh; }
+.frame[data-tight] .graph svg { max-height:max(120px,28cqh); }
+
+/* 보기 */
+.options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1fr; gap:clamp(10px,1.9cqw,24px); }
+.frame[data-columns="1"] .options { grid-template-columns:minmax(0,1fr); grid-auto-rows:auto; gap:clamp(8px,1.4cqh,14px); }
+.frame[data-columns="1"] { --row:clamp(52px,9cqh,78px); }
+.frame[data-columns="1"][data-tight] { --row:50px; }
+.frame[data-columns="4"] { --row:48px; }
+.frame[data-columns="4"] .quiz { --gap-head:4px; --gap-stem:6px; --gap-act:8px; }
+.frame[data-columns="4"] .options { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.frame[data-columns="4"] .option { --side:26px; gap:4px; padding:4px 10px; }
+/* 번호 칸과 체크 칸의 너비가 같아 글이 늘 카드 한가운데에 온다. */
+.option { min-width:0; min-height:var(--row); display:grid; grid-template-columns:var(--side) minmax(0,1fr) var(--side); align-items:center; gap:8px; padding:8px clamp(12px,3cqw,36px); border:1px solid var(--studio-quiz-line); border-radius:var(--radius); background:var(--studio-quiz-card); color:inherit; text-align:center; -webkit-tap-highlight-color:transparent; transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease,box-shadow 180ms ease,opacity 180ms ease; }
+.frame .option { font-size:clamp(17px,13px + .5cqw,22px); line-height:1.5; }
+.number { width:30px; height:30px; display:grid; place-items:center; border:1.5px solid currentColor; border-radius:50%; font-size:16px; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease; }
+.body { min-width:0; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; padding-block:5px; }
+.text { display:inline-block; max-width:100%; word-break:keep-all; overflow-wrap:break-word; white-space:pre-line; text-wrap:balance; vertical-align:middle; }
+/* 줄이 접힌 큰 수식의 위아래가 닿지 않게 한다. */
+.text :global(.katex .base) { margin-block:.14em; }
+/* 짧은 수식과 붙은 조사는 한 덩이로 둔다(lib/learn/lessons/quiz.ts glueMath). */
+.glue { white-space:nowrap; }
+.frame .quiz .glue :global(.katex),.frame .quiz .glue :global(.katex-html) { white-space:nowrap; }
+.frame[data-columns="1"][data-words] .option { text-align:left; }
+.frame[data-columns="1"][data-words] .body { padding-left:8px; }
+.frame[data-measure] .text { width:max-content; max-width:none; white-space:nowrap; }
+.frame[data-measure] .text :global(.katex),.frame[data-measure] .text :global(.katex-html) { white-space:nowrap; }
+.mark { justify-self:end; display:grid; place-items:center; color:var(--studio-quiz-fill-gold); }
+.mark svg { width:26px; height:26px; stroke-width:2.2; animation:markIn 200ms ease-out both; }
+@media(hover:hover) { .option:not([data-status]):hover { border-color:var(--studio-quiz-gold); background:var(--studio-quiz-card-hover); } }
+.option[data-status="selected"] { border-color:var(--studio-quiz-fill-gold); background:var(--studio-quiz-fill); color:var(--studio-quiz-fill-text); box-shadow:0 0 0 1px var(--studio-quiz-gold); }
+.option[data-status="selected"] .number { border-color:var(--studio-quiz-fill-gold); background:var(--studio-quiz-fill-gold); color:var(--studio-quiz-fill); }
+.option[aria-disabled] { cursor:default; }
+.option[data-status="correct"] { border-color:var(--studio-quiz-good); background:var(--studio-quiz-good-bg); box-shadow:0 0 0 1px var(--studio-quiz-good); }
+.option[data-status="wrong"] { border-color:var(--studio-quiz-bad); background:var(--studio-quiz-bad-bg); box-shadow:0 0 0 1px var(--studio-quiz-bad); }
+.option[data-status="correct"] .number,.option[data-status="correct"] .mark { color:var(--studio-quiz-good); }
+.option[data-status="wrong"] .number,.option[data-status="wrong"] .mark { color:var(--studio-quiz-bad); }
+.option[data-status="rest"] { opacity:.62; }
+
+/* 글 속 수식: 한글과 눈높이를 맞춘다. 보기의 수식은 조금 크게. 선택자를 길게 쓴 것은 세로 화면의 공통 수식 규칙(studio.module.css)보다 앞서기 위해서다. */
+.frame .quiz .stem :global(.katex) { font-size:1.08em; }
+.frame .quiz .option .text :global(.katex) { font-size:1.16em; }
+.frame .quiz .result :global(.katex) { font-size:1.06em; }
+.quiz :global(.katex-display) { margin:.35em 0; padding-block:4px; overflow-x:auto; overflow-y:hidden; }
+
+/* 버튼 줄 */
+.actions { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:var(--gap-act); }
+.next { display:flex; align-items:center; gap:clamp(4px,1cqw,14px); }
+.actions button { min-height:48px; display:inline-flex; align-items:center; justify-content:center; gap:.6em; border:0; border-radius:999px; background:transparent; color:inherit; font-size:clamp(15px,12.5px + .37cqw,18px); font-weight:600; white-space:nowrap; transition:background-color 180ms ease,color 180ms ease,opacity 180ms ease; }
+.actions svg { width:1.35em; height:1.35em; flex:none; }
+.ask { padding:0 14px 0 8px; }
+.ask svg { width:1.8em; height:1.8em; stroke-width:1.6; }
+.ask[data-asked] svg { color:var(--studio-quiz-gold); }
+.quiet { padding:0 14px; }
+@media(hover:hover) { .ask:hover,.quiet:hover { background:color-mix(in srgb,var(--studio-quiz-ink) 9%,transparent); } .actions .primary:not([aria-disabled]):hover { background:var(--studio-quiz-fill-hover); } }
+.actions .primary { min-width:clamp(120px,19cqw,230px); min-height:clamp(48px,7.5cqh,60px); padding:0 clamp(18px,2.4cqw,32px); background:var(--studio-quiz-fill); color:var(--studio-quiz-fill-text); box-shadow:0 0 0 1px var(--studio-quiz-fill-line); }
+.actions .primary[aria-disabled] { cursor:default; background:var(--studio-quiz-off); color:var(--studio-quiz-off-text); box-shadow:none; }
+/* 한 화면에 다 들어가지 않을 때만 버튼 줄을 아래에 붙여 둔다. */
+.frame[data-overflow] .scroller { scroll-padding-bottom:72px; }
+.frame[data-overflow] .actions { position:sticky; bottom:0; z-index:1; padding:5px 6px; border:1px solid var(--studio-quiz-line); border-radius:999px; background:var(--studio-quiz-bar); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+
+/* 결과와 해설 */
+.result { margin:clamp(10px,2cqh,18px) 0 12px; padding:12px 20px; border:1px solid var(--studio-quiz-line); border-radius:18px; background:var(--studio-quiz-card-hover); font-size:clamp(15px,13px + .25cqw,17px); line-height:1.75; text-align:left; outline:none; animation:quizIn 220ms ease-out both; }
+.result strong { display:flex; align-items:center; gap:.45em; font-weight:700; }
+.result strong svg { width:1.25em; height:1.25em; }
+.result>div { overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; white-space:pre-line; overflow-wrap:break-word; }
+.result>div strong { display:inline; }
+.result[data-result="correct"]>strong { color:var(--studio-quiz-good); }
+.result[data-result="wrong"]>strong { color:var(--studio-quiz-bad); }
+
+/* 좁은 재생 영역: 장식부터 줄인다. */
+@container (max-width:600px) {
+ .quiz { padding-inline:8px; width:100%; }
+ .option { --side:26px; gap:4px; padding:6px 10px; border-radius:16px; }
+ .number { width:24px; height:24px; font-size:13px; border-width:1.2px; }
+ .mark svg { width:20px; height:20px; }
+ .actions .primary { min-width:0; }
+ .ask { padding:0 8px 0 2px; }
+ .quiet { padding:0 8px; }
+ .result { padding:10px 14px; }
+}
+/* 낮은 재생 영역(휴대폰 가로): 머리글을 얇게 둔다. */
+@container (max-height:300px) { .heading { font-size:13px; line-height:1.2; } .stem { line-height:1.45; } .actions .primary { min-height:44px; } .actions button { min-height:44px; } }
+@keyframes quizIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+@keyframes markIn { from { opacity:0; transform:scale(.6); } to { opacity:1; transform:none; } }
+@media(prefers-reduced-motion:reduce) { .quiz,.result,.mark svg { animation:none; } .option,.number,.actions button { transition:none; } }

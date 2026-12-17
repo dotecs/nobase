@@ -60,7 +60,7 @@ it('preserves figure item hiding and reveal while checking nonexistent targets',
 
 it('renders table header math exactly like body cells and validates authored TeX', () => {
   const scene: Scene = { id: 'table', title: '지수법칙', tag: 'define', stage: { type: 'table', columns: ['나눗셈 $a^m \\div a^n$', '결과'], rows: [{ cells: ['$a^{m-n}$', '설명'] }] }, narration: [{ id: 's', role: 'say', text: '지수법칙', cue: { row: 0 } }] };
-  const html = renderToStaticMarkup(<StudioStage scene={scene} state={stageStateAt(scene, 0, [0])} onWhy={() => {}} onTrace={() => {}} onQuiz={() => {}} />);
+  const html = renderToStaticMarkup(<StudioStage scene={scene} state={stageStateAt(scene, 0, [0])} onTrace={() => {}} onQuiz={() => {}} />);
   expect(html.match(/<th[\s\S]*?<\/th>/)?.[0]).toContain('katex');
   expect(html).not.toContain('$a^m');
   expect(html).toContain('결과');

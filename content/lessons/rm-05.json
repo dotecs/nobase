@@ -15,7 +15,7 @@
       "id": "s1",
       "title": "등식",
       "headline": {
-        "eyebrow": "5강 · 등식의 성질",
+        "eyebrow": "등식의 성질",
         "title": "등식과 양변",
         "accent": "등식",
         "subtitle": "등호(=)가 들어간 식. 왼쪽이 좌변, 오른쪽이 우변"
@@ -182,7 +182,7 @@
       "id": "s2",
       "title": "등식의 성질",
       "headline": {
-        "eyebrow": "5강 · 등식의 성질",
+        "eyebrow": "등식의 성질",
         "title": "등식의 성질",
         "accent": "성질",
         "subtitle": "양변에 같은 수를 더하고 빼고 곱하고 나누어도 등식은 성립한다"
@@ -393,7 +393,7 @@
       "id": "s3",
       "title": "방정식은 의문문",
       "headline": {
-        "eyebrow": "5강 · 등식의 성질",
+        "eyebrow": "등식의 성질",
         "title": "방정식은 의문문",
         "accent": "의문문",
         "subtitle": "x가 무엇이면 이 등식이 참이 되느냐고 묻는 문장"
@@ -594,7 +594,7 @@
       "id": "s4",
       "title": "방정식 풀기",
       "headline": {
-        "eyebrow": "5강 · 등식의 성질",
+        "eyebrow": "등식의 성질",
         "title": "좌변에 x만 남기기",
         "accent": "x만",
         "subtitle": "상수항 먼저, 곱해진 수는 역수로"
@@ -828,7 +828,7 @@
       "id": "s5",
       "title": "검산",
       "headline": {
-        "eyebrow": "5강 · 등식의 성질",
+        "eyebrow": "등식의 성질",
         "title": "검산",
         "accent": "검산",
         "subtitle": "해를 원래 식에 넣어 양변이 같은지 본다"

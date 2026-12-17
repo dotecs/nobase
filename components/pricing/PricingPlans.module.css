@@ -16,6 +16,7 @@
 .capacity { margin-top: 8px; }
 .highlight .price, .highlight .eyebrow { color: var(--color-primary); }
 .features { display: grid; gap: 12px; margin-bottom: 32px; font-size: 14px; }
+.cardHeading + .features { margin-top: 24px; }
 .features li { display: flex; align-items: flex-start; gap: 10px; word-break: keep-all; }
 .check { display: inline-flex; justify-content: center; align-items: center; flex: 0 0 22px; height: 22px; border-radius: 50%; color: #fff; background: var(--color-primary); font-size: 13px; }
 .button { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: auto; padding: 13px 16px; border: 1px solid var(--color-primary-300); border-radius: 9px; color: var(--pricing-navy); font-size: 18px; font-weight: 700; }

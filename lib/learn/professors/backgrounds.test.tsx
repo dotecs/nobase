@@ -67,7 +67,8 @@ describe('studio backdrop layer',()=>{
   expect(html).toContain(`<source media="(orientation: portrait)" srcSet="${background.portrait_light}"/>`);
   expect(html).toContain(`src="${background.light}"`);
   expect(html).not.toContain(background.dark);
-  expect(html.indexOf('data-studio-backdrop')).toBeLessThan(html.indexOf('<header'));
+  // 배경은 재생 영역(무대 상자) 안에만 깔린다 — 제목 바나 목록 뒤로 흘러나오지 않는다.
+  expect(html.indexOf('data-studio-backdrop')).toBeGreaterThan(html.indexOf('data-player-area'));expect(html.indexOf('data-studio-backdrop')).toBeLessThan(html.indexOf('data-scene-title="overlay"'));
   const dark=renderToStaticMarkup(<StudioViewer lesson={studioDemo} background={background} initialTheme="dark"/>);
   expect(dark).toContain(`src="${background.dark}"`);
   expect(dark).toContain(`srcSet="${background.portrait_dark}"`);

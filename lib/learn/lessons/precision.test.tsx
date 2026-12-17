@@ -18,7 +18,7 @@ import { labelBox } from './point-labels';
 import { instructionColor, targetOpacity } from './instruction-style';
 
 const tex = String.raw`\p{coef}{3}x + \p{one}{1}`;
-const callbacks = {onWhy:()=>{},onTrace:()=>{},onQuiz:()=>{}};
+const callbacks = {onTrace:()=>{},onQuiz:()=>{}};
 const demo = studioDemo.scenes.find(scene=>scene.id==='precision-cancellation')!;
 const stages: [string, Scene['stage'], string, Action[]][] = [
   ['cell',{type:'table',columns:['식'],rows:[{cells:[`$${tex}$ 그리고 $\\p{two}{2}$`]}]},'cell:0:0',[{type:'reveal',target:'row',index:0}]],

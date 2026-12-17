@@ -12,7 +12,7 @@
       "title": "이차함수의 세 가지 꼴",
       "tag": "define",
       "headline": {
-        "eyebrow": "22강 · 이차함수",
+        "eyebrow": "이차함수",
         "title": "이차함수의 세 가지 꼴",
         "accent": "세 가지 꼴",
         "subtitle": "기본형 · 표준형 · 일반형",
@@ -195,7 +195,7 @@
       "title": "함숫값의 표",
       "tag": "example",
       "headline": {
-        "eyebrow": "22강 · 이차함수",
+        "eyebrow": "이차함수",
         "title": "표에서 시작한다",
         "accent": "표",
         "subtitle": "x에 값을 넣어 y를 계산한다",
@@ -456,7 +456,7 @@
       "title": "y=x²의 그래프",
       "tag": "example",
       "headline": {
-        "eyebrow": "22강 · 이차함수",
+        "eyebrow": "이차함수",
         "title": "점이 모이면 포물선",
         "accent": "포물선",
         "subtitle": "원점을 지나고 y축에 대하여 대칭",
@@ -723,7 +723,7 @@
       "title": "a의 부호와 크기",
       "tag": "explore",
       "headline": {
-        "eyebrow": "22강 · 이차함수",
+        "eyebrow": "이차함수",
         "title": "a가 정하는 것",
         "accent": "a",
         "subtitle": "부호는 볼록한 방향, 절댓값은 폭",
@@ -1049,7 +1049,7 @@
       "title": "평행이동한 포물선",
       "tag": "example",
       "headline": {
-        "eyebrow": "22강 · 이차함수",
+        "eyebrow": "이차함수",
         "title": "17강의 규칙을 그대로",
         "accent": "17강의 규칙",
         "subtitle": "x에 x−p, y에 y−q를 대입하면 평행이동",
@@ -1413,7 +1413,7 @@
       "title": "표준형의 축과 꼭짓점",
       "tag": "derive",
       "headline": {
-        "eyebrow": "22강 · 이차함수",
+        "eyebrow": "이차함수",
         "title": "모양은 a, 위치는 p와 q",
         "accent": "p와 q",
         "subtitle": "축 x=p, 꼭짓점 (p, q)",
@@ -1678,7 +1678,7 @@
       "title": "일반형을 표준형으로",
       "tag": "derive",
       "headline": {
-        "eyebrow": "22강 · 이차함수",
+        "eyebrow": "이차함수",
         "title": "일반형을 표준형으로",
         "accent": "표준형으로",
         "subtitle": "완전제곱식을 만들어 꼭짓점을 찾는다",
@@ -1873,7 +1873,7 @@
       "title": "그래프 그리기",
       "tag": "example",
       "headline": {
-        "eyebrow": "22강 · 이차함수",
+        "eyebrow": "이차함수",
         "title": "꼭짓점과 절편으로\n그래프 그리기",
         "accent": "그래프 그리기",
         "subtitle": "볼록한 방향 · 꼭짓점 · y절편 · x절편",

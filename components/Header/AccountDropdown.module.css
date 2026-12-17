@@ -17,3 +17,12 @@
 .logout:disabled { cursor: wait; opacity: .6; }
 .error { padding: 8px; font-size: 12px; color: var(--color-error); }
 .root button:focus-visible, .root a:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+.triggerName { display: none; }
+/* PC 메인 사이드바에서는 펼친 사이드바 안에서 위로 연다. */
+@media (min-width: 1101px) and (hover: hover) {
+  :global([data-main-rail]) .trigger { display: flex; align-items: center; gap: 7px; width: 100%; padding: 0 5px; border-radius: 10px; color: inherit; font-size: 15px; font-weight: 500; white-space: nowrap; }
+  :global([data-main-rail]) .trigger:hover, :global([data-main-rail]) .trigger[aria-expanded="true"] { background: #ffffff14; }
+  :global([data-main-rail]) .triggerName { display: block; overflow: hidden; text-overflow: ellipsis; opacity: var(--open); transition: opacity .15s .08s; }
+  :global([data-main-rail]) .panel { top: auto; right: auto; bottom: calc(100% + 8px); left: 0; box-sizing: border-box; width: 236px; }
+}
