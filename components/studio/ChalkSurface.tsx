@@ -24,6 +24,8 @@ export function ChalkSurface({ marks, revision, children, scene, state }: {
   const [size, setSize] = useState({ width: 1, height: 1 });
   const items = itemsOf(scene.stage);
   const canvas = scene.stage.type === 'board' || scene.stage.type === 'figure' || items.length > 0 || paperStage(scene.stage) || scene.narration.some(sentence => sentence.cue?.actions?.some(action => action.type === 'callout'));
+  // 확인 문제는 재생 영역 크기에 스스로 맞춘다. 맞춤 틀(StageFit)로 줄이지 않고 무대 전체를 준다.
+  const quiz = scene.stage.type === 'quiz';
   const targets = useTargetBoxes(root, svg, revision + JSON.stringify(size));
   useEffect(() => {
     const element = root.current;
@@ -55,8 +57,8 @@ export function ChalkSurface({ marks, revision, children, scene, state }: {
   const ready=scene.stage.type!=='figure'||!!imageBox;
   const space = { sx:(x:number) => normalized ? coordinates.sx(x) : x, sy:(y:number) => normalized ? coordinates.sy(y) : y,
     x:[0,normalized?1:size.width] as [number,number], y:[0,normalized?1:size.height] as [number,number], target:(id:string)=>targets[id]??null };
-  return <div ref={root} className={styles.surface} data-canvas={canvas} data-board={scene.stage.type === 'board'}>
-    {scene.stage.type === 'figure' ? <div className={styles.figureContent}>{children}</div> : canvas ? <div className={styles.canvasContent}><StageFit intrinsic={scene.stage.type === 'tree'}>{children}</StageFit></div> : children}
+  return <div ref={root} className={styles.surface} data-canvas={canvas} data-quiz-surface={quiz||undefined} data-board={scene.stage.type === 'board'}>
+    {scene.stage.type === 'figure' ? <div className={styles.figureContent}>{children}</div> : canvas && !quiz ? <div className={styles.canvasContent}><StageFit intrinsic={scene.stage.type === 'tree'}>{children}</StageFit></div> : children}
     <BoardItems items={ready?items:[]} state={state} params={itemParameters(scene.stage, state.params)} space={{...coordinates,target:space.target}} />
     <svg ref={svg} className={styles.overlay} viewBox={'0 0 ' + size.width + ' ' + size.height}>
       {ready && <CalloutLayer state={state} space={space} boxes={targets} params={itemParameters(scene.stage,state.params)} />}

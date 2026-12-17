@@ -193,6 +193,15 @@
 }
 @media(prefers-reduced-motion:reduce) { .captionSlot { transition:none; } }
 
+/* 휴대폰 가로: 위쪽 바를 감추므로 그 높이의 줄도 두지 않는다(목차가 있는 강의에서 무대가 120px 줄에 갇혀 있었다). */
+@media(max-width:1279px) and (max-height:500px) and (orientation:landscape) { .studio[data-continuous="true"] { grid-template-rows:minmax(0,1fr); } }
+
+/* 확인 문제: 크기와 스크롤은 문제 화면(stages/quiz.module.css)이 스스로 맡는다. 자막이 물러나면 그 자리만큼 아래로 늘려 쓴다. */
+.studio[data-stage-type="quiz"] .stage[data-layout="portrait"] { margin-top:12px; max-height:none; padding:0 4px; overflow:visible; }
+.studio[data-stage-type="quiz"][data-continuous="true"][data-focus="true"] .stage[data-layout="portrait"] { margin-top:88px; }
+.studio[data-stage-type="quiz"][data-caption-quiet="true"] .stage { --studio-quiz-extra:calc(max(80px,var(--studio-caption-height,80px)) + 12px); }
+.studio[data-stage-type="quiz"][data-caption-quiet="true"] .stage[data-layout="portrait"],.studio[data-stage-type="quiz"][data-captions="false"] .stage[data-layout="portrait"] { --studio-quiz-extra:max(60px,var(--studio-caption-height,60px)); }
+
 /* 넓은 화면: 맨 위 바 / 왼쪽에 재생 영역과 그 아래 제목 줄 / 오른쪽에 강의 목록. */
 @media(min-width:1280px) {
  .studio:not([data-focus="true"]):not([data-chrome="false"]) { --studio-sidebar-width:0px; grid-template-columns:minmax(0,1fr) 402px; grid-template-rows:56px minmax(0,1fr) auto; column-gap:24px; padding:0 24px; background-image:none; }
