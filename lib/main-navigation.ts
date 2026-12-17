@@ -7,8 +7,9 @@ const trails = withTrails(mainNavigation.flatMap(group => group.items));
 /** 현재 주소에 해당하는 메뉴까지의 경로(상위 → 현재). 가장 구체적인 메뉴 하나만 고른다. */
 export function getNavigationTrail(pathname: string): MainNavigationItem[] {
   const last = (trail: MainNavigationItem[]) => trail[trail.length - 1];
+  const href = (trail: MainNavigationItem[]) => last(trail).href ?? '';
   return trails.find(trail => last(trail).also?.test(pathname))
-    ?? trails.filter(trail => pathname === last(trail).href || (last(trail).href !== '/' && pathname.startsWith(`${last(trail).href}/`)))
-      .sort((a, b) => last(b).href.length - last(a).href.length)[0]
+    ?? trails.filter(trail => href(trail) && (pathname === href(trail) || (href(trail) !== '/' && pathname.startsWith(`${href(trail)}/`))))
+      .sort((a, b) => href(b).length - href(a).length)[0]
     ?? [];
 }
