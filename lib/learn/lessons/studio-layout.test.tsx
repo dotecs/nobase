@@ -35,6 +35,10 @@ describe('재생 바 배치(영상 플레이어의 익숙한 배치)',()=>{
   expect(renderToStaticMarkup(bar({voice:voice(0)}))).toContain('aria-label="설명 음성 켜기/끄기" aria-pressed="false"');
   expect(renderToStaticMarkup(bar())).not.toContain('설명 음성');
  });
+ it('음량 막대는 버튼 위에 세로로 떠서 옆 요소를 밀지 않는다',()=>{
+  const css=readFileSync('components/studio/player.module.css','utf8');
+  expect(css).toMatch(/\.volume \{ position:absolute;[^}]*bottom:100%;/);expect(css).toMatch(/\.volume input \{[^}]*rotate\(-90deg\)/);
+ });
  it('설명 음성 설정: 기본 100%, 음소거해도 음량을 기억하고, 깨진 값은 기본값',()=>{
   expect(parseVoice(null)).toEqual({muted:false,volume:1});expect(parseVoice('{"muted":true,"volume":0.4}')).toEqual({muted:true,volume:.4});
   expect(parseVoice('{"volume":7}')).toEqual({muted:false,volume:1});expect(parseVoice('{"volume":0}')).toEqual({muted:false,volume:1});expect(parseVoice('x')).toEqual({muted:false,volume:1});
