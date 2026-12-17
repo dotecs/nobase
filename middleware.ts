@@ -2,6 +2,9 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { updateSession } from '@/lib/supabase-middleware'
 import { INTERNAL_PREFIX, TRANSFERDESK_ORIGIN, routeRequest } from '@/lib/transferdesk/routing'
 import { transferdeskNotFound } from '@/lib/transferdesk/responses'
+import { memberResponse } from '@/lib/transferdesk/session'
+import { contentVisible } from '@/lib/transferdesk/settings'
+import { community } from '@/content/transferdesk/community'
 
 export async function middleware(request: NextRequest) {
   const decision = routeRequest(request.headers.get('host') ?? '', request.nextUrl.pathname)
@@ -13,6 +16,11 @@ export async function middleware(request: NextRequest) {
   }
   if (decision.kind === 'not-found') return transferdeskNotFound()
   if (decision.kind === 'next') return NextResponse.next()
+  if (decision.kind === 'member') {
+    // Until the community opens, its URLs stay real 404s in production.
+    if (!contentVisible(community.status)) return transferdeskNotFound()
+    return memberResponse(request, decision.pathname, decision.rewrite)
+  }
   if (decision.kind === 'public') {
     if (!['GET', 'HEAD'].includes(request.method)) {
       return new NextResponse(null, { status: 405, headers: { Allow: 'GET, HEAD' } })

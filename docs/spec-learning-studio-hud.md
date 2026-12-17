@@ -444,7 +444,7 @@ components/studio/chalk/
 - 과목마다 "다음 강의 듣기 / 이어 듣기 / 이 과목 시작하기" 버튼이 그 과목에서 다음에 들을 강의로 보낸다. 강의 줄을 눌러도 옮겨 간다. 열리지 않은 강의와 강의가 없는 소단원은 "준비 중"으로만 적는다.
 - 자료: `lib/learn/lessons/study-map.ts`의 `buildStudyMap`(순수 함수), 서버에서 `loadStudyMap`(읽기만 한다). 화면: `components/studio/LessonTopBar.tsx`의 `StudyMapMenu`.
 - 한계: 소단원(`lesson-topics.json`)이 지정되지 않은 강의는 과목 아래에 나오지 않는다. 좁은 화면(1280px 미만)에는 맨 위 바가 아직 없다.
-- 전체 화면 버튼은 제목 줄에서 재생 도구 맨 오른쪽으로 옮겼다. 배경음악은 장면이 바뀌어도 이어지고, 강의용 곡은 `public/learn/professors/<id>/bgm-v1.mp3` + `LESSON_BGM_IDS`로 도입 곡과 따로 둔다(없으면 도입 곡을 대신 쓴다).
+- 전체 화면 버튼은 제목 줄에서 재생 도구 맨 오른쪽으로 옮겼다. 배경음악은 장면이 바뀌어도 이어지고, 강의용 곡은 `public/learn/professors/<id>/bgm-v1.mp3` + 교수 등록부의 `music.bgm`으로 도입 곡과 따로 둔다(없으면 도입 곡을 대신 쓴다).
 
 ## 확인 문제 (2026-12-17)
 

@@ -14,7 +14,7 @@
       "title": "이차방정식",
       "tag": "define",
       "headline": {
-        "eyebrow": "10강 · 이차방정식의 해법",
+        "eyebrow": "이차방정식의 해법",
         "title": "이차방정식",
         "accent": "이차방정식",
         "subtitle": "정리하면 (이차식) = 0 꼴, 이차항의 계수는 0이 아니다",
@@ -161,7 +161,7 @@
       "title": "(x+A)²=B 꼴로 풀기",
       "tag": "define",
       "headline": {
-        "eyebrow": "10강 · 이차방정식의 해법",
+        "eyebrow": "이차방정식의 해법",
         "title": "제곱근의 성질 이용",
         "accent": "제곱근",
         "subtitle": "(x+A)² = B 에서 괄호 안을 한 덩어리로 본다",
@@ -370,7 +370,7 @@
       "title": "완전제곱식 만들기 5단계",
       "tag": "derive",
       "headline": {
-        "eyebrow": "10강 · 이차방정식의 해법",
+        "eyebrow": "이차방정식의 해법",
         "title": "완전제곱식 꼴로 바꾸기",
         "accent": "완전제곱식",
         "subtitle": "예시: 3x² + 4x − 1 = 0",
@@ -678,7 +678,7 @@
       "title": "AB=0의 성질",
       "tag": "define",
       "headline": {
-        "eyebrow": "10강 · 이차방정식의 해법",
+        "eyebrow": "이차방정식의 해법",
         "title": "인수분해 이용",
         "accent": "인수분해",
         "subtitle": "곱해서 0이면 적어도 하나는 0",
@@ -779,7 +779,7 @@
       "title": "인수분해로 풀기",
       "tag": "example",
       "headline": {
-        "eyebrow": "10강 · 이차방정식의 해법",
+        "eyebrow": "이차방정식의 해법",
         "title": "인수분해로 풀기",
         "accent": "인수분해",
         "subtitle": "예시: 2x² = −3x + 2",
@@ -1035,7 +1035,7 @@
       "title": "근과 계수의 관계",
       "tag": "derive",
       "headline": {
-        "eyebrow": "10강 · 이차방정식의 해법",
+        "eyebrow": "이차방정식의 해법",
         "title": "근과 계수의 관계",
         "accent": "근과 계수",
         "subtitle": "두 근 α, β의 합과 곱은 계수로 정해진다",

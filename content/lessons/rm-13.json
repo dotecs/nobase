@@ -15,7 +15,7 @@
       "title": "두 함수의 연결",
       "tag": "define",
       "headline": {
-        "eyebrow": "13강 · 합성함수",
+        "eyebrow": "합성함수",
         "title": "두 함수가\n이어지면",
         "accent": "이어지면",
         "subtitle": "f의 결과물 T가 g의 재료가 된다",
@@ -333,7 +333,7 @@
       "title": "합성함수 h",
       "tag": "derive",
       "headline": {
-        "eyebrow": "13강 · 합성함수",
+        "eyebrow": "합성함수",
         "title": "가운데를 가리면\n새 함수 h",
         "accent": "새 함수",
         "subtitle": "처음과 끝만 보면 X에서 Y로 가는 하나의 함수",
@@ -506,7 +506,7 @@
       "title": "합성함수의 기호",
       "tag": "define",
       "headline": {
-        "eyebrow": "13강 · 합성함수",
+        "eyebrow": "합성함수",
         "title": "g∘f는\ng(f(x))로 바꿔 읽는다",
         "accent": "g(f(x))",
         "subtitle": "기호에서는 뒤에 있던 g가 앞에 온다",
@@ -671,7 +671,7 @@
       "title": "예제: h(x) 구하기",
       "tag": "example",
       "headline": {
-        "eyebrow": "13강 · 합성함수",
+        "eyebrow": "합성함수",
         "title": "기호를 만나면\n먼저 바꿔 쓴다",
         "accent": "바꿔 쓴다",
         "subtitle": "(f∘h)(x) → f(h(x)), 그다음 x 자리에 대입",

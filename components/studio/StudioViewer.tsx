@@ -48,7 +48,7 @@ function LessonViewer({studyMap,lesson,course,alignments,graph=EMPTY_GRAPH,audio
   /* 전체 화면(집중 모드)은 재생 도구의 버튼으로 여닫는다. */
   const toggleFullscreen=()=>{if(focused){setFocused(false);if(document.fullscreenElement)void document.exitFullscreen().catch(()=>{});}else{setFocused(true);void document.documentElement.requestFullscreen?.().catch(()=>{});}};
   /* 강의 중 배경음악: 강의용 곡이 있으면 그것을, 없으면 도입 곡을 쓴다. */
-  const lessonMusic=host?.lessonMusic??host?.music;
+  const lessonMusic=host?.bgm??host?.music;
   const sound=useStudioSound(),voice=useStudioVoice(),[lessonPlaying,setLessonPlaying]=useState(false);
   // 도입 화면: 처음부터 볼 때만(이어 보기·장면 지정·이어 듣기로 넘어온 강은 생략). 교수가 없는 강의는 띄우지 않는다.
   const [intro,setIntro]=useState<'pending'|'open'|'done'>('pending'),startLesson=useRef<()=>void>(()=>{});

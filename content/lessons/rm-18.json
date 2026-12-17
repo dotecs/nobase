@@ -14,7 +14,7 @@
       "title": "x축 대칭이동",
       "tag": "derive",
       "headline": {
-        "eyebrow": "18강 · 그래프의 대칭이동",
+        "eyebrow": "그래프의 대칭이동",
         "title": "x축으로 뒤집으면\ny 대신 −y",
         "accent": "−y",
         "subtitle": "x좌표는 그대로, y좌표의 부호가 바뀐다",
@@ -174,7 +174,7 @@
       "title": "y축 대칭이동",
       "tag": "derive",
       "headline": {
-        "eyebrow": "18강 · 그래프의 대칭이동",
+        "eyebrow": "그래프의 대칭이동",
         "title": "y축으로 뒤집으면\nx 대신 −x",
         "accent": "−x",
         "subtitle": "y좌표는 그대로, x좌표의 부호가 바뀐다",
@@ -309,7 +309,7 @@
       "title": "대칭이동 정리",
       "tag": "derive",
       "headline": {
-        "eyebrow": "18강 · 그래프의 대칭이동",
+        "eyebrow": "그래프의 대칭이동",
         "title": "뒤집히는 좌표의 부호를\n미리 바꿔 넣는다",
         "accent": "미리",
         "subtitle": "x축 대칭은 −y, y축 대칭은 −x",

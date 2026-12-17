@@ -1,8 +1,8 @@
 import {buildStudyMap} from './study-map';
 import {StudyMapMenu} from '@/components/studio/LessonTopBar';
 import {describe,it,expect} from 'vitest';
-import {readFileSync,existsSync} from 'node:fs';
-import {LESSON_BGM_IDS,SHIPPED_PROFESSOR_IDS,professorCaptionTint,professorLessonMusic} from '@/lib/learn/professors/assets';
+import {readFileSync} from 'node:fs';
+import {SHIPPED_PROFESSOR_IDS,professorCaptionTint} from '@/lib/learn/professors/assets';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {Transport} from '@/components/studio/Transport';
 import {LessonNavigation} from '@/components/studio/LessonNavigation';
@@ -132,9 +132,7 @@ describe('강의 중 배경음악',()=>{
   expect(viewer.split('<StudioSoundtrack').length).toBe(2);
  });
  it('강의용 곡이 있으면 그것을, 없으면 도입 곡을 쓴다',()=>{
-  expect(viewer).toContain('const lessonMusic=host?.lessonMusic??host?.music;');
-  for(const id of LESSON_BGM_IDS){expect(professorLessonMusic(id)).toBe(`/learn/professors/${id}/bgm-v1.mp3`);expect(existsSync('public'+professorLessonMusic(id))).toBe(true);}
-  expect(professorLessonMusic('nobody')).toBeUndefined();
+  expect(viewer).toContain('const lessonMusic=host?.bgm??host?.music;');
  });
 });
 

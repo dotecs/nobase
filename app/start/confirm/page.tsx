@@ -69,6 +69,21 @@ export default async function ConfirmPage({ searchParams }: ConfirmPageProps) {
 
   const isAlreadyEnrolled = hasEnrollment === 'true';
 
+  // 유료 기수는 링크만으로 등록할 수 없다(071 마이그레이션). 결제 확인 후 관리자가 등록한다.
+  if (!isAlreadyEnrolled && cohort.price !== 0) {
+    return (
+      <ErrorPage
+        icon="link"
+        title="결제 확인 후 등록되는 과정입니다"
+        description="이 과정은 결제가 확인되면 수강이 열립니다. 과정 페이지에서 신청하시거나, 이미 결제하셨다면 문의해 주세요."
+        primaryAction={{
+          label: '과정 보러 가기',
+          href: `/courses/${course.id}`,
+        }}
+      />
+    );
+  }
+
   return (
     <ConfirmClient
       user={{

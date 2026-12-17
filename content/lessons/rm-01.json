@@ -15,7 +15,7 @@
       "id": "s1",
       "title": "정수",
       "headline": {
-        "eyebrow": "1강 · 수 체계",
+        "eyebrow": "수 체계",
         "title": "정수",
         "accent": "정수",
         "subtitle": "0을 기준으로 1만큼씩 떨어진 수"
@@ -288,7 +288,7 @@
       "id": "s2",
       "title": "유리수",
       "headline": {
-        "eyebrow": "1강 · 수 체계",
+        "eyebrow": "수 체계",
         "title": "유리수",
         "accent": "유리수",
         "subtitle": "분모·분자가 정수인 분수로 쓸 수 있는 수"
@@ -633,7 +633,7 @@
       "id": "s3",
       "title": "무리수",
       "headline": {
-        "eyebrow": "1강 · 수 체계",
+        "eyebrow": "수 체계",
         "title": "무리수",
         "accent": "무리수",
         "subtitle": "순환하지 않는 무한소수"
@@ -947,7 +947,7 @@
       "id": "s4",
       "title": "실수",
       "headline": {
-        "eyebrow": "1강 · 수 체계",
+        "eyebrow": "수 체계",
         "title": "실수",
         "accent": "실수",
         "subtitle": "수직선 전체를 이루는 수"
@@ -1189,7 +1189,7 @@
       "id": "s5",
       "title": "실수의 가장 중요한 성질",
       "headline": {
-        "eyebrow": "1강 · 수 체계",
+        "eyebrow": "수 체계",
         "title": "(실수)² ≥ 0",
         "accent": "≥ 0",
         "subtitle": "어떤 실수든 제곱하면 0보다 크거나 같다"
@@ -1302,7 +1302,7 @@
       "id": "s6",
       "title": "실수의 분류",
       "headline": {
-        "eyebrow": "1강 · 수 체계",
+        "eyebrow": "수 체계",
         "title": "실수의 분류",
         "accent": "분류",
         "subtitle": "이 그림 하나가 오늘 내용의 전부"

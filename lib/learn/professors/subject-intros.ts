@@ -44,6 +44,8 @@ export function professorSubjectIntro(id:string){
  return {...profile,portrait:'/learn/professors/'+id+'/portrait-v1.webp',voice:COVER_VOICE[id]??professorIntroVoice(id)?.src,music:INTRO_MUSIC[id]};
 }
 
+/** 비로그인으로 여는 무료 강의(rm-01~05)에서 강의 중 되풀이하는 곡. 등록부 music.bgm과 같아야 한다. */
+export const GUEST_LESSON_MUSIC=['/learn/professors/maren/bgm-v1.mp3'];
 /** Exact shipped audio allowlist for unauthenticated subject introductions. */
 export const PUBLIC_SUBJECT_INTRO_AUDIO=Object.keys(PROFILES).flatMap(id=>[professorIntroVoice(id)?.src,COVER_VOICE[id],INTRO_MUSIC[id]].filter((src):src is string=>!!src));
 

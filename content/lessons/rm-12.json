@@ -16,7 +16,7 @@
       "title": "함수는 공장",
       "tag": "define",
       "headline": {
-        "eyebrow": "12강 · 함수의 정의",
+        "eyebrow": "함수의 정의",
         "title": "함수는\n재료를 결과물로 바꾸는 공장",
         "accent": "공장",
         "subtitle": "재료(input)를 넣으면 결과물(output)이 나온다",
@@ -149,7 +149,7 @@
       "title": "정의역·공역·치역",
       "tag": "define",
       "headline": {
-        "eyebrow": "12강 · 함수의 정의",
+        "eyebrow": "함수의 정의",
         "title": "정의역 · 공역 · 치역",
         "accent": "치역",
         "subtitle": "재료의 집합, 예상한 결과의 집합, 실제 결과의 집합",
@@ -278,7 +278,7 @@
       "title": "대응과 치역",
       "tag": "derive",
       "headline": {
-        "eyebrow": "12강 · 함수의 정의",
+        "eyebrow": "함수의 정의",
         "title": "화살표가 가리키는 것이\n대응",
         "accent": "대응",
         "subtitle": "실제로 화살표를 받은 원소만 모으면 치역",
@@ -575,7 +575,7 @@
       "title": "함수가 될 조건 ①",
       "tag": "derive",
       "headline": {
-        "eyebrow": "12강 · 함수의 정의",
+        "eyebrow": "함수의 정의",
         "title": "함수가 될 조건 ①\n모든 원소가 참여",
         "accent": "모든 원소",
         "subtitle": "정의역에 대응에서 빠진 원소가 있으면 함수가 아니다",
@@ -790,7 +790,7 @@
       "title": "함수가 될 조건 ②",
       "tag": "derive",
       "headline": {
-        "eyebrow": "12강 · 함수의 정의",
+        "eyebrow": "함수의 정의",
         "title": "함수가 될 조건 ②\n결과값은 오직 하나",
         "accent": "오직 하나",
         "subtitle": "한 원소에서 화살표가 둘 나가면 함수가 아니다",
@@ -1037,7 +1037,7 @@
       "title": "함수의 표현 f(x)",
       "tag": "define",
       "headline": {
-        "eyebrow": "12강 · 함수의 정의",
+        "eyebrow": "함수의 정의",
         "title": "f(x)는\n하나의 기호",
         "accent": "f(x)",
         "subtitle": "x를 미지수로 쓰는 식, x 자리에 오는 것을 대입하라는 뜻",
@@ -1189,7 +1189,7 @@
       "title": "x 자리에 대입하기",
       "tag": "example",
       "headline": {
-        "eyebrow": "12강 · 함수의 정의",
+        "eyebrow": "함수의 정의",
         "title": "x 자리에\n그대로 넣는다",
         "accent": "그대로",
         "subtitle": "숫자든 문자든 식이든 x 자리에 통째로 대입",
