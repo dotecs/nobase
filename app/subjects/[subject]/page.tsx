@@ -17,6 +17,7 @@ import { IntroAudio } from './IntroAudio';
 import { SubjectJourney } from './SubjectJourney';
 import { AbilityRoutes } from './AbilityRoutes';
 import abilityData from '@/content/curricula/abilities.json';
+import { unitCover } from '@/lib/learn/professors/assets';
 import iconData from '@/content/curricula/ability-icons.json';
 import styles from './subject.module.css';
 type Props={params:Promise<{subject:string}>};
@@ -40,7 +41,7 @@ export default async function SubjectPage({params}:Props){
  const topicKeys=new Set(panel.subject.units.flatMap(unit=>unit.topics.map(topic=>topic.key)));
  const abilities=abilityData.abilities.filter(ability=>topicKeys.has(ability.topic));
  const icons=new Set<string>(iconData.icons);
- const abilityGroups=panel.subject.units.map(unit=>{const keys=new Set(unit.topics.map(topic=>topic.key));return {id:unit.id,title:unit.title,abilities:abilities.filter(ability=>keys.has(ability.topic)).map(ability=>({...ability,label:ability.label??ability.text,icon:icons.has(ability.id)?'/learn/abilities/'+ability.id+'.webp':null}))};});
+ const abilityGroups=panel.subject.units.map(unit=>{const keys=new Set(unit.topics.map(topic=>topic.key));return {id:unit.id,title:unit.title,cover:unitCover(unit.id)??null,abilities:abilities.filter(ability=>keys.has(ability.topic)).map(ability=>({...ability,label:ability.label??ability.text,icon:icons.has(ability.id)?'/learn/abilities/'+ability.id+'.webp':null}))};});
  const [user,profileData]=await Promise.all([getUser(),getProfile()]);
  const profile=profileData as Profile|null;
  return <>

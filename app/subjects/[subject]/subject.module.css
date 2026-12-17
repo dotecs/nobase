@@ -35,3 +35,6 @@
 /* Programmatic focus restoration must not leave a keyboard ring after pointer navigation. */
 .atlas[data-input='pointer'] button:focus-visible,.atlas[data-input='pointer'] a:focus-visible{outline:none}
 .atlasGroup:focus-visible{border-radius:8px;outline-offset:1px}
+
+/* 단원 상세 머리의 대단원 그림 */
+.unitCover{flex:none;width:96px;height:54px;border-radius:8px;object-fit:cover}

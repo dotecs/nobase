@@ -1,4 +1,5 @@
 import type { AbilityState } from '../types';
+import { unitCover } from '../professors/assets';
 import { MASTER, LESSON_TOPICS } from './master';
 import { routeAbilityLabel, routeLessonAbilities, type RouteAbilityState } from './route';
 import type { CurriculumView } from './curriculum';
@@ -11,7 +12,7 @@ import type { CurriculumView } from './curriculum';
 export type StudyMapAbility = { label: string; state: RouteAbilityState };
 export type StudyMapLesson = { id: string; title: string; available: boolean; completed: boolean; current: boolean; abilities: StudyMapAbility[] };
 export type StudyMapTopic = { title: string; lessons: StudyMapLesson[] };
-export type StudyMapUnit = { no: number; title: string; topics: StudyMapTopic[] };
+export type StudyMapUnit = { no: number; title: string; /** 대단원 그림 */ cover?: string; topics: StudyMapTopic[] };
 export type StudyMapSubject = {
   id: string; title: string; optional: boolean; /** 지금 듣는 강의가 든 과목 */ current: boolean;
   /** 볼 수 있는 강의 수 / 그중 다 본 강의 수 */ lessons: number; done: number; /** 이 과목에서 다음에 들을 강의(없으면 준비 중인 과목) */ next?: string;
@@ -40,7 +41,7 @@ export function buildStudyMap({ course, lessonId, states = {}, hosts = {}, bySub
   const byTopic = new Map<string, StudyMapLesson[]>();
   for (const entry of unique) { const key = LESSON_TOPICS[entry.id]?.[0]; if (key) byTopic.set(key, [...(byTopic.get(key) ?? []), lesson(entry)]); }
   const subjects = MASTER.map(subject => {
-    const units = subject.units.map(unit => ({ no: unit.no, title: unit.title, topics: unit.topics.map(topic => ({ title: topic.title, lessons: byTopic.get(topic.key) ?? [] })) }));
+    const units = subject.units.map(unit => ({ no: unit.no, title: unit.title, cover: unitCover(unit.id), topics: unit.topics.map(topic => ({ title: topic.title, lessons: byTopic.get(topic.key) ?? [] })) }));
     const all = units.flatMap(unit => unit.topics.flatMap(topic => topic.lessons)), open = all.filter(entry => entry.available);
     return {
       id: subject.id, title: subject.title, optional: subject.optional, current: all.some(entry => entry.current), lessons: open.length, done: open.filter(entry => entry.completed).length,
