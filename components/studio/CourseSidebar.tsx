@@ -1,12 +1,9 @@
 'use client';
-import {useEffect,useState} from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {LessonText} from '@/components/learn/lesson/LessonText';
-import {FiCheck,FiPlay} from 'react-icons/fi';
 import type {Lesson} from '@/lib/learn/lessons/schema';
 import type {CurriculumView} from '@/lib/learn/lessons/curriculum';
-import {parseResume,type LessonResume} from '@/lib/learn/lessons/lesson-clock';
 import {formatTimelineTime} from '@/lib/learn/lessons/timeline';
 import type {LessonRoute} from '@/lib/learn/lessons/route';
 import {LessonThumbnail} from '@/components/learn/lesson/LessonThumbnail';
