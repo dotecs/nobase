@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import Header from '@/components/Header/Header';
+import SectionNav from '@/components/SectionNav/SectionNav';
+import { getCourseNavigation } from '@/lib/course-navigation';
 import { getUser, getProfile } from '@/lib/supabase-server';
 import type { Profile } from '@/lib/database.types';
 import { freePacks } from '@/lib/learn/lessons/packs';
@@ -35,6 +37,7 @@ export default async function FreeLessonsPage({ searchParams }: { searchParams: 
   </li>;
   return <div className={styles.page}>
     <Header glassHeader userName={profile?.name || user?.email} isLoggedIn={!!user} userRole={profile?.role} />
+    <SectionNav {...getCourseNavigation({ id: 'n-training', slug: 'n-training', title: '뇌지컬 트레이닝' })} />
     <main className={styles.main}>
       <section className={styles.hero}>
         <p className={styles.eyebrow}>무료 강의 · 뿌리깊은수학</p>

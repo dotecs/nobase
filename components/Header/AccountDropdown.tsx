@@ -58,7 +58,7 @@ export default function AccountDropdown({ userName, userRole, onLogout }: {
   return <div ref={root} className={styles.root}>
     <button ref={trigger} type="button" className={styles.trigger} aria-label={`${name} 계정 메뉴`}
       aria-expanded={open} aria-controls={id} onClick={() => setOpen(value => !value)}>
-      <span className={styles.avatar} aria-hidden="true">{initial}</span>
+      <span className={styles.avatar} aria-hidden="true">{initial}</span><span className={styles.triggerName}>{name}</span>
     </button>
     {open && <div ref={panel} id={id} className={styles.panel} role="region" aria-label="계정 설정">
       <div className={styles.identity}><span className={styles.avatar} aria-hidden="true">{initial}</span><div className={styles.details}>

@@ -2,9 +2,17 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { FiArrowLeft, FiArrowUpRight, FiArrowDown } from 'react-icons/fi';
-import { SUBJECT_PANELS,subjectPanel } from '@/lib/learn/subjects';
+import { FiArrowUpRight, FiArrowDown } from 'react-icons/fi';
+import Header from '@/components/Header/Header';
+import SectionNav from '@/components/SectionNav/SectionNav';
+import { getUser,getProfile } from '@/lib/supabase-server';
+import type { Profile } from '@/lib/database.types';
+import { getCourseNavigation } from '@/lib/course-navigation';
+import { getPreviewCourse } from '@/lib/course-preview';
+import { subjectPanel } from '@/lib/learn/subjects';
 import { professorSubjectIntro } from '@/lib/learn/professors/subject-intros';
+import { FREE_GUEST_LESSON_ID } from '@/lib/learn/lessons/free-access';
+import { FreeLessons,lessonHref } from './FreeLessons';
 import { IntroAudio } from './IntroAudio';
 import { SubjectJourney } from './SubjectJourney';
 import { AbilityRoutes } from './AbilityRoutes';
@@ -22,29 +30,35 @@ const guidance:Record<string,{aim:string;audience:string;preparation:string;befo
  multi:{aim:'여러 변수가 함께 변하는 함수와 공간을 탐구합니다.',audience:'한 변수의 미적분에서 곡면과 벡터장으로 확장하고 싶은 분',preparation:'미분·적분과 벡터의 기초를 먼저 익혀두세요.',before:['diff','integ','linalg']},
  engmath:{aim:'미분방정식과 변환으로 변화하는 현상을 수학으로 표현합니다.',audience:'미분방정식, 라플라스 변환과 푸리에 해석을 배우고 싶은 분',preparation:'미적분과 행렬·연립방정식의 기초가 도움이 돼요.',before:['diff','integ','linalg']},
 };
-export const generateStaticParams=()=>SUBJECT_PANELS.map(panel=>({subject:panel.id}));
 export async function generateMetadata({params}:Props):Promise<Metadata>{const panel=subjectPanel((await params).subject);return{title:panel?.title??'과목을 찾을 수 없습니다'};}
 export default async function SubjectPage({params}:Props){
  const panel=subjectPanel((await params).subject);if(!panel)notFound();
  const professor=professorSubjectIntro(panel.professor);if(!professor)notFound();
  const info=guidance[panel.id];
+ // 무료로 공개하는 과목은 수학 기초뿐이다.
+ const isFree=panel.id==='basic';
  const topicKeys=new Set(panel.subject.units.flatMap(unit=>unit.topics.map(topic=>topic.key)));
  const abilities=abilityData.abilities.filter(ability=>topicKeys.has(ability.topic));
  const icons=new Set<string>(iconData.icons);
  const abilityGroups=panel.subject.units.map(unit=>{const keys=new Set(unit.topics.map(topic=>topic.key));return {id:unit.id,title:unit.title,abilities:abilities.filter(ability=>keys.has(ability.topic)).map(ability=>({...ability,label:ability.label??ability.text,icon:icons.has(ability.id)?'/learn/abilities/'+ability.id+'.webp':null}))};});
- return <main className={styles.cover}>
+ const [user,profileData]=await Promise.all([getUser(),getProfile()]);
+ const profile=profileData as Profile|null;
+ return <>
+ <Header isLoggedIn={!!user} userName={profile?.name||user?.email} userRole={profile?.role}/>
+ <SectionNav sticky={false} {...getCourseNavigation(getPreviewCourse('transfer-math')!)}/>
+ <main className={styles.cover}>
   <div className={styles.backdrop} aria-hidden="true"><Image src={panel.cover.src} unoptimized fill priority sizes="100vw" alt="" className={styles.coverImage}/><div className={styles.coverShade}/></div>
-  <header className={styles.coverNav}><Link href="/subjects"><FiArrowLeft aria-hidden="true"/>전체 과목</Link><Link href="/" aria-label="노베이스 홈"><Image src="/brand/symbol.svg" alt="" width={22} height={29} className={styles.symbol}/></Link></header>
   <div className={styles.coverLayout} id="intro">
    <section className={styles.coverCopy} aria-labelledby="subject-title">
     <p className={styles.kicker}>{professor.name} 교수의</p><h1 id="subject-title">{panel.title}</h1>
     <p className={styles.professorIntro}>{professor.intro}</p>
     <IntroAudio key={panel.id} voiceSrc={professor.voice} musicSrc={professor.music}/>
+    {isFree&&<div className={styles.coverStart}><Link className={styles.enter} href={lessonHref(FREE_GUEST_LESSON_ID)}>무료 1강 바로 보기<FiArrowUpRight aria-hidden="true"/></Link></div>}
     <a className={styles.scrollCue} href="#overview">이 수업의 여정<FiArrowDown aria-hidden="true"/></a>
    </section>
    <figure className={styles.portraitCard}><div className={styles.portraitImage}><Image src={professor.portrait} alt={professor.name+' 교수'} unoptimized fill priority sizes="(max-width: 600px) 116px, 320px"/></div><figcaption><span>담당 교수</span><strong>{professor.name}</strong></figcaption></figure>
   </div>
-  <nav className={styles.chapterNav} aria-label="과목 소개 구간"><a href="#intro">인사말</a><a href="#overview">수업 소개</a><a href="#abilities">능력과 학습 루트</a><a href="#enrollment">수강 안내</a></nav>
+  <nav className={styles.chapterNav} aria-label="과목 소개 구간"><a href="#intro">인사말</a><a href="#overview">수업 소개</a><a href="#abilities">능력과 학습 루트</a><a href="#enrollment">{isFree?'무료 강의':'수강 안내'}</a></nav>
   <SubjectJourney>
    <section id="overview" data-scene className={styles.scene} aria-labelledby="overview-title"><div className={styles.sceneContent}>
     <p className={styles.kicker}>01 / ABOUT THE COURSE</p><h2 id="overview-title">{info.aim}</h2>
@@ -57,14 +71,14 @@ export default async function SubjectPage({params}:Props){
     <AbilityRoutes groups={abilityGroups} subject={panel.id}/>
    </div></section>
    <section id="enrollment" data-scene className={styles.scene} aria-labelledby="enrollment-title"><div className={styles.sceneContent}>
-    <p className={styles.kicker}>03 / YOUR NEXT STEP</p><h2 id="enrollment-title">{panel.id==='basic'?'첫 수업에서 만나요.':'다음 배움을 준비합니다.'}</h2>
-    <p className={styles.sectionLead}>{panel.id==='basic'?'공개 강의에서 설명과 수업의 흐름을 먼저 경험해 보세요.':'지금은 과목의 학습 범위를 먼저 살펴볼 수 있어요. 강의 공개 일정은 준비 중입니다.'}</p>
-    {panel.id==='basic'&&<Link className={styles.enter} href="/free">공개 강의 보기<FiArrowUpRight aria-hidden="true"/></Link>}
+    <p className={styles.kicker}>03 / YOUR NEXT STEP</p><h2 id="enrollment-title">{isFree?'첫 수업에서 만나요.':'다음 배움을 준비합니다.'}</h2>
+    <p className={styles.sectionLead}>{isFree?'무료 강의에서 설명과 수업의 흐름을 먼저 경험해 보세요.':'지금은 과목의 학습 범위를 먼저 살펴볼 수 있어요. 강의 공개 일정은 준비 중입니다.'}</p>
+    {isFree&&<FreeLessons userId={user?.id??null}/>}
     <p className={styles.availability}>전체 강의 수·학습 시간과 수강 조건은 확정 후 안내합니다.</p>
     <Link className={styles.returnLink} href="/subjects">다른 과목 둘러보기<FiArrowUpRight aria-hidden="true"/></Link>
    </div></section>
   </SubjectJourney>
- </main>;
+ </main></>;
 }
 
 

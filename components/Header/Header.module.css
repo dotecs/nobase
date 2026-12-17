@@ -335,3 +335,78 @@
 .sidebarFooter button.sidebarLink { width: 100%; border: 0; background: transparent; text-align: left; cursor: pointer; font: inherit; color: var(--color-error); }
 .sidebarFooter button:disabled { cursor: wait; opacity: .6; }
 .sidebarFooter [role="alert"] { color: var(--color-error); font-size: 14px; }
+
+/* ── 메뉴 구조: 상단 바에는 최상위 글자만, 모바일 메뉴와 PC 사이드바에는 아이콘과 하위 메뉴까지 보여 준다. ── */
+.group, .items { display: contents; }
+.items, .children { margin: 0; padding: 0; list-style: none; }
+.groupTitle, .nav .children, .menuIcon, .themeRow > span { display: none; }
+.themeRow > button { color: var(--color-text); }
+
+.sidebarNav .group, .sidebarNav .items, .sidebarNav .children { display: block; }
+.sidebarNav .groupTitle { display: block; margin: 0; padding: 12px var(--space-5) 6px; color: var(--color-text-secondary); font-size: 12px; font-weight: 600; }
+.sidebarLink { gap: 12px; }
+.sidebarLink .menuIcon { display: block; flex-shrink: 0; width: 20px; height: 20px; }
+.sidebarLink[data-depth] { padding-block: 12px; }
+.sidebarLink[data-depth='0'] { font-weight: 600; }
+.sidebarLink:is([data-depth='1'], [data-depth='2']) { box-sizing: border-box; height: 44px; gap: 10px; color: var(--color-text-secondary); font-weight: 500; }
+.sidebarLink[data-depth='1'] { padding-left: 50px; font-size: 15px; }
+.sidebarLink[data-depth='2'] { padding-left: 78px; font-size: 14px; }
+/* 하위 메뉴 연결선: 상위 아이콘 한가운데에서 내려와 각 항목으로 꺾인다. PC 사이드바도 같은 선을 쓴다. */
+.children > li { position: relative; }
+.children > li::before, .children > li::after { content: ''; position: absolute; left: var(--branch-x); background: var(--branch-color); pointer-events: none; }
+.children > li::before { top: 0; bottom: 0; width: 1px; }
+.children > li:last-child::before { bottom: auto; height: var(--branch-y); }
+.children > li::after { top: var(--branch-y); width: var(--branch-w); height: 1px; }
+.sidebarNav { --branch-color: var(--color-border); --branch-y: 22px; --branch-w: 12px; }
+.sidebarNav .children { --branch-x: 30px; }
+.sidebarNav .children .children { --branch-x: 58px; }
+.sidebarLink:is([data-depth='1'], [data-depth='2']) .menuIcon { width: 16px; height: 16px; }
+.sidebarLink[data-depth][data-trail] { color: var(--color-text); font-weight: 600; }
+.sidebarLink[data-depth].sidebarLinkActive { color: var(--color-primary); }
+
+/* ── PC 메인 사이드바: 평소에는 아이콘만, 마우스를 올리거나 키보드로 들어가면 본문 위로 펼친다. ──
+   접힌 폭(--main-rail-width)은 globals.css에 있다. --open(0/1) 하나로 폭·글자·들여쓰기를 함께 움직이고, 세로 위치는 바꾸지 않는다. */
+@media (min-width: 1101px) and (hover: hover) {
+  .header.rail { --open: 0; position: fixed; inset: 0 auto 0 0; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; width: calc(var(--main-rail-width) + 192px * var(--open)); height: auto; padding: 16px 9px 12px 10px; overflow: hidden; background: #171b1c; border: 0; border-right: 1px solid #ffffff12; box-shadow: 0 0 32px rgb(0 0 0 / calc(45% * var(--open))); color: #b6bcb7; -webkit-backdrop-filter: none; backdrop-filter: none; transition: width .2s cubic-bezier(.2,.7,.2,1) .08s, box-shadow .2s .08s; }
+  .header.rail:hover { --open: 1; }
+  .header.rail:has(:focus-visible) { --open: 1; }
+  .header.rail:has(.userSection [aria-expanded='true']) { --open: 1; }
+  .header.rail::before { display: none; }
+
+  .rail .logo { box-sizing: border-box; width: 154px; height: 44px; padding-left: 10px; border-radius: 10px; }
+  .header.rail .logo img { filter: brightness(0) invert(1); }
+  .header.rail .logo img:first-child { opacity: var(--open); transition: opacity .15s .08s; }
+
+  .rail .nav { flex: 1; flex-direction: column; align-items: stretch; gap: 0; min-height: 0; overflow: hidden auto; scrollbar-width: none; }
+  .rail .nav::-webkit-scrollbar { display: none; }
+  .rail .group, .rail .items, .rail .nav .children { display: block; }
+  .rail .groupTitle { position: relative; display: flex; align-items: center; flex-shrink: 0; height: 32px; margin: 4px 0 0; padding-left: 12px; color: #8d9591; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .rail .groupTitle::before { content: ''; position: absolute; left: 11px; width: 22px; height: 1px; background: #ffffff24; opacity: calc(1 - var(--open)); transition: opacity .15s .08s; }
+
+  .rail .navLink { box-sizing: border-box; display: flex; align-items: center; gap: 14px; height: 42px; padding: 0 11px; border: 1px solid transparent; border-radius: 10px; color: inherit; font-size: 15px; font-weight: 500; white-space: nowrap; text-decoration: none; transition: color .18s, background-color .18s, border-color .18s; }
+  .rail .menuIcon { display: block; flex-shrink: 0; width: 20px; height: 20px; stroke-width: 1.7; }
+  .rail :is(.navLink, .groupTitle, .themeRow) > span { opacity: var(--open); transition: opacity .15s .08s; }
+  .rail .navLink[data-depth='0'] { color: #e2e5e1; font-weight: 600; }
+  /* 하위 메뉴: 접혔을 때는 옅은 바탕으로 한 덩어리로 묶고, 펼치면 깊이만큼 들여 연결선으로 잇는다. */
+  .rail .nav { --branch-color: rgb(255 255 255 / calc(24% * var(--open))); --branch-y: 18px; --branch-w: 6px; }
+  .rail .children { --branch-x: 22px; margin-bottom: 6px; border-radius: 10px; background: rgb(255 255 255 / calc(6% * (1 - var(--open)))); transition: background-color .2s .08s; }
+  .rail .children .children { --branch-x: 50px; margin-bottom: 0; }
+  .rail .children > li::before, .rail .children > li::after { transition: background-color .2s .08s; }
+  .rail .navLink:is([data-depth='1'], [data-depth='2']) { gap: 10px; height: 36px; margin-left: calc(28px * var(--open)); color: #a3aaa6; font-size: 14px; transition: margin-left .2s cubic-bezier(.2,.7,.2,1) .08s, color .18s, background-color .18s, border-color .18s; }
+  .rail .navLink[data-depth='2'] { margin-left: calc(56px * var(--open)); font-size: 13px; }
+  .rail .navLink:is([data-depth='1'], [data-depth='2']) .menuIcon { width: 16px; height: 16px; margin: 0 2px; }
+  .rail .navLink[data-depth='2'] .menuIcon { width: 14px; height: 14px; margin: 0 3px; }
+  .rail .navLink[data-depth][data-trail] { color: #ead6b6; }
+  .rail .navLink[data-depth]:hover { background: #ffffff0c; color: #fff4e1; }
+  .rail .navLink[data-depth][aria-current] { background: #ead6b61c; border-color: #ead6b633; color: #ead6b6; }
+
+  .rail .userSection { flex-direction: column; align-items: stretch; gap: 4px; flex-shrink: 0; padding-top: 10px; border-top: 1px solid #ffffff16; }
+  .rail .themeRow { display: flex; align-items: center; gap: 4px; height: 44px; padding-left: 2px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+  .rail .themeRow > span { display: block; }
+  .rail .themeRow > button { flex-shrink: 0; background: transparent; border-color: transparent; color: inherit; }
+  .rail .themeRow > button:hover { background: #ffffff14; transform: none; }
+  .header.rail :is(a, button):focus-visible { outline: 2px solid #ead6b6; outline-offset: -2px; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header.rail, .header.rail .logo img:first-child, .rail .navLink[data-depth], .rail .children, .rail .children > li::before, .rail .children > li::after, .rail .groupTitle::before, .rail :is(.navLink, .groupTitle, .themeRow) > span { transition: none; }
+}

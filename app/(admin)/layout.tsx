@@ -25,7 +25,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <Header userName={profile?.name || user?.email} isLoggedIn={true} userRole={profile?.role} />
+      <Header variant="bar" userName={profile?.name || user?.email} isLoggedIn={true} userRole={profile?.role} />
       <div className={styles.shell}>
         <AdminSidebar counts={counts} />
         <div className={styles.content}><AudioQueueProvider>{children}</AudioQueueProvider></div>

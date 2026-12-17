@@ -12,6 +12,7 @@
 .subjects td { color: var(--color-text-secondary); }
 .subjects .available { background: var(--landing-tint); }
 .subjects .available th, .subjects .status { color: var(--color-primary); font-weight: 700; }
+.subjectsAction { margin-bottom: 40px; }
 .ability { display: flex; align-items: flex-start; gap: 10px; }
 .ability svg { flex-shrink: 0; margin-top: 5px; color: var(--color-primary); }
 @media (max-width: 700px) {
