@@ -151,6 +151,15 @@ describe('맨 위 바의 수강 지도',()=>{
   expect(basic.current).toBe(false);expect(basic).toMatchObject({lessons:1,done:1,next:'rm-01'});
   expect(map.subjects.find(s=>s.id==='integ')).toMatchObject({lessons:0,next:undefined});
  });
+ it('환승수학에서는 상품 이름을 교수와 과목으로 적고, 진도도 그 과목만 센다',()=>{
+  const hosts={basic:{professor:'마렌 토브'},func:{professor:'리오 벨렌'}};
+  const basic=buildStudyMap({course,lessonId:'rm-01',hosts,bySubject:true}),func=buildStudyMap({course,lessonId:'rm-21',hosts,bySubject:true});
+  expect(basic.product).toEqual({title:'마렌 토브의 수학 기초',lessons:1,done:1});
+  expect(func.product).toEqual({title:'리오 벨렌의 기본 함수',lessons:2,done:0});
+  expect(buildStudyMap({course,lessonId:'rm-01',bySubject:true}).product.title).toBe('수학 기초');
+  const html=renderToStaticMarkup(<StudyMapMenu map={basic}/>);
+  expect(html).toContain('<b>마렌 토브의 수학 기초</b><small>1강 중 1강 완료</small>');expect(html).not.toContain('뿌리');
+ });
  it('강의는 대단원 아래에 능력과 함께 놓이고, 열리지 않은 강의는 준비 중이다',()=>{
   const lessons=map.subjects.find(s=>s.id==='func')!.units.flatMap(u=>u.topics.flatMap(t=>t.lessons));
   expect(lessons.map(l=>l.id).sort()).toEqual(['func-02-06','rm-21','rm-22-1']);
