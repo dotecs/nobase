@@ -34,9 +34,9 @@ async function abilityStates(userId:string|null):Promise<Record<string,AbilitySt
  return {};
 }
 
-/** 맨 위 바의 수강 지도(수강 상품 · 전 과목 · 과정 · 능력). 읽기만 하고, 실패하면 지도 없이 연다. */
-export async function loadStudyMap(lessonId:string,course:CurriculumView|undefined,userId:string|null):Promise<StudyMap|undefined>{
+/** 맨 위 바의 수강 지도(수강 상품 · 전 과목 · 과정 · 능력). 읽기만 하고, 실패하면 지도 없이 연다. bySubject면 상품 이름을 교수와 과목으로 적는다(환승수학). */
+export async function loadStudyMap(lessonId:string,course:CurriculumView|undefined,userId:string|null,bySubject=false):Promise<StudyMap|undefined>{
  if(!course)return undefined;
  const [states,hosts]=await Promise.all([abilityStates(userId),subjectHosts()]);
- return buildStudyMap({course,lessonId,states,hosts});
+ return buildStudyMap({course,lessonId,states,hosts,bySubject});
 }

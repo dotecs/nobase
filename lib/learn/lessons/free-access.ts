@@ -46,4 +46,5 @@ export async function lessonUserId(lessonId?: string): Promise<string | null> {
   return (await hasLearnAccess(user.id)).granted ? user.id : null;
 }
 
-export const lessonLoginHref = (lessonId: string) => `/login?returnTo=${encodeURIComponent('/learn/lesson/' + lessonId)}`;
+/** 로그인한 뒤 같은 강의로 돌아온다. 팩을 골라 왔으면 그 팩도 함께 돌려준다. */
+export const lessonLoginHref = (lessonId: string, packId?: string) => `/login?returnTo=${encodeURIComponent('/learn/lesson/' + lessonId + (packId ? '?pack=' + encodeURIComponent(packId) : ''))}`;
