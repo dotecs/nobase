@@ -77,7 +77,7 @@ FAQ 페이지는 따로 두지 않는다. 같은 답을 두 곳에서 고치게 
 
 | 출발 | 도착 | 방식 |
 |---|---|---|
-| 꼬리말 | `/ssit` | 링크 "SSIT 안내" 1개 추가 |
+| 꼬리말 | `/ssit` | 링크 "SSIT HUB" 1개 추가 |
 | `/courses/n-training`의 FAQ | `/ssit/admission` | 질문 1개 추가 |
 | `/ssit`, `/ssit/admission` | `/ssit/prepare` | 본문 끝 링크 |
 | `/ssit/prepare` | `/free` | 주 버튼. 1~5강은 로그인 없이 볼 수 있다 |

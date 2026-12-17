@@ -19,7 +19,7 @@ export function DetailFrame({ page, rows, summary, links, children }: FrameProps
   const refs = Array.from(new Set(rows.flatMap(row => row.sources)), source);
   return <Shell page={page}>
     <nav className={s.breadcrumb} aria-label="현재 위치">
-      <ol><li><Link prefetch={false} href="/ssit">SSIT 안내</Link></li><li aria-current="page">{page.menu}</li></ol>
+      <ol><li><Link prefetch={false} href="/ssit">SSIT HUB</Link></li><li aria-current="page">{page.menu}</li></ol>
     </nav>
     <h1>{page.title}</h1>
     <p className={s.intro}>{page.intro}</p>

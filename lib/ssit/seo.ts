@@ -21,7 +21,7 @@ export function jsonLd(page: Page) {
   const breadcrumb = {
     '@type': 'BreadcrumbList',
     itemListElement: trail.map((item, index) => ({
-      '@type': 'ListItem', position: index + 1, name: item.slug ? item.menu : 'SSIT 안내', item: canonical(item),
+      '@type': 'ListItem', position: index + 1, name: item.slug ? item.menu : 'SSIT HUB', item: canonical(item),
     })),
   };
   const article = {
