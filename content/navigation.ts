@@ -38,8 +38,8 @@ export const mainNavigation: MainNavigationGroup[] = [
       })) },
     { label: '학습 커뮤니티', icon: FiUsers, children: [
       { label: '환승안내소', href: TRANSFERDESK_ORIGIN, icon: FiCompass },
-      // 이름은 가제. SSIT 정보 페이지(/ssit)를 공개할 때 comingSoon을 지운다.
-      { label: 'SSIT HUB', href: '/ssit', icon: FiInfo, comingSoon: true },
+      // 이름은 가제.
+      { label: 'SSIT HUB', href: '/ssit', icon: FiInfo },
     ] },
   ] },
   { title: '내 학습', memberOnly: true, items: [

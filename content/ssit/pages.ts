@@ -36,9 +36,9 @@ export const hub: Page & {
   title: 'SSIT(삼성전자공과대학교) 안내',
   description: '삼성전자 사내대학 SSIT의 학위, 과정 기간, 지원 자격과 전형을 출처와 함께 정리했습니다.',
   intro: 'SSIT는 삼성전자가 임직원을 위해 운영하는 사내대학입니다. 정식 명칭은 삼성전자공과대학교이며, 1989년 반도체 사내 기술대학으로 시작해 2001년 정규 대학으로 승인됐습니다.',
-  status: 'draft',
-  publishedAt: null,
-  updated: '2026-12-16',
+  status: 'published',
+  publishedAt: '2026-12-17',
+  updated: '2026-12-17',
   h1: 'SSIT(삼성전자공과대학교) 정보를 출처와 함께 정리했습니다',
   summary: ['years-new', 'years-transfer', 'terms', 'degree', 'frequency'],
   definition: ['name', 'operator', 'history'],
@@ -73,9 +73,9 @@ export const details: Detail[] = [
     title: 'SSIT 학사과정과 재학 생활',
     description: 'SSIT 학사과정의 기간, 학위, 전공, 재학 중 근무, 학비를 기준 연도와 출처를 붙여 정리했습니다.',
     intro: '입학하면 얼마나 다니고 무엇을 배우는지 회사의 공개 설명과 법령에서 옮겨 적었습니다. 2022년과 2024년 자료가 많으니 기준 연도를 함께 보세요.',
-    status: 'draft',
-    publishedAt: null,
-    updated: '2026-12-16',
+    status: 'published',
+    publishedAt: '2026-12-17',
+    updated: '2026-12-17',
     summary: ['years-new', 'years-transfer', 'terms', 'degree'],
     sections: [
       {
@@ -191,9 +191,9 @@ export const details: Detail[] = [
     title: 'SSIT 준비 전에 알아 둘 것',
     description: 'SSIT 준비 과목에 관한 졸업생 설명과 노베이스구조대 과정의 구성, 무료 강의를 정리했습니다.',
     intro: '공식 과목표를 확인하지 못해, 졸업생의 공개 설명과 노베이스구조대 과정의 구성을 나눠 적습니다.',
-    status: 'draft',
-    publishedAt: null,
-    updated: '2026-12-16',
+    status: 'published',
+    publishedAt: '2026-12-17',
+    updated: '2026-12-17',
     summary: ['exam', 'studied', 'subjects'],
     sections: [
       {
@@ -229,9 +229,9 @@ export const factsPage: Page = {
   title: 'SSIT 사실 확인표',
   description: 'SSIT의 학위, 과정 기간, 지원과 전형에 관한 사실을 기준 시점, 출처, 확인 상태와 함께 한 표로 모았습니다.',
   intro: '이 안내에 쓴 사실을 한 표에 모았습니다. 항목마다 기준 시점과 출처를 적었고, 근거를 찾지 못한 항목은 확인 중으로 남겼습니다.',
-  status: 'draft',
-  publishedAt: null,
-  updated: '2026-12-16'
+  status: 'published',
+  publishedAt: '2026-12-17',
+  updated: '2026-12-17'
 };
 
 export const pages: Page[] = [hub, ...details, factsPage];
