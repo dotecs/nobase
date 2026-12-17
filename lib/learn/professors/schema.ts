@@ -8,7 +8,7 @@ export const DEFAULT_VOICE_SETTINGS={stability:.5,similarity_boost:.8,style:0,sp
 const asset=z.string().startsWith('/learn/professors/');
 export const professorBackgroundSchema=z.object({light:asset,dark:asset,portrait_light:asset,portrait_dark:asset});
 export type ProfessorBackground=z.infer<typeof professorBackgroundSchema>;
-export const professorMusicSchema=z.object({main:asset});
+export const professorMusicSchema=z.object({main:asset,/** 강의 중 되풀이하는 배경음악. 없으면 main을 쓴다. */bgm:asset.optional()});
 /** 교수 초상화(어드민 교수진 화면). 069 마이그레이션의 learn_professors.portrait. */
 export const professorPortraitSchema=z.object({src:asset,width:z.number().int().positive(),height:z.number().int().positive()});
 export type ProfessorPortrait=z.infer<typeof professorPortraitSchema>;
