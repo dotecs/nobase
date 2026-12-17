@@ -4,7 +4,7 @@ import SectionNav from '@/components/SectionNav/SectionNav';
 import { getCourseNavigation } from '@/lib/course-navigation';
 import { getUser, getProfile } from '@/lib/supabase-server';
 import type { Profile } from '@/lib/database.types';
-import { freePacks } from '@/lib/learn/lessons/packs';
+import { freePacks, packLessonHref } from '@/lib/learn/lessons/packs';
 import { FREE_GUEST_LESSON_ID, FREE_GUEST_COUNT, COACHING_CTA, isGuestLesson } from '@/lib/learn/lessons/free-access';
 import { originalMaterials } from '@/lib/learn/lessons/free-materials';
 import { loadCurriculum } from '@/lib/learn/lessons/curriculum-server';
@@ -14,7 +14,7 @@ import styles from './free.module.css';
 
 export const metadata = { title: '뿌리깊은수학 무료 강의', description: '수 체계부터 함수까지, 수학 기초를 처음부터 다시 쌓는 무료 강의', robots: { index: false, follow: false } };
 
-const lessonHref = (id: string) => '/learn/lesson/' + encodeURIComponent(id);
+const lessonHref = (id: string) => packLessonHref(freePacks()[0], id);
 const loginHref = '/login?returnTo=' + encodeURIComponent('/free');
 
 export default async function FreeLessonsPage({ searchParams }: { searchParams: Promise<{ textbook?: string }> }) {
