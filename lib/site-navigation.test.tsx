@@ -17,7 +17,7 @@ const transfer = getCourseNavigation({ id: 'x', slug: 'transfer-math', title: '�
 const flat = (items: MainNavigationItem[]): MainNavigationItem[] => items.flatMap(item => [item, ...flat(item.children ?? [])]);
 const linksIn = (html: string, label: string) => {
   const nav = html.match(new RegExp(`<nav[^>]*aria-label="${label}"[^>]*>([\\s\\S]*?)</nav>`))![1];
-  return [...nav.matchAll(/<a[^>]*href="([^"]+)"[^>]*>.*?<span>([^<]+)<\/span><\/a>/g)].map(match => ({ href: match[1], label: match[2] }));
+  return [...nav.matchAll(/<a[^>]*href="([^"]+)"[^>]*>(?:(?!<\/a>).)*?<span>([^<]+)<\/span>/g)].map(match => ({ href: match[1], label: match[2] }));
 };
 
 describe('메인 메뉴와 서브 메뉴', () => {
@@ -25,11 +25,11 @@ describe('메인 메뉴와 서브 메뉴', () => {
     location.pathname = pathname;
     for (const isLoggedIn of [false, true]) {
       expect(linksIn(renderToStaticMarkup(<Header isLoggedIn={isLoggedIn} />), '주 메뉴'))
-        .toEqual(mainNavigation.filter(group => isLoggedIn || !group.memberOnly).flatMap(group => flat(group.items)).map(({ href, label }) => ({ href, label })));
+        .toEqual(mainNavigation.filter(group => isLoggedIn || !group.memberOnly).flatMap(group => flat(group.items)).filter(item => item.href && !item.comingSoon).map(({ href, label }) => ({ href, label })));
     }
   });
   it('메인 메뉴도 스크롤 링크 없이 페이지로만 이동한다', () => {
-    for (const item of mainNavigation.flatMap(group => flat(group.items))) expect(item.href).not.toContain('#');
+    for (const item of mainNavigation.flatMap(group => flat(group.items))) expect(item.href ?? '').not.toContain('#');
   });
   it('프로그램 목록의 과정이 빠짐없이 메뉴에 있다', () => {
     const hrefs = mainNavigation.flatMap(group => flat(group.items)).map(item => item.href);
@@ -39,16 +39,23 @@ describe('메인 메뉴와 서브 메뉴', () => {
     ['/', ['홈']],
     ['/courses', ['학습 프로그램']],
     ['/courses/n-training/pricing', ['학습 프로그램', '뇌지컬 트레이닝']],
-    ['/free', ['학습 프로그램', '뇌지컬 트레이닝', '무료 강의']],
+    ['/free', ['학습 프로그램', '뇌지컬 트레이닝']],
     ['/courses/transfer-math', ['학습 프로그램', '환승수학']],
-    ['/subjects', ['학습 프로그램', '환승수학', '전체 과목']],
-    ['/subjects/basic', ['학습 프로그램', '환승수학', '전체 과목']],
+    ['/subjects', ['학습 프로그램', '환승수학']],
+    ['/subjects/basic', ['학습 프로그램', '환승수학']],
     ['/courses/some-id/cohorts/some-cohort/curriculum', ['내 강의실']],
     ['/learn/review', ['내 강의실']],
     ['/announcements/1', ['공지사항']],
     ['/terms', []],
   ])('%s 의 현재 위치는 %j', (pathname, labels) => {
     expect(getNavigationTrail(pathname).map(item => item.label)).toEqual(labels);
+  });
+  it('학습 커뮤니티에 환승안내소는 새 탭 링크로, 공개 전인 SSIT HUB는 링크 없이 보인다', () => {
+    const html = renderToStaticMarkup(<Header />);
+    expect(html).toMatch(/<a href="https:\/\/transferdesk\.net" target="_blank"[^>]*aria-label="환승안내소/);
+    expect(html).toContain('학습 커뮤니티');
+    expect(html).toContain('SSIT HUB');
+    expect(html).not.toContain('href="/ssit"');
   });
   it('자체 사이드바가 있는 화면만 상단 바를 쓴다', () => {
     expect(renderToStaticMarkup(<Header />)).toContain('data-main-rail');
