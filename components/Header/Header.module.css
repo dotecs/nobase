@@ -364,6 +364,14 @@
 .sidebarLink[data-depth][data-trail] { color: var(--color-text); font-weight: 600; }
 .sidebarLink[data-depth].sidebarLinkActive { color: var(--color-primary); }
 
+/* 링크가 아닌 항목(하위 메뉴의 묶음 이름, 준비 중). 하위 메뉴가 안 보이는 상단 바에서는 숨긴다. */
+.menuLabel { margin: 0; cursor: default; }
+.nav .menuLabel { display: none; }
+.soon { flex-shrink: 0; padding: 1px 7px; border: 1px solid currentColor; border-radius: 999px; font-size: 11px; line-height: 1.5; }
+.external { display: inline-flex; flex-shrink: 0; }
+.external svg { width: 13px; height: 13px; }
+.sidebarLink.menuLabel:hover { background: transparent; }
+
 /* ── PC 메인 사이드바: 평소에는 아이콘만, 마우스를 올리거나 키보드로 들어가면 본문 위로 펼친다. ──
    접힌 폭(--main-rail-width)은 globals.css에 있다. --open(0/1) 하나로 폭·글자·들여쓰기를 함께 움직이고, 세로 위치는 바꾸지 않는다. */
 @media (min-width: 1101px) and (hover: hover) {
@@ -397,7 +405,7 @@
   .rail .navLink:is([data-depth='1'], [data-depth='2']) .menuIcon { width: 16px; height: 16px; margin: 0 2px; }
   .rail .navLink[data-depth='2'] .menuIcon { width: 14px; height: 14px; margin: 0 3px; }
   .rail .navLink[data-depth][data-trail] { color: #ead6b6; }
-  .rail .navLink[data-depth]:hover { background: #ffffff0c; color: #fff4e1; }
+  .rail .navLink[data-depth]:not(.menuLabel):hover { background: #ffffff0c; color: #fff4e1; }
   .rail .navLink[data-depth][aria-current] { background: #ead6b61c; border-color: #ead6b633; color: #ead6b6; }
 
   .rail .userSection { flex-direction: column; align-items: stretch; gap: 4px; flex-shrink: 0; padding-top: 10px; border-top: 1px solid #ffffff16; }
