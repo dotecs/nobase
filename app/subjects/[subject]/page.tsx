@@ -9,7 +9,7 @@ import { getUser,getProfile } from '@/lib/supabase-server';
 import type { Profile } from '@/lib/database.types';
 import { getCourseNavigation } from '@/lib/course-navigation';
 import { getPreviewCourse } from '@/lib/course-preview';
-import { SUBJECT_PANELS,subjectPanel } from '@/lib/learn/subjects';
+import { subjectPanel } from '@/lib/learn/subjects';
 import { professorSubjectIntro } from '@/lib/learn/professors/subject-intros';
 import { FREE_GUEST_LESSON_ID } from '@/lib/learn/lessons/free-access';
 import { FreeLessons,lessonHref } from './FreeLessons';
@@ -30,7 +30,6 @@ const guidance:Record<string,{aim:string;audience:string;preparation:string;befo
  multi:{aim:'여러 변수가 함께 변하는 함수와 공간을 탐구합니다.',audience:'한 변수의 미적분에서 곡면과 벡터장으로 확장하고 싶은 분',preparation:'미분·적분과 벡터의 기초를 먼저 익혀두세요.',before:['diff','integ','linalg']},
  engmath:{aim:'미분방정식과 변환으로 변화하는 현상을 수학으로 표현합니다.',audience:'미분방정식, 라플라스 변환과 푸리에 해석을 배우고 싶은 분',preparation:'미적분과 행렬·연립방정식의 기초가 도움이 돼요.',before:['diff','integ','linalg']},
 };
-export const generateStaticParams=()=>SUBJECT_PANELS.map(panel=>({subject:panel.id}));
 export async function generateMetadata({params}:Props):Promise<Metadata>{const panel=subjectPanel((await params).subject);return{title:panel?.title??'과목을 찾을 수 없습니다'};}
 export default async function SubjectPage({params}:Props){
  const panel=subjectPanel((await params).subject);if(!panel)notFound();
