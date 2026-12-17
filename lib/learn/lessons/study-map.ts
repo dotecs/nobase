@@ -23,7 +23,12 @@ export type SubjectHost = { professor?: string; cover?: string };
 const MASTERED: readonly AbilityState[] = ['verified', 'retained'];
 const ABILITY_LIMIT = 6;
 
-export function buildStudyMap({ course, lessonId, states = {}, hosts = {} }: { course: CurriculumView; lessonId: string; states?: Record<string, AbilityState>; hosts?: Record<string, SubjectHost> }): StudyMap {
+/**
+ * 수강 상품의 이름. 같은 강의라도 어디서 듣느냐에 따라 다르다.
+ *   bySubject(환승수학): 지금 듣는 과목을 "마렌 토브의 수학 기초"처럼 교수와 과목으로 적고, 진도도 그 과목만 센다.
+ *   그 밖(뇌지컬 트레이닝의 무료 강의, 관리자 미리보기): 과정(팩)의 이름과 진도를 그대로 쓴다("뿌리깊은수학").
+ */
+export function buildStudyMap({ course, lessonId, states = {}, hosts = {}, bySubject = false }: { course: CurriculumView; lessonId: string; states?: Record<string, AbilityState>; hosts?: Record<string, SubjectHost>; bySubject?: boolean }): StudyMap {
   const entries = course.curriculum.chapters.flatMap(ch => ch.items.flatMap(item => [{ id: item.lesson_id, title: item.title }, ...(item.worked ?? []).map(w => ({ id: w.lesson_id, title: w.title }))]));
   const seen = new Set<string>(), unique = entries.filter(entry => !seen.has(entry.id) && !!seen.add(entry.id));
   const available = new Set([...course.available, lessonId]), completed = new Set(course.completed ?? []);
@@ -42,6 +47,8 @@ export function buildStudyMap({ course, lessonId, states = {}, hosts = {} }: { c
       next: (open.find(entry => !entry.completed && !entry.current) ?? open.find(entry => !entry.current))?.id, ...hosts[subject.id], units,
     };
   });
+  const current = bySubject ? subjects.find(subject => subject.current) : undefined;
+  if (current) return { product: { title: (current.professor ? current.professor + '의 ' : '') + current.title, lessons: current.lessons, done: current.done }, subjects };
   const open = unique.filter(entry => available.has(entry.id));
   return { product: { title: course.curriculum.title, lessons: open.length, done: open.filter(entry => completed.has(entry.id)).length }, subjects };
 }

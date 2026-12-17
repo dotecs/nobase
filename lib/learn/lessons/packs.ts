@@ -27,6 +27,12 @@ export function packForLesson(lessonId: string, preferred?: string): LessonPack 
   return packs.find(pack => pack.id === preferred) ?? packs[0];
 }
 
+/**
+ * 팩(상품) 안에서 여는 강의 주소. 주소에 팩을 적어야 강의 화면이 그 상품의 이름("뿌리깊은수학")을 쓴다.
+ * 팩이 없는 주소는 환승수학으로 보고 교수와 과목("마렌 토브의 수학 기초")으로 적는다.
+ */
+export const packLessonHref = (pack: LessonPack, lessonId: string) => '/learn/lesson/' + encodeURIComponent(lessonId) + '?pack=' + encodeURIComponent(pack.id);
+
 /** 팩 안에서의 강 번호와 제목. 문제풀이 강의는 딸린 개념 강의의 번호를 쓴다. 팩에 없으면 undefined. */
 export function lessonEntry(pack: Curriculum | undefined, lessonId: string): { no: number; title: string } | undefined {
   for (const chapter of pack?.chapters ?? []) for (const item of chapter.items) {
