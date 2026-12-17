@@ -32,8 +32,8 @@ function Section({ id, children, backdrop = false }: { id: string; children: Rea
   </section>;
 }
 
-export default function TransferLanding({ content: c, course, cohorts, enrolledIds, isLoggedIn }: {
-  content: Content; course: Course; cohorts: Cohort[]; enrolledIds: string[]; isLoggedIn: boolean;
+export default function TransferLanding({ content: c, course, cohorts, enrolledIds, isLoggedIn, preview = false }: {
+  content: Content; course: Course; cohorts: Cohort[]; enrolledIds: string[]; isLoggedIn: boolean; preview?: boolean;
 }) {
   const evidenceIcons = [FiBookOpen, FiVideo, FiCalendar];
   const learningIcons = [FiBookOpen, FiRefreshCw, FiCheckSquare];
@@ -120,7 +120,7 @@ export default function TransferLanding({ content: c, course, cohorts, enrolledI
 
     <Section id="plans">
       <Heading lines={c.plans.title}><p>{c.plans.description}</p></Heading>
-      <PricingPlans course={course} cohorts={cohorts} enrolledIds={enrolledIds} content={getPricingContent(course.slug)} isLoggedIn={isLoggedIn} />
+      <PricingPlans course={course} cohorts={cohorts} enrolledIds={enrolledIds} content={getPricingContent(course.slug)} isLoggedIn={isLoggedIn} preview={preview} />
     </Section>
 
     <Section id="faq">

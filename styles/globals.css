@@ -665,3 +665,11 @@ body:has([data-studio]) { overflow: hidden; }
 [data-studio] { --studio-tint-mint:var(--studio-mint); --studio-tint-accent:var(--studio-accent); --studio-tint-mark:var(--studio-mark); --studio-tint-hand:var(--studio-hand); --studio-tint-chalk:var(--studio-text); }
 [data-studio][data-theme="light"] { --studio-tint-mint:var(--studio-mint); --studio-tint-accent:var(--color-primary-600); --studio-tint-mark:var(--studio-mark); --studio-tint-hand:var(--studio-hand); --studio-tint-chalk:var(--studio-text); }
 [data-studio] [data-studio-tint] * { color:inherit; }
+
+/* 메인 메뉴가 차지하는 자리. PC 사이드바일 때는 접힌 폭, 상단 바일 때는 높이다(Header.module.css와 같은 분기점). */
+:root { --main-rail-width: 0px; --main-bar-height: 48px; }
+@media (max-width: 1100px) { :root { --main-bar-height: 60px; } }
+@media (min-width: 1101px) and (hover: hover) {
+  :root:has([data-main-rail]) { --main-rail-width: 64px; --main-bar-height: 0px; --header-height: 0px; }
+  body:has([data-main-rail]) { box-sizing: border-box; padding-left: var(--main-rail-width); }
+}

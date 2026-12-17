@@ -8,7 +8,8 @@ import { MobileAccountFooter } from './MobileAccountFooter';
 import ThemeToggle from '@/components/ThemeToggle/ThemeToggle';
 import BrandLogo from '@/components/BrandLogo/BrandLogo';
 import AccountDropdown from './AccountDropdown';
-import { FiMenu, FiX } from 'react-icons/fi';
+import MainMenu from './MainMenu';
+import { FiLogIn, FiMenu, FiX } from 'react-icons/fi';
 import styles from './Header.module.css';
 import glass from '@/styles/glass.module.css';
 
@@ -17,36 +18,24 @@ interface HeaderProps {
   userName?: string | null;
   isLoggedIn?: boolean;
   userRole?: 'student' | 'admin';
-  landingNavigation?: { label: string; href: string }[];
-  landingCta?: { label: string; href: string };
+  /** rail: PC에서 올리면 펼쳐지는 왼쪽 사이드바(기본). bar: 자체 사이드바가 있는 화면용 상단 바. 1100px 이하와 터치 화면은 둘 다 상단 바다. */
+  variant?: 'rail' | 'bar';
 }
-const defaultNavigation = [
-  { label: '학습 프로그램', href: '/courses' },
-  { label: '학습 방식', href: '/#how' },
-  { label: '브랜드 소개', href: '/#about' },
-];
 
-export default function Header({ userName, isLoggedIn, userRole, landingNavigation, landingCta, glassHeader = false }: HeaderProps) {
+export default function Header({ userName, isLoggedIn, userRole, glassHeader = false, variant = 'rail' }: HeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
   const useGlassHeader = glassHeader || pathname === '/' || pathname === '/courses' || pathname === '/booking' || /^\/courses\/[^/]+(?:\/pricing)?$/.test(pathname);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [compactLogo, setCompactLogo] = useState(false);
-  const [hash, setHash] = useState('');
   const menuButton = useRef<HTMLButtonElement>(null);
   const sidebar = useRef<HTMLElement>(null);
-  const navigation = landingNavigation && !isLoggedIn ? landingNavigation : defaultNavigation;
   useEffect(() => { setIsMobileMenuOpen(false); }, [pathname]);
   useEffect(() => {
     const updateLogo = () => setCompactLogo(window.scrollY > 48);
     updateLogo();
     window.addEventListener('scroll', updateLogo, { passive: true });
     return () => window.removeEventListener('scroll', updateLogo);
-  }, [pathname]);
-  useEffect(() => {
-    const update = () => setHash(window.location.hash);
-    update(); window.addEventListener('hashchange', update);
-    return () => window.removeEventListener('hashchange', update);
   }, [pathname]);
   useEffect(() => {
     if (!isMobileMenuOpen) return;
@@ -70,29 +59,20 @@ export default function Header({ userName, isLoggedIn, userRole, landingNavigati
     await signOutLocal();
     setIsMobileMenuOpen(false); router.push('/login'); router.refresh();
   };
-  const isActive = (href: string) => href.includes('#')
-    ? pathname === (href.split('#')[0] || pathname) && hash === `#${href.split('#')[1]}`
-    : pathname === href || pathname.startsWith(`${href}/`);
-  const links = (mobile = false) => <>
-    {navigation.map(item => <a key={item.href} href={item.href} aria-current={isActive(item.href) ? 'location' : undefined}
-      className={`${mobile ? styles.sidebarLink : styles.navLink} ${isActive(item.href) ? mobile ? styles.sidebarLinkActive : styles.navLinkActive : ''}`}
-      onClick={() => { setHash(item.href.includes('#') ? `#${item.href.split('#')[1]}` : ''); setIsMobileMenuOpen(false); }}>{item.label}</a>)}
-    {landingNavigation && !isLoggedIn && landingCta && <Link href={landingCta.href} className={mobile ? styles.sidebarLink : styles.navLink} onClick={() => setIsMobileMenuOpen(false)}>{landingCta.label}</Link>}
-  </>;
   return <>
-    <header data-scrolled={compactLogo} className={`${styles.header} ${useGlassHeader ? glass.glassBar : styles.solid}`}>
+    <header data-scrolled={compactLogo} data-main-rail={variant === 'rail' ? '' : undefined} className={`${styles.header} ${variant === 'rail' ? styles.rail : ''} ${useGlassHeader ? glass.glassBar : styles.solid}`}>
       <Link href="/" className={styles.logo} data-compact={compactLogo}><BrandLogo compact={compactLogo} /></Link>
-      <nav className={styles.nav} aria-label="주 메뉴">{links()}</nav>
+      <MainMenu isLoggedIn={isLoggedIn} />
       <div className={styles.userSection}>
         {isLoggedIn ? <AccountDropdown userName={userName} userRole={userRole} onLogout={handleLogout} />
-          : <><ThemeToggle /><Link href="/login" className={styles.navLink}>로그인</Link></>}
+          : <><div className={styles.themeRow}><ThemeToggle /><span>화면 테마</span></div><Link href="/login" className={styles.navLink}><FiLogIn className={styles.menuIcon} aria-hidden="true" /><span>로그인</span></Link></>}
         <button ref={menuButton} className={styles.hamburgerButton} onClick={() => setIsMobileMenuOpen(value => !value)} aria-label="메뉴 열기" aria-expanded={isMobileMenuOpen} aria-controls="mobile-navigation"><FiMenu size={24} /></button>
       </div>
     </header>
     {isMobileMenuOpen && <><div className={styles.overlay} onClick={() => setIsMobileMenuOpen(false)} />
       <aside ref={sidebar} id="mobile-navigation" className={`${styles.sidebar} ${styles.sidebarOpen}`} role="dialog" aria-modal="true" aria-label="전체 메뉴">
         <div className={styles.sidebarHeader}><span className={styles.sidebarUserName}>{userName}</span><button className={styles.closeButton} onClick={() => setIsMobileMenuOpen(false)} aria-label="메뉴 닫기"><FiX size={24} /></button></div>
-        <nav className={styles.sidebarNav} aria-label="모바일 메뉴">{links(true)}</nav>
+        <MainMenu mobile isLoggedIn={isLoggedIn} onNavigate={() => setIsMobileMenuOpen(false)} />
         <MobileAccountFooter isLoggedIn={!!isLoggedIn}/>
       </aside></>}
   </>;

@@ -15,7 +15,7 @@ vi.mock('@/lib/courses', () => ({
   getCourseCta: () => ({ href: null, label: '' }),
 }));
 vi.mock('@/lib/supabase-server', () => ({ createServerSupabaseClient: mocks.client, getUser: async () => null, getProfile: async () => null }));
-vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('404'); }, redirect: () => { throw new Error('redirect'); } }));
+vi.mock('next/navigation', () => ({ usePathname: () => '/courses/transfer-math', notFound: () => { throw new Error('404'); }, redirect: () => { throw new Error('redirect'); } }));
 vi.mock('@/components', () => ({ Header: () => <header /> }));
 const params = { params: Promise.resolve({ courseId: 'transfer-math' }) };
 
@@ -49,15 +49,37 @@ describe('환승수학 라우트 — DB 대신 고정 자료', () => {
   it('selects the transfer landing without requesting database curriculum or a free lesson', async () => {
     const html = renderToStaticMarkup(await LandingPage(params));
     expect(html).toContain('서울에서.');
-    expect(html).toContain('href="/free"');
+    expect(html.match(/href="\/subjects\/basic"[^>]*>무료 강의/g)).toHaveLength(2);
+    expect(html).not.toContain('href="/free"');
     expect(html).toContain('href="/subjects"');
     expect(mocks.curriculum).not.toHaveBeenCalled();
     expect(mocks.freeLesson).not.toHaveBeenCalled();
   });
-  it.each([null, { id: 'fixture', slug: 'transfer-math', is_published: false }])('retains 404 for absent or unpublished course: %s', async course => {
+  it.each([null, { id: 'fixture', slug: 'transfer-math', is_published: false }])('opens the pre-launch pages without course queries for absent or unpublished course: %s', async course => {
     mocks.resolve.mockResolvedValue(course);
-    await expect(LandingPage(params)).rejects.toThrow('404');
-    await expect(PricingPage(params)).rejects.toThrow('404');
+    expect(await landingMetadata(params)).toMatchObject({ title: { absolute: landing.metadataTitle } });
+    const pages = [renderToStaticMarkup(await LandingPage(params)), renderToStaticMarkup(await PricingPage(params))];
+    expect(pages[0]).toContain('href="/subjects"');
+    for (const html of pages) {
+      expect(html.match(/<button[^>]*disabled=""[^>]*>12월 21일 판매 시작<\/button>/g)).toHaveLength(3);
+      expect(html).not.toMatch(/\d원|\/enroll\/|preview-transfer-math|현재 모집 중인 기수가 없습니다/);
+    }
+    expect(mocks.client).not.toHaveBeenCalled();
+  });
+  it('keeps the closed state when the published course has no active cohort', async () => {
+    const query = { select: () => query, eq: () => query, order: () => query, then: (resolve: (value: unknown) => unknown) => Promise.resolve(resolve({ data: [], error: null })) };
+    mocks.client.mockResolvedValue({ from: () => query });
+    const html = renderToStaticMarkup(await LandingPage(params));
+    expect(html).toContain('현재 모집 중인 기수가 없습니다');
+    expect(html).not.toContain('12월 21일 판매 시작');
+  });
+  it('retains 404 for other absent or unpublished courses', async () => {
+    const other = { params: Promise.resolve({ courseId: 'root-math' }) };
+    for (const course of [null, { id: 'fixture', slug: 'root-math', is_published: false }]) {
+      mocks.resolve.mockResolvedValue(course);
+      await expect(LandingPage(other)).rejects.toThrow('404');
+      await expect(PricingPage(other)).rejects.toThrow('404');
+    }
     expect(mocks.client).not.toHaveBeenCalled();
   });
   it('keeps n-training metadata and database curriculum behavior', async () => {

@@ -6,6 +6,9 @@ import { createServerSupabaseClient, getUser, getProfile } from '@/lib/supabase-
 import { Cohort, Profile } from '@/lib/database.types';
 import { courseHref, resolveCourse, isUuid, getPublicCurriculum, getFirstFreeLesson, getCourseCta } from '@/lib/courses';
 import { getCourseLanding } from '@/content/courses';
+import { getPreviewCourse } from '@/lib/course-preview';
+import { getCourseNavigation } from '@/lib/course-navigation';
+import SectionNav from '@/components/SectionNav/SectionNav';
 import TrainingLanding from '@/components/landing/TrainingLanding';
 import TransferLanding from '@/components/landing/TransferLanding';
 import styles from './course.module.css';
@@ -15,8 +18,10 @@ interface PageProps {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const course = await resolveCourse((await params).courseId);
-  if (!course?.is_published) return {};
+  const { courseId } = await params;
+  const registered = await resolveCourse(courseId);
+  const course = registered?.is_published ? registered : getPreviewCourse(courseId);
+  if (!course) return {};
   const landing = course.slug ? getCourseLanding(course.slug) : null;
   return {
     title: landing?.metadataTitle ? { absolute: landing.metadataTitle } : `${course.title} | 노베이스구조대`,
@@ -31,9 +36,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function CourseLandingPage({ params }: PageProps) {
   const { courseId } = await params;
-  const [course, user, profileData] = await Promise.all([
+  const [registered, user, profileData] = await Promise.all([
     resolveCourse(courseId), getUser(), getProfile(),
   ]);
+  const preview = registered?.is_published ? null : getPreviewCourse(courseId);
+  const previewContent = preview && getCourseLanding(courseId)?.transfer;
+  if (preview && previewContent) return <>
+    <Header isLoggedIn={!!user} userName={(profileData as Profile | null)?.name || user?.email} userRole={(profileData as Profile | null)?.role} />
+    <SectionNav {...getCourseNavigation(preview)} />
+    <TransferLanding content={previewContent} course={preview} cohorts={[]} enrolledIds={[]} isLoggedIn={!!user} preview />
+  </>;
+  const course = registered;
   if (!course?.is_published) notFound();
   if (isUuid(courseId) && course.slug && course.slug !== courseId) {
     redirect(courseHref(course));
@@ -68,17 +81,15 @@ export default async function CourseLandingPage({ params }: PageProps) {
   if (ungrouped.length) groups.push({ id: 'ungrouped', title: '기타', lessons: ungrouped });
 
   if (landing?.transfer) return <>
-    <Header isLoggedIn={!!user} userName={profile?.name || user?.email} userRole={profile?.role}
-      landingNavigation={landing.transfer.navigation}
-      landingCta={{ label: landing.transfer.cta.header, href: landing.transfer.links.pricing }} />
+    <Header isLoggedIn={!!user} userName={profile?.name || user?.email} userRole={profile?.role} />
+    <SectionNav {...getCourseNavigation(course)} />
     <TransferLanding content={landing.transfer} course={course} cohorts={cohorts}
       enrolledIds={[...enrolledIds]} isLoggedIn={!!user} />
   </>;
 
   if (landing?.redesign) return <>
-    <Header isLoggedIn={!!user} userName={profile?.name || user?.email} userRole={profile?.role}
-      landingNavigation={landing.redesign.navigation}
-      landingCta={{ label: landing.redesign.cta.header, href: landing.redesign.links.pricing }} />
+    <Header isLoggedIn={!!user} userName={profile?.name || user?.email} userRole={profile?.role} />
+    <SectionNav {...getCourseNavigation(course)} />
     <TrainingLanding content={landing.redesign} course={course} cohorts={cohorts}
       enrolledIds={[...enrolledIds]} isLoggedIn={!!user} freeLessonId={firstFreeLesson?.id ?? null} curriculum={curriculum} />
   </>;
@@ -86,6 +97,7 @@ export default async function CourseLandingPage({ params }: PageProps) {
   return (
     <div className={styles.page}>
       <Header isLoggedIn={!!user} userName={profile?.name || user?.email} userRole={profile?.role} />
+      <SectionNav {...getCourseNavigation(course)} />
       <main className={styles.main}>
         <nav aria-label="현재 위치" className={styles.breadcrumb}>
           <Link href="/courses">커리큘럼</Link><span aria-hidden="true"> / </span>{course.title}
