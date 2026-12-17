@@ -7,7 +7,7 @@
 
 ## 1. 만들 것
 
-nobase911.com 안에 공개 페이지 5쪽을 만든다. 화면은 블로그 글이 아니라 **환승안내소(`/td`)와 같은 자료실 형식**이다.
+nobase911.com 안에 공개 페이지 5쪽을 만든다. 화면은 블로그 글이 아니라 **자료실 형식**이다. 환승안내소(`/td`)와는 구조와 색을 달리한다.
 
 | 주소 | 페이지 | 처음 상태 |
 |---|---|---|
@@ -50,7 +50,7 @@ nobase911.com 안에 공개 페이지 5쪽을 만든다. 화면은 블로그 글
 | `lib/ssit/seo.ts` | 메타데이터, 구조화 데이터, 공개 주소 목록 |
 | `lib/ssit/*.test.ts(x)` | 테스트(8장). vitest는 `lib/` 아래만 실행한다 |
 | `components/ssit/` | `Shell.tsx`, `Hub.tsx`, `DetailPage.tsx`, `FactsPage.tsx`, `FactTable.tsx`, `ssit.module.css` |
-| `app/(ssit)/ssit/layout.tsx` | 머리, 왼쪽 목록, 꼬리 |
+| `app/(ssit)/ssit/layout.tsx` | 건너뛰기 링크, 검토 띠, 꼬리 |
 | `app/(ssit)/ssit/page.tsx`, `[slug]/page.tsx`, `facts/page.tsx` | 화면 |
 | `app/(ssit)/ssit/not-found.tsx` | 같은 틀의 404 |
 
@@ -116,7 +116,7 @@ nobase911.com 안에 공개 페이지 5쪽을 만든다. 화면은 블로그 글
 - 메뉴 이름 `사실 확인표`, title과 h1 `SSIT 사실 확인표`
 - description: `SSIT의 학위, 과정 기간, 지원과 전형에 관한 사실을 기준 시점, 출처, 확인 상태와 함께 한 표로 모았습니다.`
 - 소개: `이 안내에 쓴 사실을 한 표에 모았습니다. 항목마다 기준 시점과 출처를 적었고, 근거를 찾지 못한 항목은 확인 중으로 남겼습니다.`
-- 상태 요약: 전체 항목 수, 표시별 항목 수, 마지막으로 확인한 날. 숫자는 데이터에서 센다
+- 상태 요약: 전체 항목 수, 표시별 항목 수. 숫자는 데이터에서 센다
 - 구역: `#org` 기관과 학위, `#program` 학사과정, `#admission` 지원과 전형, `#pending` 확인 중인 항목, `#sources` 출처. `pending`은 `#pending`에만 싣고 다른 구역에서 되풀이하지 않는다
 - 표는 모두 `facts.ts`에서 만든다. 이 페이지에만 있는 값을 쓰지 않는다
 
