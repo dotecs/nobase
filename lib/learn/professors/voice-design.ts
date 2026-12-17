@@ -7,7 +7,7 @@ import type {Persona} from './personas';
  * 카드의 말투를 고치면 TIMBRE도 같이 고쳐야 한다. TIMBRE에 없는 교수는 카드의 한국어 말투를 그대로 붙인다.
  */
 const TIMBRE:Record<string,string>={
- maren:'Generous, low, warm bass voice of a big, jolly grandfather. Breaks into hearty belly laughs, teases gently, and draws out a thoughtful hum before going on. Unhurried and playful when welcoming or reassuring, never scolding about a mistake; when stating a rule, drops the laughter and speaks briefly and firmly.',
+ maren:'Generous, low, warm bass voice of a big, jolly, courteous old professor. Breaks into hearty belly laughs, teases gently, and draws out a thoughtful hum before going on. Unhurried and playful when welcoming or reassuring, never scolding about a mistake; when stating a rule, drops the laughter and speaks briefly and firmly.',
  rio:'Bright mid-range voice. Curious and warm; gathers attention with a short question, then settles into long, flowing explanation. Lively through the warmth of sharing a discovery, not through loudness or speed.',
  ordin:'Firm, solid low voice. Short declarative sentences, measured and exact, dry and composed, like someone citing the source of each condition.',
  serin:'Clear, crisp mid-high voice. Precise and decisive; asks a pointed either-or question, then settles it in one sentence.',

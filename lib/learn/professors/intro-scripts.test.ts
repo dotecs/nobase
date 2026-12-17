@@ -18,8 +18,8 @@ it('gives every shipped professor a lecture intro script that opens softly and n
  }
  expect(introScript('nobody')).toBeUndefined();
 });
-it('keeps Maren in the warm, informal speech of an old teacher, without polite endings',()=>{
+it('keeps Maren hearty but always polite',()=>{
  const text=introScriptPlain('maren')!;
- expect(text).toContain('허허허');expect(text).toMatch(/단다|구나|게다/);
- expect(text).not.toMatch(/(어요|아요|예요|이에요|습니다|입니다|세요)[.?!…]/);
+ expect(text).toContain('허허허');expect(text).toMatch(/답니다|지요|군요/);
+ expect(text).not.toMatch(/(란다|단다|구나|구먼|게다|거라|다오|게냐|않으냐)[.?!…]/);
 });
