@@ -51,15 +51,15 @@ describe('메인 메뉴와 서브 메뉴', () => {
   ])('%s 의 현재 위치는 %j', (pathname, labels) => {
     expect(getNavigationTrail(pathname).map(item => item.label)).toEqual(labels);
   });
-  it('SSIT HUB 메뉴는 SSIT 허브의 공개 상태와 맞는다', () => {
+  it('씻고 메뉴는 SSIT 허브의 공개 상태와 맞는다', () => {
     const item = mainNavigation.flatMap(group => flat(group.items)).find(entry => entry.href === '/ssit');
     expect(Boolean(item?.comingSoon)).toBe(hub.status !== 'published');
   });
-  it('학습 커뮤니티에 환승안내소는 새 탭 링크로, SSIT HUB는 같은 탭 링크로 보인다', () => {
+  it('학습 커뮤니티에 환승안내소는 새 탭 링크로, 씻고는 같은 탭 링크로 보인다', () => {
     const html = renderToStaticMarkup(<Header />);
     expect(html).toMatch(/<a href="https:\/\/transferdesk\.net" target="_blank"[^>]*aria-label="환승안내소/);
     expect(html).toContain('학습 커뮤니티');
-    expect(html).toContain('SSIT HUB');
+    expect(html).toContain('씻고');
     expect(html).toMatch(/<a(?![^>]*target=)[^>]*href="\/ssit"/);
     expect(html).not.toContain('준비 중');
   });

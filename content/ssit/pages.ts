@@ -33,7 +33,7 @@ export const hub: Page & {
 } = {
   slug: '',
   menu: '기본 정보',
-  title: 'SSIT HUB - 삼성전자공과대학교(SSIT) 정보',
+  title: '씻고(SSIT GO) - 삼성전자공과대학교 정보',
   description: '삼성전자 사내대학 SSIT의 학위, 과정 기간, 지원 자격과 전형을 출처와 함께 정리했습니다.',
   intro: 'SSIT는 삼성전자가 임직원을 위해 운영하는 사내대학입니다. 정식 명칭은 삼성전자공과대학교이며, 1989년 반도체 사내 기술대학으로 시작해 2001년 정규 대학으로 승인됐습니다.',
   status: 'published',

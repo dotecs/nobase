@@ -15,7 +15,7 @@ export function Shell({ page, children }: { page?: Page; children: ReactNode }) 
     {page && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(page) }} />}
     <header className={s.header}><div className={s.wrap}>
       <div className={s.brandRow}>
-        <a className={s.wordmark} href={visible(hub) ? '/ssit' : '/'}>SSIT HUB</a>
+        <a className={s.wordmark} href={visible(hub) ? '/ssit' : '/'}>씻고<small>SSIT GO</small></a>
         <span className={s.tagline}>우리가 알고 싶은 SSIT의 모든 것</span>
       </div>
       {!!links.length && <nav className={s.mainNav} aria-label="주 메뉴">{links}</nav>}

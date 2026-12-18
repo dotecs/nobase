@@ -16,7 +16,7 @@ export default function Footer() {
         <div className={styles.brandRow}>
           <div className={styles.brand}><Link href="/" aria-label="노베이스구조대 홈"><BrandLogo footer /></Link><span>기초부터, 가능성까지.</span></div>
           <div className={styles.links}>
-            <Link href="/ssit">SSIT HUB</Link>
+            <Link href="/ssit">씻고</Link>
             <Link href="/terms">이용약관</Link>
             <Link href="/privacy">개인정보처리방침</Link>
             <a href={contact.href} target="_blank" rel="noopener noreferrer">{contact.label}</a>
