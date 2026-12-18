@@ -76,7 +76,7 @@ function SubjectCourse({subject,href,onNavigate}:{subject:StudyMapSubject;href:(
   <header><div><h3>{subject.title}</h3><p>{[subject.professor,subject.lessons>0?'강의 '+subject.lessons+'개 · '+subject.done+'개 완료':'강의 준비 중'].filter(Boolean).join(' · ')}</p></div>{subject.next&&<Link className={styles.start} href={href(subject.next)} onClick={onNavigate}><FiPlay aria-hidden="true"/>{subject.current?'다음 강의 듣기':subject.done>0?'이어 듣기':'이 과목 시작하기'}</Link>}</header>
   <p className={styles.legend} aria-hidden="true"><span data-state="done">할 수 있어요</span><span data-state="repair">보강 필요</span><span data-state="new">처음</span></p>
   {subject.units.map(unit=>{const lessons=unit.topics.flatMap(topic=>topic.lessons),waiting=unit.topics.filter(topic=>topic.lessons.length===0);return <section key={unit.no} className={styles.unit} data-empty={lessons.length===0}>
-   <h4><span>{String(unit.no).padStart(2,'0')}</span>{unit.title}</h4>
+   <h4>{unit.cover&&<span className={styles.unitCover}><Image src={unit.cover} alt="" fill sizes="96px"/></span>}<span>{String(unit.no).padStart(2,'0')}</span>{unit.title}</h4>
    {lessons.length>0&&<ul>{lessons.map(lessonRow)}</ul>}
    {waiting.length>0&&<p className={styles.waiting}>{lessons.length>0?'준비 중 · ':''}{waiting.map(topic=>topic.title).join(' · ')}</p>}
   </section>;})}

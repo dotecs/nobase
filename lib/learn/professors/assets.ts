@@ -30,5 +30,12 @@ const CAPTION_TINTS:Record<(typeof SHIPPED_PROFESSOR_IDS)[number],CaptionTint>={
 };
 export const professorCaptionTint=(id:string):CaptionTint|undefined=>(CAPTION_TINTS as Record<string,CaptionTint|undefined>)[id];
 
+/**
+ * 대단원 그림(960×540, 왼쪽 40%는 글자 자리로 비어 있다): scripts/convert-unit-thumbnails.mjs → public/learn/units/<대단원 id>-v1.webp.
+ * 확률과 통계는 그림을 만들지 않았다. 파일이 실제로 있는지는 professors/unit-covers.test.ts가 검사한다.
+ */
+const UNIT_COVER_SUBJECTS=['basic','func','alggeo','diff','integ','linalg','multi','engmath'];
+export const unitCover=(unitId:string):string|undefined=>UNIT_COVER_SUBJECTS.includes(unitId.replace(/-\d+$/,''))?`/learn/units/${unitId}-v1.webp`:undefined;
+
 /** 강의 썸네일에 쓰는 교수 자료(강의 목록). 썸네일 포맷은 components/learn/lesson/LessonThumbnail.tsx. */
-export interface LessonThumb{/** 교수의 강의 커버 */cover?:string;/** 교수 이름 */professor?:string;/** 과목 이름(썸네일 왼쪽 위 시리즈 표시) */subject?:string}
+export interface LessonThumb{/** 강의가 든 대단원의 그림. 있으면 커버보다 먼저 쓴다 */unit?:string;/** 교수의 강의 커버 */cover?:string;/** 교수 이름 */professor?:string;/** 과목 이름(썸네일 왼쪽 위 시리즈 표시) */subject?:string}

@@ -8,12 +8,12 @@ import styles from './player.module.css';
 export type TransportMusic={on:boolean;volume:number;onToggle:()=>void;onVolume:(volume:number)=>void};
 /** 설명 음성: level은 지금 나는 크기(0~1, 음소거면 0) */
 export type TransportVoice={muted:boolean;level:number;onToggle:()=>void;onVolume:(volume:number)=>void};
-/** 아이콘 버튼 + 손을 올리면 옆으로 펴지는 음량 막대. 음성과 배경음악이 같이 쓴다. */
+/** 아이콘 버튼 + 손을 올리면 버튼 위로 뜨는 세로 음량 막대(옆 버튼을 밀지 않는다). 음성과 배경음악이 같이 쓴다. */
 function VolumeControl({kind,label,toggleLabel,on,value,max,icon,onToggle,onVolume}:{kind:string;label:string;toggleLabel:string;on:boolean;value:number;max:number;icon:React.ReactNode;onToggle:()=>void;onVolume:(volume:number)=>void}){
  const [open,setOpen]=useState(false);
- return <span className={styles.music} data-volume={kind} data-open={open} onPointerEnter={e=>{if(e.pointerType==='mouse')setOpen(true);}} onPointerLeave={()=>setOpen(false)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setOpen(false);}}>
+ return <span className={styles.music} data-volume={kind} data-open={open} onPointerEnter={e=>{if(e.pointerType==='mouse')setOpen(true);}} onPointerLeave={e=>{if(e.pointerType==='mouse')setOpen(false);}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setOpen(false);}}>
   <button type="button" className={styles.icon} title={toggleLabel} aria-label={label+' 켜기/끄기'} aria-pressed={on} onClick={onToggle} onFocus={()=>setOpen(true)}>{icon}</button>
-  {open&&<span className={styles.volume}><input type="range" aria-label={label+' 음량'} aria-valuetext={Math.round(value/max*100)+'%'} min={0} max={max} step={.01} value={value} style={{['--progress' as string]:(value/max*100)+'%'}} onChange={e=>onVolume(Number(e.target.value))}/></span>}
+  {open&&<span className={styles.volume}><span className={styles.volumeBox}><input type="range" aria-orientation="vertical" /* 끄는 동안 손이 막대 밖으로 나가도 닫히지 않게 붙잡는다. */ onPointerDown={e=>e.currentTarget.setPointerCapture(e.pointerId)} aria-label={label+' 음량'} aria-valuetext={Math.round(value/max*100)+'%'} min={0} max={max} step={.01} value={value} style={{['--progress' as string]:(value/max*100)+'%'}} onChange={e=>onVolume(Number(e.target.value))}/></span></span>}
  </span>;
 }
 /** 지금 재생 위치가 속한 장면(눈금) 번호. chapters는 시작 시각 순서다. */
@@ -22,7 +22,7 @@ const pad=(n:number)=>String(n).padStart(2,'0');
 /**
  * 재생 바(영상 플레이어의 익숙한 배치).
  *   위: 전체 폭 진행 막대 — 장면마다 끊어 보이고, 손을 올리거나 끄는 동안 그 자리의 장면 제목이 뜬다.
- *   아래 왼쪽: 재생 · 설명 음성 · 배경음악(둘 다 올리면 음량 막대가 옆으로 펴진다) · 시간 · 지금 장면("03 / 08 장면 제목 ›")
+ *   아래 왼쪽: 재생 · 설명 음성 · 배경음악(둘 다 올리면 음량 막대가 버튼 위로 뜬다) · 시간 · 지금 장면("03 / 08 장면 제목 ›")
  *   아래 오른쪽: 속도 · 자막 · 전체 화면
  * 왼쪽·오른쪽 묶음 사이에는 강의 화면이 이어 듣기 같은 버튼을 끼워 넣는다(LessonNavigation).
  */

@@ -7,14 +7,19 @@ it('gives every shipped professor a lecture intro script that opens softly and n
  const seen=new Set<string>();
  for(const id of SHIPPED_PROFESSOR_IDS){
   const text=introScript(id)!;expect(text,id).toBeDefined();
-  expect(text,id).toMatch(/^\[soft inhale\] \[[a-z, ]+\] 안녕하(세요|십니까), 여러분\. \[pause\] [가-힣 ]+(을|를) 맡은, [가-힣]+ [가-힣]+(입니다|이에요|예요)\./);
-  expect(text.split('\n\n').length,id).toBe(5);expect(text,id).toContain('이 과목에서는');
-  expect(text.split('\n\n')[1],id).toMatch(/^\[(gently|warmly|evenly|calmly)\] /);
+  if(id!=='maren')expect(text,id).toMatch(/^\[soft inhale\] \[[a-z, ]+\] 안녕하(세요|십니까), 여러분\. \[pause\] [가-힣 ]+(을|를) 맡은, [가-힣]+ [가-힣]+(입니다|이에요|예요)\./);
+  expect(text.split('\n\n').length,id).toBe(5);if(id!=='maren')expect(text,id).toContain('이 과목에서는');
+  if(id!=='maren')expect(text.split('\n\n')[1],id).toMatch(/^\[(gently|warmly|evenly|calmly)\] /);
   expect(text.length,id).toBeGreaterThanOrEqual(VOICE_SAMPLE_MIN);expect(text.length,id).toBeLessThanOrEqual(VOICE_SAMPLE_MAX);
   expect(text,id).not.toMatch(/합격|성적|점수/);
-  expect(introScriptPlain(id),id).not.toMatch(/[\[\]]/);expect(introScriptPlain(id)!.startsWith('안녕하'),id).toBe(true);
+  expect(introScriptPlain(id),id).not.toMatch(/[\[\]]/);expect(introScriptPlain(id)!.startsWith(id==='maren'?'허허허허!':'안녕하'),id).toBe(true);
   expect(seen.has(text)).toBe(false);seen.add(text);
   expect(voiceSample({id,signature_line:'',self_correction:'',humor:[],relations:[],wrong_answers:[]}),id).toBe(text);
  }
  expect(introScript('nobody')).toBeUndefined();
+});
+it('keeps Maren hearty but always polite',()=>{
+ const text=introScriptPlain('maren')!;
+ expect(text).toContain('허허허');expect(text).toMatch(/답니다|지요|군요/);
+ expect(text).not.toMatch(/(란다|단다|구나|구먼|게다|거라|다오|게냐|않으냐)[.?!…]/);
 });

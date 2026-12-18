@@ -22,6 +22,10 @@ describe('강의 썸네일 포맷',()=>{
   const html=renderToStaticMarkup(<LessonThumbnail lessonId="x" title="커버 없는 강의"/>);
   expect(html).toContain('data-cover="false"');expect(html).toContain('커버 없는 강의');expect(html).not.toContain('<img');
  });
+ it('대단원 그림이 있으면 커버 대신 쓰고, 자르지 않는다',()=>{
+  const html=renderToStaticMarkup(<LessonThumbnail lessonId="rm-21" title="일차함수" thumb={{...thumb,unit:'/learn/units/func-01-v1.webp'}}/>);
+  expect(html).toContain('data-art="unit"');expect(html).toContain('func-01-v1.webp');expect(html).not.toContain('cover-v1.webp');expect(html).not.toContain('scale(');
+ });
  it('강의마다 커버를 자르는 자리가 다르고, 같은 강의는 늘 같다',()=>{
   expect(thumbCrop('rm-21')).toEqual(thumbCrop('rm-21'));
   const crops=new Set(['rm-01','rm-02','rm-03','rm-04','rm-05','rm-06'].map(id=>JSON.stringify(thumbCrop(id))));expect(crops.size).toBeGreaterThan(4);
