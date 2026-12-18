@@ -38,7 +38,6 @@ export const mainNavigation: MainNavigationGroup[] = [
       })) },
     { label: '학습 커뮤니티', icon: FiUsers, children: [
       { label: '환승안내소', href: TRANSFERDESK_ORIGIN, icon: FiCompass },
-      // 이름은 가제.
       { label: 'SSIT HUB', href: '/ssit', icon: FiInfo },
     ] },
   ] },
