@@ -1,0 +1,123 @@
+/* '개념 되짚기' 대화 상자. 확인 문제(components/studio/stages/quiz.module.css)와 같은 색을 쓴다: styles/globals.css의 --studio-quiz-*, --studio-trace-*.
+   높이는 내용만큼이고, 화면이 낮으면 가운데(지문·보기)만 스크롤한다. 닫기와 아래 버튼은 늘 보인다. */
+.dialog { position:fixed; inset:0; margin:auto; width:min(772px,calc(100vw - 24px)); height:fit-content; max-width:none;
+ max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding:0; overflow:hidden; display:flex;
+ border:1px solid var(--studio-quiz-gold); border-radius:26px; color:var(--studio-quiz-ink);
+ background:linear-gradient(135deg,color-mix(in srgb,var(--studio-quiz-gold) 9%,transparent),transparent 36%,color-mix(in srgb,var(--studio-quiz-gold) 6%,transparent)),var(--studio-trace-sheet);
+ box-shadow:0 24px 70px var(--studio-shadow),0 4px 12px var(--studio-shadow); letter-spacing:-.02em; animation:traceIn 200ms ease-out both; }
+.dialog:not([open]) { display:none; }
+.dialog::backdrop { background:var(--studio-trace-veil); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); animation:veilIn 200ms ease-out both; }
+.dialog button { font:inherit; letter-spacing:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.dialog :focus-visible { outline:3px solid var(--studio-quiz-gold); outline-offset:3px; }
+.dialog .title:focus-visible { outline:none; }
+.sheet { position:relative; flex:1; min-width:0; min-height:0; margin:8px; padding:30px 54px 28px; display:flex; flex-direction:column; border:1px solid var(--studio-quiz-line); border-radius:19px; }
+.close { position:absolute; top:10px; right:10px; z-index:1; width:44px; height:44px; display:grid; place-items:center; border:0; border-radius:50%; background:transparent; color:color-mix(in srgb,var(--studio-quiz-ink) 70%,transparent); }
+.close svg { width:21px; height:21px; }
+
+/* 머리글: ───◆ 책 개념 되짚기 ◆─── */
+.heading { flex:none; margin:0; display:flex; align-items:center; justify-content:center; gap:18px; color:var(--studio-quiz-heading); font-size:17px; font-weight:650; line-height:1.4; }
+.heading span { display:inline-flex; align-items:center; gap:.6em; white-space:nowrap; }
+.heading svg { width:1.5em; height:1.5em; stroke-width:1.5; color:var(--studio-quiz-gold); }
+.heading i { position:relative; width:90px; height:1px; background:linear-gradient(to right,transparent,var(--studio-quiz-gold)); }
+.heading i:last-child { transform:scaleX(-1); }
+.heading i::after { content:''; position:absolute; right:-3px; top:-3px; width:6px; height:6px; background:var(--studio-quiz-gold); transform:rotate(45deg); }
+
+/* 진행 단계: ① 유리수 ─── ② 정수 */
+.steps { flex:none; list-style:none; margin:22px 0 0; padding:0; display:flex; align-items:center; justify-content:center; gap:10px; min-width:0; font-size:15px; font-weight:500; color:color-mix(in srgb,var(--studio-quiz-ink) 58%,transparent); }
+.steps li { flex:none; display:flex; align-items:center; gap:8px; min-width:0; }
+.steps li[data-state="current"] { flex:0 1 auto; }
+.steps li+li::before { content:''; flex:none; width:44px; height:1px; margin-right:2px; background:var(--studio-quiz-line); }
+.steps em { flex:none; width:26px; height:26px; display:grid; place-items:center; border:1px solid var(--studio-quiz-line); border-radius:50%; font-style:normal; font-size:13px; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
+.steps em svg { width:14px; height:14px; stroke-width:2.6; }
+.steps span { min-width:0; max-width:11em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.steps small { display:none; flex:none; font-size:13px; font-weight:500; opacity:.75; font-variant-numeric:tabular-nums; }
+.steps li[data-state="current"] { color:var(--studio-quiz-heading); font-weight:700; }
+.steps li[data-state="current"] em { border-color:var(--studio-quiz-gold); background:var(--studio-quiz-gold); color:var(--studio-trace-sheet); }
+.steps li[data-state="done"] { color:color-mix(in srgb,var(--studio-quiz-ink) 78%,transparent); }
+.steps li[data-state="done"] em { border-color:var(--studio-quiz-gold); color:var(--studio-quiz-gold); }
+/* 단계가 많으면 지금 개념의 이름과 진행 수만 적는다. */
+.steps[data-count="4"] li:not([data-state="current"]) span,.steps[data-count="5"] li:not([data-state="current"]) span { display:none; }
+.steps[data-count="4"] small,.steps[data-count="5"] small { display:inline; }
+.steps[data-count="4"] li+li::before,.steps[data-count="5"] li+li::before { width:28px; }
+
+/* 지문과 보기 */
+.scroll { flex:1; min-height:0; margin:0 -14px; padding:0 14px 3px; overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:var(--studio-quiz-line) transparent; }
+.title { margin:26px 0 24px; outline:none; font-size:clamp(21px,15px + 1.4vw,28px); font-weight:700; line-height:1.45; letter-spacing:-.035em; text-align:center; text-wrap:balance; white-space:pre-line; word-break:keep-all; overflow-wrap:break-word; }
+.title strong { font-weight:800; padding-bottom:.08em; background:linear-gradient(to right,transparent,var(--studio-quiz-gold) 10%,var(--studio-quiz-gold) 78%,transparent) 0 100%/100% .13em no-repeat; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.keep { white-space:nowrap; }
+.dialog :global(.katex-display) { margin:.35em 0; padding-block:4px; overflow-x:auto; overflow-y:hidden; }
+.options { display:grid; gap:11px; }
+.option { min-width:0; min-height:66px; display:grid; grid-template-columns:28px minmax(0,1fr) 22px; align-items:center; gap:16px; padding:10px 22px; border:1px solid var(--studio-quiz-line); border-radius:14px; background:var(--studio-quiz-card); color:inherit; text-align:left; font-size:18px; font-weight:520; line-height:1.5; transition:background-color 160ms ease,border-color 160ms ease,box-shadow 160ms ease; }
+.number { width:28px; height:28px; display:grid; place-items:center; border:1px solid color-mix(in srgb,var(--studio-quiz-gold) 70%,transparent); border-radius:50%; color:color-mix(in srgb,var(--studio-quiz-ink) 72%,transparent); font-size:14px; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease; }
+.text { min-width:0; padding-block:4px; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; white-space:pre-line; word-break:keep-all; overflow-wrap:break-word; }
+.text :global(.katex) { font-size:1.12em; }
+.text :global(.katex .base) { margin-block:.14em; }
+.mark { display:grid; place-items:center; color:var(--studio-quiz-gold); }
+.mark svg { width:22px; height:22px; stroke-width:2.4; animation:markIn 180ms ease-out both; }
+@media(hover:hover) { .option:hover { border-color:var(--studio-quiz-gold); background:var(--studio-quiz-card-hover); } .close:hover,.ask:hover { background:color-mix(in srgb,var(--studio-quiz-ink) 9%,transparent); } .primary:not([aria-disabled]):hover { background:var(--studio-quiz-fill-hover); } }
+.option[aria-pressed="true"] { border-color:var(--studio-quiz-gold); background:color-mix(in srgb,var(--studio-quiz-gold) 16%,var(--studio-trace-sheet)); box-shadow:inset 0 0 0 1px var(--studio-quiz-gold); }
+.option[aria-pressed="true"] .number { border-color:var(--studio-quiz-gold); background:var(--studio-quiz-gold); color:var(--studio-trace-sheet); }
+
+/* 결과: 막힌 개념 또는 모두 확인 */
+.explain { padding:22px 26px; border-radius:14px; background:color-mix(in srgb,var(--studio-quiz-gold) 13%,transparent); font-size:18px; line-height:1.7; word-break:keep-all; overflow-wrap:break-word; }
+.explain>strong { display:block; margin-bottom:6px; color:var(--studio-quiz-heading); }
+.explain p { margin:0; }
+.line { margin-bottom:10px; overflow-x:auto; overflow-y:hidden; white-space:pre-line; }
+.links { display:flex; flex-wrap:wrap; gap:8px 10px; margin-top:16px; }
+.links a { min-height:44px; display:inline-flex; align-items:center; gap:.5em; padding:0 16px; border:1px solid var(--studio-quiz-line); border-radius:999px; background:var(--studio-quiz-card); color:inherit; font-size:15px; font-weight:600; text-decoration:none; transition:background-color 160ms ease,border-color 160ms ease; }
+.links a svg { width:1.1em; height:1.1em; color:var(--studio-quiz-gold); }
+@media(hover:hover) { .links a:hover { border-color:var(--studio-quiz-gold); background:var(--studio-quiz-card-hover); } }
+.note { margin:0 0 4px; font-size:17px; line-height:1.7; text-align:center; color:color-mix(in srgb,var(--studio-quiz-ink) 80%,transparent); }
+
+/* 아래 버튼 줄 */
+.actions { flex:none; display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:24px; padding-top:22px; border-top:1px solid var(--studio-quiz-line); }
+.actions>:only-child { margin-left:auto; }
+.actions button { min-height:48px; display:inline-flex; align-items:center; justify-content:center; gap:.55em; border:0; border-radius:999px; background:transparent; color:inherit; font-size:16px; font-weight:600; white-space:nowrap; transition:background-color 160ms ease,color 160ms ease; }
+.actions svg { flex:none; width:1.25em; height:1.25em; }
+.ask { padding:0 14px 0 6px; margin-left:-6px; }
+.ask svg { width:1.55em; height:1.55em; stroke-width:1.6; color:var(--studio-quiz-gold); }
+.actions .primary { min-width:152px; padding:0 24px; background:var(--studio-quiz-fill); color:var(--studio-quiz-fill-text); box-shadow:0 0 0 1px var(--studio-quiz-fill-line); }
+.actions .primary[aria-disabled] { cursor:default; background:var(--studio-quiz-off); color:var(--studio-quiz-off-text); box-shadow:none; }
+
+/* 좁은 화면 */
+@media(max-width:650px) {
+ .dialog { width:calc(100vw - 20px - env(safe-area-inset-left) - env(safe-area-inset-right)); max-height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); border-radius:22px; }
+ .sheet { margin:5px; padding:24px 16px 18px; border-radius:17px; }
+ .close { top:4px; right:4px; }
+ .heading { gap:12px; font-size:15px; }
+ .heading i { width:32px; }
+ .steps { margin-top:18px; gap:8px; font-size:14px; }
+ .steps li+li::before { width:26px; }
+ .steps em { width:24px; height:24px; }
+ .steps span { max-width:8em; }
+ .steps[data-count="3"] li:not([data-state="current"]) span { display:none; }
+ .steps[data-count="3"] small { display:inline; }
+ .steps[data-count="4"],.steps[data-count="5"] { gap:5px; }
+ .steps[data-count="4"] li,.steps[data-count="5"] li { gap:5px; }
+ .steps[data-count="4"] li+li::before,.steps[data-count="5"] li+li::before { width:8px; margin-right:0; }
+ .scroll { margin:0 -8px; padding:0 8px 3px; }
+ .title { margin:22px 0 20px; font-size:21px; }
+ .option { min-height:60px; grid-template-columns:24px minmax(0,1fr) 18px; gap:11px; padding:10px 12px; font-size:16px; }
+ .number { width:24px; height:24px; font-size:13px; }
+ .mark svg { width:18px; height:18px; }
+ .explain { padding:16px; font-size:16px; }
+ .actions { margin-top:18px; padding-top:16px; gap:6px; }
+ .actions button { font-size:14px; min-height:46px; }
+ .actions .primary { min-width:0; padding:0 16px; }
+ .ask { padding:0 10px 0 4px; margin-left:-4px; }
+}
+@media(max-width:350px) { .sheet { padding-inline:12px; } .title { font-size:19px; } .steps { gap:5px; } .steps li { gap:5px; } .steps[data-count="4"] li+li::before,.steps[data-count="5"] li+li::before { width:6px; margin-right:0; } .steps[data-count="2"] li:not([data-state="current"]) span { display:none; } .actions .primary { padding:0 13px; } }
+/* 낮은 화면(휴대폰 가로): 여백부터 줄인다. */
+@media(max-height:480px) {
+ .sheet { padding-block:14px 12px; }
+ .steps { margin-top:10px; }
+ .title { margin:12px 0; font-size:19px; }
+ .options { gap:7px; }
+ .option { min-height:46px; padding-block:5px; }
+ .actions { margin-top:10px; padding-top:10px; }
+ .actions button { min-height:44px; }
+}
+@keyframes traceIn { from { opacity:0; transform:translateY(10px) scale(.985); } to { opacity:1; transform:none; } }
+@keyframes veilIn { from { opacity:0; } to { opacity:1; } }
+@keyframes markIn { from { opacity:0; transform:scale(.6); } to { opacity:1; transform:none; } }
+@media(prefers-reduced-motion:reduce) { .dialog,.dialog::backdrop,.mark svg { animation:none; } .option,.number,.actions button,.links a { transition:none; } }
