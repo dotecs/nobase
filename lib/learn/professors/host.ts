@@ -1,7 +1,7 @@
 import master from '../../../content/curricula/master.json' with {type:'json'};
 import {createAdminSupabaseClient} from '@/lib/supabase-admin';
-import {professorForLesson} from './index';
-import {professorCover,type ProfessorCover,type LessonThumb} from './assets';
+import {professorForLesson,unitForLesson} from './index';
+import {professorCover,unitCover,type ProfessorCover,type LessonThumb} from './assets';
 import {professorRows,rowToProfessor,type ProfessorsClient} from './personas';
 import type {ProfessorBackground,ProfessorPortrait} from './schema';
 
@@ -24,7 +24,7 @@ export async function lessonHost(lessonId:string,client:ProfessorsClient=createA
 }
 
 /**
- * 강의 목록의 썸네일 자료: 강의마다 맡은 교수의 커버·이름·과목. 교수 등록부를 한 번만 읽는다.
+ * 강의 목록의 썸네일 자료: 강의마다 대단원 그림과 맡은 교수의 커버·이름·과목. 교수 등록부를 한 번만 읽는다.
  * 교수가 없는 강의는 빠진다(썸네일은 그림 없는 기본 모양으로 그려진다). 읽지 못하면 빈 값.
  */
 export async function lessonThumbs(lessonIds:readonly string[],client:ProfessorsClient=createAdminSupabaseClient() as unknown as ProfessorsClient):Promise<Record<string,LessonThumb>>{
@@ -32,8 +32,8 @@ export async function lessonThumbs(lessonIds:readonly string[],client:Professors
   const professors=(await professorRows(client)).filter(row=>row.registered).map(rowToProfessor),subjects=master.subjects as {id:string;title:string}[],out:Record<string,LessonThumb>={};
   for(const id of new Set(lessonIds)){
    const professor=professorForLesson(id,professors);if(!professor)continue;
-   const cover=professorCover(professor.id)?.src,subject=subjects.find(entry=>entry.id===professor.subject_ids[0])?.title;
-   out[id]={professor:professor.name,...(cover?{cover}:{}),...(subject?{subject}:{})};
+   const unitId=unitForLesson(id),unit=unitId?unitCover(unitId):undefined,cover=professorCover(professor.id)?.src,subject=subjects.find(entry=>entry.id===professor.subject_ids[0])?.title;
+   out[id]={professor:professor.name,...(unit?{unit}:{}),...(cover?{cover}:{}),...(subject?{subject}:{})};
   }
   return out;
  }catch{return {};}
