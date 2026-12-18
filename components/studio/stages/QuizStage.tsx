@@ -43,7 +43,7 @@ export function QuizStage({stage,control,onTrace,onQuiz}:{stage:Quiz;control?:Qu
     <span className={styles.mark}>{mark==='wrong'?<FiX role="img" aria-label="내가 고른 오답"/>:mark==='correct'?<FiCheck role="img" aria-label="정답"/>:mark==='selected'?<FiCheck aria-hidden="true"/>:null}</span>
    </button>;})}</div>
    <div className={styles.actions} data-quiz-actions>
-    <button type="button" className={styles.ask} data-asked={state.asked||undefined} onClick={()=>{change(askQuiz(state));onTrace(stage.trace_concept_id);}}><FiHelpCircle aria-hidden="true"/>모르겠어요</button>
+    <button type="button" className={styles.ask} data-trace-open data-asked={state.asked||undefined} onClick={()=>{change(askQuiz(state));onTrace(stage.trace_concept_id);}}><FiHelpCircle aria-hidden="true"/>모르겠어요</button>
     <div className={styles.next}>
      {graded&&<button type="button" className={styles.quiet} onClick={()=>{if(settled())change(retryQuiz(state));}}><FiRotateCcw aria-hidden="true"/>다시 풀기</button>}
      {!graded&&quizCanContinue(state)&&<button type="button" className={styles.quiet} onClick={proceed}>넘어가기</button>}

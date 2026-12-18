@@ -4,6 +4,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {Transport,chapterAt} from '@/components/studio/Transport';
 import {CourseSidebar} from '@/components/studio/CourseSidebar';
 import {StudioIntro,introVolume,introMeta,INTRO_VOLUME} from '@/components/studio/StudioIntro';
+import {outroVolume,OUTRO_SWELL,OUTRO_FADE} from '@/components/studio/sound/StudioSoundtrack';
 import {StudioViewer} from '@/components/studio/StudioViewer';
 import {StudioComplete} from '@/components/studio/StudioComplete';
 import {parseSound,DEFAULT_SOUND,STUDIO_MUSIC_MAX} from '@/components/studio/sound/useStudioSound';
@@ -98,4 +99,8 @@ describe('스타일 기준',()=>{
  it('자막 자리는 두 줄로 고정하고 끄면 돌려준다',()=>{
   const css=readFileSync('components/studio/studio.module.css','utf8');expect(css).toContain('max(80px,var(--studio-caption-height,80px))');expect(css).toContain('.studio[data-captions="false"] .stage');
  });
+});
+it('ends the lesson music with a small swell and a slow fade instead of a cut',()=>{
+ expect(outroVolume(0,.12)).toBeCloseTo(.12);expect(outroVolume(OUTRO_SWELL,.12)).toBeCloseTo(.216);expect(outroVolume(OUTRO_SWELL/2,.12)).toBeGreaterThan(.12);
+ expect(outroVolume(OUTRO_SWELL+OUTRO_FADE/2,.12)).toBeLessThan(.12);expect(outroVolume(OUTRO_SWELL+OUTRO_FADE,.12)).toBe(0);expect(outroVolume(OUTRO_SWELL,.9)).toBe(1);
 });
