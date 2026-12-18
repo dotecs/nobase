@@ -53,13 +53,13 @@ export default async function SubjectPage({params}:Props){
    <section className={styles.coverCopy} aria-labelledby="subject-title">
     <p className={styles.kicker}>{professor.name} 교수의</p><h1 id="subject-title">{panel.title}</h1>
     <p className={styles.professorIntro}>{professor.intro}</p>
-    <IntroAudio key={panel.id} voiceSrc={professor.voice} musicSrc={professor.music}/>
+    <IntroAudio key={panel.id} musicSrc={professor.music}/>
     {isFree&&<div className={styles.coverStart}><Link className={styles.enter} href={lessonHref(FREE_GUEST_LESSON_ID)}>무료 1강 바로 보기<FiArrowUpRight aria-hidden="true"/></Link></div>}
     <a className={styles.scrollCue} href="#overview">이 수업의 여정<FiArrowDown aria-hidden="true"/></a>
    </section>
    <figure className={styles.portraitCard}><div className={styles.portraitImage}><Image src={professor.portrait} alt={professor.name+' 교수'} unoptimized fill priority sizes="(max-width: 600px) 116px, 320px"/></div><figcaption><span>담당 교수</span><strong>{professor.name}</strong></figcaption></figure>
   </div>
-  <nav className={styles.chapterNav} aria-label="과목 소개 구간"><a href="#intro">인사말</a><a href="#overview">수업 소개</a><a href="#abilities">능력과 학습 루트</a><a href="#enrollment">{isFree?'무료 강의':'수강 안내'}</a></nav>
+  <nav className={styles.chapterNav} aria-label="과목 소개 구간"><a href="#intro">교수 소개</a><a href="#overview">수업 소개</a><a href="#abilities">능력과 학습 루트</a><a href="#enrollment">{isFree?'무료 강의':'수강 안내'}</a></nav>
   <SubjectJourney>
    <section id="overview" data-scene className={styles.scene} aria-labelledby="overview-title"><div className={styles.sceneContent}>
     <p className={styles.kicker}>01 / ABOUT THE COURSE</p><h2 id="overview-title">{info.aim}</h2>

@@ -36,12 +36,12 @@ const PROFILES:Record<string,{name:string;intro:string}>={
 };
 /** Only shipped, selected media belongs here. Missing assets never produce a request. */
 const INTRO_MUSIC:Record<string,string>={maren:'/learn/professors/maren/intro-v1.mp3'};
-// Cover mix includes five seconds of silence before the greeting; the original voice stays unchanged.
+// 표지에서는 인사말 음성을 틀지 않는다. 파일은 남겨 두고, 공개 음원 목록에만 올린다.
 const COVER_VOICE:Record<string,string>={maren:'/learn/professors/maren/intro-voice-cover-v2.mp3'};
 export function professorSubjectIntro(id:string){
  const profile=PROFILES[id];
  if(!profile)return undefined;
- return {...profile,portrait:'/learn/professors/'+id+'/portrait-v1.webp',voice:COVER_VOICE[id]??professorIntroVoice(id)?.src,music:INTRO_MUSIC[id]};
+ return {...profile,portrait:'/learn/professors/'+id+'/portrait-v1.webp',music:INTRO_MUSIC[id]};
 }
 
 /** 비로그인으로 여는 무료 강의(rm-01~05)에서 강의 중 되풀이하는 곡. 등록부 music.bgm과 같아야 한다. */
