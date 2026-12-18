@@ -38,7 +38,7 @@ export const mainNavigation: MainNavigationGroup[] = [
       })) },
     { label: '학습 커뮤니티', icon: FiUsers, children: [
       { label: '환승안내소', href: TRANSFERDESK_ORIGIN, icon: FiCompass },
-      { label: 'SSIT HUB', href: '/ssit', icon: FiInfo },
+      { label: '씻고', href: '/ssit', icon: FiInfo },
     ] },
   ] },
   { title: '내 학습', memberOnly: true, items: [

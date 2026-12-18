@@ -20,7 +20,7 @@ export function DetailFrame({ page, rows, summary, links, children }: FrameProps
   return <Shell page={page}>
     <div className={s.pageHead}><div className={s.wrap}>
       <nav className={s.breadcrumb} aria-label="현재 위치">
-        <ol><li><Link prefetch={false} href="/ssit">SSIT HUB</Link></li><li aria-current="page">{page.menu}</li></ol>
+        <ol><li><Link prefetch={false} href="/ssit">씻고</Link></li><li aria-current="page">{page.menu}</li></ol>
       </nav>
       <h1>{page.title}</h1>
       <p className={s.intro}>{page.intro}</p>
