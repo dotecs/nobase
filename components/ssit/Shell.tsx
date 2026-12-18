@@ -16,7 +16,7 @@ export function Shell({ page, children }: { page?: Page; children: ReactNode }) 
     <header className={s.header}><div className={s.wrap}>
       <div className={s.brandRow}>
         <a className={s.wordmark} href={visible(hub) ? '/ssit' : '/'}>SSIT HUB</a>
-        <span className={s.tagline}>입학 준비부터 재학 생활까지, SSIT 정보를 한곳에</span>
+        <span className={s.tagline}>문 앞에서 졸업까지</span>
       </div>
       {!!links.length && <nav className={s.mainNav} aria-label="주 메뉴">{links}</nav>}
     </div></header>
