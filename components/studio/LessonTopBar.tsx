@@ -37,7 +37,7 @@ export function LessonTopBar({course,lessonId,map}:{course?:CurriculumView;lesso
  const go=(lesson?:TopBarLesson)=>{if(!lesson||!lesson.available||lesson.current)return;setOpen(false);window.location.assign(href(lesson));};
  const key=(e:React.KeyboardEvent)=>{e.stopPropagation();if(e.key==='ArrowDown'){e.preventDefault();setOpen(true);setActive(i=>Math.min(results.length-1,i+1));}else if(e.key==='ArrowUp'){e.preventDefault();setActive(i=>Math.max(0,i-1));}else if(e.key==='Enter'){e.preventDefault();go(results[active]??results.find(lesson=>lesson.available&&!lesson.current));}else if(e.key==='Escape'){e.preventDefault();setQuery('');setOpen(false);(e.target as HTMLElement).blur();}};
  return <nav className={styles.bar} aria-label="강의 이동">
-  <span className={styles.lead}><Link className={styles.brand} href="/learn" aria-label="학습 홈"><Image src="/brand/symbol.svg" alt="" width={22} height={29} priority/>{!map&&<span>학습 스튜디오</span>}</Link>{map&&<StudyMapMenu map={map} query={course?.query}/>}</span>
+  <span className={styles.lead}><Link className={styles.brand} href="/" aria-label="노베이스구조대 홈"><Image src="/brand/symbol.svg" alt="" width={22} height={29} priority/>{!map&&<span>학습 스튜디오</span>}</Link>{map&&<StudyMapMenu map={map} query={course?.query}/>}</span>
   {course&&<div ref={root} className={styles.search} data-open={open}>
    <FiSearch aria-hidden="true"/>
    <input type="search" role="combobox" aria-label="강의 검색" aria-expanded={open} aria-controls={id} aria-autocomplete="list" placeholder="강의 검색" autoComplete="off" value={query} onChange={e=>{setQuery(e.target.value);setActive(0);setOpen(true);}} onFocus={()=>setOpen(true)} onKeyDown={key} onKeyUp={e=>e.stopPropagation()}/>
