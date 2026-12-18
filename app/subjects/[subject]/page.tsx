@@ -5,14 +5,15 @@ import { notFound } from 'next/navigation';
 import { FiArrowUpRight, FiArrowDown } from 'react-icons/fi';
 import Header from '@/components/Header/Header';
 import SectionNav from '@/components/SectionNav/SectionNav';
+import { ChapterRemote } from './ChapterRemote';
+import { SubjectSwitcher } from './SubjectSwitcher';
 import { getUser,getProfile } from '@/lib/supabase-server';
 import type { Profile } from '@/lib/database.types';
 import { getCourseNavigation } from '@/lib/course-navigation';
 import { getPreviewCourse } from '@/lib/course-preview';
-import { subjectPanel } from '@/lib/learn/subjects';
+import { SUBJECT_PANELS, subjectPanel } from '@/lib/learn/subjects';
 import { professorSubjectIntro } from '@/lib/learn/professors/subject-intros';
 import { FREE_GUEST_LESSON_ID } from '@/lib/learn/lessons/free-access';
-import { FreeLessons,lessonHref } from './FreeLessons';
 import { IntroAudio } from './IntroAudio';
 import { SubjectJourney } from './SubjectJourney';
 import { AbilityRoutes } from './AbilityRoutes';
@@ -20,6 +21,7 @@ import abilityData from '@/content/curricula/abilities.json';
 import { unitCover } from '@/lib/learn/professors/assets';
 import iconData from '@/content/curricula/ability-icons.json';
 import styles from './subject.module.css';
+const lessonHref=(id:string)=>'/learn/lesson/'+encodeURIComponent(id);
 type Props={params:Promise<{subject:string}>};
 const guidance:Record<string,{aim:string;audience:string;preparation:string;before:string[]}>={
  basic:{aim:'수와 식에서 함수까지, 다음 수학을 위한 바탕을 만듭니다.',audience:'수학을 다시 시작하거나 식을 다루는 기본기를 정리하고 싶은 분',preparation:'사칙연산을 할 수 있다면 수와 식부터 차근차근 시작할 수 있어요.',before:[]},
@@ -46,9 +48,10 @@ export default async function SubjectPage({params}:Props){
  const profile=profileData as Profile|null;
  return <>
  <Header isLoggedIn={!!user} userName={profile?.name||user?.email} userRole={profile?.role}/>
- <SectionNav sticky={false} {...getCourseNavigation(getPreviewCourse('transfer-math')!)}/>
+ <SectionNav sticky={false} overlay {...getCourseNavigation(getPreviewCourse('transfer-math')!)}/>
  <main className={styles.cover}>
   <div className={styles.backdrop} aria-hidden="true"><Image src={panel.cover.src} unoptimized fill priority sizes="100vw" alt="" className={styles.coverImage}/><div className={styles.coverShade}/></div>
+  <SubjectSwitcher current={panel.id} subjects={SUBJECT_PANELS.map(item=>({id:item.id,title:item.title,cover:item.cover.src,style:item.style}))}/>
   <div className={styles.coverLayout} id="intro">
    <section className={styles.coverCopy} aria-labelledby="subject-title">
     <p className={styles.kicker}>{professor.name} 교수의</p><h1 id="subject-title">{panel.title}</h1>
@@ -59,7 +62,7 @@ export default async function SubjectPage({params}:Props){
    </section>
    <figure className={styles.portraitCard}><div className={styles.portraitImage}><Image src={professor.portrait} alt={professor.name+' 교수'} unoptimized fill priority sizes="(max-width: 600px) 116px, 320px"/></div><figcaption><span>담당 교수</span><strong>{professor.name}</strong></figcaption></figure>
   </div>
-  <nav className={styles.chapterNav} aria-label="과목 소개 구간"><a href="#intro">교수 소개</a><a href="#overview">수업 소개</a><a href="#abilities">능력과 학습 루트</a><a href="#enrollment">{isFree?'무료 강의':'수강 안내'}</a></nav>
+  <ChapterRemote items={[{id:'intro',label:'교수 소개'},{id:'overview',label:'수업 소개'},{id:'abilities',label:'능력과 학습 루트'},{id:'enrollment',label:isFree?'무료 강의':'수강 안내'}]}/>
   <SubjectJourney>
    <section id="overview" data-scene className={styles.scene} aria-labelledby="overview-title"><div className={styles.sceneContent}>
     <p className={styles.kicker}>01 / ABOUT THE COURSE</p><h2 id="overview-title">{info.aim}</h2>
@@ -74,7 +77,7 @@ export default async function SubjectPage({params}:Props){
    <section id="enrollment" data-scene className={styles.scene} aria-labelledby="enrollment-title"><div className={styles.sceneContent}>
     <p className={styles.kicker}>03 / YOUR NEXT STEP</p><h2 id="enrollment-title">{isFree?'첫 수업에서 만나요.':'다음 배움을 준비합니다.'}</h2>
     <p className={styles.sectionLead}>{isFree?'무료 강의에서 설명과 수업의 흐름을 먼저 경험해 보세요.':'지금은 과목의 학습 범위를 먼저 살펴볼 수 있어요. 강의 공개 일정은 준비 중입니다.'}</p>
-    {isFree&&<FreeLessons userId={user?.id??null}/>}
+    {isFree&&<Link className={styles.enter} href={lessonHref(FREE_GUEST_LESSON_ID)}>무료 1강 바로 보기<FiArrowUpRight aria-hidden="true"/></Link>}
     <p className={styles.availability}>전체 강의 수·학습 시간과 수강 조건은 확정 후 안내합니다.</p>
     <Link className={styles.returnLink} href="/subjects">다른 과목 둘러보기<FiArrowUpRight aria-hidden="true"/></Link>
    </div></section>

@@ -12,8 +12,8 @@ export const home = {
   actions: { explore: '프로그램 둘러보기', consult: '학습 상담하기' },
   programs: {
     title: '지금의 목표에 맞는 프로그램', subtitle: '과정의 대상과 학습 내용을 살펴보고 선택하세요.',
-    filterLabel: '프로그램 분류', more: '과정 자세히 보기', comingSoon: '개설 예정', enrolled: '수강중', curriculum: '내 커리큘럼',
-    note: '새로운 학습 프로그램이 순차적으로 추가됩니다.', empty: '해당 분류의 프로그램이 아직 없습니다', reset: '필터 초기화',
+    more: '과정 자세히 보기', comingSoon: '개설 예정', enrolled: '수강중', curriculum: '내 커리큘럼',
+    note: '새로운 학습 프로그램이 순차적으로 추가됩니다.',
     catalogTitle: '학습 프로그램',
   },
   how: {

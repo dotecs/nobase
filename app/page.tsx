@@ -19,7 +19,7 @@ export default async function HomePage() {
     <Header isLoggedIn={!!user} userName={profile?.name || user?.email} userRole={profile?.role} />
     <main>
       <HomeMotion />
-      <HomeHero />
+      <HomeHero programs={programs} />
       <section id="programs" className={styles.section}><div className={styles.container}>
         <h2>{home.programs.title}</h2><p className={styles.description}>{home.programs.subtitle}</p>
         <div className={styles.programExplorer}><Suspense><ProgramExplorer programs={programs} /></Suspense></div>
