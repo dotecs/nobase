@@ -48,7 +48,7 @@ function LessonViewer({studyMap,lesson,course,alignments,graph=EMPTY_GRAPH,audio
   const toggleFullscreen=()=>{if(focused){setFocused(false);if(document.fullscreenElement)void document.exitFullscreen().catch(()=>{});}else{setFocused(true);void document.documentElement.requestFullscreen?.().catch(()=>{});}};
   /* 강의 중 배경음악: 강의용 곡이 있으면 그것을, 없으면 도입 곡을 쓴다. */
   const lessonMusic=host?.bgm??host?.music;
-  const sound=useStudioSound(),voice=useStudioVoice(),[lessonPlaying,setLessonPlaying]=useState(false);
+  const sound=useStudioSound(),voice=useStudioVoice(),[lessonPlaying,setLessonPlaying]=useState(false),[finale,setFinale]=useState(false);
   // 도입 화면: 처음부터 볼 때만(이어 보기·장면 지정·이어 듣기로 넘어온 강은 생략). 교수가 없는 강의는 띄우지 않는다.
   const [intro,setIntro]=useState<'pending'|'open'|'done'>('pending'),startLesson=useRef<()=>void>(()=>{});
   const [measured,setMeasured]=useState<Record<string,number>>({});
@@ -78,7 +78,10 @@ function LessonViewer({studyMap,lesson,course,alignments,graph=EMPTY_GRAPH,audio
   const continueLesson=()=>{setWaiting(false);if(index===lesson.scenes.length-1)completion.onEnded();else move(index+1);};
   const isQuiz=scene.stage.type==='quiz',lastScene=index===lesson.scenes.length-1;
   /* 확인 문제는 맞힌 뒤에도 해설을 읽도록 멈춰 있고, "계속"을 눌러야 넘어간다. 마지막 장면을 맞혔으면 완강은 이때 바로 기록한다. */
-  const sceneEnded=()=>{nav.markScene();if(sceneNeedsContinue(scene)){setWaiting(true);if(quiz.result==='correct'&&lastScene)completion.record();}else continueLesson();};
+  /* 마지막 장면의 설명이 끝나면 배경음악을 맺는다. 다시 재생하거나 장면을 옮기면 되돌린다. */
+  useEffect(()=>{if(lessonPlaying)setFinale(false);},[lessonPlaying]);
+  useEffect(()=>{setFinale(false);},[scene.id]);
+  const sceneEnded=()=>{if(lastScene)setFinale(true);nav.markScene();if(sceneNeedsContinue(scene)){setWaiting(true);if(quiz.result==='correct'&&lastScene)completion.record();}else continueLesson();};
   const leaveQuiz=()=>{nav.markScene();setWaiting(false);if(lastScene)completion.show();else move(index+1);};
   const seekLesson=(time:number,playing:boolean)=>{setWaiting(false);setManual(null);nav.navigate(time,playing);};
   const proceed=async()=>{nav.save();await events.flush();window.location.assign(next.href);};
@@ -111,7 +114,7 @@ function LessonViewer({studyMap,lesson,course,alignments,graph=EMPTY_GRAPH,audio
         navigation={<LessonNavigation admin={adminOn} sceneBar={sceneBar} onScope={()=>setSceneBar(value=>!value)} autoAdvance={autoAdvance} onToggleAutoAdvance={toggleAutoAdvance} autoLabel={recommended?'추천 강의 이어 듣기':undefined} completionLabel={next.label} player={player} scenes={lesson.scenes} index={index} ended={ended} waiting={!isQuiz&&(waiting||(ended&&sceneNeedsContinue(scene)))} waitingHint={scene.stage.type==='slider'?'직접 움직여 본 뒤 계속을 누르세요':undefined} onContinue={continueLesson} onMove={target=>{pause();move(target);}} onComplete={()=>{pause();completion.show();}}/>}
         overlay={<>{intro==='open'&&host&&<StudioIntro host={host} title={lesson.title} goal={lesson.goal??lesson.intro} meta={introMeta(clock.total)} seconds={INTRO_SECONDS} music={sound.on} onDone={()=>{setIntro('done');startLesson.current();}}/>}<StudioComplete recommend={recommended?{title:recommended.title,reason:recommended.reason}:undefined} lessonProgress={adminOn?undefined:isQuiz&&lastScene&&quizCanContinue(quiz)?1:nav.time/clock.total} autoNext={autoAdvance} open={completion.open} seen={nav.completed.length} total={lesson.scenes.length} elapsed={nav.elapsed} gaps={gaps.map(id=>({id,name:names[id]??id}))} next={next} onClose={completion.close} onProceed={proceed} onPractice={startPractice?()=>void practice():undefined} cta={cta} notice={notice||events.notice}/>{concept&&loadConcept&&<ConceptDialog key={concept} id={concept} load={loadConcept} onClose={()=>setConcept(null)}/>}{videoOpen&&video&&<StudioVideoDialog title={video.title} src={video.src} onClose={()=>setVideoOpen(false)}/>}{trace&&<ConceptTrace key={trace} start={trace} nodes={graph.nodes} edges={graph.edges} onEvent={emit} onClose={()=>setTrace(null)}/>}</>}/>;
     }}
-  </StudioPlayer></StudioFrame>{lessonMusic&&sound.on&&intro==='done'&&<StudioSoundtrack src={lessonMusic} playing={lessonPlaying} volume={sound.volume}/>}</>;
+  </StudioPlayer></StudioFrame>{lessonMusic&&sound.on&&intro==='done'&&<StudioSoundtrack src={lessonMusic} playing={lessonPlaying} volume={sound.volume} ending={finale}/>}</>;
 }
 
 function ChalkStage({scene,state,children}:{scene:import('@/lib/learn/lessons/schema').Scene;state:import('@/lib/learn/lessons/stage-state').StageState;children:React.ReactNode}){const portrait=usePortrait();if(portrait&&!['figure','quiz'].includes(scene.stage.type))return <PortraitSurface scene={scene} state={state}>{children}</PortraitSurface>;return ['graph','slider'].includes(scene.stage.type)?children:<ChalkSurface scene={scene} state={state} marks={state.chalk??[]} revision={scene.id+JSON.stringify(state.revealed)}>{children}</ChalkSurface>;}
