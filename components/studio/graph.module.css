@@ -26,6 +26,8 @@
 .pointLabel :global(.katex) { font-size:1em; text-shadow:1px 0 var(--studio-bg),-1px 0 var(--studio-bg),0 1px var(--studio-bg),0 -1px var(--studio-bg); }
 .tickMath { text-align:center; color:var(--studio-text); font-size:var(--studio-type-tick); line-height:36px; }
 .tickMath[data-align="end"] { text-align:right; }
+/* 수직선의 음수 눈금: 부호를 뺀 숫자가 눈금 바로 아래에 오게, 부호 너비의 절반만큼 왼쪽으로 민다. */
+.tickMath[data-negative] > span { transform:translateX(-.39em); }
 
 .tickMath :global(.katex) { font-size:1em; }
 
