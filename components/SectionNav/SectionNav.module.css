@@ -1,6 +1,12 @@
 /* 세로로 놓인 메인 메뉴와 구분되도록 본문 위에 가로 띠와 알약 모양 탭을 쓴다. */
 .bar { position: sticky; top: var(--main-bar-height); z-index: calc(var(--z-sticky) - 1); flex-shrink: 0; box-sizing: border-box; height: 44px; background: var(--color-bg-secondary); border-bottom: 1px solid var(--color-border); }
 .static { position: relative; top: auto; }
+/* 배경 그림이 비치도록 띠를 투명하게 하고 글자를 밝게 한다. */
+.overlay { background: transparent; border-bottom-color: #fff5e31c; }
+.overlay .title { color: #fff5e3; border-right-color: #fff5e340; }
+.overlay .link { color: #fff5e3cf; }
+.overlay .link:hover { color: #fff; background: #fff5e31a; }
+.overlay .link[aria-current] { color: #fff; }
 .inner { display: flex; align-items: center; gap: 16px; height: 100%; max-width: 1264px; margin: 0 auto; padding: 0 32px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
 .inner::-webkit-scrollbar { display: none; }
 .title { padding-right: 16px; border-right: 1px solid var(--color-border); color: var(--color-text); font-size: 14px; font-weight: 700; line-height: 1.2; }

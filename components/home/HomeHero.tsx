@@ -2,12 +2,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FiArrowRight } from 'react-icons/fi';
 import { home } from '@/content/home';
+import type { ProgramView } from '@/lib/programs';
 import HomeActions from './HomeActions';
 import styles from './Home.module.css';
 import scene from './Scene.module.css';
 import glass from '@/styles/glass.module.css';
 
-export default function HomeHero() {
+/** 목표 카드는 그 목표에 해당하는 과정 소개로 바로 간다. */
+export default function HomeHero({ programs }: { programs: ProgramView[] }) {
   const c = home.hero, image = c.image;
   return <section id="top" className={`${styles.section} ${scene.backdrop}`}>
     <div className={styles.container}>
@@ -17,7 +19,7 @@ export default function HomeHero() {
       </div>
       <div className={`${styles.goals} ${glass.glass}`}><h2>{c.goalsTitle}</h2><div className={styles.goalGrid}>{c.goals.map(goal => {
         const icon = goal.image;
-        return <Link key={goal.category} href={`/courses?category=${goal.category}`} className={`${styles.goal} ${glass.glassFlat}`}>
+        return <Link key={goal.category} href={programs.find(program => program.category === goal.category)?.href ?? '/courses'} className={`${styles.goal} ${glass.glassFlat}`}>
           {icon && <Image src={icon} alt="" width={96} height={96} sizes="96px" />}
           <span>{goal.label}</span><FiArrowRight size={24} strokeWidth={2} aria-hidden="true" />
         </Link>;
