@@ -26,8 +26,8 @@ it('replaces scene-count progress with lesson-time progress in the sidebar',()=>
 });
 it('renders labeled icon actions and a left-aligned title',()=>{
  const html=renderToStaticMarkup(<StudioShell scene={prototypeLesson().scenes[0]} stage="무대" onAdminModeChange={()=>{}} adminMode/>);
- for(const label of ['관리자 모드','스튜디오 테마 전환'])expect(html).toContain('aria-label="'+label+'"');
- expect(html).toContain('title="다크 모드로 전환"');
+ for(const label of ['관리자 모드','강의 환경 설정'])expect(html).toContain('aria-label="'+label+'"');
+
  expect(html).toMatch(/aria-label="관리자 모드"[^>]*><svg/);
  const css=readFileSync('components/studio/studio.module.css','utf8');
  expect(css).toMatch(/\.topTitle \{[^}]*text-align:left/);

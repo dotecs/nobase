@@ -22,18 +22,14 @@ describe('재생 바 배치(영상 플레이어의 익숙한 배치)',()=>{
   expect(order.every(at=>at>=0)).toBe(true);expect([...order].sort((a,b)=>a-b)).toEqual(order);
   expect(html).toMatch(/--progress:41\.6/);
  });
- it('배경음악 버튼은 재생 버튼 바로 옆이다',()=>{
-  const html=renderToStaticMarkup(bar({music:{on:true,volume:.12,onToggle:noop,onVolume:noop}}));
-  expect(html.indexOf('일시정지')).toBeLessThan(html.indexOf('배경음악 켜기/끄기'));expect(html.indexOf('배경음악 켜기/끄기')).toBeLessThan(html.indexOf('00:25 / 01:00'));
- });
- it('설명 음성 버튼은 재생과 배경음악 사이에 있고, 크기에 따라 음소거 상태를 알린다',()=>{
+ it('음량 버튼은 재생 버튼 바로 옆이고, 크기에 따라 음소거 상태를 알린다',()=>{
   const voice=(level:number)=>({muted:level===0,level,onToggle:noop,onVolume:noop});
-  const html=renderToStaticMarkup(bar({voice:voice(.8),music:{on:true,volume:.12,onToggle:noop,onVolume:noop}}));
-  const order=['일시정지','설명 음성 켜기/끄기','배경음악 켜기/끄기','00:25 / 01:00'].map(text=>html.indexOf(text));
+  const html=renderToStaticMarkup(bar({voice:voice(.8)}));
+  const order=['일시정지','음량 켜기/끄기','00:25 / 01:00'].map(text=>html.indexOf(text));
   expect(order.every(at=>at>=0)).toBe(true);expect([...order].sort((a,b)=>a-b)).toEqual(order);
-  expect(html).toContain('aria-label="설명 음성 켜기/끄기" aria-pressed="true"');
-  expect(renderToStaticMarkup(bar({voice:voice(0)}))).toContain('aria-label="설명 음성 켜기/끄기" aria-pressed="false"');
-  expect(renderToStaticMarkup(bar())).not.toContain('설명 음성');
+  expect(html).toContain('aria-label="음량 켜기/끄기" aria-pressed="true"');
+  expect(renderToStaticMarkup(bar({voice:voice(0)}))).toContain('aria-label="음량 켜기/끄기" aria-pressed="false"');
+  expect(renderToStaticMarkup(bar())).not.toContain('음량 켜기/끄기');expect(html).not.toContain('배경음악');
  });
  it('음량 막대는 버튼 위에 세로로 떠서 옆 요소를 밀지 않는다',()=>{
   const css=readFileSync('components/studio/player.module.css','utf8');

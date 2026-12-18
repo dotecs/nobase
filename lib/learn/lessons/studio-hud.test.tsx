@@ -26,9 +26,9 @@ describe('재생 바',()=>{
   expect(html).toContain('02 / 03');expect((html.match(/type="range"/g)??[])).toHaveLength(1);expect(html).not.toContain('배경음악');
  });
  it('장면이 하나뿐이면 장면 표시를 뺀다',()=>{expect(renderToStaticMarkup(<Transport {...bar} chapters={[chapters[0]]}/>)).not.toContain(' / 01');});
- it('곡이 있는 강의에만 배경음악 버튼을 두고 켜짐 상태를 알린다',()=>{
-  const html=renderToStaticMarkup(<Transport {...bar} music={{on:false,volume:.12,onToggle:noop,onVolume:noop}}/>);
-  expect(html).toContain('aria-label="배경음악 켜기/끄기" aria-pressed="false"');
+ it('재생 바에는 배경음악 버튼이 없다(강의 환경 설정으로 옮겼다)',()=>{
+  const html=renderToStaticMarkup(<Transport {...bar} voice={{muted:false,level:1,onToggle:noop,onVolume:noop}}/>);
+  expect(html).not.toContain('배경음악');expect(html).toContain('aria-label="음량 켜기/끄기"');
  });
  it('재생 위치로 장면 번호를 고른다',()=>{expect([0,3999,4000,9000].map(time=>chapterAt(chapters,time))).toEqual([0,0,1,2]);});
 });
